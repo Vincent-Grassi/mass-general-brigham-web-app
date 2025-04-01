@@ -16,6 +16,7 @@ const LoginPage = () => {
     function successfullyLogIn(username:string) {
         localStorage.setItem('username', username);
         alert("Logged In as " + username);
+
     }
 
     function loginFailed() {
@@ -42,7 +43,7 @@ const LoginPage = () => {
     return (
         <>
             <a href={"/"}>Back</a>
-        <h1>Login Page</h1>
+        <h1 className="font-bold text-xl pb-4">Login Page</h1>
             <form onSubmit={handleSubmit}>
                 <input type={"text"} value={username} onChange={(e) => setUsername(e.target.value)} placeholder={"Username"}/>
                 <br/>
