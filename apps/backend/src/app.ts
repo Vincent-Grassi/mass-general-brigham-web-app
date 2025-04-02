@@ -7,6 +7,28 @@ import highscoreRouter from './routes/score.ts';
 import { API_ROUTES } from 'common/src/constants';
 
 const app: Express = express(); // Setup the backend
+const port = 3001;
+
+//page for just localhost3001
+app.get('/', (req, res) => {
+    res.send('Hello, world!');
+});
+
+app.get('/employee', (req, res) => {
+    res.send('Employee Page');
+});
+
+app.get('/servicereqs', (req, res) => {
+    res.send('Service Reqs Page');
+});
+
+app.get('/assigned', (req, res) => {
+    res.send('Assigned Page');
+});
+
+app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`);
+});
 
 // Setup generic middlewear
 app.use(

@@ -9,6 +9,8 @@
 
 out
 
+.pnp.cjs
+
 # testing
 **/coverage
 
