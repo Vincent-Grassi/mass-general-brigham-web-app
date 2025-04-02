@@ -1,9 +1,25 @@
 import express, { Router, Request, Response } from 'express';
+import prisma from '../bin/prisma-client'; // Assumes this exports an instantiated PrismaClient
+
 const router: Router = express.Router();
 
-router.get('/', (req: Request, res: Response) => {
-    //res.sendStatus(200); // Send an HTTP 200 Code (OK)
-    res.send('Hello, world assigned!');
+router.get('/', async (req: Request, res: Response): Promise<void> => {
+    try {
+        const requests = await prisma.serviceRequest.findMany({
+            where: {
+                employeeID: { not: null },
+            },
+        });
+        console.log(requests);
+        if (requests.length === 0) {
+            res.status(404).send('No service request found with an assigned employee');
+            return;
+        }
+        res.json(requests);
+    } catch (err) {
+        console.error('Error retrieving service requests:', err);
+        res.sendStatus(404);
+    }
 });
 
 export default router;
