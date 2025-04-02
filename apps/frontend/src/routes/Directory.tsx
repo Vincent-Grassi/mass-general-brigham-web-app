@@ -1,5 +1,6 @@
 import React from 'react';
 import { useState } from "react";
+import { ScrollArea } from "@/components/ui/scroll-area"
 
 const Directory = () => {
     const [selected, setSelected] = useState(String);
@@ -24,21 +25,21 @@ const Directory = () => {
     ];
     return (
         <div className="flex h- w-screen"> {/* Overall Container*/}
-            <div className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
-                <ul>
+            <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
+                <div>
                     {places.map((place) => (
-                        <li
-                            className="mb-[10px]"
-                            key={place}> {/* Every Place in List, add little buffer under*/}
-                            <button
-                                className=" hover:bg-gray-400 w-full p-[10px] bg-sky-500/35 text-[white] cursor-pointer"
-                                onClick={() => setSelected(place)}>  {/* Set selected to Place*/}
-                                {place} {/* Name on Button*/}
-                            </button> {/* Button*/}
-                        </li>
+                        <>
+                            <div key={place}>
+                                <button
+                                    className=" hover:bg-gray-400 w-full p-[10px] bg-sky-500/35 text-[white] cursor-pointer"
+                                    onClick={() => setSelected(place)}>  {/* Set selected to Place*/}
+                                    {place} {/* Name on Button*/}
+                                </button> {/* Button*/}
+                            </div>
+                        </>
                     ))}
-                </ul>
-            </div>
+                </div>
+            </ScrollArea>
             <div className="flex-[1] flex justify-center text-sky-500/35 text-center items-center text-[24px]">
                 <p>{selected}</p> {/* Display the value of selected*/}
             </div>
