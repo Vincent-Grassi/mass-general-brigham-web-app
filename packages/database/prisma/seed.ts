@@ -13,7 +13,7 @@ async function main(){
             ], skipDuplicates: true
     });
 
-    await prismaClient.langInter.createMany({
+    await prismaClient.serviceRequest.createMany({
         data: [
             {id: 2001, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: '1000001'},
             {id: 2002, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: '1000002'},

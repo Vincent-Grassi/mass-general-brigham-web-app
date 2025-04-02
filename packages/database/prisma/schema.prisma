@@ -19,16 +19,16 @@ model Score {
 }
 
 model Employee {
-  id         String      @id @default(uuid())
-  firstName  String
-  lastName   String
-  Department String
-  Language   String
-  LangInter  LangInter[]
+  id             String           @id @default(uuid())
+  firstName      String
+  lastName       String
+  Department     String
+  Language       String
+  ServiceRequest ServiceRequest[]
 }
 
-model LangInter {
-  id          Int      @id @default(autoincrement())
+model ServiceRequest {
+  id          Int       @id @default(autoincrement())
   roomNum     Int
   language    String
   requestTime DateTime

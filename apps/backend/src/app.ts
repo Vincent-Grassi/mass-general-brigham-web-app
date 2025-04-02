@@ -7,7 +7,6 @@ import highscoreRouter from './routes/score.ts';
 import employeeRouter from './routes/employee';
 import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs';
-import langInterRouter from './routes/lang-inter';
 import { API_ROUTES } from 'common/src/constants';
 
 const app: Express = express(); // Setup the backend
@@ -43,7 +42,6 @@ app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.ASSIGNED, assignedRouter);
 app.use(API_ROUTES.SERVICEREQS, servicereqsRouter);
-app.use(API_ROUTES.LANGINT, langInterRouter);
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
 /**
