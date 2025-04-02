@@ -19,16 +19,19 @@ model Score {
 }
 
 model Employee {
-  id         String @id @default(uuid())
+  id         String      @id @default(uuid())
   firstName  String
   lastName   String
   Department String
   Language   String
+  LangInter  LangInter[]
 }
 
 model LangInter {
-  id          Int    @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
   roomNum     Int
   language    String
-  requestTime String
+  requestTime DateTime
+  employeeID  String?
+  employee    Employee? @relation(fields: [employeeID], references: [id])
 }

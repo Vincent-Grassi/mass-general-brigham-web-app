@@ -4,11 +4,11 @@ import PrismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
-
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
-    const langInters = await PrismaClient.score.findMany();
+    const langInters = await PrismaClient.langInter.findMany();
 
+    console.log(langInters);
     // If the score doesn't exist
     if (langInters == null) {
         // Log that (it's a problem)
@@ -21,4 +21,3 @@ router.get('/', async function (req: Request, res: Response) {
 });
 
 export default router;
-

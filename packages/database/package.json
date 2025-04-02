@@ -7,7 +7,7 @@
     "browser": "./src/index.ts",
     "scripts": {
         "lint": "dotenv -e ${PROJECT_CWD}/.env -- yarn shared:prettier && dotenv -e ${PROJECT_CWD}/.env -- prisma validate && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:eslint && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:tslint",
-        "seed": "ts-node prisma/seed.ts",
+        "seed": "dotenv -e ${PROJECT_CWD}/.env tsx prisma/seed.ts",
         "lint:fix": "dotenv -e ${PROJECT_CWD}/.env -- yarn shared:prettier:fix && dotenv -e ${PROJECT_CWD}/.env -- prisma format && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:eslint:fix && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:tslint",
         "generate": "pnpify prisma generate --schema=${INIT_CWD}/prisma/schema.prisma",
         "migrate:dev": "dotenv -e ${PROJECT_CWD}/.env -- prisma migrate devn --skip-generate",
@@ -27,7 +27,7 @@
         "studio:prod": "dotenv -e ${PROJECT_CWD}/.env.prod prisma studio"
     },
     "prisma": {
-        "seed": "ts-node prisma/seed.ts"
+        "seed": "tsx prisma/seed.ts"
     },
     "devDependencies": {
         "@yarnpkg/pnpify": "^4.0.0-rc.45",
@@ -38,6 +38,7 @@
         "prisma": "^6.5.0",
         "ts-config-custom": "*",
         "ts-node": "^10.9.2",
+        "tsx": "^4.19.3",
         "typescript": "^5.8.2"
     },
     "dependencies": {

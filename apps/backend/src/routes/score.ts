@@ -30,6 +30,7 @@ router.get('/', async function (req: Request, res: Response) {
         },
     });
 
+    console.log(score);
     // If the score doesn't exist
     if (score == null) {
         // Log that (it's a problem)
