@@ -1,6 +1,6 @@
-import React from 'react';
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
 import ExamplePage from './routes/ExamplePage.tsx';
+import AssignedPage from "./routes/AssignedPage.tsx";
 
 function App() {
     const router = createBrowserRouter([
@@ -8,6 +8,11 @@ function App() {
             path: '/',
             errorElement: <div />,
             element: <ExamplePage />,
+        },
+        {
+            path: '/api/assigned',
+            errorElement: <div />,
+            element: <AssignedPage />,
         },
     ]);
 

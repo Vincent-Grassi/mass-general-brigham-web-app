@@ -1,5 +1,6 @@
 import express, { Router, Request, Response } from 'express';
-import prisma from '../bin/prisma-client'; // Assumes this exports an instantiated PrismaClient
+import prisma from '../bin/prisma-client';
+import * as console from 'node:console'; // Assumes this exports an instantiated PrismaClient
 
 const router: Router = express.Router();
 
