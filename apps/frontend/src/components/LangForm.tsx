@@ -22,7 +22,7 @@ const formSchema = z.object({
     name_4263781985: z.string().min(1),
 });
 
-export default function MyForm() {
+export default function LangForm() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
     });
