@@ -1,15 +1,11 @@
 import { FormEvent, useState } from 'react';
 
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
 
 const LoginPage = () => {
-    const submitButtonSize = 40;
-
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
@@ -64,7 +60,13 @@ const LoginPage = () => {
                             <form onSubmit={handleSubmit}>
                                 <div className="flex flex-col gap-6">
                                     <div className="grid gap-2">
-                                        <Input type={'text'} placeholder={'Username'} required />
+                                        <Input
+                                            type={'text'}
+                                            placeholder={'Username'}
+                                            value={username}
+                                            onChange={(e) => setUsername(e.target.value)}
+                                            required
+                                        />
                                         <br />
                                     </div>
                                 </div>
@@ -73,6 +75,8 @@ const LoginPage = () => {
                                         <Input
                                             type={'password'}
                                             placeholder={'Password'}
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
                                             required
                                         />
                                     </div>
