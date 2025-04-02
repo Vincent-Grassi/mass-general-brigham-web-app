@@ -7,6 +7,7 @@ import highscoreRouter from './routes/score.ts';
 import employeeRouter from './routes/employee';
 import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs';
+import langInterRouter from './routes/lang-inter';
 import { API_ROUTES } from 'common/src/constants';
 
 const app: Express = express(); // Setup the backend
@@ -16,10 +17,10 @@ const port = 3001;
 app.get('/', (req, res) => {
     res.send('Hello, world!');
 });
-
-app.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
-});
+//
+// app.listen(port, () => {
+//     console.log(`Server running at http://localhost:${port}`);
+// });
 
 // Setup generic middlewear
 app.use(
@@ -42,7 +43,9 @@ app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.ASSIGNED, assignedRouter);
 app.use(API_ROUTES.SERVICEREQS, servicereqsRouter);
+app.use(API_ROUTES.LANGINT, langInterRouter);
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
+
 
 /**
  * Catch all 404 errors, and forward them to the error handler

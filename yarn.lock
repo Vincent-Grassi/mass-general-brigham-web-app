@@ -753,7 +753,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@prisma/client@npm:6.5.0":
+"@prisma/client@npm:^6.5.0":
   version: 6.5.0
   resolution: "@prisma/client@npm:6.5.0"
   peerDependencies:
@@ -2747,7 +2747,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "database@workspace:packages/database"
   dependencies:
-    "@prisma/client": "npm:6.5.0"
+    "@prisma/client": "npm:^6.5.0"
     "@yarnpkg/pnpify": "npm:^4.0.0-rc.45"
     dotenv: "npm:*"
     dotenv-cli: "npm:*"
@@ -2755,8 +2755,10 @@ __metadata:
     eslint-config-custom: "npm:*"
     prettier: "npm:*"
     prettier-config-custom: "npm:*"
-    prisma: "npm:6.5.0"
+    prisma: "npm:^6.5.0"
     ts-config-custom: "npm:*"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.8.2"
   languageName: unknown
   linkType: soft
 
@@ -5475,7 +5477,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prisma@npm:6.5.0":
+"prisma@npm:^6.5.0":
   version: 6.5.0
   resolution: "prisma@npm:6.5.0"
   dependencies:
@@ -6189,7 +6191,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "softeng-startercode-d25@workspace:."
   dependencies:
-    "@types/node": "npm:^22.13.13"
+    "@prisma/client": "npm:^6.5.0"
+    "@types/node": "npm:^22.13.17"
     "@vitest/ui": "npm:^3.0.9"
     "@yarnpkg/pnpify": "npm:^4.1.4"
     common: "workspace:*"
@@ -6200,7 +6203,9 @@ __metadata:
     husky: "npm:^9.1.7"
     prettier: "npm:^3.5.3"
     prettier-config-custom: "workspace:*"
+    prisma: "npm:^6.5.0"
     ts-config-custom: "workspace:*"
+    ts-node: "npm:^10.9.2"
     turbo: "npm:*"
     typescript: "npm:^5.8.2"
     vitest: "npm:^3.0.9"

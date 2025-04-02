@@ -18,11 +18,17 @@ model Score {
   score Int
 }
 
-model Employee{
-  id String @id @default(uuid())
-  firstName String
-  lastName String
+model Employee {
+  id         String @id @default(uuid())
+  firstName  String
+  lastName   String
   Department String
-  Language String
+  Language   String
 }
 
+model LangInter {
+  id          Int    @id @default(autoincrement())
+  roomNum     Int
+  language    String
+  requestTime String
+}

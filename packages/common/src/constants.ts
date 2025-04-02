@@ -3,5 +3,6 @@ export const API_ROUTES = {
     SCORE: '/api/score',
     EMPLOYEE: '/api/employee',
     ASSIGNED: '/api/assigned',
-    SERVICEREQS: '/api/servicereqs'
+    SERVICEREQS: '/api/servicereqs',
+    LANGINT: '/api/language',
 };
