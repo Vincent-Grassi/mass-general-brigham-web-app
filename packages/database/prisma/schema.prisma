@@ -18,4 +18,11 @@ model Score {
   score Int
 }
 
+model Employee{
+  id String @id @default(uuid())
+  firstName String
+  lastName String
+  Department String
+  Language String
+}
 
