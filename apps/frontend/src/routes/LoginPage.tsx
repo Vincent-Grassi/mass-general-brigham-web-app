@@ -8,6 +8,8 @@ import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
 
 const LoginPage = () => {
+    const submitButtonSize = 40;
+
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
@@ -48,9 +50,13 @@ const LoginPage = () => {
         }
     }
 
+    function loginCanceled() {
+        navigate('/');
+    }
+
     return (
         <>
-            <div className={'flex min-h-svh w-full items-center justify-center p-6 md:p-10'}>
+            <div className={'flex min-h-svh w-full items-top p-6 justify-center'}>
                 <div className="w-full max-w-sm">
                     <Card>
                         <CardHeader className="text-2xl">Log In</CardHeader>
@@ -58,12 +64,7 @@ const LoginPage = () => {
                             <form onSubmit={handleSubmit}>
                                 <div className="flex flex-col gap-6">
                                     <div className="grid gap-2">
-                                        <Input
-                                            type={'text'}
-                                            value={username}
-                                            onChange={(e) => setUsername(e.target.value)}
-                                            placeholder={'Username'}
-                                        />
+                                        <Input type={'text'} placeholder={'Username'} required />
                                         <br />
                                     </div>
                                 </div>
@@ -71,26 +72,29 @@ const LoginPage = () => {
                                     <div className="flex items-center">
                                         <Input
                                             type={'password'}
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
                                             placeholder={'Password'}
+                                            required
                                         />
                                     </div>
                                 </div>
                                 <br />
                                 <div>
-                                    <Button type={'submit'} className="w-full">
+                                    <Button
+                                        className="w-40 cursor-pointer"
+                                        variant="destructive"
+                                        type={'button'}
+                                        style={{ float: 'left' }}
+                                        onClick={loginCanceled}
+                                    >
+                                        Cancel
+                                    </Button>
+                                    <Button
+                                        type={'submit'}
+                                        className="w-40 cursor-pointer"
+                                        style={{ float: 'right' }}
+                                    >
                                         Log In
                                     </Button>
-                                    <a href={'/'}>
-                                        <Button
-                                            className="w-full"
-                                            variant="destructive"
-                                            type={'button'}
-                                        >
-                                            Cancel
-                                        </Button>
-                                    </a>
                                 </div>
                             </form>
                         </CardContent>
