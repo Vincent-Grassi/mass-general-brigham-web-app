@@ -1,6 +1,5 @@
 import React from 'react';
 import { useState } from "react";
-import './directory.css'
 
 const Directory = () => {
     const [selected, setSelected] = useState(String);
@@ -24,23 +23,23 @@ const Directory = () => {
         "Rehabilitation Services"
     ];
     return (
-        <div className="directory-container">
-            <div className="directory-sidebar">
+        <div className="flex h- w-screen"> {/* Overall Container*/}
+            <div className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
                 <ul>
                     {places.map((place) => (
                         <li
-                            className="list-item"
-                            key={place}> {/* Every Place in List*/}
+                            className="mb-[10px]"
+                            key={place}> {/* Every Place in List, add little buffer under*/}
                             <button
-                                className="button"
+                                className=" hover:bg-gray-400 w-full p-[10px] bg-sky-500/35 text-[white] cursor-pointer"
                                 onClick={() => setSelected(place)}>  {/* Set selected to Place*/}
                                 {place} {/* Name on Button*/}
-                            </button>
+                            </button> {/* Button*/}
                         </li>
                     ))}
                 </ul>
             </div>
-            <div className="display">
+            <div className="flex-[1] flex justify-center text-sky-500/35 text-center items-center text-[24px]">
                 <p>{selected}</p> {/* Display the value of selected*/}
             </div>
         </div>
