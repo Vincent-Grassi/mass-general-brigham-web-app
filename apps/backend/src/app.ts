@@ -7,7 +7,7 @@ import highscoreRouter from './routes/score.ts';
 import { API_ROUTES } from 'common/src/constants';
 
 const app: Express = express(); // Setup the backend
-const port = 3001;
+const port = 3002;
 
 //page for just localhost3001
 app.get('/', (req, res) => {
