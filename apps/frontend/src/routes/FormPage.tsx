@@ -1,0 +1,14 @@
+import React from 'react';
+import { Link } from "react-router-dom";
+import ExampleComponent from '../components/ExampleComponent.tsx';
+
+const FormPage = () => {
+    return (
+        <div className="p-10">
+            <h1 className="font-bold text-xl pb-4">Example Page</h1>
+            <ExampleComponent></ExampleComponent>
+        </div>
+    );
+};
+
+export default FormPage;
