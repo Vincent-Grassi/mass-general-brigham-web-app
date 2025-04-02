@@ -5,6 +5,8 @@ import logger from 'morgan';
 import healthcheckRouter from './routes/healthcheck';
 import highscoreRouter from './routes/score.ts';
 import employeeRouter from './routes/employee';
+import assignedRouter from './routes/assigned';
+import servicereqsRouter from './routes/servicereqs';
 import { API_ROUTES } from 'common/src/constants';
 
 const app: Express = express(); // Setup the backend
@@ -14,21 +16,6 @@ const port = 3001;
 app.get('/', (req, res) => {
     res.send('Hello, world!');
 });
-/*
-
-app.get('/employee', (req, res) => {
-    res.send('Employee Page');
-});
-
-app.get('/servicereqs', (req, res) => {
-    res.send('Service Reqs Page');
-});
-
-app.get('/assigned', (req, res) => {
-    res.send('Assigned Page');
-});
-
- */
 
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
@@ -53,6 +40,8 @@ app.use(cookieParser()); // Cookie parser
 app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
 app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
+app.use(API_ROUTES.ASSIGNED, assignedRouter);
+app.use(API_ROUTES.SERVICEREQS, servicereqsRouter);
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
 /**
