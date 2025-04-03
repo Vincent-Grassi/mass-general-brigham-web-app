@@ -10,7 +10,11 @@
         - [Nodemon](#nodemon)
         - [Miscellaneous](#miscellaneous)
     - [Code Structure](#code-structure)
+<<<<<<< HEAD
           <!-- TOC -->
+=======
+      <!-- TOC -->
+>>>>>>> dev
 
 This package defines the backend server, and the RESTful API it
 represents. It also includes the packages used.
