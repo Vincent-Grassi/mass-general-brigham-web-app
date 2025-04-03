@@ -16,6 +16,10 @@ function App() {
         },
     ]);
 
+        fetch('http://localhost:3001/api/assigned')
+            .then((res) => res.json())
+            .then((data) => console.log(data))
+
     return <RouterProvider router={router} />;
 }
 
