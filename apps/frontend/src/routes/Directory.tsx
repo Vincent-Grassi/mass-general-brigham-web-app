@@ -52,7 +52,7 @@ const Directory = () => {
             <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">{/* Screen Container*/}
                 <div className="relative w-[30%] bg-sky-50 flex items-center justify-center">
                     <DropdownMenu>
-                        <DropdownMenuTrigger>
+                        <DropdownMenuTrigger className="w-full">
                             <div className="p-10">Open</div>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className="w-56">
@@ -70,8 +70,8 @@ const Directory = () => {
                     <div>
                         {departments.map((dept) => (
                             <>
-                                <div key={dept}>
-                                    <Button>  {/* Set selected to Place*/}
+                                <div key={dept} className="flex items-center justify-center">
+                                    <Button variant="ghost" className="text-sm w-full text-center">  {/* Set selected to Place*/}
                                         {dept} {/* Name on Button*/}
                                     </Button> {/* Button*/}
                                 </div>
