@@ -14,10 +14,11 @@ import {
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
-    const handleLocation = (location: string) => {setDepartments(locations[location])}
+    const [label, setLabel] = useState<string>("Pick Location")
+    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
 
     const locations: { [key: string]: string[] } = {
-        "chestnut": [
+        "Chestnut Hill": [
             "Allergy and Clinical Immunology",
             "Backup Child Care Center",
             "Brigham Obstetrics and Gynecology Group",
@@ -37,44 +38,54 @@ const Directory = () => {
             "Rehabilitation Services"
         ],
 
-        "20 patriot": [
-            "",
-            ""
+        "20 Patriot Place": [
         ],
 
-        "22 patriot": [
-            "",
-            ""
+        "22 Patriot Place": [
         ]
     }
 
     return (
-        <div> {/* Overall Container*/}
-            <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">{/* Screen Container*/}
+        <div>
+            {' '}
+            {/* Overall Container*/}
+            <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">
+                {/* Screen Container*/}
                 <div className="relative w-[30%] bg-sky-50 flex items-center justify-center">
                     <DropdownMenu>
                         <DropdownMenuTrigger className="w-full">
-                            <div className="p-10">Open</div>
+                            <div className="p-10">{label}</div>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className="w-56">
                             <DropdownMenuLabel>Locations</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuRadioGroup onValueChange={handleLocation}>
-                                <DropdownMenuRadioItem value="chestnut">Chestnut Hill</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="20 patriot">20 Patriot Place</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="22 patriot">22 Patriot Place</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="Chestnut Hill">
+                                    Chestnut Hill
+                                </DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="20 Patriot Place">
+                                    20 Patriot Place
+                                </DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="22 Patriot Place">
+                                    22 Patriot Place
+                                </DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
-                <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
+                <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto">
+                    {' '}
+                    {/* Sidebar*/}
                     <div>
                         {departments.map((dept) => (
                             <>
                                 <div key={dept} className="flex items-center justify-center">
-                                    <Button variant="ghost" className="text-sm w-full text-center">  {/* Set selected to Place*/}
+                                    <Button variant="ghost" className="text-sm w-full text-center">
+                                        {' '}
+                                        {/* Set selected to Place*/}
                                         {dept} {/* Name on Button*/}
-                                    </Button> {/* Button*/}
+                                    </Button>{' '}
+                                    {/* Button*/}
                                 </div>
                             </>
                         ))}
@@ -85,7 +96,7 @@ const Directory = () => {
                 <p></p> {/* Display the value of selected*/}
             </div>
         </div>
-    )
+    );
 };
 
 export default Directory;
