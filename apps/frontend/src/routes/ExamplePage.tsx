@@ -8,14 +8,12 @@ const ExamplePage = () => {
             {/* Banner Image */}
             <header className="relative">
                 <img
-                    src="/hospital-logo.PNG" // Correct image path
+                    src="/hospital-logo.PNG"
                     alt="Hospital Banner"
-                    className="w-[50%] h-auto object-cover" // Adjust as needed for image size and positioning
+                    className="w-[60%] h-auto object-cover"
                 />
             </header>
 
-            <div className="mt-8 p-10">
-                <ExampleComponent />
 
                 {/* Link to the Form Page */}
                 <div className="mt-8 text-center">
@@ -24,7 +22,6 @@ const ExamplePage = () => {
                     </Link>
                 </div>
             </div>
-        </div>
     );
 };
 
