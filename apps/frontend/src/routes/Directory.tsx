@@ -14,6 +14,7 @@ import {
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
+    const handleLocation = (location: string) => {setDepartments(locations[location])}
 
     const locations: { [key: string]: string[] } = {
         "chestnut": [
@@ -56,9 +57,9 @@ const Directory = () => {
                             <div className="p-10">Open</div>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className="w-56">
-                            <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                            <DropdownMenuLabel>Locations</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuRadioGroup onValueChange={(location) => setDepartments(locations[location])}>
+                            <DropdownMenuRadioGroup onValueChange={handleLocation}>
                                 <DropdownMenuRadioItem value="chestnut">Chestnut Hill</DropdownMenuRadioItem>
                                 <DropdownMenuRadioItem value="20 patriot">20 Patriot Place</DropdownMenuRadioItem>
                                 <DropdownMenuRadioItem value="22 patriot">22 Patriot Place</DropdownMenuRadioItem>
