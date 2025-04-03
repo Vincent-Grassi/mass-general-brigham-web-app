@@ -1,47 +1,84 @@
-import React from 'react';
-import { useState } from "react";
+import React, {useState} from 'react';
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Button } from "@/components/ui/button"
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuLabel,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 
 const Directory = () => {
-    const [selected, setSelected] = useState(String);
-    const places = [
-        "Allergy and Clinical Immunology",
-        "Backup Child Care Center",
-        "Bringham Obstetrics and Gynecology Group",
-        "Bringham Physicians Group",
-        "Brignham Psychiatric Specialities",
-        "Center for Pain Medicine",
-        "Crohn's and Colitis Center",
-        "Endoscopy Center",
-        "Gretchen S. and Edward A. Fish Center for Women's Health",
-        "Laboratory",
-        "Multi-Speciality Clinic",
-        "Osher Clinical Center for Integrative Health",
-        "Patient Financial Services",
-        "Pharmacy",
-        "Radiology",
-        "Radiology, MRI/CT scan",
-        "Rehabilitation Services"
-    ];
+    const [departments, setDepartments] = useState<string[]>([
+        "small", "stupid",
+    ])
+
+    const locations: { [key: string]: string[] } = {
+        "chestnut": [
+            "Allergy and Clinical Immunology",
+            "Backup Child Care Center",
+            "Bringham Obstetrics and Gynecology Group",
+            "Bringham Physicians Group",
+            "Brignham Psychiatric Specialities",
+            "Center for Pain Medicine",
+            "Crohn's and Colitis Center",
+            "Endoscopy Center",
+            "Gretchen S. and Edward A. Fish Center for Women's Health",
+            "Laboratory",
+            "Multi-Speciality Clinic",
+            "Osher Clinical Center for Integrative Health",
+            "Patient Financial Services",
+            "Pharmacy",
+            "Radiology",
+            "Radiology, MRI/CT scan",
+            "Rehabilitation Services"
+        ],
+
+        "20 patriot": [
+            "",
+            ""
+        ]
+    }
+
     return (
-        <div className="flex h- w-screen"> {/* Overall Container*/}
-            <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
-                <div>
-                    {places.map((place) => (
-                        <>
-                            <div key={place}>
-                                <button
-                                    className=" hover:bg-gray-400 w-full p-[10px] bg-sky-500/35 text-[white] cursor-pointer"
-                                    onClick={() => setSelected(place)}>  {/* Set selected to Place*/}
-                                    {place} {/* Name on Button*/}
-                                </button> {/* Button*/}
-                            </div>
-                        </>
-                    ))}
-                </div>
-            </ScrollArea>
+        <div> {/* Overall Container*/}
+            <div className="relative">
+                <DropdownMenu>
+                    <DropdownMenuTrigger>
+                        <div className="p-10">Open</div>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                        <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuRadioGroup onValueChange={(location) => setDepartments(locations[location])}>
+                            <DropdownMenuRadioItem value="chestnut">Chestnut Hill</DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="20 patriot">20 Patriot Place</DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="22 patriot">22 Patriot Place</DropdownMenuRadioItem>
+                        </DropdownMenuRadioGroup>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+            <div className="relative py-2">
+                <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
+                    <div>
+                        {departments.map((dept) => (
+                            <>
+                                <div key={dept}>
+                                    <Button>  {/* Set selected to Place*/}
+                                        {dept} {/* Name on Button*/}
+                                    </Button> {/* Button*/}
+                                </div>
+                            </>
+                        ))}
+                    </div>
+                </ScrollArea>
+            </div>
             <div className="flex-[1] flex justify-center text-sky-500/35 text-center items-center text-[24px]">
-                <p>{selected}</p> {/* Display the value of selected*/}
+                <p></p> {/* Display the value of selected*/}
             </div>
         </div>
     )
