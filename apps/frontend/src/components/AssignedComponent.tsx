@@ -6,6 +6,8 @@ import ExampleButton from './ExampleButton.tsx';
 // Component definition
 const AssignedComponent = () => {
 
+    const [data, setData] = useState(null);
+
     useEffect(() => {
         assigned();
     }, []);
@@ -15,15 +17,21 @@ const AssignedComponent = () => {
         try {
             // Send a GET request to the backend at API_ROUTES.SCORE
             const res = await axios.get(API_ROUTES.ASSIGNED);
-            console.log(res);
+            console.log(res.data);
+            setData(res.data);
             // HTTP 200 = OK (the request was successful)
         }
-        catch (e) {}
+        catch (e) {
+            console.error("Error",e);
+        }
     }
 
     return (
-        <>Hello world assigned</>
-    )
+        <div>
+            <h2>Hello world assigned</h2>
+            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}  {/* ✅ Show data if available */}
+        </div>
+    );
 };
 
 

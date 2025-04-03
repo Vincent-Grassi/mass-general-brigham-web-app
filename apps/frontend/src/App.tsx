@@ -10,15 +10,18 @@ function App() {
             element: <ExamplePage />,
         },
         {
-            path: '/api/assigned',
-            errorElement: <div />,
+            path: '/assigned',
             element: <AssignedPage />,
+            errorElement: <div>Error: Page not found</div>,
         },
     ]);
 
+    /*
         fetch('http://localhost:3001/api/assigned')
             .then((res) => res.json())
             .then((data) => console.log(data))
+
+     */
 
     return <RouterProvider router={router} />;
 }
