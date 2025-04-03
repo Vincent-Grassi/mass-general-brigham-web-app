@@ -26,9 +26,9 @@ app.get('/assigned', (req, res) => {
     res.send('Assigned Page');
 });
 
-app.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
-});
+// app.listen(port, () => {
+//     console.log(`Server running at http://localhost:${port}`);
+// });
 
 // Setup generic middlewear
 app.use(

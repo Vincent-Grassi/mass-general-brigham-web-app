@@ -13,15 +13,14 @@ const ExamplePage = () => {
                     className="w-[60%] h-auto object-cover"
                 />
             </header>
-
-
                 {/* Link to the Form Page */}
-                <div className="mt-8 text-center">
-                    <Link to="/form" className="text-blue-500 hover:underline">
-                        Go to Form Page
-                    </Link>
-                </div>
+            <div className="p-10">
+                <h1 className="font-bold text-xl pb-4">Example Page</h1>
+                <Link to="/languageinterpreterform">Go to Form Page</Link>
+                <ExampleComponent></ExampleComponent>
             </div>
+            </div>
+
     );
 };
 
