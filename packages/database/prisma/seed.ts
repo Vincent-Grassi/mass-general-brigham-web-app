@@ -5,11 +5,11 @@ const prismaClient = new PrismaClient();
 async function main(){
     await prismaClient.employee.createMany({
         data: [
-            {id: '1000001', firstName: 'John', lastName: 'Doe', Department: 'Department', Language: 'Language'},
-            {id: '1000002', firstName: 'John', lastName: 'Doe', Department: 'Department', Language: 'Language'},
-            {id: '1000003', firstName: 'John', lastName: 'Doe', Department: 'Department', Language: 'Language'},
-            {id: '1000004', firstName: 'John', lastName: 'Doe', Department: 'Department', Language: 'Language'},
-            {id: '1000005', firstName: 'John', lastName: 'Doe', Department: 'Department', Language: 'Language'},
+            {id: '1000001', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
+            {id: '1000002', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
+            {id: '1000003', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
+            {id: '1000004', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
+            {id: '1000005', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
             ], skipDuplicates: true
     });
 
@@ -25,7 +25,8 @@ async function main(){
             {id: 2008, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: null},
             {id: 2008, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: null},
             {id: 2009, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: null},
-            {id: 2010, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: null}
+            {id: 2010, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: null},
+            {id: 2011, roomNum:201, language:'Language', requestTime: new Date('2025-04-02T04:00:00'),employeeID: null}
 
         ], skipDuplicates: true
     });

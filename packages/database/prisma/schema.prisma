@@ -22,9 +22,9 @@ model Employee {
   id             String           @id @default(uuid())
   firstName      String
   lastName       String
-  Department     String
-  Language       String
-  ServiceRequest ServiceRequest[]
+  department     String
+  language       String
+  serviceRequest ServiceRequest[]
 }
 
 model ServiceRequest {
