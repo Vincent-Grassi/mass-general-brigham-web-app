@@ -13,17 +13,15 @@ import {
 
 
 const Directory = () => {
-    const [departments, setDepartments] = useState<string[]>([
-        "small", "stupid",
-    ])
+    const [departments, setDepartments] = useState<string[]>([])
 
     const locations: { [key: string]: string[] } = {
         "chestnut": [
             "Allergy and Clinical Immunology",
             "Backup Child Care Center",
-            "Bringham Obstetrics and Gynecology Group",
-            "Bringham Physicians Group",
-            "Brignham Psychiatric Specialities",
+            "Brigham Obstetrics and Gynecology Group",
+            "Brigham Physicians Group",
+            "Brigham Psychiatric Specialities",
             "Center for Pain Medicine",
             "Crohn's and Colitis Center",
             "Endoscopy Center",
@@ -41,28 +39,33 @@ const Directory = () => {
         "20 patriot": [
             "",
             ""
+        ],
+
+        "22 patriot": [
+            "",
+            ""
         ]
     }
 
     return (
         <div> {/* Overall Container*/}
-            <div className="relative">
-                <DropdownMenu>
-                    <DropdownMenuTrigger>
-                        <div className="p-10">Open</div>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56">
-                        <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuRadioGroup onValueChange={(location) => setDepartments(locations[location])}>
-                            <DropdownMenuRadioItem value="chestnut">Chestnut Hill</DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="20 patriot">20 Patriot Place</DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="22 patriot">22 Patriot Place</DropdownMenuRadioItem>
-                        </DropdownMenuRadioGroup>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </div>
-            <div className="relative py-2">
+            <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">{/* Screen Container*/}
+                <div className="relative w-[30%] bg-sky-50 flex items-center justify-center">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger>
+                            <div className="p-10">Open</div>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent className="w-56">
+                            <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuRadioGroup onValueChange={(location) => setDepartments(locations[location])}>
+                                <DropdownMenuRadioItem value="chestnut">Chestnut Hill</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="20 patriot">20 Patriot Place</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="22 patriot">22 Patriot Place</DropdownMenuRadioItem>
+                            </DropdownMenuRadioGroup>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
                 <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto"> {/* Sidebar*/}
                     <div>
                         {departments.map((dept) => (
