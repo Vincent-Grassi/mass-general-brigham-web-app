@@ -15,6 +15,7 @@ import {
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
     const [label, setLabel] = useState<string>("Pick Location")
+    const [depLabel, setDepartmentLabel] = useState<string>("")
     const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
 
     const locations: { [key: string]: string[] } = {
@@ -74,26 +75,20 @@ const Directory = () => {
                     </DropdownMenu>
                 </div>
                 <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto">
-                    {' '}
                     {/* Sidebar*/}
                     <div>
                         {departments.map((dept) => (
-                            <>
                                 <div key={dept} className="flex items-center justify-center">
-                                    <Button variant="ghost" className="text-sm w-full text-center">
-                                        {' '}
-                                        {/* Set selected to Place*/}
+                                    <Button variant="ghost" className="text-sm w-full text-center" onClick={() =>  setDepartmentLabel(dept)}>
                                         {dept} {/* Name on Button*/}
-                                    </Button>{' '}
-                                    {/* Button*/}
+                                    </Button>
                                 </div>
-                            </>
                         ))}
                     </div>
                 </ScrollArea>
             </div>
-            <div className="flex-[1] flex justify-center text-sky-500/35 text-center items-center text-[24px]">
-                <p></p> {/* Display the value of selected*/}
+            <div className="flex-[1] flex justify-center text-red-600 text-center items-center text-[24px]">
+                <p>{depLabel}</p> {/* Display the value of selected*/}
             </div>
         </div>
     );
