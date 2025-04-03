@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
 import ExamplePage from './routes/ExamplePage.tsx';
 import AssignedPage from "./routes/AssignedPage.tsx";
+import EmployeePage from "./routes/EmployeePage.tsx";
 
 function App() {
     const router = createBrowserRouter([
@@ -14,14 +15,18 @@ function App() {
             element: <AssignedPage />,
             errorElement: <div>Error: Page not found</div>,
         },
+        {
+            path: '/employee',
+            element: <EmployeePage />,
+            errorElement: <div>Error: Page not found</div>,
+        },
+        {
+            path: '/servicereqs',
+            element: <AssignedPage />,
+            errorElement: <div>Error: Page not found</div>,
+        },
     ]);
 
-    /*
-        fetch('http://localhost:3001/api/assigned')
-            .then((res) => res.json())
-            .then((data) => console.log(data))
-
-     */
 
     return <RouterProvider router={router} />;
 }
