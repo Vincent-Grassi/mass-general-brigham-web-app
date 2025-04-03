@@ -16,13 +16,20 @@ import {
     FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 const formSchema = z.object({
-    name_4224764959: z.string().min(1),
-    name_4263781985: z.string().min(1),
+    name_6330091027: z.string().min(1).optional(),
+    name_9018497195: z.string().min(1),
+    name_8799614775: z.string().min(1).optional(),
+    name_5748201446: z.string().min(1),
+    name_8854679637: z.string().min(1),
+    name_2128898926: z.string().min(1),
+    name_0803774476: z.string().min(1).optional(),
+    name_7258240188: z.string(),
 });
 
-export default function MyForm() {
+export default function LangForm() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
     });
@@ -51,7 +58,7 @@ export default function MyForm() {
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
-                            name="name_4224764959"
+                            name="name_6330091027"
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Employee Name</FormLabel>
@@ -68,7 +75,7 @@ export default function MyForm() {
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
-                            name="name_4263781985"
+                            name="name_9018497195"
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Employee ID</FormLabel>
@@ -82,6 +89,106 @@ export default function MyForm() {
                         />
                     </div>
                 </div>
+
+                <FormField
+                    control={form.control}
+                    name="name_8799614775"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Patient Name</FormLabel>
+                            <FormControl>
+                                <Input placeholder="" type="" {...field} />
+                            </FormControl>
+
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <FormField
+                    control={form.control}
+                    name="name_5748201446"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Language Needed</FormLabel>
+                            <FormControl>
+                                <Input placeholder="" type="text" {...field} />
+                            </FormControl>
+
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <div className="grid grid-cols-12 gap-4">
+                    <div className="col-span-6">
+                        <FormField
+                            control={form.control}
+                            name="name_8854679637"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Department</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="" type="" {...field} />
+                                    </FormControl>
+
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+
+                    <div className="col-span-6">
+                        <FormField
+                            control={form.control}
+                            name="name_2128898926"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Room Number:</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="" type="" {...field} />
+                                    </FormControl>
+
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+                </div>
+
+                <FormField
+                    control={form.control}
+                    name="name_0803774476"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                            <FormControl>
+                                <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
+                            </FormControl>
+
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <FormField
+                    control={form.control}
+                    name="name_7258240188"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Additional Comments</FormLabel>
+                            <FormControl>
+                                <Textarea
+                                    placeholder="patient speaks multiple languages: ..."
+                                    className="resize-none"
+                                    {...field}
+                                />
+                            </FormControl>
+
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
                 <Button type="submit">Submit</Button>
             </form>
         </Form>
