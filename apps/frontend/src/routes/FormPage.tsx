@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ExampleComponent from '../components/ExampleComponent.tsx';
-import LangForm from '../components/LangForm.tsx';
+import LangForm from '../components/langForm.tsx';
 import { Button } from '@/components/ui/button';
 
 const FormPage = () => {
