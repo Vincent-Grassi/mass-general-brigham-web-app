@@ -1,6 +1,6 @@
 import React from 'react';
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
-import ExamplePage from './routes/ExamplePage.tsx';
+import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from "./routes/FormPage.tsx";
 
 function App() {
@@ -8,7 +8,7 @@ function App() {
         {
             path: '/',
             errorElement: <div />,
-            element: <ExamplePage />,
+            element: <ServiceRequestPage />,
         },
         {
             path: '/form',
