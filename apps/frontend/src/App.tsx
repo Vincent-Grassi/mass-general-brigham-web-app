@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
 import ExamplePage from './routes/ExamplePage.tsx';
 import AssignedPage from "./routes/AssignedPage.tsx";
 import EmployeePage from "./routes/EmployeePage.tsx";
+import ServiceReqsPage from "./routes/ServiceReqsPage.tsx";
 
 function App() {
     const router = createBrowserRouter([
@@ -22,7 +23,7 @@ function App() {
         },
         {
             path: '/servicereqs',
-            element: <AssignedPage />,
+            element: <ServiceReqsPage />,
             errorElement: <div>Error: Page not found</div>,
         },
     ]);
