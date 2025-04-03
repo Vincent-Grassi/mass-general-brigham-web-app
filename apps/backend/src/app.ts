@@ -21,6 +21,19 @@ app.get('/', (req, res) => {
 //     console.log(`Server running at http://localhost:${port}`);
 // });
 
+app.get('/employee', (req, res) => {
+    res.send('Employee Page');
+});
+
+app.get('/servicereqs', (req, res) => {
+    res.send('Service Reqs Page');
+});
+
+app.get('/assigned', (req, res) => {
+    res.send('Assigned Page');
+});
+
+
 // Setup generic middlewear
 app.use(
     logger('dev', {
