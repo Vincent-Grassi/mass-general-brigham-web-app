@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import ExampleComponent from '../components/ExampleComponent.tsx';
 
-const ExamplePage = () => {
+const HomePage = () => {
     return (
         <div className="bg-blue-50 min-h-screen">
             {/* Banner Image */}
@@ -15,13 +15,11 @@ const ExamplePage = () => {
             </header>
                 {/* Link to the Form Page */}
             <div className="p-10">
-                <h1 className="font-bold text-xl pb-4">Example Page</h1>
-                <Link to="/languageinterpreterform">Go to Form Page</Link>
-                <ExampleComponent></ExampleComponent>
+                <Link to="/languageinterpreterform">Service Requests</Link>
             </div>
             </div>
 
     );
 };
 
-export default ExamplePage;
+export default HomePage;
