@@ -17,3 +17,21 @@ model Score {
   time  DateTime
   score Int
 }
+
+model Employee {
+  id             String           @id @default(uuid())
+  firstName      String
+  lastName       String
+  department     String
+  language       String
+  serviceRequest ServiceRequest[]
+}
+
+model ServiceRequest {
+  id          Int       @id @default(autoincrement())
+  roomNum     Int
+  language    String
+  requestTime DateTime
+  employeeID  String?
+  employee    Employee? @relation(fields: [employeeID], references: [id])
+}
