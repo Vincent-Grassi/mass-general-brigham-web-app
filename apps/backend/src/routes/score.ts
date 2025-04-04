@@ -8,7 +8,7 @@ router.post('/', async function (req: Request, res: Response) {
     const scoreAttempt: Prisma.ScoreCreateInput = req.body;
     // Attempt to save the score
     try {
-        // Attempt to create in the database
+        // Attempt to create in the databasey
         await PrismaClient.score.create({ data: scoreAttempt });
         console.info('Successfully saved score'); // Log that it was successful
     } catch (error) {
@@ -30,6 +30,7 @@ router.get('/', async function (req: Request, res: Response) {
         },
     });
 
+    console.log(score);
     // If the score doesn't exist
     if (score == null) {
         // Log that (it's a problem)

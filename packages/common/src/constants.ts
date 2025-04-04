@@ -1,4 +1,7 @@
 export const API_ROUTES = {
     HEALTHCHECK: '/api/healthcheck',
     SCORE: '/api/score',
+    EMPLOYEE: '/api/employee',
+    ASSIGNED: '/api/assigned',
+    SERVICEREQS: '/api/servicereqs',
 };
