@@ -4,19 +4,28 @@ import ExamplePage from './routes/ExamplePage.tsx';
 import AssignedPage from "./routes/AssignedPage.tsx";
 import EmployeePage from "./routes/EmployeePage.tsx";
 import ServiceReqsPage from "./routes/ServiceReqsPage.tsx";
+import Directory from './routes/Directory.tsx';
+import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from "./routes/FormPage.tsx";
+import LoginPage from './routes/LoginPage.tsx';
 
 function App() {
     const router = createBrowserRouter([
         {
             path: '/',
             errorElement: <div />,
-            element: <ExamplePage />,
+            element: <ServiceRequestPage />,
+        },
+        {
+            path: '/directory',
+            errorElement: <div />,
+            element: <Directory />,
         },
         {
             path: '/form',
             errorElement: <div />,
             element: <FormPage />,
+
         },
         {
             path: '/assigned',
@@ -33,6 +42,12 @@ function App() {
             element: <ServiceReqsPage />,
             errorElement: <div>Error: Page not found</div>,
         },
+
+        {
+            path: '/Login',
+            errorElement: <div />,
+            element: <LoginPage />,
+        }
     ]);
 
 
@@ -40,3 +55,5 @@ function App() {
 }
 
 export default App;
+
+

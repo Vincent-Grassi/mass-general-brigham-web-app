@@ -19,6 +19,8 @@ out
 
 **/node_modules
 
+
+
 # misc
 **/.DS_Store
 **/yarn-error.log*
@@ -26,6 +28,7 @@ out
 .env.wpi
 .env.prod
 .env.aws
+.pnp.cjs
 
 .yarn/*
 !.yarn/patches/
