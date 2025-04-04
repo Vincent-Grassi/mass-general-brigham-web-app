@@ -74,6 +74,8 @@ const RAW_RUNTIME_STATE =
           ["husky", "npm:9.1.7"],\
           ["prettier", "npm:3.5.3"],\
           ["prettier-config-custom", "workspace:configs/prettier-config-custom"],\
+          ["prisma", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
+          ["react-date-picker", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:11.0.0"],\
           ["ts-config-custom", "workspace:configs/ts-config-custom"],\
           ["ts-node", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:10.9.2"],\
           ["turbo", "npm:2.4.4"],\
@@ -4309,7 +4311,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@wojtekmaj/date-utils", [\
       ["npm:1.5.1", {\
-        "packageLocation": "../../.yarn/berry/cache/@wojtekmaj-date-utils-npm-1.5.1-e21d58f022-10c0.zip/node_modules/@wojtekmaj/date-utils/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@wojtekmaj-date-utils-npm-1.5.1-e21d58f022-10c0.zip/node_modules/@wojtekmaj/date-utils/",\
         "packageDependencies": [\
           ["@wojtekmaj/date-utils", "npm:1.5.1"]\
         ],\
@@ -5687,7 +5689,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["detect-element-overflow", [\
       ["npm:1.4.2", {\
-        "packageLocation": "../../.yarn/berry/cache/detect-element-overflow-npm-1.4.2-4f612fe032-10c0.zip/node_modules/detect-element-overflow/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/detect-element-overflow-npm-1.4.2-4f612fe032-10c0.zip/node_modules/detect-element-overflow/",\
         "packageDependencies": [\
           ["detect-element-overflow", "npm:1.4.2"]\
         ],\
@@ -6976,7 +6978,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-user-locale", [\
       ["npm:2.3.2", {\
-        "packageLocation": "../../.yarn/berry/cache/get-user-locale-npm-2.3.2-3b463b4839-10c0.zip/node_modules/get-user-locale/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/get-user-locale-npm-2.3.2-3b463b4839-10c0.zip/node_modules/get-user-locale/",\
         "packageDependencies": [\
           ["get-user-locale", "npm:2.3.2"],\
           ["mem", "npm:8.1.1"]\
@@ -7897,7 +7899,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["make-event-props", [\
       ["npm:1.6.2", {\
-        "packageLocation": "../../.yarn/berry/cache/make-event-props-npm-1.6.2-89d60d5202-10c0.zip/node_modules/make-event-props/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/make-event-props-npm-1.6.2-89d60d5202-10c0.zip/node_modules/make-event-props/",\
         "packageDependencies": [\
           ["make-event-props", "npm:1.6.2"]\
         ],\
@@ -7926,7 +7928,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["map-age-cleaner", [\
       ["npm:0.1.3", {\
-        "packageLocation": "../../.yarn/berry/cache/map-age-cleaner-npm-0.1.3-fd9e4b4aff-10c0.zip/node_modules/map-age-cleaner/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/map-age-cleaner-npm-0.1.3-fd9e4b4aff-10c0.zip/node_modules/map-age-cleaner/",\
         "packageDependencies": [\
           ["map-age-cleaner", "npm:0.1.3"],\
           ["p-defer", "npm:1.0.0"]\
@@ -7965,7 +7967,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mem", [\
       ["npm:8.1.1", {\
-        "packageLocation": "../../.yarn/berry/cache/mem-npm-8.1.1-4270f09409-10c0.zip/node_modules/mem/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/mem-npm-8.1.1-4270f09409-10c0.zip/node_modules/mem/",\
         "packageDependencies": [\
           ["mem", "npm:8.1.1"],\
           ["map-age-cleaner", "npm:0.1.3"],\
@@ -8087,7 +8089,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:3.1.0", {\
-        "packageLocation": "../../.yarn/berry/cache/mimic-fn-npm-3.1.0-12d126ec66-10c0.zip/node_modules/mimic-fn/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/mimic-fn-npm-3.1.0-12d126ec66-10c0.zip/node_modules/mimic-fn/",\
         "packageDependencies": [\
           ["mimic-fn", "npm:3.1.0"]\
         ],\
@@ -8534,7 +8536,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["p-defer", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../.yarn/berry/cache/p-defer-npm-1.0.0-4dfd0013f5-10c0.zip/node_modules/p-defer/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/p-defer-npm-1.0.0-4dfd0013f5-10c0.zip/node_modules/p-defer/",\
         "packageDependencies": [\
           ["p-defer", "npm:1.0.0"]\
         ],\
@@ -9185,14 +9187,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-calendar", [\
       ["npm:5.1.0", {\
-        "packageLocation": "../../.yarn/berry/cache/react-calendar-npm-5.1.0-adf0168c42-10c0.zip/node_modules/react-calendar/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/react-calendar-npm-5.1.0-adf0168c42-10c0.zip/node_modules/react-calendar/",\
         "packageDependencies": [\
           ["react-calendar", "npm:5.1.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:515d1d72a5c5ffe6111de5fed2474c41da00fd567d63d7fe449ec5363d24c035a85e1cd7233e7f416537264cc43e9019b91f78edef45e4a6add6e8c6ef6c343f#npm:5.1.0", {\
-        "packageLocation": "./.yarn/__virtual__/react-calendar-virtual-8180da8606/3/.yarn/berry/cache/react-calendar-npm-5.1.0-adf0168c42-10c0.zip/node_modules/react-calendar/",\
+        "packageLocation": "./.yarn/__virtual__/react-calendar-virtual-8180da8606/3/AppData/Local/Yarn/Berry/cache/react-calendar-npm-5.1.0-adf0168c42-10c0.zip/node_modules/react-calendar/",\
         "packageDependencies": [\
           ["react-calendar", "virtual:515d1d72a5c5ffe6111de5fed2474c41da00fd567d63d7fe449ec5363d24c035a85e1cd7233e7f416537264cc43e9019b91f78edef45e4a6add6e8c6ef6c343f#npm:5.1.0"],\
           ["@types/react", null],\
@@ -9215,14 +9217,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-date-picker", [\
       ["npm:11.0.0", {\
-        "packageLocation": "../../.yarn/berry/cache/react-date-picker-npm-11.0.0-2896f2a9ac-10c0.zip/node_modules/react-date-picker/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/react-date-picker-npm-11.0.0-2896f2a9ac-10c0.zip/node_modules/react-date-picker/",\
         "packageDependencies": [\
           ["react-date-picker", "npm:11.0.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:11.0.0", {\
-        "packageLocation": "./.yarn/__virtual__/react-date-picker-virtual-515d1d72a5/3/.yarn/berry/cache/react-date-picker-npm-11.0.0-2896f2a9ac-10c0.zip/node_modules/react-date-picker/",\
+        "packageLocation": "./.yarn/__virtual__/react-date-picker-virtual-515d1d72a5/3/AppData/Local/Yarn/Berry/cache/react-date-picker-npm-11.0.0-2896f2a9ac-10c0.zip/node_modules/react-date-picker/",\
         "packageDependencies": [\
           ["react-date-picker", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:11.0.0"],\
           ["@types/react", null],\
@@ -9298,14 +9300,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-fit", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../.yarn/berry/cache/react-fit-npm-2.0.1-e72477e8bc-10c0.zip/node_modules/react-fit/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/react-fit-npm-2.0.1-e72477e8bc-10c0.zip/node_modules/react-fit/",\
         "packageDependencies": [\
           ["react-fit", "npm:2.0.1"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:515d1d72a5c5ffe6111de5fed2474c41da00fd567d63d7fe449ec5363d24c035a85e1cd7233e7f416537264cc43e9019b91f78edef45e4a6add6e8c6ef6c343f#npm:2.0.1", {\
-        "packageLocation": "./.yarn/__virtual__/react-fit-virtual-7c18f7b2d7/3/.yarn/berry/cache/react-fit-npm-2.0.1-e72477e8bc-10c0.zip/node_modules/react-fit/",\
+        "packageLocation": "./.yarn/__virtual__/react-fit-virtual-7c18f7b2d7/3/AppData/Local/Yarn/Berry/cache/react-fit-npm-2.0.1-e72477e8bc-10c0.zip/node_modules/react-fit/",\
         "packageDependencies": [\
           ["react-fit", "virtual:515d1d72a5c5ffe6111de5fed2474c41da00fd567d63d7fe449ec5363d24c035a85e1cd7233e7f416537264cc43e9019b91f78edef45e4a6add6e8c6ef6c343f#npm:2.0.1"],\
           ["@types/react", null],\
@@ -10974,7 +10976,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["update-input-width", [\
       ["npm:1.4.2", {\
-        "packageLocation": "../../.yarn/berry/cache/update-input-width-npm-1.4.2-c5237373e1-10c0.zip/node_modules/update-input-width/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/update-input-width-npm-1.4.2-c5237373e1-10c0.zip/node_modules/update-input-width/",\
         "packageDependencies": [\
           ["update-input-width", "npm:1.4.2"]\
         ],\
@@ -11392,7 +11394,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["warning", [\
       ["npm:4.0.3", {\
-        "packageLocation": "../../.yarn/berry/cache/warning-npm-4.0.3-291e921d6d-10c0.zip/node_modules/warning/",\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/warning-npm-4.0.3-291e921d6d-10c0.zip/node_modules/warning/",\
         "packageDependencies": [\
           ["warning", "npm:4.0.3"],\
           ["loose-envify", "npm:1.4.0"]\
