@@ -39,7 +39,7 @@ const LoginPage = () => {
             storeInformation(username, password);
         }
         if (isValidUser(username, password)) {
-            successfullyLogIn(username, navigate);
+            successfullyLogIn(username);
         } else {
             /*Incorrect Password*/
             loginFailed();
