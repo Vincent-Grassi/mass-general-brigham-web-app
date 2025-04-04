@@ -15,7 +15,7 @@ import {
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
     const [label, setLabel] = useState<string>("Pick Location")
-    const [depLabel, setDepartmentLabel] = useState<string>("")
+    const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
     const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
 
     const locations: { [key: string]: string[] } = {
@@ -48,7 +48,9 @@ const Directory = () => {
 
     return (
         <div>
-            {' '}
+            <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                <p>{depLabel}</p> {/* Display the value of selected*/}
+            </div>
             {/* Overall Container*/}
             <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">
                 {/* Screen Container*/}
@@ -86,9 +88,6 @@ const Directory = () => {
                         ))}
                     </div>
                 </ScrollArea>
-            </div>
-            <div className="flex-[1] flex justify-center text-red-600 text-center items-center text-[24px]">
-                <p>{depLabel}</p> {/* Display the value of selected*/}
             </div>
         </div>
     );
