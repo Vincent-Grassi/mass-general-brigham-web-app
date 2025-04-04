@@ -33,7 +33,6 @@ app.get('/assigned', (req, res) => {
     res.send('Assigned Page');
 });
 
-
 // Setup generic middlewear
 app.use(
     logger('dev', {
