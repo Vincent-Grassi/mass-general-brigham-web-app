@@ -18,15 +18,17 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
+import {submitlangintRequest} from "@/components/backend/langform.ts";
+
 const formSchema = z.object({
-    name_6330091027: z.string().min(1).optional(),
-    name_9018497195: z.string().min(1),
-    name_8799614775: z.string().min(1).optional(),
-    name_5748201446: z.string().min(1),
-    name_8854679637: z.string().min(1),
-    name_2128898926: z.string().min(1),
-    name_0803774476: z.string().min(1).optional(),
-    name_7258240188: z.string(),
+    // employeeName: z.string().min(1).optional(),
+    employeeID: z.string().min(1).optional(),
+    patientName: z.string().min(1),
+    language: z.string().min(1),
+    department: z.string().min(1),
+    roomNum: z.string().min(1),
+    requestTime: z.string().min(1).optional(),
+    comment: z.string().optional(),
 });
 
 
@@ -46,6 +48,17 @@ export default function LangForm() {
                     <code className="text-white">{JSON.stringify(values, null, 2)}</code>
                 </pre>
             );
+            submitlangintRequest({
+                employeeID: values.employeeID,
+                patientName:values.patientName,
+                language: values.language,
+                department: values.department,
+                roomNum: Number(values.roomNum),
+                requestTime: new Date(values.requestTime ?? ''),
+                comment: values.comment
+
+            })
+            console.log("submit")
         } catch (error) {
             console.error('Form submission error', error);
             toast.error('Failed to submit the form. Please try again.');
@@ -60,27 +73,27 @@ export default function LangForm() {
                     className="space-y-8 max-w-3xl mx-auto py-10"
                 >
                     <div className="grid grid-cols-12 gap-4">
+                        {/*<div className="col-span-6">*/}
+                        {/*    <FormField*/}
+                        {/*        control={form.control}*/}
+                        {/*        name="name_6330091027"*/}
+                        {/*        render={({ field }) => (*/}
+                        {/*            <FormItem>*/}
+                        {/*                <FormLabel>Employee Name</FormLabel>*/}
+                        {/*                <FormControl>*/}
+                        {/*                    <Input placeholder="" type="" {...field} />*/}
+                        {/*                </FormControl>*/}
+
+                        {/*                <FormMessage />*/}
+                        {/*            </FormItem>*/}
+                        {/*        )}*/}
+                        {/*    />*/}
+                        {/*</div>*/}
+
                         <div className="col-span-6">
                             <FormField
                                 control={form.control}
-                                name="name_6330091027"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Employee Name</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="" type="" {...field} />
-                                        </FormControl>
-
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-
-                        <div className="col-span-6">
-                            <FormField
-                                control={form.control}
-                                name="name_9018497195"
+                                name="employeeID"
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Employee ID</FormLabel>
@@ -97,7 +110,7 @@ export default function LangForm() {
 
                     <FormField
                         control={form.control}
-                        name="name_8799614775"
+                        name="patientName"
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Patient Name</FormLabel>
@@ -112,7 +125,7 @@ export default function LangForm() {
 
                     <FormField
                         control={form.control}
-                        name="name_5748201446"
+                        name="language"
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Language Needed</FormLabel>
@@ -129,7 +142,7 @@ export default function LangForm() {
                         <div className="col-span-6">
                             <FormField
                                 control={form.control}
-                                name="name_8854679637"
+                                name="department"
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Department</FormLabel>
@@ -146,7 +159,7 @@ export default function LangForm() {
                         <div className="col-span-6">
                             <FormField
                                 control={form.control}
-                                name="name_2128898926"
+                                name="roomNum"
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Room Number:</FormLabel>
@@ -163,7 +176,7 @@ export default function LangForm() {
 
                     <FormField
                         control={form.control}
-                        name="name_0803774476"
+                        name="requestTime"
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
@@ -178,7 +191,7 @@ export default function LangForm() {
 
                     <FormField
                         control={form.control}
-                        name="name_7258240188"
+                        name="comment"
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Additional Comments</FormLabel>
