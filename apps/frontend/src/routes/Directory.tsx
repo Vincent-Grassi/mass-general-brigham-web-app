@@ -10,7 +10,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-
+import Map from './../components/Map';
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
@@ -93,7 +93,7 @@ const Directory = () => {
                         <p>{depLabel}</p> {/* Display the value of selected*/}
                     </div>
                     <div className="flex-grow bg-sky-50 flex items-center justify-center">
-                        <p>Map Placeholder</p>
+                        <Map />
                     </div>
                 </div>`
 
