@@ -9,6 +9,12 @@ import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs.ts';
 import patientTransportRouter from './routes/patient-transport.ts';
 import audioVisualRouter from './routes/audio-visual-reqs.ts';
+import medicalEquipmentDelivery from './routes/medical-equipment-delivery.ts';
+import maintenance from './routes/maintenance.ts';
+import sanitation from './routes/sanitation.ts';
+import security from './routes/security';
+import languageInterpreter from './routes/language-interpreter.ts';
+
 import { API_ROUTES } from 'common/src/constants';
 import patientTransport from './routes/patient-transport.ts';
 
@@ -59,6 +65,11 @@ app.use(API_ROUTES.ASSIGNED, assignedRouter);
 app.use(API_ROUTES.SERVICEREQS, servicereqsRouter);
 app.use(API_ROUTES.PATIENT_TRANSPORT, patientTransportRouter);
 app.use(API_ROUTES.AUDIO_VISUAL_REQUESTS, audioVisualRouter);
+app.use(API_ROUTES.MEDICAL_EQUIPMENT_DELIVERY, medicalEquipmentDelivery);
+app.use(API_ROUTES.MAINTENANCE, maintenance);
+app.use(API_ROUTES.SANITATION, sanitation);
+app.use(API_ROUTES.SECURITY, security);
+app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 

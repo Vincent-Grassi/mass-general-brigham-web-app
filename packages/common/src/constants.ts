@@ -6,6 +6,11 @@ export const API_ROUTES = {
     SERVICEREQS: '/api/servicereqs',
     AUDIO_VISUAL_REQUESTS: '/api/audio-visual-reqs',
     PATIENT_TRANSPORT: '/api/patient-transport',
+    MEDICAL_EQUIPMENT_DELIVERY: '/api/medical-equipment-delivery',
+    MAINTENANCE: '/api/maintenance',
+    SANITATION: '/api/sanitation',
+    SECURITY: '/api/security',
+    LANGUAGE_INTERPRETER: '/api/language-interpreter',
 
 
 };
