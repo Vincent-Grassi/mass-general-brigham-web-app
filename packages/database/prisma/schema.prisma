@@ -35,3 +35,11 @@ model ServiceRequest {
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
 }
+
+model Directory{
+  id Int @id @default(autoincrement())
+  physicianGroup String
+  services String
+  floorAndSuite String
+  telephone String
+}
