@@ -5,6 +5,10 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 
+//admin username and password
+const adminUsername: string = 'admin';
+const adminPassword: string = 'admin';
+
 const LoginPage = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -29,6 +33,12 @@ const LoginPage = () => {
         alert('Incorrect Password');
     }
 
+    function adminLogin(username: string) {
+        localStorage.setItem('username', username);
+        alert('Logged In as Administrator');
+        navigate('/');
+    }
+
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (!username || !password) {
@@ -38,7 +48,9 @@ const LoginPage = () => {
         if (!localStorage.getItem(username)) {
             storeInformation(username, password);
         }
-        if (isValidUser(username, password)) {
+        if (username === adminUsername && password === adminPassword) {
+            adminLogin(username);
+        } else if (isValidUser(username, password)) {
             successfullyLogIn(username);
         } else {
             /*Incorrect Password*/
