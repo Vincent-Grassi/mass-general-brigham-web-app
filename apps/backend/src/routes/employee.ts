@@ -20,9 +20,13 @@ router.get('/id', async (req: Request, res: Response) => {
         const id = req.query.employeeID as string;
         const employee = await PrismaClient.employee.findUnique({ where: { id: id } });
         console.log(employee);
-        res.send(employee);
+        if (!employee) {
+            res.status(201).send(employee);
+            return;
+        }
+        res.status(200).send(employee);
     } catch (error) {
-        res.send(null);
+        res.status(404).send(null);
     }
 });
 
