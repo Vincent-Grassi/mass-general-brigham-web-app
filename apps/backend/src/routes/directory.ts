@@ -4,11 +4,15 @@ import PrismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
-router.get('/', (req, res) => {
-
-
-
-
-})
+router.get('/', async (req: Request, res: Response) => {
+    const directory = await PrismaClient.directory.findMany();
+    //console.log(directory);
+    if (directory == null) {
+        console.log('No directory found');
+        res.sendStatus(404);
+    } else {
+        res.send(directory);
+    }
+});
 
 export default router;

@@ -21,5 +21,3 @@ router.get('/', async function (req: Request, res: Response) {
 });
 
 export default router;
-
-

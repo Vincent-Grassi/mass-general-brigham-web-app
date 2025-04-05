@@ -31,6 +31,14 @@ async function main(){
         ], skipDuplicates: true
     });
 
+    await prismaClient.directory.createMany({
+        data: [
+            {id: 2001, physicianGroup:'test1', services:'test1s', floorAndSuite:'test1',telephone:'test1'},
+            {id: 2002, physicianGroup:'test2', services:'test2s', floorAndSuite:'test2',telephone:'test2'},
+
+        ], skipDuplicates: true
+    });
+
 
     console.log("seed done");
 }

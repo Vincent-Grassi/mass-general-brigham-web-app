@@ -4,4 +4,5 @@ export const API_ROUTES = {
     EMPLOYEE: '/api/employee',
     ASSIGNED: '/api/assigned',
     SERVICEREQS: '/api/servicereqs',
+    DIRECTORY: '/api/directory',
 };
