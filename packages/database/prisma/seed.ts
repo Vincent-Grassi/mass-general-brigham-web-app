@@ -33,8 +33,8 @@ async function main(){
 
     await prismaClient.directory.createMany({
         data: [
-            {id: 2001, physicianGroup:'test1', services:'test1s', floorAndSuite:'test1',telephone:'test1'},
-            {id: 2002, physicianGroup:'test2', services:'test2s', floorAndSuite:'test2',telephone:'test2'},
+            {id: 2001, physicianGroup:'test1', services:'test1s', floor:'0',roomNumber:'0',telephone:'test1'},
+            {id: 2002, physicianGroup:'test2', services:'test2s', floor:'1',roomNumber:'999',telephone:'test2number'}
 
         ], skipDuplicates: true
     });

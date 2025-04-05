@@ -40,6 +40,7 @@ model Directory{
   id Int @id @default(autoincrement())
   physicianGroup String
   services String
-  floorAndSuite String
+  floor String
+  roomNumber String
   telephone String
 }

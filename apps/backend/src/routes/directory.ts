@@ -3,6 +3,11 @@ import { Prisma } from 'database';
 import PrismaClient from '../bin/prisma-client';
 import fs from 'fs';
 import path from 'path';
+import multer from 'multer';
+
+interface MulterRequest extends Request {
+    file: Express.Multer.File; // Type for the uploaded file
+}
 
 const router: Router = express.Router();
 
@@ -26,9 +31,9 @@ router.get('/export', async (req: Request, res: Response) => {
             return `"${value.replace(/"/g, '""')}"`;
         };
 
-        let csv = 'physicianGroup,services,floorAndSuite,telephone\n';
+        let csv = 'Physician Group,Services,Floor,Room Number,Telephone\n';
         directory.forEach((row) => {
-            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floorAndSuite)},${wrapCSV(row.telephone)}\n`;
+            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floor)},${wrapCSV(row.roomNumber)},${wrapCSV(row.telephone)}\n`;
         });
 
         res.header('Content-Type', 'text/csv');
@@ -40,6 +45,90 @@ router.get('/export', async (req: Request, res: Response) => {
     }
 });
 
-router.get('/import', async (req: Request, res: Response) => {});
+//Check if uploads directory exits
+const uploadDirectory = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadDirectory)) {
+    fs.mkdirSync(uploadDirectory);
+}
+
+const storage = multer.diskStorage({
+    destination: (req, file, callback) => {
+        callback(null, uploadDirectory);
+    },
+    filename: (req, file, callback) => {
+        callback(null, `${Date.now()}_${file.originalname}`);
+    },
+});
+
+const upload = multer({
+    storage: storage,
+    fileFilter: (req, file, callback) => {
+        const fileType = /csv/;
+        const extensionName = fileType.test(path.extname(file.originalname).toLowerCase());
+        const mimeType = fileType.test(file.mimetype);
+
+        if (extensionName && mimeType) {
+            return callback(null, true);
+        } else {
+            callback(new Error('Only CSV files are allowed'));
+        }
+    },
+    limits: { fileSize: 3 * 1024 * 1024 }, //3 MB allowed max
+});
+
+router.post(
+    '/import',
+    upload.single('file'),
+    async (req: Request, res: Response): Promise<void> => {
+        if (!req.file) {
+            res.status(400).send('No file uploaded.');
+            return;
+        }
+
+        const filePath = path.join(uploadDirectory, req.file.filename);
+        const dataCSV: any[] = [];
+
+        try {
+            const content = fs.readFileSync(filePath, 'utf-8');
+            const rows = content.split('\n');
+
+            rows.forEach((row) => {
+                const columns = row.split(','); // Split each row into columns
+
+                // Handle fields with quotes and trim spaces
+                const cleanedColumns = columns.map((col) => {
+                    if (col.startsWith('"') && col.endsWith('"')) {
+                        return col.slice(1, -1); // Remove surrounding quotes
+                    }
+                    return col.trim(); // Trim spaces
+                });
+
+                if (cleanedColumns.length > 1) {
+                    // Ensure valid data
+                    dataCSV.push(cleanedColumns); // Add parsed data to the array
+                }
+            });
+
+            for (const row of dataCSV) {
+                const [physicianGroup, services, floor, roomNumber, telephone] = row;
+
+                await PrismaClient.directory.create({
+                    data: {
+                        physicianGroup,
+                        services,
+                        floor,
+                        roomNumber,
+                        telephone,
+                    },
+                });
+            }
+
+            res.status(200).send('File imported');
+        } catch (err) {
+            console.error('Error importing file:', err);
+            res.status(500).send('Error importing CSV file');
+        }
+    }
+);
 
 export default router;

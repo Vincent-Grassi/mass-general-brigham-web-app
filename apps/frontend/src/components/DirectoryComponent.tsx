@@ -30,8 +30,6 @@ const DirectoryComponent = () => {
         window.location.href = API_ROUTES.DIRECTORY_EXPORT;
     }
 
-
-
     return (
         <div>
             <h2>Directory</h2>
@@ -42,7 +40,8 @@ const DirectoryComponent = () => {
                 <tr>
                     <th>Physician Group</th>
                     <th>Services</th>
-                    <th>Floor and Suite</th>
+                    <th>Floor</th>
+                    <th>Room Number</th>
                     <th>Telephone</th>
                 </tr>
                 </thead>
@@ -51,7 +50,8 @@ const DirectoryComponent = () => {
                     <tr key={row.id}>
                         <td>{row.physicianGroup}</td>
                         <td>{row.services}</td>
-                        <td>{row.floorAndSuite}</td>
+                        <td>{row.floor}</td>
+                        <td>{row.roomNumber}</td>
                         <td>{row.telephone}</td>
                     </tr>
                 ))}
