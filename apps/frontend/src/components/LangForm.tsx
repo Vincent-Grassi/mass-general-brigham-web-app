@@ -44,17 +44,22 @@ export default function LangForm() {
     const [valid, setValid] = useState<boolean>(false);
 
     useEffect(() =>{
-        if(watchemployeeID){
-            try {
-                if (null === checkEmployeeID({employeeID:watchemployeeID}))
-                    setValid(false);
-                else setValid(true);
-            }
-            catch {
-                console.log("not found");
-            }
+        const validate = async () =>{
+            if(watchemployeeID){
+                try {
+                    const result = await checkEmployeeID({employeeID:watchemployeeID})
+                    console.log("result",result)
+                    if (!result.data)
+                        setValid(false);
+                    else setValid(true);
+                }
+                catch {
+                    console.log("not found");
+                }
 
+            }
         }
+        validate();
     },[watchemployeeID])
 
     function onSubmit(values: z.infer<typeof formSchema>) {
