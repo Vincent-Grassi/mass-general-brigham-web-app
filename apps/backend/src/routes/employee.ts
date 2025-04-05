@@ -15,4 +15,15 @@ router.get('/', async (req: Request, res: Response) => {
     }
 });
 
+router.get('/id', async (req: Request, res: Response) => {
+    try {
+        const id = req.query.employeeID as string;
+        const employee = await PrismaClient.employee.findUnique({ where: { id: id } });
+        console.log(employee);
+        res.send(employee);
+    } catch (error) {
+        res.send(null);
+    }
+});
+
 export default router;

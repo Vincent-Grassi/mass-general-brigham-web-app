@@ -2,7 +2,7 @@
 import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import * as z from 'zod';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 import {submitlangintRequest} from "@/components/backend/langform.ts";
+import {checkEmployeeID} from "@/components/backend/langform.ts";
 
 const formSchema = z.object({
     // employeeName: z.string().min(1).optional(),
@@ -38,6 +39,23 @@ export default function LangForm() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
     });
+
+    const watchemployeeID = form.watch('employeeID');
+    const [valid, setValid] = useState<boolean>(false);
+
+    useEffect(() =>{
+        if(watchemployeeID){
+            try {
+                if (null === checkEmployeeID({employeeID:watchemployeeID}))
+                    setValid(false);
+                else setValid(true);
+            }
+            catch {
+                console.log("not found");
+            }
+
+        }
+    },[watchemployeeID])
 
     function onSubmit(values: z.infer<typeof formSchema>) {
         try {
@@ -96,7 +114,7 @@ export default function LangForm() {
                                 name="employeeID"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Employee ID</FormLabel>
+                                        <FormLabel>Employee ID {valid ? ' ✅' : ' ❌'}</FormLabel>
                                         <FormControl>
                                             <Input placeholder="" type="" {...field} />
                                         </FormControl>
