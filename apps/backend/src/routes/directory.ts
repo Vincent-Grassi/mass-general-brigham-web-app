@@ -4,7 +4,6 @@ import PrismaClient from '../bin/prisma-client';
 import fs from 'fs';
 import path from 'path';
 
-
 const router: Router = express.Router();
 
 router.get('/', async (req: Request, res: Response) => {
@@ -19,30 +18,28 @@ router.get('/', async (req: Request, res: Response) => {
 });
 
 router.get('/export', async (req: Request, res: Response) => {
-
-    try{
+    try {
         const directory = await PrismaClient.directory.findMany();
 
-        let csv = 'physicianGroup,services,floorAndSuite,telephone\n'
-        directory.forEach((row)=>{
-            csv += `${row.physicianGroup},${row.services},${row.floorAndSuite},${row.telephone}`
+        //Keep all punctuation ( , or " etc.)
+        const wrapCSV = (value: string) => {
+            return `"${value.replace(/"/g, '""')}"`;
+        };
+
+        let csv = 'physicianGroup,services,floorAndSuite,telephone\n';
+        directory.forEach((row) => {
+            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floorAndSuite)},${wrapCSV(row.telephone)}\n`;
         });
 
         res.header('Content-Type', 'text/csv');
-        res.attachment('directory.csv')
+        res.attachment('Chestnut Hill Directory.csv');
         res.send(csv);
-
-    }
-    catch(err){
-        console.log("Error exporting CSV:", err)
+    } catch (err) {
+        console.log('Error exporting CSV:', err);
         res.sendStatus(500);
     }
+});
 
-})
-
-router.get('/import', async (req: Request, res: Response) => {
-
-})
-
+router.get('/import', async (req: Request, res: Response) => {});
 
 export default router;
