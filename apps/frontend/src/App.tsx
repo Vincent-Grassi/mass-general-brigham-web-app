@@ -8,7 +8,6 @@ import Directory from './routes/Directory.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
-import Map from './components/Map';
 
 function App() {
     const router = createBrowserRouter([
@@ -20,8 +19,7 @@ function App() {
         {
             path: '/directory',
             errorElement: <div />,
-            // element: <Directory />,
-            element: <Map />,
+            element: <Directory />,
         },
         {
             path: '/form',
