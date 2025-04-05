@@ -1,6 +1,9 @@
 import express, { Router, Request, Response } from 'express';
 import { Prisma } from 'database';
 import PrismaClient from '../bin/prisma-client';
+import fs from 'fs';
+import path from 'path';
+
 
 const router: Router = express.Router();
 
@@ -14,5 +17,32 @@ router.get('/', async (req: Request, res: Response) => {
         res.send(directory);
     }
 });
+
+router.get('/export', async (req: Request, res: Response) => {
+
+    try{
+        const directory = await PrismaClient.directory.findMany();
+
+        let csv = 'physicianGroup,services,floorAndSuite,telephone\n'
+        directory.forEach((row)=>{
+            csv += `${row.physicianGroup},${row.services},${row.floorAndSuite},${row.telephone}`
+        });
+
+        res.header('Content-Type', 'text/csv');
+        res.attachment('directory.csv')
+        res.send(csv);
+
+    }
+    catch(err){
+        console.log("Error exporting CSV:", err)
+        res.sendStatus(500);
+    }
+
+})
+
+router.get('/import', async (req: Request, res: Response) => {
+
+})
+
 
 export default router;

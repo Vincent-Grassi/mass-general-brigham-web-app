@@ -26,12 +26,40 @@ const DirectoryComponent = () => {
         }
     }
 
+    const handleExport = () =>{
+        window.location.href = API_ROUTES.DIRECTORY_EXPORT;
+    }
+
 
 
     return (
         <div>
-            <h2>Hello world employee</h2>
-            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
+            <h2>Directory</h2>
+
+            {/* Table displaying the directory data */}
+            <table>
+                <thead>
+                <tr>
+                    <th>Physician Group</th>
+                    <th>Services</th>
+                    <th>Floor and Suite</th>
+                    <th>Telephone</th>
+                </tr>
+                </thead>
+                <tbody>
+                {data.map((row: any) => (
+                    <tr key={row.id}>
+                        <td>{row.physicianGroup}</td>
+                        <td>{row.services}</td>
+                        <td>{row.floorAndSuite}</td>
+                        <td>{row.telephone}</td>
+                    </tr>
+                ))}
+                </tbody>
+            </table>
+
+            {/* Button to export CSV */}
+            <button onClick={handleExport}>Export CSV</button>
         </div>
     );
 };
