@@ -25,6 +25,8 @@ model Employee {
   department     String
   language       String
   serviceRequest ServiceRequest[]
+
+  ServiceReq ServiceReq[]
 }
 
 model ServiceRequest {
@@ -34,4 +36,75 @@ model ServiceRequest {
   requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
+}
+
+
+
+model ServiceReq {
+  id          Int       @id @default(autoincrement())
+  roomNum     Int
+  requestTime DateTime
+  employeeID  String?
+  employee    Employee? @relation(fields: [employeeID], references: [id])
+
+  AudioVisualRequest AudioVisualRequest[]
+
+  PatientTransport PatientTransport[]
+
+  MedicalEquipmentDelivery MedicalEquipmentDelivery[]
+
+  Maintenance Maintenance[]
+
+  Sanitation Sanitation[]
+
+  Security Security[]
+
+  LanguageInterpreter LanguageInterpreter[]
+}
+
+model AudioVisualRequest {
+  id         Int         @id
+  serviceReq ServiceReq  @relation(fields: [id], references: [id])
+  type       String
+}
+
+model PatientTransport {
+  id          Int        @id
+  serviceReq  ServiceReq @relation(fields: [id], references: [id])
+  patient     String
+  building    String
+  vehicle     String
+}
+
+model MedicalEquipmentDelivery {
+  id Int @id
+  serviceReq  ServiceReq @relation(fields: [id], references: [id])
+  equipment String
+  quantity Int
+  roomNum     Int
+}
+
+model Maintenance {
+  id Int @id
+  serviceReq  ServiceReq @relation(fields: [id], references: [id])
+  reason String
+}
+
+model Sanitation {
+  id Int @id
+  serviceReq  ServiceReq @relation(fields: [id], references: [id])
+  reason String
+}
+
+model Security {
+  id Int @id
+  serviceReq  ServiceReq @relation(fields: [id], references: [id])
+  reason String
+}
+
+model LanguageInterpreter {
+  id Int @id
+  serviceReq  ServiceReq @relation(fields: [id], references: [id])
+  patient String
+  language String
 }

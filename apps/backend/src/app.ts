@@ -6,8 +6,11 @@ import healthcheckRouter from './routes/healthcheck';
 import highscoreRouter from './routes/score.ts';
 import employeeRouter from './routes/employee';
 import assignedRouter from './routes/assigned';
-import servicereqsRouter from './routes/servicereqs';
+import servicereqsRouter from './routes/servicereqs.ts';
+import patientTransportRouter from './routes/patient-transport.ts';
+import audioVisualRouter from './routes/audio-visual-reqs.ts';
 import { API_ROUTES } from 'common/src/constants';
+import patientTransport from './routes/patient-transport.ts';
 
 const app: Express = express(); // Setup the backend
 const port = 3001;
@@ -54,6 +57,9 @@ app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.ASSIGNED, assignedRouter);
 app.use(API_ROUTES.SERVICEREQS, servicereqsRouter);
+app.use(API_ROUTES.PATIENT_TRANSPORT, patientTransportRouter);
+app.use(API_ROUTES.AUDIO_VISUAL_REQUESTS, audioVisualRouter);
+
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
 /**

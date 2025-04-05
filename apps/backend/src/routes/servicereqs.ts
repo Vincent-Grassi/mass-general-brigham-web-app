@@ -6,17 +6,18 @@ const router: Router = express.Router();
 
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
-    const langInters = await PrismaClient.serviceRequest.findMany();
+    const requests = await PrismaClient.serviceReq.findMany();
 
-    console.log(langInters);
+    console.log(requests);
+    res.json(requests);
     // If the score doesn't exist
-    if (langInters == null) {
+    if (requests == null) {
         // Log that (it's a problem)
         console.error('No langInters found in database!');
         res.sendStatus(204); // Send HTTP code 204 (no data)
     } else {
         // Otherwise, send the score
-        res.send(langInters);
+        res.send(requests);
     }
 });
 
