@@ -1,28 +1,27 @@
-import axios from 'axios'
+import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-
-export interface langintform{
+export interface langintform {
     employeeID?: string;
     patientName: string;
-    language:string;
+    language: string;
     department: string;
     roomNum: number;
     requestTime: Date;
     comment?: string;
 }
 
-export interface employeeID{
+export interface employeeID {
     employeeID: string;
 }
 
-export async function submitlangintRequest(request:langintform){
+export async function submitlangintRequest(request: langintform) {
     await axios.post(API_ROUTES.SERVICEREQS, request);
 }
 
-export async function checkEmployeeID(request:employeeID){
+export async function checkEmployeeID(request: employeeID) {
     const url = `${API_ROUTES.EMPLOYEE}/id`;
     return await axios.get(url, {
-        params:request
+        params: request,
     });
 }
