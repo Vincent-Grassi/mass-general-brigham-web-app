@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import leaflet from "leaflet";
 type MapProps = {path: [number, number][]}
+
+// Using Leaflet --> might have to re-write for google maps api
 export default function Map({path}: MapProps) {
 
     // type is null initially (unmounted) or a html element (mounted)

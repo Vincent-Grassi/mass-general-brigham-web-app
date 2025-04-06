@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,6 +17,13 @@ const Directory = () => {
     const [label, setLabel] = useState<string>("Pick Location")
     const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
     const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
+    const [currentLocation, setCurrentLocation] = useState<[number, number]>()
+    useEffect(() => {
+        navigator.geolocation.getCurrentPosition((position) => {
+            console.log(position.coords);
+            setCurrentLocation([position.coords.latitude, position.coords.longitude]);
+        });
+    }, []);
 
     const locations: { [key: string]: string[] } = {
         "Chestnut Hill": [
@@ -98,7 +105,8 @@ const Directory = () => {
                     <p>{depLabel}</p> {/* Display the value of selected*/}
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                    <Map path={[[42.2628, -71.8025],[42.271107, -71.799573],[42.2741, -71.8085]]}/>
+                    {/* If currentLocation is underdefined or not defined, set to default*/}
+                    <Map path={[ currentLocation ?? [42.2628, -71.8025], [42.2628, -71.8025],[42.271107, -71.799573],[42.2741, -71.8085]]}/>
                 </div>
             </div>`
 
