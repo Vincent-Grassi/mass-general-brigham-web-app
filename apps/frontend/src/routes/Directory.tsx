@@ -47,59 +47,59 @@ const Directory = () => {
     }
 
     return (
-        <Map/>
-        // <div className="h-screen flex flex-col bg-sky-200">
-        //     {/* min-h-screen */}
-        //     <div className="flex flex-row p-4 gap-4 h-full">
-        //
-        //         <div className="flex flex-col w-[30%]">
-        //             <div className="bg-sky-50 p-4 flex justify-center">
-        //                 <DropdownMenu>
-        //                     <DropdownMenuTrigger className="w-full">
-        //                         <div className="p-10">{label}</div>
-        //                     </DropdownMenuTrigger>
-        //                     <DropdownMenuContent className="w-full">
-        //                         <DropdownMenuLabel>Locations</DropdownMenuLabel>
-        //                         <DropdownMenuSeparator />
-        //                         <DropdownMenuRadioGroup onValueChange={handleLocation}>
-        //                             <DropdownMenuRadioItem value="Chestnut Hill">
-        //                                 Chestnut Hill
-        //                             </DropdownMenuRadioItem>
-        //                             <DropdownMenuRadioItem value="20 Patriot Place">
-        //                                 20 Patriot Place
-        //                             </DropdownMenuRadioItem>
-        //                             <DropdownMenuRadioItem value="22 Patriot Place">
-        //                                 22 Patriot Place
-        //                             </DropdownMenuRadioItem>
-        //                         </DropdownMenuRadioGroup>
-        //                     </DropdownMenuContent>
-        //                 </DropdownMenu>
-        //             </div>
-        //             <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
-        //                 {/* Sidebar*/}
-        //                 <div>
-        //                     {departments.map((dept) => (
-        //                             <div key={dept} className="flex items-center justify-center w-full py-1">
-        //                                 <Button variant="ghost" className="text-sm w-full text-center" onClick={() =>  setDepartmentLabel(dept)}>
-        //                                     {dept} {/* Name on Button*/}
-        //                                 </Button>
-        //                             </div>
-        //                     ))}
-        //                 </div>
-        //             </ScrollArea>
-        //         </div>
-        //
-        //         <div className="flex flex-col w-full">
-        //             <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px] mb-4 p-4">
-        //                 <p>{depLabel}</p> {/* Display the value of selected*/}
-        //             </div>
-        //             <div className="flex-grow bg-sky-50 flex items-center justify-center">
-        //                 <Map />
-        //             </div>
-        //         </div>`
-        //
-        //     </div>
-        // </div>
+
+        <div className="h-screen flex flex-col bg-sky-200">
+            {/* min-h-screen */}
+            <div className="flex flex-row p-4 gap-4 h-full">
+
+                <div className="flex flex-col w-[30%]">
+                    <div className="bg-sky-50 p-4 flex justify-center">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger className="w-full">
+                                <div className="p-10">{label}</div>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className="w-full">
+                                <DropdownMenuLabel>Locations</DropdownMenuLabel>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuRadioGroup onValueChange={handleLocation}>
+                                    <DropdownMenuRadioItem value="Chestnut Hill">
+                                        Chestnut Hill
+                                    </DropdownMenuRadioItem>
+                                    <DropdownMenuRadioItem value="20 Patriot Place">
+                                        20 Patriot Place
+                                    </DropdownMenuRadioItem>
+                                    <DropdownMenuRadioItem value="22 Patriot Place">
+                                        22 Patriot Place
+                                    </DropdownMenuRadioItem>
+                                </DropdownMenuRadioGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
+                    <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
+                        {/* Sidebar*/}
+                        <div>
+                            {departments.map((dept) => (
+                                <div key={dept} className="flex items-center justify-center w-full py-1">
+                                    <Button variant="ghost" className="text-sm w-full text-center" onClick={() =>  setDepartmentLabel(dept)}>
+                                        {dept} {/* Name on Button*/}
+                                    </Button>
+                                </div>
+                            ))}
+                        </div>
+                    </ScrollArea>
+                </div>
+
+                <div className="flex flex-col w-full">
+                    <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px] mb-4 p-4">
+                        <p>{depLabel}</p> {/* Display the value of selected*/}
+                    </div>
+                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                        <Map />
+                    </div>
+                </div>`
+
+            </div>
+        </div>
     );
 };
 
