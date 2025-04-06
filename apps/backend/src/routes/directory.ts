@@ -81,63 +81,56 @@ router.post(
     upload.single('file'),
     async (req: Request, res: Response): Promise<void> => {
         if (!req.file) {
-            res.status(400).send('No file uploaded.');
+            res.status(400).send('No file uploaded.'); //Did not input a file
             return;
         }
 
         const filePath = path.join(uploadDirectory, req.file.filename);
         const dataCSV: any[] = [];
 
-        const prismaTransaction = PrismaClient.$transaction;
-
         try {
-            // Start a transaction to clear old data and import new data
-            await prismaTransaction(async (prisma) => {
-                // Clear existing records in the directory before importing the new file
-                await prisma.directory.deleteMany({});
 
-                const content = fs.readFileSync(filePath, 'utf-8');
-                const rows = content.split('\n');
+            await PrismaClient.directory.deleteMany({});
 
-                const dataRows = rows.slice(1); // Skip header row
+            const content = fs.readFileSync(filePath, 'utf-8');
+            const rows = content.split('\n');
 
-                dataRows.forEach((row) => {
-                    const columns = row.split(','); // Split each row into columns
+            const dataRows = rows.slice(1);
 
-                    // Handle fields with quotes and trim spaces
-                    const cleanedColumns = columns.map((col) => {
-                        if (col.startsWith('"') && col.endsWith('"')) {
-                            return col.slice(1, -1); // Remove surrounding quotes
-                        }
-                        return col.trim(); // Trim spaces
-                    });
+            dataRows.forEach((row) => {
+                const columns = row.split(','); //Split each row into columns
 
-                    if (cleanedColumns.length > 1) {
-                        // Ensure valid data
-                        dataCSV.push(cleanedColumns); // Add parsed data to the array
+                //Handle fields with quotes and trim spaces
+                const cleanedColumns = columns.map((col) => {
+                    if (col.startsWith('"') && col.endsWith('"')) {
+                        return col.slice(1, -1); //Remove surrounding quotes
                     }
+                    return col.trim(); //Trim spaces
                 });
 
-                // Sort the rows alphabetically by physicianGroup
-                dataCSV.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
-
-                // Insert the new data into the database
-                for (const row of dataCSV) {
-                    const [physicianGroup, services, floor, roomNumber, telephone] = row;
-
-                    await prisma.directory.create({
-                        data: {
-                            physicianGroup,
-                            services,
-                            floor,
-                            roomNumber,
-                            telephone,
-                        },
-                    });
+                if (cleanedColumns.length > 1) {
+                    //Ensure valid data
+                    dataCSV.push(cleanedColumns); //Add parsed data to the array
                 }
             });
 
-            res.status(200).send('File imported successfully');
+            dataCSV.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
+
+            for (const row of dataCSV) {
+                const [physicianGroup, services, floor, roomNumber, telephone] = row;
+
+                await PrismaClient.directory.create({
+                    data: {
+                        physicianGroup,
+                        services,
+                        floor,
+                        roomNumber,
+                        telephone,
+                    },
+                });
+            }
+
+            res.status(200).send('File imported');//File was imported
 
         } catch (err) {
             console.error('Error importing file:', err);
@@ -146,3 +139,4 @@ router.post(
     }
 );
 
+export default router;
