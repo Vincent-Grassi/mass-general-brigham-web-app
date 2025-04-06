@@ -50,10 +50,17 @@ const Directory = () => {
         <div className="h-screen flex flex-row p-4 gap-4 h-full">
 
             <div className="flex flex-col w-[20%]">
-                <div className="bg-sky-50 p-4 flex justify-center ">
+                <div className="pb-2">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces">
+                        <p> Use My Location </p>
+                    </Button>
+                </div>
+                <div className="bg-sky-50 p-4 flex justify-center">
                     <DropdownMenu>
                         <DropdownMenuTrigger className="w-full">
-                            <div className="p-10">{label}</div>
+                            <div className="p-5">
+                                <p>{label}</p>
+                            </div>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className="w-full">
                             <DropdownMenuLabel>Locations</DropdownMenuLabel>
@@ -87,11 +94,11 @@ const Directory = () => {
             </div>
 
             <div className="flex flex-col w-[80%]">
-                <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px] mb-4 p-4">
+                <div className="bg-sky-50 flex align-top justify-center text-center items-center text-[24px] mb-4 p-4">
                     <p>{depLabel}</p> {/* Display the value of selected*/}
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                    <Map />
+                    <Map path={[[42.2628, -71.8025],[42.271107, -71.799573],[42.2741, -71.8085]]}/>
                 </div>
             </div>`
 
