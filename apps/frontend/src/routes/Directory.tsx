@@ -47,7 +47,7 @@ const Directory = () => {
     }
 
     return (
-        <div className="flex flex-row p-4 gap-4 h-full">
+        <div className="h-screen flex flex-row p-4 gap-4 h-full">
 
             <div className="flex flex-col w-[20%]">
                 <div className="bg-sky-50 p-4 flex justify-center ">
