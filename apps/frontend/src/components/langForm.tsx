@@ -1,5 +1,5 @@
 'use client';
-import { toast } from 'sonner';
+import{ toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import ConfirmDialog from './ConfirmDialog';
 
 const formSchema = z.object({
     name_6330091027: z.string().min(1).optional(),
@@ -32,12 +33,38 @@ const formSchema = z.object({
 
 export default function LangForm() {
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
-
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
+        setSubmittedData(values);
+        setIsDialogOpen(true); // Open the confirmation dialog
+    }
+
+    function handleConfirm() {
+        try {
+            // Proceed with form submission
+            console.log(submittedData);
+            setSubmittedData(submittedData);
+            toast(
+                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
+                    <code className="text-white">{JSON.stringify(submittedData, null, 2)}</code>
+                </pre>
+            );
+        } catch (error) {
+            console.error('Form submission error', error);
+            toast.error('Failed to submit the form. Please try again.');
+        }
+        setIsDialogOpen(false); // Close the dialog after confirmation
+    }
+
+    function handleCancel() {
+        setIsDialogOpen(false); // Close the dialog without submitting
+    }
+
+    /* function onSubmit(values: z.infer<typeof formSchema>) {
         try {
             console.log(values);
             setSubmittedData(values);
@@ -51,6 +78,7 @@ export default function LangForm() {
             toast.error('Failed to submit the form. Please try again.');
         }
     }
+    */
 
     return (
         <div>
@@ -206,6 +234,12 @@ export default function LangForm() {
                     </pre>
                 </div>
             )}
+
+            <ConfirmDialog
+                open={isDialogOpen}
+                onConfirm={handleConfirm}
+                onCancel={handleCancel}
+            />
         </div>
     );
 }
