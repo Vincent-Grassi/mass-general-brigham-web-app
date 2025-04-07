@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
+import {getAllAssignmedTasks} from "@/components/backend/assigned.ts";
+import { toast } from "sonner"
 
 const LoginPage = () => {
     const [username, setUsername] = useState('');
@@ -18,9 +20,20 @@ const LoginPage = () => {
         return localStorage.getItem(username) === password;
     }
 
-    function successfullyLogIn(username: string) {
+    async function successfullyLogIn(username: string) {
         localStorage.setItem('username', username);
         alert('Logged In as ' + username);
+        try {
+            const tasks = await getAllAssignmedTasks();
+            console.log(tasks);
+            for (const task of tasks.data) {
+                toast.success(`Task ${task.id}`);
+            }
+        }
+        catch (error) {
+            toast.error("Failed to locate task");
+            console.log(error);
+        }
         navigate('/');
     }
 
