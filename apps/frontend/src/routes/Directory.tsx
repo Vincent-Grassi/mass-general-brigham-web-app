@@ -10,6 +10,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import GoogleMapComponent from '@/components/GoogleMapComponent.tsx'
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
@@ -87,6 +88,7 @@ const Directory = () => {
                         ))}
                     </div>
                 </ScrollArea>
+                <GoogleMapComponent></GoogleMapComponent>
             </div>
         </div>
     );
