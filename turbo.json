@@ -7,7 +7,7 @@
             "outputs": []
         },
         "lint": {
-            "env": ["REACT_APP_GOOGLE_API_KEY"],
+            "env": ["VITE_GOOGLE_API_KEY"],
             "env": ["DEFAULT_GOOGLE_MAP_ID"],
             "dependsOn": ["^dependencies", "^build:dev"]
         },
@@ -34,7 +34,7 @@
                 "FRONTEND_PORT",
                 "BACKEND_SOURCE",
                 "BACKEND_URL",
-                "REACT_APP_GOOGLE_API_KEY",
+                "VITE_GOOGLE_API_KEY",
                 "DEFAULT_GOOGLE_MAP_ID",
                 "PORT",
                 "POSTGRES_PASSWORD",

@@ -16,7 +16,8 @@ const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
     const [label, setLabel] = useState<string>("Pick Location")
     const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
-    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
+    const [destination, setDestination] = useState<string>("");
+    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location); setDestination(location)}
 
     const locations: { [key: string]: string[] } = {
         "Chestnut Hill": [
@@ -39,7 +40,7 @@ const Directory = () => {
             "Rehabilitation Services"
         ],
 
-        "20 Patriot Place": [
+        "20 Patriot Pl, Foxborough MA": [
         ],
 
         "22 Patriot Place": [
@@ -66,10 +67,10 @@ const Directory = () => {
                                 <DropdownMenuRadioItem value="Chestnut Hill">
                                     Chestnut Hill
                                 </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="20 Patriot Place">
+                                <DropdownMenuRadioItem value="20 Patriot Pl, Foxborough MA">
                                     20 Patriot Place
                                 </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="22 Patriot Place">
+                                <DropdownMenuRadioItem value="22 Patriot Pl, Foxborough MA">
                                     22 Patriot Place
                                 </DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
@@ -88,7 +89,7 @@ const Directory = () => {
                         ))}
                     </div>
                 </ScrollArea>
-                <GoogleMapComponent></GoogleMapComponent>
+                <GoogleMapComponent origin={"22 Patriot Pl, Foxborough MA"} destination={destination}></GoogleMapComponent>
             </div>
         </div>
     );
