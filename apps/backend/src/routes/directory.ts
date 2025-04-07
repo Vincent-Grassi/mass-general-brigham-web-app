@@ -6,7 +6,7 @@ import path from 'path';
 import multer from 'multer';
 
 interface MulterRequest extends Request {
-    file: Express.Multer.File; // Type for the uploaded file
+    file: Express.Multer.File; //Type of the uploaded file
 }
 
 const router: Router = express.Router();
@@ -26,7 +26,7 @@ router.get('/export', async (req: Request, res: Response) => {
     try {
         const directory = await PrismaClient.directory.findMany();
 
-        //Keep all punctuation ( , or " etc.)
+        //Keep all punctuation
         const wrapCSV = (value: string) => {
             return `"${value.replace(/"/g, '""')}"`;
         };
@@ -175,6 +175,35 @@ router.post(
         }
     }
 );
+
+
+
+
+
+router.get('/by-location/:location', async (req: Request, res: Response) => {
+    const location = req.params.location;
+
+    try {
+        const departments = await PrismaClient.directory.findMany({
+            where: {
+                hospital: location,
+            },
+            select: {
+                physicianGroup: true,
+            },
+            distinct: ['physicianGroup'], // ensure no duplicates
+        });
+
+        const deptList = departments.map((entry) => entry.physicianGroup);
+        res.json(deptList);
+    } catch (error) {
+        console.error('Failed to fetch departments:', error);
+        res.status(500).send('Server Error');
+    }
+});
+
+
+
 
 
 
