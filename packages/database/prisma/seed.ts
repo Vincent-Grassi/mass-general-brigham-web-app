@@ -31,16 +31,6 @@ async function main(){
         ], skipDuplicates: true
     });
 
-    await prismaClient.hospital.createMany({
-        data: [
-            { id: 'faulkner', name: 'Faulkner Hospital', location: 'Jamaica Plain, MA' },
-            { id: 'main', name: 'Main Campus', location: 'Boston, MA' },
-            { id: 'chestnut', name: 'Chestnut Hill', location: 'Chestnut Hill, MA' },
-            { id: 'patriot', name: 'Patriot Place', location: 'Foxborough, MA' },
-
-        ], skipDuplicates: true
-    });
-
 
     await prismaClient.directory.createMany({
         data: [
@@ -51,7 +41,7 @@ async function main(){
                 roomNumber: '301',
                 telephone: '617-555-0101',
                 address: '1153 Centre St, Jamaica Plain, MA',
-                hospitalId: 'faulkner',
+                hospital: 'faulkner',
             },
             {
                 physicianGroup: 'Orthopedic Specialists',
@@ -60,7 +50,7 @@ async function main(){
                 roomNumber: '204',
                 telephone: '617-555-0102',
                 address: '75 Francis St, Boston, MA',
-                hospitalId: 'main',
+                hospital: 'main',
             },
             {
                 physicianGroup: 'Dermatology Clinic',
@@ -69,7 +59,7 @@ async function main(){
                 roomNumber: '120',
                 telephone: '617-555-0103',
                 address: '200 Boylston St, Chestnut Hill, MA',
-                hospitalId: 'chestnut',
+                hospital: 'chestnut',
             },
             {
                 physicianGroup: 'Sports Medicine',
@@ -78,7 +68,7 @@ async function main(){
                 roomNumber: '410',
                 telephone: '508-555-0104',
                 address: '1 Patriot Pl, Foxborough, MA',
-                hospitalId: 'patriot',
+                hospital: 'patriot',
             },
             {
                 physicianGroup: 'Family Medicine',
@@ -87,7 +77,7 @@ async function main(){
                 roomNumber: '215',
                 telephone: '617-555-0105',
                 address: '75 Francis St, Boston, MA',
-                hospitalId: 'main',
+                hospital: 'main',
             },
         ],
         skipDuplicates: true,

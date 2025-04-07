@@ -31,9 +31,9 @@ router.get('/export', async (req: Request, res: Response) => {
             return `"${value.replace(/"/g, '""')}"`;
         };
 
-        let csv = 'Physician Group,Services,Floor,Room Number,Telephone,Address\n';
+        let csv = 'Physician Group,Services,Floor,Room Number,Telephone,Address,Hospital\n';
         directory.forEach((row) => {
-            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floor)},${wrapCSV(row.roomNumber)},${wrapCSV(row.telephone)},${wrapCSV(row.address)}\n`;
+            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floor)},${wrapCSV(row.roomNumber)},${wrapCSV(row.telephone)},${wrapCSV(row.address)},${wrapCSV(row.hospital)}\n`;
         });
 
         res.header('Content-Type', 'text/csv');
@@ -76,48 +76,84 @@ const upload = multer({
     limits: { fileSize: 3 * 1024 * 1024 }, //3 MB allowed max, is a directory really that big????
 });
 
+function parseCSV(content: string): string[][] {
+    const rows: string[][] = [];
+    let currentRow: string[] = [];
+    let currentField = '';
+    let insideQuotes = false;
+    let i = 0;
+
+    while (i < content.length) {
+        const char = content[i];
+        const nextChar = content[i + 1];
+
+        if (char === '"') {
+            if (insideQuotes && nextChar === '"') {
+                // Escaped quote
+                currentField += '"';
+                i++; // skip next quote
+            } else {
+                // Toggle quote mode
+                insideQuotes = !insideQuotes;
+            }
+        } else if (char === ',' && !insideQuotes) {
+            // End of field
+            currentRow.push(currentField);
+            currentField = '';
+        } else if ((char === '\n' || char === '\r') && !insideQuotes) {
+            // End of row
+            if (char === '\r' && nextChar === '\n') i++; // handle Windows \r\n
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentField = '';
+            currentRow = [];
+        } else {
+            currentField += char;
+        }
+
+        i++;
+    }
+
+    // Push the last row if it exists
+    if (currentField || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+    }
+
+    return rows;
+}
+
 router.post(
     '/import',
     upload.single('file'),
     async (req: Request, res: Response): Promise<void> => {
         if (!req.file) {
-            res.status(400).send('No file uploaded.'); //Did not input a file
+            res.status(400).send('No file uploaded.');
             return;
         }
 
         const filePath = path.join(uploadDirectory, req.file.filename);
-        const dataCSV: any[] = [];
 
         try {
+            const content = fs.readFileSync(filePath, 'utf-8');
+            const allRows = parseCSV(content);
+
+            if (allRows.length < 2) {
+                res.status(400).send('CSV file is empty or missing data.');
+                return;
+            }
+
+            // Remove header
+            const dataRows = allRows.slice(1);
+
+            // Sort alphabetically by physicianGroup (column 0)
+            dataRows.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
 
             await PrismaClient.directory.deleteMany({});
 
-            const content = fs.readFileSync(filePath, 'utf-8');
-            const rows = content.split('\n');
-
-            const dataRows = rows.slice(1);
-
-            dataRows.forEach((row) => {
-                const columns = row.split(','); //Split each row into columns
-
-                //Handle fields with quotes and trim spaces
-                const cleanedColumns = columns.map((col) => {
-                    if (col.startsWith('"') && col.endsWith('"')) {
-                        return col.slice(1, -1); //Remove surrounding quotes
-                    }
-                    return col.trim(); //Trim spaces
-                });
-
-                if (cleanedColumns.length > 1) {
-                    //Ensure valid data
-                    dataCSV.push(cleanedColumns); //Add parsed data to the array
-                }
-            });
-
-            dataCSV.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
-
-            for (const row of dataCSV) {
-                const [physicianGroup, services, floor, roomNumber, telephone, address] = row;
+            for (const row of dataRows) {
+                const [physicianGroup, services, floor, roomNumber, telephone, address, hospital] =
+                    row;
 
                 await PrismaClient.directory.create({
                     data: {
@@ -127,17 +163,19 @@ router.post(
                         roomNumber,
                         telephone,
                         address,
+                        hospital,
                     },
                 });
             }
 
-            res.status(200).send('File imported');//File was imported
-
+            res.status(200).send('File imported');
         } catch (err) {
             console.error('Error importing file:', err);
             res.status(500).send('Error importing CSV file');
         }
     }
 );
+
+
 
 export default router;

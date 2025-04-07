@@ -43,6 +43,7 @@ const DirectoryComponent = () => {
                     <th>Floor</th>
                     <th>Room Number</th>
                     <th>Telephone</th>
+                    <th>Address</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -53,6 +54,7 @@ const DirectoryComponent = () => {
                         <td>{row.floor}</td>
                         <td>{row.roomNumber}</td>
                         <td>{row.telephone}</td>
+                        <td>{row.address}</td>
                     </tr>
                 ))}
                 </tbody>
