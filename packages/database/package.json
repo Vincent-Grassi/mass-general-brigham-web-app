@@ -43,6 +43,7 @@
     },
     "dependencies": {
         "@prisma/client": "^6.5.0",
+        "@shadcn/ui": "^0.0.4",
         "dotenv": "*",
         "dotenv-cli": "*"
     }
