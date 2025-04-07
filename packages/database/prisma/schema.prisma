@@ -36,6 +36,13 @@ model ServiceRequest {
   employee    Employee? @relation(fields: [employeeID], references: [id])
 }
 
+model Hospital{
+  id String @id
+  name String
+  location String
+  directories Directory[]
+}
+
 model Directory{
   id Int @id @default(autoincrement())
   physicianGroup String
@@ -44,4 +51,6 @@ model Directory{
   roomNumber String
   telephone String
   address String
+  hospitalId     String
+  hospital       Hospital @relation(fields: [hospitalId], references: [id])
 }

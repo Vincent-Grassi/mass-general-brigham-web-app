@@ -31,13 +31,66 @@ async function main(){
         ], skipDuplicates: true
     });
 
+    await prismaClient.hospital.createMany({
+        data: [
+            { id: 'faulkner', name: 'Faulkner Hospital', location: 'Jamaica Plain, MA' },
+            { id: 'main', name: 'Main Campus', location: 'Boston, MA' },
+            { id: 'chestnut', name: 'Chestnut Hill', location: 'Chestnut Hill, MA' },
+            { id: 'patriot', name: 'Patriot Place', location: 'Foxborough, MA' },
+
+        ], skipDuplicates: true
+    });
+
 
     await prismaClient.directory.createMany({
         data: [
-            {id: 2001, physicianGroup:'test1,\ntest4', services:'test1s', floor:'0',roomNumber:'0',telephone:'test1',address:'123 Main St, Boston MA'},
-            {id: 2002, physicianGroup:'test2', services:'test2s', floor:'1',roomNumber:'999',telephone:'test2number',address:'8 West Rd, Worcester MA'}
-
-        ], skipDuplicates: true
+            {
+                physicianGroup: 'Cardiology Associates',
+                services: 'Cardiology, EKG, Stress Testing',
+                floor: '3',
+                roomNumber: '301',
+                telephone: '617-555-0101',
+                address: '1153 Centre St, Jamaica Plain, MA',
+                hospitalId: 'faulkner',
+            },
+            {
+                physicianGroup: 'Orthopedic Specialists',
+                services: 'Orthopedics, Physical Therapy',
+                floor: '2',
+                roomNumber: '204',
+                telephone: '617-555-0102',
+                address: '75 Francis St, Boston, MA',
+                hospitalId: 'main',
+            },
+            {
+                physicianGroup: 'Dermatology Clinic',
+                services: 'Skin care, Dermatologic surgery',
+                floor: '1',
+                roomNumber: '120',
+                telephone: '617-555-0103',
+                address: '200 Boylston St, Chestnut Hill, MA',
+                hospitalId: 'chestnut',
+            },
+            {
+                physicianGroup: 'Sports Medicine',
+                services: 'Sports Injuries, Rehab, Physicals',
+                floor: '4',
+                roomNumber: '410',
+                telephone: '508-555-0104',
+                address: '1 Patriot Pl, Foxborough, MA',
+                hospitalId: 'patriot',
+            },
+            {
+                physicianGroup: 'Family Medicine',
+                services: 'Primary care, Pediatrics',
+                floor: '2',
+                roomNumber: '215',
+                telephone: '617-555-0105',
+                address: '75 Francis St, Boston, MA',
+                hospitalId: 'main',
+            },
+        ],
+        skipDuplicates: true,
     });
 
 
