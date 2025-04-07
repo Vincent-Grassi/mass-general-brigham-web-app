@@ -2,19 +2,16 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
-import NavBar from '@/components/NavBarComponent.tsx';
 import './styles.css';
 import { Toaster } from 'sonner';
 
 import ExamplePage from './routes/ExamplePage.tsx';
 import AssignedPage from './routes/AssignedPage.tsx';
 import EmployeePage from './routes/EmployeePage.tsx';
-import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
 import Directory from './routes/Directory.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
-import NavBar from '../components/NavBarComponent.tsx';
 
 const router = createBrowserRouter([
     {

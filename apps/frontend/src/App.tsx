@@ -5,8 +5,8 @@ import NavBar from './components/NavBarComponent.tsx';
 function App() {
     return (
         <>
-            <NavBar />  {/* Rendered on every page */}
-            <Outlet />  {/* Render your pages here */}
+            <NavBar />
+            <Outlet />
         </>
     );
 }
