@@ -7,6 +7,10 @@ import { useNavigate } from 'react-router-dom';
 import {getAllAssignmedTasks} from "@/components/backend/assigned.ts";
 import { toast } from "sonner"
 
+//admin username and password
+const adminUsername: string = 'admin';
+const adminPassword: string = 'admin';
+
 const LoginPage = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -42,6 +46,12 @@ const LoginPage = () => {
         alert('Incorrect Password');
     }
 
+    function adminLogin(username: string) {
+        localStorage.setItem('username', username);
+        alert('Logged In as Administrator');
+        navigate('/');
+    }
+
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (!username || !password) {
@@ -51,7 +61,9 @@ const LoginPage = () => {
         if (!localStorage.getItem(username)) {
             storeInformation(username, password);
         }
-        if (isValidUser(username, password)) {
+        if (username === adminUsername && password === adminPassword) {
+            adminLogin(username);
+        } else if (isValidUser(username, password)) {
             successfullyLogIn(username);
         } else {
             /*Incorrect Password*/
