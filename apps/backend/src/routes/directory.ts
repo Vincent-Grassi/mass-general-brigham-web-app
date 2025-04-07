@@ -179,7 +179,6 @@ router.post(
 
 
 
-
 router.get('/by-location/:location', async (req: Request, res: Response) => {
     const location = req.params.location;
 

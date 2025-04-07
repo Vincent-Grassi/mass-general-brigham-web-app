@@ -1,21 +1,4 @@
-/*
-import React from 'react'
-import DirectoryComponent from "@/components/DirectoryComponent.tsx";
-import EmployeeComponent from "../components/EmployeeComponent.tsx";
-import AssignedComponent from "../components/AssignedComponent.tsx";
 
-const DirectoryPage = () => {
-    return(
-        <div className="p-10">
-            <h1>Hello Directory</h1>
-            <DirectoryComponent></DirectoryComponent>
-        </div>
-    );
-};
-
-export default DirectoryPage;
-
- */
 import React, {useState} from 'react';
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Button } from "@/components/ui/button"
@@ -40,38 +23,28 @@ const Directory = () => {
 
             const data = await response.json();
             setDepartments(data);
-            setLabel(location);
         } catch (err) {
             console.error(err);
             setDepartments([]);
-            setLabel(location);
         }
     };
 
-    const locations: { [key: string]: string[] } = {
-        "Chestnut Hill": [
-
-        ],
-
-        "Patriot Place": [
-        ],
-
-        "Main Campus": [
-        ],
-
-        "Faulkner":[
-
-        ]
-    }
+    const locationOptions = [
+        {label: "Chestnut Hill", value: "chestnut"},
+        {label: "Patriot Place", value: "patriot"},
+        {label: "Main Campus", value: "main"},
+        {label: "Faulkner", value: "faulkner"},
+    ]
 
     return (
         <div>
             <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                <p>{depLabel}</p> {/* Display the value of selected*/}
+                <p>{depLabel}</p> {/* Display the selected department */}
             </div>
-            {/* Overall Container*/}
+
+            {/* Overall Container */}
             <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">
-                {/* Screen Container*/}
+                {/* Dropdown Container */}
                 <div className="relative w-[30%] bg-sky-50 flex items-center justify-center">
                     <DropdownMenu>
                         <DropdownMenuTrigger className="w-full">
@@ -80,30 +53,36 @@ const Directory = () => {
                         <DropdownMenuContent className="w-56">
                             <DropdownMenuLabel>Locations</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuRadioGroup onValueChange={handleLocation}>
-                                <DropdownMenuRadioItem value="Chestnut Hill">
-                                    Chestnut Hill
-                                </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="Main Campus">
-                                    Main Campus
-                                </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="Patriot Place">
-                                    Patriot Place
-                                </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="Faulkner">
-                                    Faulkner
-                                </DropdownMenuRadioItem>
+                            <DropdownMenuRadioGroup
+                                onValueChange={(val) => {
+                                    const selected = locationOptions.find(loc => loc.value === val);
+                                    if (selected) {
+                                        setLabel(selected.label);
+                                        handleLocation(selected.value);
+                                    }
+                                }}
+                            >
+                                {locationOptions.map((loc) => (
+                                    <DropdownMenuRadioItem key={loc.value} value={loc.value}>
+                                        {loc.label}
+                                    </DropdownMenuRadioItem>
+                                ))}
                             </DropdownMenuRadioGroup>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
+
+                {/* Department Sidebar */}
                 <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto">
-                    {/* Sidebar*/}
                     <div>
                         {departments.map((dept) => (
                             <div key={dept} className="flex items-center justify-center">
-                                <Button variant="ghost" className="text-sm w-full text-center" onClick={() =>  setDepartmentLabel(dept)}>
-                                    {dept} {/* Name on Button*/}
+                                <Button
+                                    variant="ghost"
+                                    className="text-sm w-full text-center"
+                                    onClick={() => setDepartmentLabel(dept)}
+                                >
+                                    {dept}
                                 </Button>
                             </div>
                         ))}
@@ -112,6 +91,8 @@ const Directory = () => {
             </div>
         </div>
     );
+
+
 };
 
 export default Directory;
