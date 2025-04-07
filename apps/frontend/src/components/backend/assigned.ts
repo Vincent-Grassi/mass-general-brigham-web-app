@@ -7,6 +7,6 @@ export interface employeeID {
 }
 
 
-export async function getAllAssignmedTasks() {
+export async function getAllAssignedTasks() {
     return await axios.get(API_ROUTES.ASSIGNED)
 }

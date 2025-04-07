@@ -4,8 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
-import {getAllAssignmedTasks} from "@/components/backend/assigned.ts";
+import {getAllAssignedTasks} from "@/components/backend/assigned.ts";
 import { toast } from "sonner"
+import {MapDisplay} from "@/components/GoogleMapsDIsplay.tsx";
 
 const LoginPage = () => {
     const [username, setUsername] = useState('');
@@ -24,7 +25,7 @@ const LoginPage = () => {
         localStorage.setItem('username', username);
         alert('Logged In as ' + username);
         try {
-            const tasks = await getAllAssignmedTasks();
+            const tasks = await getAllAssignedTasks();
             console.log(tasks);
             for (const task of tasks.data) {
                 toast.success(`Task ${task.id}`);
@@ -117,6 +118,7 @@ const LoginPage = () => {
                         </CardContent>
                     </Card>
                 </div>
+                <MapDisplay></MapDisplay>
             </div>
         </>
     );
