@@ -43,4 +43,5 @@ model Directory{
   floor String
   roomNumber String
   telephone String
+  address String
 }

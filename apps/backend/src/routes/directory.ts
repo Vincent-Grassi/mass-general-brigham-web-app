@@ -31,9 +31,9 @@ router.get('/export', async (req: Request, res: Response) => {
             return `"${value.replace(/"/g, '""')}"`;
         };
 
-        let csv = 'Physician Group,Services,Floor,Room Number,Telephone\n';
+        let csv = 'Physician Group,Services,Floor,Room Number,Telephone,Address\n';
         directory.forEach((row) => {
-            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floor)},${wrapCSV(row.roomNumber)},${wrapCSV(row.telephone)}\n`;
+            csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floor)},${wrapCSV(row.roomNumber)},${wrapCSV(row.telephone)},${wrapCSV(row.address)}\n`;
         });
 
         res.header('Content-Type', 'text/csv');
@@ -117,7 +117,7 @@ router.post(
             dataCSV.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
 
             for (const row of dataCSV) {
-                const [physicianGroup, services, floor, roomNumber, telephone] = row;
+                const [physicianGroup, services, floor, roomNumber, telephone, address] = row;
 
                 await PrismaClient.directory.create({
                     data: {
@@ -126,6 +126,7 @@ router.post(
                         floor,
                         roomNumber,
                         telephone,
+                        address,
                     },
                 });
             }
