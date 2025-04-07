@@ -35,7 +35,7 @@ export default function Map({path}: MapProps) {
                 map.remove();
             };
         }
-    }, []);
+    });
 
     return (
         <div id="map" ref={mapRef}></div>

@@ -18,12 +18,20 @@ const Directory = () => {
     const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
     const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
     const [currentLocation, setCurrentLocation] = useState<[number, number]>()
-    useEffect(() => {
+    // useEffect(() => {
+    //     navigator.geolocation.getCurrentPosition((position) => {
+    //         console.log(position.coords.latitude, position.coords.longitude);
+    //         setCurrentLocation([position.coords.latitude, position.coords.longitude]);
+    //         console.log("CurrentLocation:", currentLocation);
+    //     });
+    // }, []);
+    const getLocation = () => {
         navigator.geolocation.getCurrentPosition((position) => {
-            console.log(position.coords);
+            console.log(position.coords.latitude, position.coords.longitude);
             setCurrentLocation([position.coords.latitude, position.coords.longitude]);
+            console.log("CurrentLocation:", currentLocation);
         });
-    }, []);
+    };
 
     const locations: { [key: string]: string[] } = {
         "Chestnut Hill": [
@@ -58,7 +66,7 @@ const Directory = () => {
 
             <div className="flex flex-col w-[20%]">
                 <div className="pb-2">
-                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={()=> getLocation()}>
                         <p> Use My Location </p>
                     </Button>
                 </div>
@@ -106,7 +114,7 @@ const Directory = () => {
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                     {/* If currentLocation is underdefined or not defined, set to default*/}
-                    <Map path={[ currentLocation ?? [42.2628, -71.8025], [42.2628, -71.8025],[42.271107, -71.799573],[42.2741, -71.8085]]}/>
+                    <Map path={[ currentLocation ?? [0, 0], [42.2628, -71.8025],[42.271107, -71.799573],[42.2741, -71.8085]]}/>
                 </div>
             </div>`
 
