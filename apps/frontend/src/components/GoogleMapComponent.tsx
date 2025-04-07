@@ -2,6 +2,7 @@
 import React from "react";
 import { useState, useEffect } from 'react';
 
+
 import {
     APIProvider,
     Map,
@@ -15,9 +16,9 @@ export default function GoogleMapComponent(props){
     const startPosition = { lat: 42.0925767, lng:-71.2660824 }
     const [map, setMap] = useState(false);
     return (
-        <APIProvider apiKey="AIzaSyBeEAxvgE2_jxDfU3oZG4ZaaIUfdj0G5Rk">
+        <APIProvider apiKey={import.meta.env.VITE_GOOGLE_API_KEY}>
             <div style={{width: "100%", height: "100vh" }}>
-                <Map zoom={9} center={startPosition} mapId="bf577ddd6e9a68b0" fullscreenControl={false}>
+                <Map zoom={15} center={props.startPosition} mapId={import.meta.env.VITE_DEFAULT_GOOGLE_MAP_ID} fullscreenControl={false}>
                     <Directions origin={props.origin} destination={props.destination}/>
                 </Map>
             </div>
@@ -50,6 +51,21 @@ function Directions(props){
         }).then((response) => {
             directionsRenderer.setDirections(response);
             setRoutes(response.routes);
+            // console.log(routes);
+            //
+            // const bounds = new google.maps.LatLngBounds();
+            // const routePoints = routes[0].overview_path;
+            //
+            // for(let i = 0; i < routePoints.length; i++){
+            //     const lat = routePoints[i].lat();
+            //     const lng = routePoints[i].lng();
+            //     const marker = new google.maps.marker.AdvancedMarkerElement({
+            //         position: new google.maps.LatLng(lat, lng),
+            //         map: map
+            //     })
+            //     bounds.extend(marker.position ?? new google.maps.LatLng(0, 0));
+            // }
+            // map.fitBounds(bounds);
         });
     }, [directionsService, directionsRenderer, props.destination, props.origin]);
 
