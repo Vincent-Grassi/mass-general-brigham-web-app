@@ -1,7 +1,6 @@
-
-import React, {useState} from 'react';
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Button } from "@/components/ui/button"
+import React, { useState } from 'react';
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -10,12 +9,15 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
+import DirectoryComponent from "@/components/DirectoryComponent.tsx";
 
 const Directory = () => {
-    const [departments, setDepartments] = useState<string[]>([])
-    const [label, setLabel] = useState<string>("Pick Location")
-    const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
+    const [departments, setDepartments] = useState<string[]>([]);
+    const [label, setLabel] = useState<string>("Pick Location");
+    const [depLabel, setDepartmentLabel] = useState<string>("Dep Label");
+    const [selectedLocation, setSelectedLocation] = useState<string>("");
+
     const handleLocation = async (location: string) => {
         try {
             const response = await fetch(`/api/directory/by-location/${encodeURIComponent(location)}`);
@@ -30,14 +32,21 @@ const Directory = () => {
     };
 
     const locationOptions = [
-        {label: "Chestnut Hill", value: "chestnut"},
-        {label: "Patriot Place", value: "patriot"},
-        {label: "Main Campus", value: "main"},
-        {label: "Faulkner", value: "faulkner"},
-    ]
+        { label: "Chestnut Hill", value: "chestnut" },
+        { label: "Patriot Place", value: "patriot" },
+        { label: "Main Campus", value: "main" },
+        { label: "Faulkner", value: "faulkner" },
+    ];
 
     return (
-        <div>
+        <div className="relative"> {/* 👈 Make this relative */}
+            {label !== "Pick Location" && (
+                <div className="absolute top-4 right-4 z-50">
+                    {/* Pass the selected location to DirectoryComponent */}
+                    <DirectoryComponent location={selectedLocation} />
+                </div>
+            )}
+
             <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
                 <p>{depLabel}</p> {/* Display the selected department */}
             </div>
@@ -58,6 +67,7 @@ const Directory = () => {
                                     const selected = locationOptions.find(loc => loc.value === val);
                                     if (selected) {
                                         setLabel(selected.label);
+                                        setSelectedLocation(selected.value);  // Set the selected location
                                         handleLocation(selected.value);
                                     }
                                 }}
@@ -91,8 +101,6 @@ const Directory = () => {
             </div>
         </div>
     );
-
-
 };
 
 export default Directory;

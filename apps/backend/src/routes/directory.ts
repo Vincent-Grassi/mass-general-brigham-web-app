@@ -22,9 +22,16 @@ router.get('/', async (req: Request, res: Response) => {
     }
 });
 
-router.get('/export', async (req: Request, res: Response) => {
+router.get('/export/:location', async (req: Request, res: Response) => {
     try {
-        const directory = await PrismaClient.directory.findMany();
+
+        const location = req.params.location;
+
+        const directory = await PrismaClient.directory.findMany({
+            where: {
+                hospital: location,  // Filter based on the location
+            },
+        });
 
         //Keep all punctuation
         const wrapCSV = (value: string) => {
