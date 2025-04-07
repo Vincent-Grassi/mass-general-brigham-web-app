@@ -64,6 +64,8 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@prisma/client", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
+          ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
+          ["@types/leaflet-routing-machine", "npm:3.2.8"],\
           ["@types/node", "npm:22.13.13"],\
           ["@vitest/ui", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:3.0.9"],\
           ["@yarnpkg/pnpify", "npm:4.1.4"],\
@@ -74,6 +76,7 @@ const RAW_RUNTIME_STATE =
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
           ["leaflet", "npm:1.9.4"],\
+          ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
           ["prettier", "npm:3.5.3"],\
           ["prettier-config-custom", "workspace:configs/prettier-config-custom"],\
           ["prisma", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
@@ -1213,6 +1216,24 @@ const RAW_RUNTIME_STATE =
           ["@jridgewell/trace-mapping", "npm:0.3.9"],\
           ["@jridgewell/resolve-uri", "npm:3.1.2"],\
           ["@jridgewell/sourcemap-codec", "npm:1.5.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@mapbox/corslite", [\
+      ["npm:0.0.7", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@mapbox-corslite-npm-0.0.7-263f18cce8-10c0.zip/node_modules/@mapbox/corslite/",\
+        "packageDependencies": [\
+          ["@mapbox/corslite", "npm:0.0.7"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@mapbox/polyline", [\
+      ["npm:0.2.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@mapbox-polyline-npm-0.2.0-fca85acfdb-10c0.zip/node_modules/@mapbox/polyline/",\
+        "packageDependencies": [\
+          ["@mapbox/polyline", "npm:0.2.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -3762,6 +3783,26 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/geojson", "npm:7946.0.16"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/leaflet-imageoverlay-rotated", [\
+      ["npm:0.1.7", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@types-leaflet-imageoverlay-rotated-npm-0.1.7-1566bf24fc-10c0.zip/node_modules/@types/leaflet-imageoverlay-rotated/",\
+        "packageDependencies": [\
+          ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
+          ["@types/leaflet", "npm:1.9.17"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/leaflet-routing-machine", [\
+      ["npm:3.2.8", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@types-leaflet-routing-machine-npm-3.2.8-beca301817-10c0.zip/node_modules/@types/leaflet-routing-machine/",\
+        "packageDependencies": [\
+          ["@types/leaflet-routing-machine", "npm:3.2.8"],\
+          ["@types/leaflet", "npm:1.9.17"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -6834,6 +6875,8 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-tooltip", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:1.1.8"],\
           ["@tailwindcss/vite", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:4.0.17"],\
           ["@types/leaflet", "npm:1.9.17"],\
+          ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
+          ["@types/leaflet-routing-machine", "npm:3.2.8"],\
           ["@types/node", "npm:22.13.13"],\
           ["@types/prop-types", "npm:15.7.14"],\
           ["@types/react", "npm:18.3.20"],\
@@ -6857,6 +6900,8 @@ const RAW_RUNTIME_STATE =
           ["eslint-plugin-react-refresh", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:0.4.19"],\
           ["input-otp", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:1.4.2"],\
           ["leaflet", "npm:1.9.4"],\
+          ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
+          ["leaflet-routing-machine", "npm:3.2.12"],\
           ["localforage", "npm:1.10.0"],\
           ["lucide-react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:0.487.0"],\
           ["match-sorter", "npm:6.3.4"],\
@@ -7670,6 +7715,28 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../AppData/Local/Yarn/Berry/cache/leaflet-npm-1.9.4-8d372b0fe6-10c0.zip/node_modules/leaflet/",\
         "packageDependencies": [\
           ["leaflet", "npm:1.9.4"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["leaflet-imageoverlay-rotated", [\
+      ["npm:0.2.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/leaflet-imageoverlay-rotated-npm-0.2.1-78cdfb1364-10c0.zip/node_modules/leaflet-imageoverlay-rotated/",\
+        "packageDependencies": [\
+          ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
+          ["leaflet", "npm:1.9.4"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["leaflet-routing-machine", [\
+      ["npm:3.2.12", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/leaflet-routing-machine-npm-3.2.12-521e353c8d-10c0.zip/node_modules/leaflet-routing-machine/",\
+        "packageDependencies": [\
+          ["leaflet-routing-machine", "npm:3.2.12"],\
+          ["@mapbox/corslite", "npm:0.0.7"],\
+          ["@mapbox/polyline", "npm:0.2.0"],\
+          ["osrm-text-instructions", "npm:0.13.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -8553,6 +8620,15 @@ const RAW_RUNTIME_STATE =
           ["prelude-ls", "npm:1.2.1"],\
           ["type-check", "npm:0.4.0"],\
           ["word-wrap", "npm:1.2.5"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["osrm-text-instructions", [\
+      ["npm:0.13.4", {\
+        "packageLocation": "./.yarn/unplugged/osrm-text-instructions-npm-0.13.4-b539538ec9/node_modules/osrm-text-instructions/",\
+        "packageDependencies": [\
+          ["osrm-text-instructions", "npm:0.13.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -10175,6 +10251,8 @@ const RAW_RUNTIME_STATE =
           ["softeng-startercode-d25", "workspace:."],\
           ["@prisma/client", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
+          ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
+          ["@types/leaflet-routing-machine", "npm:3.2.8"],\
           ["@types/node", "npm:22.13.13"],\
           ["@vitest/ui", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:3.0.9"],\
           ["@yarnpkg/pnpify", "npm:4.1.4"],\
@@ -10185,6 +10263,7 @@ const RAW_RUNTIME_STATE =
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
           ["leaflet", "npm:1.9.4"],\
+          ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
           ["prettier", "npm:3.5.3"],\
           ["prettier-config-custom", "workspace:configs/prettier-config-custom"],\
           ["prisma", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
