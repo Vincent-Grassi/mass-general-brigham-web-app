@@ -4,61 +4,22 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Accordion from './Accordion';
 
-// Define TypeScript interfaces for your specialized request types.
-// Adjust these to match your API response shape.
-interface ServiceReq {
-    id: number;
-    roomNum: number;
-    requestTime: string;
-    employeeID?: string;
-}
-
-interface AudioVisualRequest {
-    id: number;
-    serviceReq: ServiceReq;
-    type: string;
-}
-
-interface PatientTransport {
-    id: number;
-    serviceReq: ServiceReq;
-    patient: string;
-    building: string;
-    vehicle: string;
-}
-
-interface MedicalEquipmentDelivery {
-    id: number;
-    serviceReq: ServiceReq;
-    equipment: string;
-    quantity: number;
-    roomNum: number;
-}
-
-interface Maintenance {
-    id: number;
-    serviceReq: ServiceReq;
-    reason: string;
-}
-
-interface Sanitation {
-    id: number;
-    serviceReq: ServiceReq;
-    reason: string;
-}
-
-interface Security {
-    id: number;
-    serviceReq: ServiceReq;
-    reason: string;
-}
-
-interface LanguageInterpreter {
-    id: number;
-    serviceReq: ServiceReq;
-    patient: string;
-    language: string;
-}
+import {
+    AudioVisualRequest,
+    PatientTransport,
+    MedicalEquipmentDelivery,
+    Maintenance,
+    Sanitation,
+    Security,
+    LanguageInterpreter,
+    fetchAudioVisualRequests,
+    fetchPatientTransports,
+    fetchMedicalEquipmentDelivery,
+    fetchMaintenance,
+    fetchSanitation,
+    fetchSecurity,
+    fetchLanguageInterpreter
+} from './backend/serviceReqsTypes.ts';
 
 const ServiceReqsComponent: React.FC = () => {
     const [audioVisualRequests, setAudioVisualRequests] = useState<AudioVisualRequest[]>([]);
@@ -69,92 +30,89 @@ const ServiceReqsComponent: React.FC = () => {
     const [security, setSecurity] = useState<Security[]>([]);
     const [languageInterpreter, setLanguageInterpreter] = useState<LanguageInterpreter[]>([]);
 
-    // Fetch AudioVisualRequests
     useEffect(() => {
-        async function fetchAV() {
+        async function loadAudioVisualRequests() {
             try {
-                const res = await axios.get(API_ROUTES.AUDIO_VISUAL_REQUESTS);
-                setAudioVisualRequests(res.data);
+                const data = await fetchAudioVisualRequests();
+                setAudioVisualRequests(data);
             } catch (error) {
                 console.error('Error fetching AudioVisualRequests:', error);
             }
         }
-        fetchAV();
+        loadAudioVisualRequests();
     }, []);
 
-    // Fetch PatientTransports
     useEffect(() => {
-        async function fetchPT() {
+        async function loadPatientTransports() {
             try {
-                const res = await axios.get(API_ROUTES.PATIENT_TRANSPORT);
-                setPatientTransports(res.data);
+                const data = await fetchPatientTransports();
+                setPatientTransports(data);
             } catch (error) {
                 console.error('Error fetching PatientTransports:', error);
             }
         }
-        fetchPT();
+        loadPatientTransports();
     }, []);
 
     useEffect(() => {
-        async function fetchMED() {
+        async function loadMedicalEquipmentDelivery() {
             try {
-                const res = await axios.get(API_ROUTES.MEDICAL_EQUIPMENT_DELIVERY);
-                setMedicalEquipmentDelivery(res.data);
+                const data = await fetchMedicalEquipmentDelivery();
+                setMedicalEquipmentDelivery(data);
             } catch (error) {
-                console.error('Error fetching PatientTransports:', error);
+                console.error('Error fetching MedicalEquipmentDelivery:', error);
             }
         }
-        fetchMED();
+        loadMedicalEquipmentDelivery();
     }, []);
 
     useEffect(() => {
-        async function fetchMAINT() {
+        async function loadMaintenance() {
             try {
-                const res = await axios.get(API_ROUTES.MAINTENANCE);
-                setMaintenance(res.data);
+                const data = await fetchMaintenance();
+                setMaintenance(data);
             } catch (error) {
-                console.error('Error fetching PatientTransports:', error);
+                console.error('Error fetching Maintenance:', error);
             }
         }
-        fetchMAINT();
+        loadMaintenance();
     }, []);
 
     useEffect(() => {
-        async function fetchSAN() {
+        async function loadSanitation() {
             try {
-                const res = await axios.get(API_ROUTES.SANITATION);
-                setSanitation(res.data);
+                const data = await fetchSanitation();
+                setSanitation(data);
             } catch (error) {
-                console.error('Error fetching PatientTransports:', error);
+                console.error('Error fetching Sanitation:', error);
             }
         }
-        fetchSAN();
+        loadSanitation();
     }, []);
 
     useEffect(() => {
-        async function fetchSEC() {
+        async function loadSecurity() {
             try {
-                const res = await axios.get(API_ROUTES.SECURITY);
-                setSecurity(res.data);
+                const data = await fetchSecurity();
+                setSecurity(data);
             } catch (error) {
-                console.error('Error fetching PatientTransports:', error);
+                console.error('Error fetching Security:', error);
             }
         }
-        fetchSEC();
+        loadSecurity();
     }, []);
 
     useEffect(() => {
-        async function fetchLANG() {
+        async function loadLanguageInterpreter() {
             try {
-                const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
-                setLanguageInterpreter(res.data);
+                const data = await fetchLanguageInterpreter();
+                setLanguageInterpreter(data);
             } catch (error) {
-                console.error('Error fetching PatientTransports:', error);
+                console.error('Error fetching LanguageInterpreter:', error);
             }
         }
-        fetchLANG();
+        loadLanguageInterpreter();
     }, []);
-
 
     return (
         <div>
@@ -188,7 +146,7 @@ const ServiceReqsComponent: React.FC = () => {
                 items={medicalEquipmentDelivery}
                 renderItem={(item) => (
                     <div>
-                        {`Room ${item.serviceReq.roomNum} - Item: ${item.equipment} (${new Date(item.serviceReq.requestTime).toLocaleString()})`}
+                        {`Room ${item.roomNum} - Item: ${item.equipment} (${new Date(item.serviceReq.requestTime).toLocaleString()})`}
                     </div>
                 )}
                 onSelect={(item) => console.log('Selected MedicalEquipment:', item)}
@@ -236,7 +194,7 @@ const ServiceReqsComponent: React.FC = () => {
                 items={languageInterpreter}
                 renderItem={(item) => (
                     <div>
-                        {`Room ${item.serviceReq.roomNum} - Language: ${item.language} (${new Date(item.serviceReq.requestTime).toLocaleString()})`}
+                        {`Room ${item.serviceReq.roomNum} - Language: ${item.language} (${item.serviceReq.requestTime ? new Date(item.serviceReq.requestTime).toLocaleString() : 'No Date'})`}
                     </div>
                 )}
                 onSelect={(item) => console.log('Selected Language Interpreter:', item)}

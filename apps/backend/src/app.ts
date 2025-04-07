@@ -3,20 +3,20 @@ import express, { Express, NextFunction, Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
 import logger from 'morgan';
 import healthcheckRouter from './routes/healthcheck';
-import highscoreRouter from './routes/score.ts';
+import highscoreRouter from './routes/serviceReqTypes/score.ts';
 import employeeRouter from './routes/employee';
 import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs.ts';
-import patientTransportRouter from './routes/patient-transport.ts';
+import patientTransportRouter from './routes/serviceReqTypes/patient-transport.ts';
 import audioVisualRouter from './routes/audio-visual-reqs.ts';
-import medicalEquipmentDelivery from './routes/medical-equipment-delivery.ts';
-import maintenance from './routes/maintenance.ts';
-import sanitation from './routes/sanitation.ts';
-import security from './routes/security';
-import languageInterpreter from './routes/language-interpreter.ts';
+import medicalEquipmentDelivery from './routes/serviceReqTypes/medical-equipment-delivery.ts';
+import maintenance from './routes/serviceReqTypes/maintenance.ts';
+import sanitation from './routes/serviceReqTypes/sanitation.ts';
+import security from './routes/serviceReqTypes/security.ts';
+import languageInterpreter from './routes/serviceReqTypes/language-interpreter.ts';
 
 import { API_ROUTES } from 'common/src/constants';
-import patientTransport from './routes/patient-transport.ts';
+import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
 
 const app: Express = express(); // Setup the backend
 const port = 3001;

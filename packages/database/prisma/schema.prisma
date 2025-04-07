@@ -50,19 +50,19 @@ model ServiceReq {
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
 
-  AudioVisualRequest AudioVisualRequest[]
+  AudioVisualRequest AudioVisualRequest?
 
-  PatientTransport PatientTransport[]
+  PatientTransport PatientTransport?
 
-  MedicalEquipmentDelivery MedicalEquipmentDelivery[]
+  MedicalEquipmentDelivery MedicalEquipmentDelivery?
 
-  Maintenance Maintenance[]
+  Maintenance Maintenance?
 
-  Sanitation Sanitation[]
+  Sanitation Sanitation?
 
-  Security Security[]
+  Security Security?
 
-  LanguageInterpreter LanguageInterpreter[]
+  LanguageInterpreter LanguageInterpreter?
 }
 
 model AudioVisualRequest {

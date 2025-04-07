@@ -18,7 +18,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-import {submitlangintRequest} from "@/components/backend/langform.ts";
+import {submitlangintRequest, submitServiceReq} from "@/components/backend/langform.ts";
 import {checkEmployeeID} from "@/components/backend/langform.ts";
 
 const formSchema = z.object({
@@ -62,7 +62,7 @@ export default function LangForm() {
         validate();
     },[watchemployeeID])
 
-    function onSubmit(values: z.infer<typeof formSchema>) {
+    async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
             console.log(values);
             setSubmittedData(values);
@@ -71,16 +71,25 @@ export default function LangForm() {
                     <code className="text-white">{JSON.stringify(values, null, 2)}</code>
                 </pre>
             );
-            submitlangintRequest({
+            // submitlangintRequest({
+            //     employeeID: values.employeeID,
+            //     patientName:values.patientName,
+            //     language: values.language,
+            //     department: values.department,
+            //     roomNum: Number(values.roomNum),
+            //     requestTime: new Date(values.requestTime ?? ''),
+            //     comment: values.comment
+            //
+            // })
+
+            await submitServiceReq({
                 employeeID: values.employeeID,
-                patientName:values.patientName,
+                patient: values.patientName,
                 language: values.language,
-                department: values.department,
                 roomNum: Number(values.roomNum),
                 requestTime: new Date(values.requestTime ?? ''),
-                comment: values.comment
-
             })
+
             console.log("submit")
         } catch (error) {
             console.error('Form submission error', error);

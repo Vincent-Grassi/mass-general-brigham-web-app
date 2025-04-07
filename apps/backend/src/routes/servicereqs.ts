@@ -21,23 +21,48 @@ router.get('/', async function (req: Request, res: Response) {
     }
 });
 
-router.post('/', async function (req: Request, res: Response) {
-    {
-        const langInters: Prisma.ServiceRequestCreateInput = req.body;
-        try {
-            console.log('await step');
-            console.log(req.body);
-            await PrismaClient.serviceRequest.create({
-                data: langInters,
-            });
-            console.log('saved form');
-        } catch (err) {
-            console.log('failed to save form', err);
-            res.sendStatus(400);
-            return;
-        }
+// router.post('/', async function (req: Request, res: Response) {
+//     {
+//         const langInters: Prisma.ServiceRequestCreateInput = req.body;
+//         try {
+//             console.log('await step');
+//             console.log(req.body);
+//             await PrismaClient.serviceRequest.create({
+//                 data: langInters,
+//             });
+//             console.log('saved form');
+//         } catch (err) {
+//             console.log('failed to save form', err);
+//             res.sendStatus(400);
+//             return;
+//         }
+//
+//         res.sendStatus(200);
+//     }
+// });
 
-        res.sendStatus(200);
+router.post('/', async function (req: Request, res: Response) {
+    const { employeeID, roomNum, requestTime, patient, language } = req.body;
+
+    try {
+        const createdRecord = await PrismaClient.serviceReq.create({
+            data: {
+                employeeID,
+                roomNum,
+                requestTime,
+                LanguageInterpreter: {
+                    create: {
+                        patient,
+                        language,
+                    },
+                },
+            },
+        });
+        console.log('Saved form:', createdRecord);
+        res.status(200).json(createdRecord);
+    } catch (err) {
+        console.error('Failed to save form', err);
+        res.sendStatus(400);
     }
 });
 

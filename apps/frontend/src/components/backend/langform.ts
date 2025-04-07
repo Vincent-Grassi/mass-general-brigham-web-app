@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { API_ROUTES } from 'common/src/constants.ts';
+import {LanguageInterpreter} from './serviceReqsTypes.ts'
 
 
 export interface langintform{
@@ -12,11 +13,16 @@ export interface langintform{
     comment?: string;
 }
 
+
 export interface employeeID{
     employeeID: string;
 }
 
 export async function submitlangintRequest(request:langintform){
+    await axios.post(API_ROUTES.SERVICEREQS, request);
+}
+
+export async function submitServiceReq(request:LanguageInterpreter){
     await axios.post(API_ROUTES.SERVICEREQS, request);
 }
 
