@@ -52,21 +52,37 @@ const LoginPage = () => {
 
     return (
         <>
-            <div className={'flex min-h-svh w-full items-top p-6 justify-center'}>
-                <div className="w-full max-w-sm">
-                    <Card>
-                        <CardHeader className="text-2xl">Log In</CardHeader>
-                        <CardContent>
-                            <form onSubmit={handleSubmit}>
-                                <div className="flex flex-col gap-6">
-                                    <div className="grid gap-2">
-                                        <Input
-                                            type={'text'}
-                                            placeholder={'Username'}
-                                            value={username}
-                                            onChange={(e) => setUsername(e.target.value)}
-                                            required
-                                        />
+            <div className="bg-[#F2F2F2] min-h-screen">
+                <div className="flex w-full items-start p-10 justify-center">
+                    <div className="flex-1 flex flex-col">
+                        <img src="/hospital-logo.PNG"
+                            alt="Hospital Logo"
+                            className="w-125 h-auto mb-10"
+                        />
+                        <div/>
+                        <h1 className="text-5xl font-bold ml-10 mt-30 mb-5 text-[#122140]">
+                            Find your way around the hospital
+                        </h1>
+                    <p className="text-lg ml-10 text-[#033F73]">
+                        Use the kiosk to help you locate departments, services, and patient rooms quickly and easily.
+                        <br/>
+                        Helps you get where you need to be easily and stress-free.
+                    </p>
+                </div>
+
+                <div className="w-full max-w-sm pt-20 mr-20 mt-18">
+                <Card>
+                    <CardHeader className="text-2xl">Log In</CardHeader>
+                    <CardContent>
+                        <form onSubmit={handleSubmit}>
+                            <div className="flex flex-col gap-6">
+                                <div className="grid gap-2">
+                                    <Input
+                                        type={'text'}
+                                        placeholder={'Username'}
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
+                                        required/>
                                         <br />
                                     </div>
                                 </div>
@@ -104,6 +120,7 @@ const LoginPage = () => {
                         </CardContent>
                     </Card>
                 </div>
+            </div>
             </div>
         </>
     );
