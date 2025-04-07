@@ -29,11 +29,12 @@ export default function Map({path}: MapProps) {
                 interactive: true
             }).addTo(map);
 
+            // for Aditri purposes
             map.on('click', function (e) {
                 const node: [number, number] = [e.latlng.lat, e.latlng.lng];
                 console.log("Clicked location:", node);
-                // You can do more here: send to parent, update path, etc.
             });
+
             // const topleft:[number, number] = ([42.32619318660335, -71.15012035754708]);
             // const topright:[number, number] = ([42.326235185229415, -71.1492800623619]);
             // const bottomleft:[number, number] = ([42.32569710813661, -71.15006224458082]);
@@ -50,15 +51,15 @@ export default function Map({path}: MapProps) {
                 attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             }).addTo(map);
 
-            leaflet.marker(path[0]).addTo(map)
-                .bindPopup("Start")
-                .openPopup();
-
-            leaflet.marker(path[path.length -1] as [number, number]).addTo(map)
-                .bindPopup("")
-                .openPopup();
-
-            leaflet.polyline(path, {color: "red"}).addTo(map);
+            // leaflet.marker(path[0]).addTo(map)
+            //     .bindPopup("Start")
+            //     .openPopup();
+            //
+            // leaflet.marker(path[path.length -1] as [number, number]).addTo(map)
+            //     .bindPopup("")
+            //     .openPopup();
+            //
+            // leaflet.polyline(path, {color: "red"}).addTo(map);
 
             // leaflet.Routing.control({
             //     waypoints: [
