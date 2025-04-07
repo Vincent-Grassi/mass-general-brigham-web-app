@@ -31,11 +31,14 @@ model Employee {
 
 model ServiceRequest {
   id          Int       @id @default(autoincrement())
-  roomNum     Int
-  language    String
-  requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
+  patientName String
+  language    String
+  department  String
+  roomNum     Int
+  requestTime DateTime
+  comment     String?
 }
 
 

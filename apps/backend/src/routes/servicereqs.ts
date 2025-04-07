@@ -21,4 +21,24 @@ router.get('/', async function (req: Request, res: Response) {
     }
 });
 
+router.post('/', async function (req: Request, res: Response) {
+    {
+        const langInters: Prisma.ServiceRequestCreateInput = req.body;
+        try {
+            console.log('await step');
+            console.log(req.body);
+            await PrismaClient.serviceRequest.create({
+                data: langInters,
+            });
+            console.log('saved form');
+        } catch (err) {
+            console.log('failed to save form', err);
+            res.sendStatus(400);
+            return;
+        }
+
+        res.sendStatus(200);
+    }
+});
+
 export default router;
