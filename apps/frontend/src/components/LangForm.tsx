@@ -18,8 +18,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-import {submitlangintRequest} from "@/components/backend/langform.ts";
-import {checkEmployeeID} from "@/components/backend/langform.ts";
+import {submitlangintRequest} from "./backend/langform.ts";
+import {checkEmployeeID} from "./backend/langform.ts";
 
 const formSchema = z.object({
     // employeeName: z.string().min(1).optional(),
