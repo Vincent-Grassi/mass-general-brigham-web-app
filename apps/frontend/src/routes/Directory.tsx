@@ -108,7 +108,7 @@ const Directory = () => {
                     <p>{depLabel}</p> {/* Display the value of selected*/}
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                    <GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>
+                    {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
                     <Map />
                 </div>
             </div>
