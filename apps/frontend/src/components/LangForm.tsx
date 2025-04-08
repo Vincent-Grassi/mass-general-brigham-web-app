@@ -17,9 +17,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import ConfirmDialog from "@/components/ConfirmDialog.tsx";
 
-import {submitlangintRequest, submitServiceReq} from "@/components/backend/langform.ts";
-import {checkEmployeeID} from "@/components/backend/langform.ts";
+import {submitlangintRequest, submitServiceReq} from "./backend/langform.ts";
+import {checkEmployeeID} from "./backend/langform.ts";
 
 const formSchema = z.object({
     // employeeName: z.string().min(1).optional(),
@@ -35,7 +36,7 @@ const formSchema = z.object({
 
 export default function LangForm() {
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
-
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
     });
@@ -62,7 +63,25 @@ export default function LangForm() {
         validate();
     },[watchemployeeID])
 
-    async function onSubmit(values: z.infer<typeof formSchema>) {
+    function handleConfirm() {
+        try {
+            setSubmittedData(submittedData);
+            toast(
+                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
+                    <code className="text-white">{JSON.stringify(submittedData, null, 2)}</code>
+                </pre>
+            );
+        } catch (error) {
+            console.error('Form submission error', error);
+            toast.error('Failed to submit the form. Please try again.');
+        }
+    }
+    function handleCancel() {
+        setIsDialogOpen(false); // Close the dialog without submitting
+    }
+
+    function onSubmit(values: z.infer<typeof formSchema>) {
+        setIsDialogOpen(true);
         try {
             console.log(values);
             setSubmittedData(values);
@@ -82,14 +101,13 @@ export default function LangForm() {
             //
             // })
 
-            await submitServiceReq({
+            submitServiceReq({
                 employeeID: values.employeeID,
                 patient: values.patientName,
                 language: values.language,
                 roomNum: Number(values.roomNum),
                 requestTime: new Date(values.requestTime ?? ''),
             })
-
             console.log("submit")
         } catch (error) {
             console.error('Form submission error', error);
@@ -251,6 +269,13 @@ export default function LangForm() {
                     </pre>
                 </div>
             )}
+
+            <ConfirmDialog
+                open={isDialogOpen}
+                onConfirm={handleConfirm}
+                onCancel={handleCancel}
+                selectedInterpreter={submittedData}
+            />
         </div>
     );
 }
