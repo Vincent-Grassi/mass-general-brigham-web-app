@@ -17,8 +17,14 @@ export default function GoogleMapComponent(props){
     const [map, setMap] = useState(false);
     return (
         <APIProvider apiKey={import.meta.env.VITE_GOOGLE_API_KEY}>
-            <div style={{width: "100%", height: "100vh" }}>
-                <Map zoom={15} center={props.startPosition} mapId={import.meta.env.VITE_DEFAULT_GOOGLE_MAP_ID} fullscreenControl={false}>
+            <div style={{width: "100%", height: "100%" }}>
+                <Map
+                    zoom={15}
+                    center={props.startPosition}
+                    mapId={import.meta.env.VITE_DEFAULT_GOOGLE_MAP_ID}
+                    fullscreenControl={true}>
+                    disableDefaultUI={false}
+                    draggable={true}
                     <Directions origin={props.origin} destination={props.destination}/>
                 </Map>
             </div>
