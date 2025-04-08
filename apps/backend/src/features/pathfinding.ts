@@ -6,6 +6,11 @@ export class Graph {
     private m_size: number;
     private m_nodes: PathfindingNode[] = [];
 
+    /**
+     * Creates a graph with the specified size.
+     * Size cannot be altered later, and a new graph must be created instead.
+     * @param size The size of the graph
+     */
     constructor(size: number) {
         this.m_size = size;
         this.m_adj_matrix = [];
@@ -21,14 +26,24 @@ export class Graph {
         }
     }
 
+    /**
+     * Returns a list of the graph's PathfindingNodes
+     */
     public getNodes(): PathfindingNode[] {
         return this.m_nodes;
     }
 
+    /**
+     * Returns the size of the graph
+     */
     public getSize(): number {
         return this.m_size;
     }
 
+    /**
+     * Returns a list of the given node's neighbors
+     * @param node The PathfindingNode to find the neighbors of
+     */
     public get_neighbors(node: PathfindingNode) {
         const node_a_id = node.getID();
         const neighbors: PathfindingNode[] = [];
@@ -40,6 +55,11 @@ export class Graph {
         return neighbors;
     }
 
+    /**
+     * Returns the PathfindingNode with the given ID if it is contained in the graph.
+     * Otherwise, returns a PathfindingNode with ID, Latitude, and Longitude -1.
+     * @param id The ID to search for
+     */
     public find_node_by_id(id: number) {
         if (id < this.getSize()) {
             return this.m_nodes[id];
@@ -48,6 +68,14 @@ export class Graph {
         return premade_nodes.not_found;
     }
 
+    /**
+     * Returns the squared distance between two nodes.
+     * Made this way because the square root function is computationally expensive.
+     * Exaggerates small differences in distance, but does not change which path is shortest.
+     * @param node_a
+     * @param node_b
+     * @private
+     */
     private squared_distance_between_nodes(node_a: PathfindingNode, node_b: PathfindingNode) {
         const latitude_difference = Math.abs(node_a.getLatitude() ** 2 - node_b.getLatitude() ** 2);
         const longitude_difference = Math.abs(
@@ -56,6 +84,13 @@ export class Graph {
         return latitude_difference + longitude_difference;
     }
 
+    /**
+     * Adds an edge to the graph between Node A and Node B.
+     * Distance is calculated automatically.
+     * All edges are assumed to be bidirectional.
+     * @param node_a_id The ID of the starting node
+     * @param node_b_id The ID of the ending node
+     */
     public add_edge(node_a_id: number, node_b_id: number) {
         const node_a = this.find_node_by_id(node_a_id);
         const node_b = this.find_node_by_id(node_b_id);
@@ -66,6 +101,12 @@ export class Graph {
         }
     }
 
+    /**
+     * Adds a node to the graph.
+     * @param id The ID of the new node
+     * @param latitude The Latitude of the new node
+     * @param longitude The Longitude of the new node
+     */
     public add_node(id: number, latitude: number, longitude: number) {
         if (id < this.m_size) {
             const new_node = new PathfindingNode(id, latitude, longitude);
@@ -147,6 +188,12 @@ export class Graph {
         return [];
     }
 
+    /**
+     * Uses Dijkstra's Algorithm to determine the shortest path between the start and end nodes.
+     * @param start_node_id The ID of the starting node
+     * @param end_node_id The ID of the ending node
+     * @return A two-dimensional array of coordinates, representing the location of each node along the path from start to end.
+     */
     public find_path(start_node_id: number, end_node_id: number) {
         const path_nodes = this.dijkstra(start_node_id, end_node_id);
         const path_positions: number[][] = [];
