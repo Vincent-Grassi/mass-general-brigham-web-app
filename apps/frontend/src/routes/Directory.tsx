@@ -76,6 +76,7 @@ const Directory = () => {
     const toggleMap = () => {
         setShowGoogleMap((prev) => !prev);
     };
+    /*
     const locations: { [key: string]: string[] } = {
         '850 Boylston St, Chestnut Hill': [
             'Allergy and Clinical Immunology',
@@ -101,6 +102,8 @@ const Directory = () => {
 
         '22 Patriot Pl, Foxborough MA': [],
     };
+
+     */
 
     return (
         <div className="relative">
