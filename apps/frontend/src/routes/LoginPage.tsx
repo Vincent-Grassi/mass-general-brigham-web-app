@@ -38,7 +38,7 @@ const LoginPage = () => {
             toast.error("Failed to locate task");
             console.log(error);
         }
-        navigate('/');
+        navigate('/directory');
     }
 
     function loginFailed() {
