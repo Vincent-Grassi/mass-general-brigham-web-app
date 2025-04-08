@@ -80,12 +80,8 @@ const LoginPage = () => {
             <div className="min-h-screen bg-gradient-to-r from-[#F2F2F2] via-[#d9e4f5] to-[#B8C6D9]">
                 <div className="flex w-full items-start p-10 justify-center">
                     <div className="flex-1 flex flex-col">
-                        <img src="/hospital-logo.PNG"
-                             alt="Hospital Logo"
-                             className="w-125 h-auto mb-10"
-                        />
                         <div/>
-                        <div className="bg-white white rounded-xl shadow-lg p-10 mt-20 ml-10 mr-10">
+                        <div className="bg-white white rounded-xl shadow-lg p-10 mt-30 ml-10 mr-10">
                             <h1 className="text-5xl font-bold ml-10 mb-5 text-[#122140]">
                                 Find your way around the hospital
                             </h1>
@@ -97,7 +93,7 @@ const LoginPage = () => {
                         </div>
                     </div>
 
-                    <div className="w-full max-w-sm pt-20 mr-20 mt-25">
+                    <div className="w-full max-w-sm pt-5 mr-20 mt-25">
                         <Card>
                             <CardHeader className="text-2xl">Log In</CardHeader>
                             <CardContent>
