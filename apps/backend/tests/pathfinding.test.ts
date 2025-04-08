@@ -39,13 +39,13 @@ describe('Small Graph Pathfinding', () => {
     });
 
     test('Path from 1 to 4', () => {
-        const node_1 = testGraph.find_node_by_id(1);
-        const node_5 = testGraph.find_node_by_id(5);
-        const node_4 = testGraph.find_node_by_id(4);
+        const expected_answer = [
+            [260, 10],
+            [250, 320],
+            [140, 460],
+        ];
 
-        const expected_nodes = [node_1, node_5, node_4];
-        const expected_answer = expected_nodes.map(get_position);
-
-        expect(testGraph.find_path(1, 4)).toStrictEqual(expected_answer);
+        const path = testGraph.find_path(1, 4);
+        expect(path).toStrictEqual(expected_answer);
     });
 });
