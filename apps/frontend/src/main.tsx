@@ -10,6 +10,7 @@ import AssignedPage from './routes/AssignedPage.tsx';
 import EmployeePage from './routes/EmployeePage.tsx';
 import Directory from './routes/Directory.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
+import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
             { path: 'employee', element: <EmployeePage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
+            { path: 'servicereqs', element: <ServiceReqsPage /> },
         ],
     }
 ]);
