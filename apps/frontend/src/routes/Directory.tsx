@@ -10,6 +10,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import Map from './../components/Map';
 
 import GoogleMapComponent from '@/components/GoogleMapComponent.tsx'
 
@@ -30,7 +31,7 @@ const Directory = () => {
         })
     }
     const locations: { [key: string]: string[] } = {
-        "Chestnut Hill": [
+        "850 Boylston St, Chestnut Hill": [
             "Allergy and Clinical Immunology",
             "Backup Child Care Center",
             "Brigham Obstetrics and Gynecology Group",
@@ -75,7 +76,7 @@ const Directory = () => {
                             <DropdownMenuLabel>Locations</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuRadioGroup onValueChange={handleLocation}>
-                                <DropdownMenuRadioItem value="Chestnut Hill">
+                                <DropdownMenuRadioItem value="850 Boylston St, Chestnut Hill">
                                     Chestnut Hill
                                 </DropdownMenuRadioItem>
                                 <DropdownMenuRadioItem value="20 Patriot Pl, Foxborough MA">
@@ -108,6 +109,7 @@ const Directory = () => {
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                     <GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>
+                    <Map />
                 </div>
             </div>
 

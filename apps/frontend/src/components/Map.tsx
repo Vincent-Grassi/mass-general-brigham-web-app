@@ -11,7 +11,8 @@ type MapProps = {
 // declare const L: any;
 
 // Using Leaflet --> might have to re-write for google maps api
-export default function Map({path}: MapProps) {
+// export default function Map({path}: MapProps) {
+export default function Map() {
 
     // type is null initially (unmounted) or a html element (mounted)
     const mapRef = useRef<HTMLDivElement | null>(null);
@@ -20,7 +21,7 @@ export default function Map({path}: MapProps) {
 
     useEffect(() => {
         if (mapRef.current) {  // 'null' is not assignable to parameter of type 'string | HTMLElement'
-            const map = leaflet.map(mapRef.current).setView(path ? path[0] : [0,0], 18);
+            const map = leaflet.map(mapRef.current).setView([42.326195221363406, -71.15011538462956], 18);
 
             const imageUrl = floor1;
             const latLngBounds:[number, number][] = ([[42.326195221363406, -71.15011538462956], [ 42.32574733457765, -71.14923035707898],[ 42.32574733457765, -71.14923035707898]]);

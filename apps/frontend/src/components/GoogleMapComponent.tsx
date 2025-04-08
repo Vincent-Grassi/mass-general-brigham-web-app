@@ -19,7 +19,7 @@ export default function GoogleMapComponent(props){
         <APIProvider apiKey={import.meta.env.VITE_GOOGLE_API_KEY}>
             <div style={{width: "100%", height: "100%" }}>
                 <Map
-                    zoom={15}
+                    zoom={8} //15
                     center={props.startPosition}
                     mapId={import.meta.env.VITE_DEFAULT_GOOGLE_MAP_ID}
                     fullscreenControl={true}>
