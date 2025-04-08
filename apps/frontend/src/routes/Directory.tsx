@@ -29,15 +29,22 @@ const Directory = () => {
             const response = await fetch(
                 `/api/directory/by-location/${encodeURIComponent(location)}`
             );
+            const fullresponse = await fetch(
+                `/api/directory/by-location-all/${encodeURIComponent(location)}`
+            );
             if (!response.ok) throw new Error('Failed to fetch departments');
-
+            const full = await fullresponse.json();
             const data = await response.json();
             setDepartments(data);
-            console.log(data);
+            console.log('departments', departments);
+            console.log('data', data);
+            console.log('full', full);
+            console.log('full0', full[0]);
             console.log(location);
             // setDepartments(locations[location]);
             setLabel(location);
-            setDestination(location);
+            setDestination(full[0].address);
+            console.log('set destination', destination);
         } catch (err) {
             console.error(err);
             setDepartments([]);
@@ -45,7 +52,7 @@ const Directory = () => {
     };
 
     const locationOptions = [
-        { label: 'Chestnut Hill', value: '850 Boylston St, Chestnut Hill' },
+        { label: 'Chestnut Hill', value: 'chestnut' },
         { label: 'Patriot Place', value: 'patriot' },
         { label: 'Main Campus', value: 'main' },
         { label: 'Faulkner', value: 'faulkner' },

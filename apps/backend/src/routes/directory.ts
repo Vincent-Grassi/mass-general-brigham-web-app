@@ -227,4 +227,22 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
     }
 });
 
+router.get('/by-location-all/:location', async (req: Request, res: Response) => {
+    const location = req.params.location;
+
+    try {
+        const all = await PrismaClient.directory.findMany({
+            where: {
+                hospital: location,
+            },
+            distinct: ['physicianGroup'], // ensure no duplicates
+        });
+        console.log('all', all);
+        res.json(all);
+    } catch (error) {
+        console.error('Failed to fetch departments:', error);
+        res.status(500).send('Server Error');
+    }
+});
+
 export default router;

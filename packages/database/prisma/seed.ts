@@ -2,15 +2,46 @@ import { PrismaClient } from 'database';
 
 const prismaClient = new PrismaClient();
 
-async function main(){
+async function main() {
     await prismaClient.employee.createMany({
         data: [
-            {id: '1000001', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
-            {id: '1000002', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
-            {id: '1000003', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
-            {id: '1000004', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
-            {id: '1000005', firstName: 'John', lastName: 'Doe', department: 'Department', language: 'Language'},
-            ], skipDuplicates: true
+            {
+                id: '1000001',
+                firstName: 'John',
+                lastName: 'Doe',
+                department: 'Department',
+                language: 'Language',
+            },
+            {
+                id: '1000002',
+                firstName: 'John',
+                lastName: 'Doe',
+                department: 'Department',
+                language: 'Language',
+            },
+            {
+                id: '1000003',
+                firstName: 'John',
+                lastName: 'Doe',
+                department: 'Department',
+                language: 'Language',
+            },
+            {
+                id: '1000004',
+                firstName: 'John',
+                lastName: 'Doe',
+                department: 'Department',
+                language: 'Language',
+            },
+            {
+                id: '1000005',
+                firstName: 'John',
+                lastName: 'Doe',
+                department: 'Department',
+                language: 'Language',
+            },
+        ],
+        skipDuplicates: true,
     });
 
     // await prismaClient.serviceRequest.createMany({
@@ -30,7 +61,6 @@ async function main(){
     //
     //     ], skipDuplicates: true
     // });
-
 
     await prismaClient.directory.createMany({
         data: [
@@ -58,7 +88,7 @@ async function main(){
                 floor: '1',
                 roomNumber: '120',
                 telephone: '617-555-0103',
-                address: '200 Boylston St, Chestnut Hill, MA',
+                address: '850 Boylston St, Chestnut Hill, MA 02467',
                 hospital: 'chestnut',
             },
             {
@@ -83,18 +113,15 @@ async function main(){
         skipDuplicates: true,
     });
 
-
-
-
-    console.log("seed done");
+    console.log('seed done');
 }
 
 main()
     .then(async () => {
-        await prismaClient.$disconnect()
+        await prismaClient.$disconnect();
     })
     .catch(async (e) => {
-        console.error(e)
-        await prismaClient.$disconnect()
-        console.log(e)
-    })
+        console.error(e);
+        await prismaClient.$disconnect();
+        console.log(e);
+    });
