@@ -1,13 +1,7 @@
-import {
-    GoogleMap,
-    LoadScript,
-    MarkerF,
-    InfoWindow,
-    DirectionsRenderer,
-    DirectionsService,
-} from '@react-google-maps/api';
+import { DirectionsRenderer, GoogleMap, LoadScript, MarkerF } from '@react-google-maps/api';
 import { getCoordinate, getPlaceID } from '@/components/backend/addressToCordinate.ts';
 import { useEffect, useState } from 'react';
+import TravelMode = google.maps.TravelMode;
 
 const address = '850 Boylston St, Chestnut Hill, MA 02467';
 // const cords = await getCoordinate(address);
@@ -24,6 +18,7 @@ const origincords = {
 };
 
 export const MapDisplay = ({ origin, address, useUser }) => {
+    console.log('passed in origin', origin);
     const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number }>({
         lat: origincords.latitude,
         lng: origincords.longitude,
@@ -48,50 +43,62 @@ export const MapDisplay = ({ origin, address, useUser }) => {
     const [loaded, setLoaded] = useState(false);
 
     useEffect(() => {
-        const watch = navigator.geolocation.watchPosition(
-            (position) => {
-                const newlocation = {
-                    lat: position.coords.latitude,
-                    lng: position.coords.longitude,
-                };
-                setCurrentLocation({
-                    lat: newlocation.lat,
-                    lng: newlocation.lng,
-                });
-                console.log('useUser', useUser);
-                if (!window.google || useUser < 1) return;
-                console.log('hi again');
-                const directionsService = new google.maps.DirectionsService();
-                console.log('hi2');
-                directionsService.route(
-                    {
-                        origin: newlocation,
-                        destination: destination,
-                        travelMode: google.maps.TravelMode.DRIVING,
-                    },
-                    (result, status) => {
-                        setDirections(result);
-                        console.log('results', result);
-                    }
-                );
-                console.log(position.coords.latitude, position.coords.longitude);
-            },
-            (err) => {
-                console.log(err);
-            },
+        // const watch = navigator.geolocation.watchPosition(
+        //     (position) => {
+        //         const newlocation = {
+        //             lat: position.coords.latitude,
+        //             lng: position.coords.longitude,
+        //         };
+        //         setCurrentLocation({
+        //             lat: newlocation.lat,
+        //             lng: newlocation.lng,
+        //         });
+        //         console.log('useUser', useUser);
+        if (!window.google || useUser < 1) return;
+        //         console.log('hi again');
+        //         const directionsService = new google.maps.DirectionsService();
+        //         console.log('hi2');
+        //         directionsService.route(
+        //             {
+        //                 origin: newlocation,
+        //                 destination: destination,
+        //                 travelMode: google.maps.TravelMode.DRIVING,
+        //             },
+        //             (result, status) => {
+        //                 setDirections(result);
+        //                 console.log('results', result);
+        //             }
+        //         );
+        //         console.log(position.coords.latitude, position.coords.longitude);
+        //     },
+        //     (err) => {
+        //         console.log(err);
+        //     },
+        //     {
+        //         enableHighAccuracy: true,
+        //         timeout: 30000,
+        //         maximumAge: 0,
+        //     }
+        // );
+        //
+        // return () => {
+        //     if (useUser > 0) {
+        //         navigator.geolocation.clearWatch(watch);
+        //     }
+        // };
+        const directionsService = new google.maps.DirectionsService();
+        directionsService.route(
             {
-                enableHighAccuracy: true,
-                timeout: 30000,
-                maximumAge: 0,
+                origin: origin,
+                destination: destination,
+                travelMode: google.maps.TravelMode.DRIVING,
+            },
+            (result, status) => {
+                setDirections(result);
+                console.log('results', result);
             }
         );
-
-        return () => {
-            if (useUser > 0) {
-                navigator.geolocation.clearWatch(watch);
-            }
-        };
-    }, [loaded, useUser, destination]);
+    }, [loaded, useUser, destination, origin]);
 
     if (!address) {
         return (

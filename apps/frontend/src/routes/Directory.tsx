@@ -38,7 +38,6 @@ const Directory = () => {
                     lng: position.coords.longitude,
                 })
             );
-            console.log('currentLocation:', currentLocation);
         });
     };
     const locations: { [key: string]: string[] } = {
@@ -74,8 +73,8 @@ const Directory = () => {
                     <Button
                         variant="ghost"
                         className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                        // onClick={() => getLocation()}
                         onClick={() => {
+                            getLocation();
                             setUselocation(uselocation + 1);
                             console.log(true);
                         }}
