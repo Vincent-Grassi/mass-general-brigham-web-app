@@ -10,7 +10,7 @@ export async function getCoordinate(address: string) {
     if (response.status === 200) {
         return response.data.results[0].geometry.location;
     } else {
-        console.log('could not locate coordinates');
+        console.log('could not locate coordinates for address: ' + address);
     }
 }
 
@@ -28,4 +28,3 @@ export async function getPlaceID(address: string) {
         console.log('could not locate coordinates');
     }
 }
-

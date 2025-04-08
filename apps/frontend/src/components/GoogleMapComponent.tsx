@@ -9,31 +9,25 @@ import {
     useMapsLibrary,
     useMap,
 } from '@vis.gl/react-google-maps';
-import {
-    LoadScript,
-    GoogleMap,
-    DirectionsRenderer,
-    DirectionsService,
-} from '@react-google-maps/api';
 
 export default function GoogleMapComponent(props) {
-    console.log('props', props);
     const startPosition = { lat: 42.0925767, lng: -71.2660824 };
     const [map, setMap] = useState(false);
     return (
-        <LoadScript googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
+        <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
             <div style={{ width: '100%', height: '100%' }}>
-                <GoogleMap
+                <Map
                     zoom={8} //15
                     center={props.startPosition}
-                    mapContainerStyle={{ width: '600px', height: '400px' }}
+                    mapId={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
+                    fullscreenControl={true}
                 >
                     disableDefaultUI={false}
                     draggable={true}
                     <Directions origin={props.origin} destination={props.destination} />
-                </GoogleMap>
+                </Map>
             </div>
-        </LoadScript>
+        </APIProvider>
     );
 }
 

@@ -13,12 +13,14 @@ import {
 import Map from './../components/Map';
 
 import GoogleMapComponent from '@/components/GoogleMapComponent.tsx';
+import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([]);
     const [label, setLabel] = useState<string>('Pick Location');
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [destination, setDestination] = useState<string>('');
+    const [uselocation, setUselocation] = useState<number>(0);
     const handleLocation = (location: string) => {
         setDepartments(locations[location]);
         setLabel(location);
@@ -72,7 +74,11 @@ const Directory = () => {
                     <Button
                         variant="ghost"
                         className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                        onClick={() => getLocation()}
+                        // onClick={() => getLocation()}
+                        onClick={() => {
+                            setUselocation(uselocation + 1);
+                            console.log(true);
+                        }}
                     >
                         <p> Use my Location</p>
                     </Button>
@@ -125,11 +131,16 @@ const Directory = () => {
                     <p>{depLabel}</p> {/* Display the value of selected*/}
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                    <GoogleMapComponent
-                        startPosition={currentLocation}
+                    {/*<GoogleMapComponent*/}
+                    {/*    startPosition={currentLocation}*/}
+                    {/*    origin={currentLocation}*/}
+                    {/*    destination={destination}*/}
+                    {/*></GoogleMapComponent>*/}
+                    <MapDisplay
                         origin={currentLocation}
-                        destination={destination}
-                    ></GoogleMapComponent>
+                        address={destination}
+                        useUser={uselocation}
+                    />
                     <Map />
                 </div>
             </div>

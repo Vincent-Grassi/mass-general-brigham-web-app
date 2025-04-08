@@ -11,9 +11,9 @@ import { useEffect, useState } from 'react';
 
 const address = '850 Boylston St, Chestnut Hill, MA 02467';
 // const cords = await getCoordinate(address);
-const cords = {
-    lat: 42.326027684419316,
-    lng: -71.14954331684208,
+const cords2 = {
+    lat: 42.2742930539835,
+    lng: -71.80799855932509,
 };
 const placeid = await getPlaceID(address);
 const origin = '100 Institute Rd, Worcester, MA 01609';
@@ -23,12 +23,24 @@ const origincords = {
     longitude: -71.14954331684208,
 };
 
-export const MapDisplay = () => {
+export const MapDisplay = ({ origin, address, useUser }) => {
     const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number }>({
         lat: origincords.latitude,
         lng: origincords.longitude,
     });
+    const [destination, setDestination] = useState<{ lat: number; lng: number }>({
+        lat: 0,
+        lng: 0,
+    });
 
+    useEffect(() => {
+        if (typeof address === 'undefined') return;
+        getCoordinate(address).then((result) => {
+            console.log('Addres result', result);
+            setDestination({ lat: result.lat, lng: result.lng });
+            console.log('changed destination', destination);
+        });
+    }, [address]);
     const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
     const [directionRenderer, setDirectionRenderer] =
         useState<google.maps.DirectionsRenderer | null>(null);
@@ -46,14 +58,15 @@ export const MapDisplay = () => {
                     lat: newlocation.lat,
                     lng: newlocation.lng,
                 });
-                if (!window.google) return;
+                console.log('useUser', useUser);
+                if (!window.google || useUser < 1) return;
                 console.log('hi again');
                 const directionsService = new google.maps.DirectionsService();
                 console.log('hi2');
                 directionsService.route(
                     {
                         origin: newlocation,
-                        destination: cords,
+                        destination: destination,
                         travelMode: google.maps.TravelMode.DRIVING,
                     },
                     (result, status) => {
@@ -74,10 +87,35 @@ export const MapDisplay = () => {
         );
 
         return () => {
-            navigator.geolocation.clearWatch(watch);
+            if (useUser > 0) {
+                navigator.geolocation.clearWatch(watch);
+            }
         };
-    }, [loaded]);
+    }, [loaded, useUser, destination]);
 
+    if (!address) {
+        return (
+            <LoadScript
+                googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
+                onLoad={() => {
+                    setLoaded(true);
+                }}
+            >
+                <GoogleMap
+                    mapContainerStyle={{ width: '100%', height: '100%' }}
+                    center={cords2}
+                    zoom={12}
+                >
+                    {/*<MarkerF position={cords}></MarkerF>*/}
+                    {/*<MarkerF position={currentLocation} />*/}
+                    {directions && <DirectionsRenderer directions={directions} />}
+                </GoogleMap>
+            </LoadScript>
+        );
+    }
+
+    console.log(address);
+    console.log(destination);
     return (
         <LoadScript
             googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
@@ -86,20 +124,21 @@ export const MapDisplay = () => {
             }}
         >
             <GoogleMap
-                mapContainerStyle={{ width: '600px', height: '400px' }}
-                center={cords}
+                mapContainerStyle={{ width: '100%', height: '100%' }}
+                center={destination}
                 zoom={12}
             >
                 {/*<MarkerF position={cords}></MarkerF>*/}
                 <MarkerF position={currentLocation} />
+                <MarkerF position={destination} />
                 {directions && <DirectionsRenderer directions={directions} />}
 
-                <InfoWindow position={cords}>
-                    <div>
-                        <h2>Brigham & Women's Hospital</h2>
-                        <p>850 Boylston St, Chestnut Hill, MA 02467</p>
-                    </div>
-                </InfoWindow>
+                {/*<InfoWindow position={destination}>*/}
+                {/*    <div>*/}
+                {/*        <h2>Brigham & Women's Hospital</h2>*/}
+                {/*        <p>850 Boylston St, Chestnut Hill, MA 02467</p>*/}
+                {/*    </div>*/}
+                {/*</InfoWindow>*/}
             </GoogleMap>
         </LoadScript>
     );
