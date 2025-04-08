@@ -1,8 +1,7 @@
-
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import ExampleButton from './ExampleButton.tsx';
+import { Button } from '@/components/ui/button.tsx';
 
 // Component definition
 const DirectoryComponent = ({ location }: { location: string }) => {
@@ -11,7 +10,6 @@ const DirectoryComponent = ({ location }: { location: string }) => {
     const [file, setFile] = useState<File | null>(null);
 
     const handleExport = () => {
-        // Now dynamically append the location to the export URL
         window.location.href = `${API_ROUTES.DIRECTORY_EXPORT}/${location}`;
     }
 
@@ -20,7 +18,6 @@ const DirectoryComponent = ({ location }: { location: string }) => {
             setFile(event.target.files[0]);
         }
     };
-
 
     const handleFileUpload = async () => {
         if (!file) return;
@@ -35,7 +32,7 @@ const DirectoryComponent = ({ location }: { location: string }) => {
                 },
             });
             alert('File uploaded successfully');
-            setShowFileInput(false); // Close the file input after upload
+            setShowFileInput(false);
         } catch (error) {
             console.error('Error uploading file:', error);
             alert('Error uploading file');
@@ -43,21 +40,36 @@ const DirectoryComponent = ({ location }: { location: string }) => {
     };
 
     return (
-        <div>
-            <button onClick={handleExport}>Export Directory</button>
-            <br />
-            <button onClick={() => setShowFileInput(!showFileInput)}>
-                {showFileInput ? 'Cancel Import' : 'Import Directory'}
-            </button>
+        <div className="p-6 space-y-4 bg-white rounded-lg shadow-lg w-[60%] mx-auto mt-8">
+            {/* Export Button */}
+            <Button
+                className="cursor-pointer bg-blue-800 hover:bg-blue-900 text-white w-full"
+                onClick={handleExport}
+            >
+                Export Directory
+            </Button>
 
+            {/* Import Toggle Button */}
+            <Button
+                className="cursor-pointer bg-blue-800 hover:bg-blue-900 text-white w-full"
+                onClick={() => setShowFileInput(!showFileInput)}
+            >
+                {showFileInput ? 'Cancel Import' : 'Import Directory'}
+            </Button>
+            
             {showFileInput && (
-                <div>
+                <div className="space-y-4 mt-4">
                     <input
                         type="file"
                         onChange={handleFileChange}
+                        className="block w-full text-sm text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
                     />
-                    <br />
-                    <button onClick={handleFileUpload}>Upload File</button>
+                    <Button
+                        className="cursor-pointer bg-blue-800 hover:bg-blue-900 text-white w-full"
+                        onClick={handleFileUpload}
+                    >
+                        Upload File
+                    </Button>
                 </div>
             )}
         </div>
