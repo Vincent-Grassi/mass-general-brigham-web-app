@@ -10,9 +10,18 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import Map from './../components/Map';
+
+import GoogleMapComponent from '@/components/GoogleMapComponent.tsx';
+import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 
 const Directory = () => {
+    const [departments, setDepartments] = useState<string[]>([]);
+    const [label, setLabel] = useState<string>('Pick Location');
+    const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
+    const [destination, setDestination] = useState<string>('');
+    const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
     const [label, setLabel] = useState<string>('Pick Location');
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
@@ -27,6 +36,9 @@ const Directory = () => {
 
             const data = await response.json();
             setDepartments(data);
+            setDepartments(locations[location]);
+            setLabel(location);
+            setDestination(location);
         } catch (err) {
             console.error(err);
             setDepartments([]);
@@ -40,8 +52,26 @@ const Directory = () => {
         { label: 'Faulkner', value: 'faulkner' },
     ];
 
+    const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
+    console.log(currentLocation);
+    const getLocation = () => {
+        navigator.geolocation.getCurrentPosition((position) => {
+            console.log('position', position.coords.latitude, position.coords.longitude);
+            setCurrentLocation(
+                new google.maps.LatLng({
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude,
+                })
+            );
+        });
+    };
+
+    const [showGoogleMap, setShowGoogleMap] = useState(true);
+    const toggleMap = () => {
+        setShowGoogleMap((prev) => !prev);
+    };
     const locations: { [key: string]: string[] } = {
-        'Chestnut Hill': [
+        '850 Boylston St, Chestnut Hill': [
             'Allergy and Clinical Immunology',
             'Backup Child Care Center',
             'Brigham Obstetrics and Gynecology Group',
@@ -61,31 +91,39 @@ const Directory = () => {
             'Rehabilitation Services',
         ],
 
-        '20 Patriot Place': [],
+        '20 Patriot Pl, Foxborough MA': [],
 
-        '22 Patriot Place': [],
+        '22 Patriot Pl, Foxborough MA': [],
     };
 
     return (
-        <div className="relative">
-            {' '}
-            {label !== 'Pick Location' && (
-                <div className="absolute top-4 right-4 z-50">
-                    <DirectoryComponent location={selectedLocation} />
+
+        <div className="h-screen flex flex-row p-4 gap-4 h-full">
+            <div className="flex flex-col w-[20%]">
+                <div className="pb-2">
+                    <Button
+                        variant="ghost"
+                        className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
+                        onClick={() => {
+                            getLocation();
+                            setUselocation(uselocation + 1);
+                            console.log(true);
+                        }}
+                    >
+                        <p> Use my Location</p>
+                    </Button>
                 </div>
-            )}
-            <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                <p>{depLabel}</p> {/* Display the value of selected*/}
-            </div>
-            {/* Overall Container*/}
-            <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">
-                {/* Screen Container*/}
-                <div className="relative w-[30%] bg-sky-50 flex items-center justify-center">
+                <div className="pb-2">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() =>  toggleMap()}>
+                        <p> Switch View</p>
+                    </Button>
+                </div>
+                <div className="bg-sky-50 p-4 flex justify-center">
                     <DropdownMenu>
                         <DropdownMenuTrigger className="w-full">
-                            <div className="p-10">{label}</div>
+                            <div className="p-5">{label}</div>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-56">
+                        <DropdownMenuContent className="w-full">
                             <DropdownMenuLabel>Locations</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuRadioGroup
@@ -109,14 +147,14 @@ const Directory = () => {
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
-                <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto">
+                <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
                     {/* Sidebar*/}
                     <div>
                         {departments.map((dept) => (
-                            <div key={dept} className="flex items-center justify-center">
+                            <div key={dept} className="flex items-center justify-center w-full py-1">
                                 <Button
                                     variant="ghost"
-                                    className="text-sm w-full text-center"
+                                    className="text-sm w-full text-center whitespace-break-spaces"
                                     onClick={() => setDepartmentLabel(dept)}
                                 >
                                     {dept} {/* Name on Button*/}
@@ -126,6 +164,24 @@ const Directory = () => {
                     </div>
                 </ScrollArea>
             </div>
+
+            <div className="flex flex-col w-[80%]">
+                <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                    <p>{depLabel}</p> {/* Display the value of selected*/}
+                </div>
+                <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                    {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
+                    {/*<Map />*/}
+                    {showGoogleMap ?
+                        (<MapDisplay
+                            origin={currentLocation}
+                            address={destination}
+                            useUser={uselocation}
+                        />)
+                    :(<Map/>)}
+                </div>
+            </div>
+
         </div>
     );
 };

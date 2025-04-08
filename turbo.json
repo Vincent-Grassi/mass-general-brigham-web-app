@@ -7,6 +7,8 @@
             "outputs": []
         },
         "lint": {
+            "env": ["VITE_GOOGLE_API_KEY"],
+            "env": ["DEFAULT_GOOGLE_MAP_ID"],
             "dependsOn": ["^dependencies", "^build:dev"]
         },
         "lint:fix": {
@@ -32,12 +34,16 @@
                 "FRONTEND_PORT",
                 "BACKEND_SOURCE",
                 "BACKEND_URL",
+                "VITE_GOOGLE_API_KEY",
+                "DEFAULT_GOOGLE_MAP_ID",
                 "PORT",
                 "POSTGRES_PASSWORD",
                 "POSTGRES_DB",
                 "POSTGRES_PORT",
                 "POSTGRES_HOST",
-                "POSTGRES_URL"
+                "POSTGRES_URL",
+                "GOOGLE_MAPS_API_KEY",
+                "VITE_GOOGLE_MAPS_API_KEY"
             ],
             "dependsOn": ["^dependencies"],
             "outputs": ["build/**"]
