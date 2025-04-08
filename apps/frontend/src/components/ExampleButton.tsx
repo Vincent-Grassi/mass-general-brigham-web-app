@@ -1,5 +1,6 @@
 import React from 'react';
 
+
 // An interface that defines the props the component accepts
 interface ButtonProps {
     onClick: () => void;
