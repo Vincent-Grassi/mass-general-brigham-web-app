@@ -29,7 +29,7 @@ router.get('/export/:location', async (req: Request, res: Response) => {
 
         const directory = await PrismaClient.directory.findMany({
             where: {
-                hospital: location,  // Filter based on the location
+                hospital: location,//Filter based on the location
             },
         });
 
@@ -98,20 +98,20 @@ function parseCSV(content: string): string[][] {
 
         if (char === '"') {
             if (insideQuotes && nextChar === '"') {
-                // Escaped quote
+                //Escaped quote
                 currentField += '"';
-                i++; // skip next quote
+                i++; //skip next quote
             } else {
-                // Toggle quote mode
+                //Toggle quote mode
                 insideQuotes = !insideQuotes;
             }
         } else if (char === ',' && !insideQuotes) {
-            // End of field
+            //End of field
             currentRow.push(currentField);
             currentField = '';
         } else if ((char === '\n' || char === '\r') && !insideQuotes) {
-            // End of row
-            if (char === '\r' && nextChar === '\n') i++; // handle Windows \r\n
+            //End of row
+            if (char === '\r' && nextChar === '\n') i++; //handle Windows \r\n
             currentRow.push(currentField);
             rows.push(currentRow);
             currentField = '';
@@ -123,7 +123,7 @@ function parseCSV(content: string): string[][] {
         i++;
     }
 
-    // Push the last row if it exists
+    //Push the last row if it exists
     if (currentField || currentRow.length > 0) {
         currentRow.push(currentField);
         rows.push(currentRow);
@@ -144,7 +144,7 @@ router.post(
         }
 
         const filePath = path.join(uploadDirectory, req.file.filename);
-        const location = req.params.location.toLowerCase(); // Ensure location is in lowercase for consistency
+        const location = req.params.location.toLowerCase(); //Ensure location is in lowercase
 
         try {
             const content = fs.readFileSync(filePath, 'utf-8');
@@ -155,15 +155,15 @@ router.post(
                 return;
             }
 
-            // Remove header row
+            //Remove header row
             const dataRows = allRows.slice(1);
 
-            // Sort alphabetically by physicianGroup (column 0)
+            //Sort alphabetically by physicianGroup
             dataRows.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
 
-            // Check if hospital name in each row matches the expected hospital (e.g., "chestnut")
+            //Check if hospital name in each row matches the expected hospital
             for (const row of dataRows) {
-                const hospital = row[6].toLowerCase(); // Assuming hospital is in column 7 (index 6)
+                const hospital = row[6].toLowerCase(); //Assuming hospital is in index 6
 
                 if (hospital !== location) {
                     res.status(400).send(`Hospital name mismatch in CSV file: expected ${location}, found ${hospital}`);
@@ -171,14 +171,14 @@ router.post(
                 }
             }
 
-            // If all rows are valid, delete only the records for the selected hospital
+            //If all rows are valid, delete only the records for the selected hospital
             await PrismaClient.directory.deleteMany({
                 where: {
-                    hospital: location, // Only delete records for the specified hospital
+                    hospital: location,
                 },
             });
 
-            // Import the new data for the selected hospital
+            //Import the new data for the selected hospital
             for (const row of dataRows) {
                 const [physicianGroup, services, floor, roomNumber, telephone, address, hospital] =
                     row;
@@ -216,7 +216,7 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
             select: {
                 physicianGroup: true,
             },
-            distinct: ['physicianGroup'], // ensure no duplicates
+            distinct: ['physicianGroup'], //Ensure no duplicates
         });
 
         const deptList = departments.map((entry) => entry.physicianGroup);
@@ -227,9 +227,35 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
     }
 });
 
+router.get('details/:location/:department', async (req: Request, res: Response) => {
+    const { location, department } = req.params;
+
+    try {
+        const departmentDetails = await PrismaClient.directory.findMany({
+            where: {
+                hospital: location,
+                physicianGroup: department, // Filter by the selected department
+            },
+        });
+
+        if (!departmentDetails.length) {
+            res.status(404).send('Department not found');
+            return;
+        }
+
+        // Send the department details back as a response
+        res.json(departmentDetails);
+    } catch (error) {
+        console.error('Failed to fetch department details:', error);
+        res.status(500).send('Server Error');
+    }
 
 
 
+
+
+
+})
 
 
 export default router;
