@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import "leaflet/dist/leaflet.css"
+// import "leaflet/dist/leaflet.css"
 import leaflet from "leaflet";
 
 import floor1 from "./../../public/Chestnut_Hill_Floor_1.png"
