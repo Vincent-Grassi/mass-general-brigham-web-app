@@ -10,14 +10,24 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import GoogleMapComponent from '@/components/GoogleMapComponent.tsx'
 
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
     const [label, setLabel] = useState<string>("Pick Location")
     const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
-    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
+    const [destination, setDestination] = useState<string>("");
+    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location); setDestination(location)}
 
+    const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
+    const getLocation = () => {
+        navigator.geolocation.getCurrentPosition((position) => {
+            console.log(position.coords.latitude, position.coords.longitude);
+            setCurrentLocation(new google.maps.LatLng({lat: position.coords.latitude, lng: position.coords.longitude}));
+            console.log("currentLocation:", currentLocation);
+        })
+    }
     const locations: { [key: string]: string[] } = {
         "Chestnut Hill": [
             "Allergy and Clinical Immunology",
@@ -39,10 +49,10 @@ const Directory = () => {
             "Rehabilitation Services"
         ],
 
-        "20 Patriot Place": [
+        "20 Patriot Pl, Foxborough MA": [
         ],
 
-        "22 Patriot Place": [
+        "22 Patriot Pl, Foxborough MA": [
         ]
     }
 
@@ -50,6 +60,11 @@ const Directory = () => {
         <div>
             <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
                 <p>{depLabel}</p> {/* Display the value of selected*/}
+            </div>
+            <div>
+                <Button onClick={() => getLocation()}>
+                    <p> Use my Location</p>
+                </Button>
             </div>
             {/* Overall Container*/}
             <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">
@@ -66,10 +81,10 @@ const Directory = () => {
                                 <DropdownMenuRadioItem value="Chestnut Hill">
                                     Chestnut Hill
                                 </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="20 Patriot Place">
+                                <DropdownMenuRadioItem value="20 Patriot Pl, Foxborough MA">
                                     20 Patriot Place
                                 </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="22 Patriot Place">
+                                <DropdownMenuRadioItem value="22 Patriot Pl, Foxborough MA">
                                     22 Patriot Place
                                 </DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
@@ -88,6 +103,7 @@ const Directory = () => {
                         ))}
                     </div>
                 </ScrollArea>
+                <GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>
             </div>
         </div>
     );
