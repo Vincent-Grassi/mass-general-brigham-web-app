@@ -8,6 +8,10 @@ const DirectoryComponent = ({ location }: { location: string }) => {
 
     const [showFileInput, setShowFileInput] = useState(false);
     const [file, setFile] = useState<File | null>(null);
+    const [departmentData, setDepartmentData] = useState<any>(null); //Add state for department data
+    const [loading, setLoading] = useState<boolean>(false);
+    const [error, setError] = useState<string | null>(null);
+
 
     const handleExport = () => {
         window.location.href = `${API_ROUTES.DIRECTORY_EXPORT}/${location}`;

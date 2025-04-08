@@ -24,11 +24,12 @@ router.get('/', async (req: Request, res: Response) => {
 
 router.get('/export/:location', async (req: Request, res: Response) => {
     try {
+
         const location = req.params.location;
 
         const directory = await PrismaClient.directory.findMany({
             where: {
-                hospital: location, // Filter based on the location
+                hospital: location,//Filter based on the location
             },
         });
 
@@ -154,32 +155,30 @@ router.post(
                 return;
             }
 
-            // Remove header row
+            //Remove header row
             const dataRows = allRows.slice(1);
 
-            // Sort alphabetically by physicianGroup (column 0)
+            //Sort alphabetically by physicianGroup
             dataRows.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
 
-            // Check if hospital name in each row matches the expected hospital (e.g., "chestnut")
+            //Check if hospital name in each row matches the expected hospital
             for (const row of dataRows) {
-                const hospital = row[6].toLowerCase(); // Assuming hospital is in column 7 (index 6)
+                const hospital = row[6].toLowerCase(); //Assuming hospital is in index 6
 
                 if (hospital !== location) {
-                    res.status(400).send(
-                        `Hospital name mismatch in CSV file: expected ${location}, found ${hospital}`
-                    );
+                    res.status(400).send(`Hospital name mismatch in CSV file: expected ${location}, found ${hospital}`);
                     return;
                 }
             }
 
-            // If all rows are valid, delete only the records for the selected hospital
+            //If all rows are valid, delete only the records for the selected hospital
             await PrismaClient.directory.deleteMany({
                 where: {
-                    hospital: location, // Only delete records for the specified hospital
+                    hospital: location,
                 },
             });
 
-            // Import the new data for the selected hospital
+            //Import the new data for the selected hospital
             for (const row of dataRows) {
                 const [physicianGroup, services, floor, roomNumber, telephone, address, hospital] =
                     row;
@@ -205,6 +204,38 @@ router.post(
     }
 );
 
+router.get('/details/:location/:department', async (req: Request, res: Response) => {
+    const location = req.params.location;
+    const department = req.params.department;
+
+    try {
+        const departmentInfo = await PrismaClient.directory.findFirst({
+            where: {
+                hospital: location,
+                physicianGroup: department,
+            },
+            select: {
+                services: true,
+                floor: true,
+                telephone: true,
+                address: true,
+            },
+        });
+        console.log('Fetched department info:', departmentInfo);
+
+        if (!departmentInfo) {
+            res.status(404).json({ error: 'Department not found at this location' });
+            return;
+        }
+
+        res.json(departmentInfo);
+    } catch (error) {
+        console.error('Error fetching department info:', error);
+        res.status(500).send('Server Error');
+    }
+});
+
+
 router.get('/by-location/:location', async (req: Request, res: Response) => {
     const location = req.params.location;
 
@@ -216,7 +247,7 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
             select: {
                 physicianGroup: true,
             },
-            distinct: ['physicianGroup'], // ensure no duplicates
+            distinct: ['physicianGroup'], //Ensure no duplicates
         });
 
         const deptList = departments.map((entry) => entry.physicianGroup);
