@@ -5536,6 +5536,7 @@ __metadata:
     "@radix-ui/react-toggle": "npm:^1.1.2"
     "@radix-ui/react-toggle-group": "npm:^1.1.2"
     "@radix-ui/react-tooltip": "npm:^1.1.8"
+    "@react-google-maps/api": "npm:^2.20.6"
     "@tailwindcss/vite": "npm:^4.0.17"
     "@types/leaflet": "npm:^1.9.4"
     "@types/leaflet-imageoverlay-rotated": "npm:^0.1.4"
