@@ -10,16 +10,34 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import Map from './../components/Map';
+
+import GoogleMapComponent from '@/components/GoogleMapComponent.tsx'
 
 
 const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([])
     const [label, setLabel] = useState<string>("Pick Location")
     const [depLabel, setDepartmentLabel] = useState<string>("Dep Label")
-    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location)}
+    const [destination, setDestination] = useState<string>("");
+    const handleLocation = (location: string) => {setDepartments(locations[location]);setLabel(location); setDestination(location)}
+
+    const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
+    const getLocation = () => {
+        navigator.geolocation.getCurrentPosition((position) => {
+            console.log(position.coords.latitude, position.coords.longitude);
+            setCurrentLocation(new google.maps.LatLng({lat: position.coords.latitude, lng: position.coords.longitude}));
+            console.log("currentLocation:", currentLocation);
+        })
+    };
+
+    const [showGoogleMap, setShowGoogleMap] = useState(true);
+    const toggleMap = () => {
+        setShowGoogleMap((prev) => !prev);
+    };
 
     const locations: { [key: string]: string[] } = {
-        "Chestnut Hill": [
+        "850 Boylston St, Chestnut Hill": [
             "Allergy and Clinical Immunology",
             "Backup Child Care Center",
             "Brigham Obstetrics and Gynecology Group",
@@ -39,49 +57,55 @@ const Directory = () => {
             "Rehabilitation Services"
         ],
 
-        "20 Patriot Place": [
+        "20 Patriot Pl, Foxborough MA": [
         ],
 
-        "22 Patriot Place": [
+        "22 Patriot Pl, Foxborough MA": [
         ]
     }
 
     return (
-        <div>
-            <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                <p>{depLabel}</p> {/* Display the value of selected*/}
-            </div>
-            {/* Overall Container*/}
-            <div className="flex min-h-screen p-6 bg-sky-200 gap-6 flex-col">
-                {/* Screen Container*/}
-                <div className="relative w-[30%] bg-sky-50 flex items-center justify-center">
+        <div className="h-screen flex flex-row p-4 gap-4 h-full">
+
+            <div className="flex flex-col w-[20%]">
+                <div className="pb-2">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() => getLocation()}>
+                        <p> Use my Location</p>
+                    </Button>
+                </div>
+                <div className="pb-2">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() =>  toggleMap()}>
+                        <p> Switch View</p>
+                    </Button>
+                </div>
+                <div className="bg-sky-50 p-4 flex justify-center">
                     <DropdownMenu>
                         <DropdownMenuTrigger className="w-full">
-                            <div className="p-10">{label}</div>
+                            <div className="p-5">{label}</div>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-56">
+                        <DropdownMenuContent className="w-full">
                             <DropdownMenuLabel>Locations</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuRadioGroup onValueChange={handleLocation}>
-                                <DropdownMenuRadioItem value="Chestnut Hill">
+                                <DropdownMenuRadioItem value="850 Boylston St, Chestnut Hill">
                                     Chestnut Hill
                                 </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="20 Patriot Place">
+                                <DropdownMenuRadioItem value="20 Patriot Pl, Foxborough MA">
                                     20 Patriot Place
                                 </DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="22 Patriot Place">
+                                <DropdownMenuRadioItem value="22 Patriot Pl, Foxborough MA">
                                     22 Patriot Place
                                 </DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
-                <ScrollArea className="w-[30%] bg-sky-50 p-[20px] h-screen overflow-auto">
+                <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
                     {/* Sidebar*/}
                     <div>
                         {departments.map((dept) => (
-                                <div key={dept} className="flex items-center justify-center">
-                                    <Button variant="ghost" className="text-sm w-full text-center" onClick={() =>  setDepartmentLabel(dept)}>
+                                <div key={dept}  className="flex items-center justify-center w-full py-1">
+                                    <Button variant="ghost" className="text-sm w-full text-center whitespace-break-spaces" onClick={() =>  setDepartmentLabel(dept)}>
                                         {dept} {/* Name on Button*/}
                                     </Button>
                                 </div>
@@ -89,6 +113,20 @@ const Directory = () => {
                     </div>
                 </ScrollArea>
             </div>
+
+            <div className="flex flex-col w-[80%]">
+                <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                    <p>{depLabel}</p> {/* Display the value of selected*/}
+                </div>
+                <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                    {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
+                    {/*<Map />*/}
+                    {showGoogleMap ?
+                        (<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>)
+                    :(<Map/>)}
+                </div>
+            </div>
+
         </div>
     );
 };
