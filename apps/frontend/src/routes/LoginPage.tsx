@@ -67,7 +67,7 @@ const LoginPage = () => {
                             <p className="text-lg ml-10 text-[#033F73]">
                                 Use the kiosk to help you locate departments, services, and patient rooms quickly and easily.
                                 <br/>
-                                Helps you get where you need to be easily and stress-free.
+                                Helps you get where you need to be easily and stress free.
                             </p>
                         </div>
                     </div>
