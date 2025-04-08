@@ -29,7 +29,7 @@ const EmployeeComponent = () => {
     return (
         <div>
             <h2>Hello world employee</h2>
-            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}  {/* ✅ Show data if available */}
+            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
         </div>
     );
 };
