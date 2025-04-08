@@ -4,47 +4,62 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import ExampleButton from './ExampleButton.tsx';
 
-/*
-// Component definition
-const DirectoryComponent = () => {
-
-    const [data, setData] = useState([]);
-
-    /*
-    useEffect(() => {
-        directory();
-    }, []);
-
-    /*
-    // Fetches the current score from the backend and updates the corresponding useStates
-    async function directory() {
-        try {
-            // Send a GET request to the backend at API_ROUTES.SCORE
-            const res = await axios.get(API_ROUTES.DIRECTORY);
-            //console.log(res.data);
-            setData(res.data);
-            // HTTP 200 = OK (the request was successful)
-        }
-        catch (e) {
-            console.error("Error",e);
-        }
-    }
-
-     */
-
 // Component definition
 const DirectoryComponent = ({ location }: { location: string }) => {
+
+    const [showFileInput, setShowFileInput] = useState(false);
+    const [file, setFile] = useState<File | null>(null);
 
     const handleExport = () => {
         // Now dynamically append the location to the export URL
         window.location.href = `${API_ROUTES.DIRECTORY_EXPORT}/${location}`;
     }
 
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (event.target.files) {
+            setFile(event.target.files[0]);
+        }
+    };
+
+
+    const handleFileUpload = async () => {
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            await axios.post(`${API_ROUTES.DIRECTORY_IMPORT}/${location}`, formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+            });
+            alert('File uploaded successfully');
+            setShowFileInput(false); // Close the file input after upload
+        } catch (error) {
+            console.error('Error uploading file:', error);
+            alert('Error uploading file');
+        }
+    };
+
     return (
         <div>
             <button onClick={handleExport}>Export Directory</button>
             <br />
-            <button>Import Directory</button>
+            <button onClick={() => setShowFileInput(!showFileInput)}>
+                {showFileInput ? 'Cancel Import' : 'Import Directory'}
+            </button>
+
+            {showFileInput && (
+                <div>
+                    <input
+                        type="file"
+                        onChange={handleFileChange}
+                    />
+                    <br />
+                    <button onClick={handleFileUpload}>Upload File</button>
+                </div>
+            )}
         </div>
     );
 };

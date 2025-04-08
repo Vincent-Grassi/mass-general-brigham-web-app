@@ -5,5 +5,6 @@ export const API_ROUTES = {
     ASSIGNED: '/api/assigned',
     SERVICEREQS: '/api/servicereqs',
     DIRECTORY: '/api/directory',
-    DIRECTORY_EXPORT: 'api/directory/export'
+    DIRECTORY_EXPORT: 'api/directory/export',
+    DIRECTORY_IMPORT: 'api/directory/import'
 };

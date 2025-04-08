@@ -43,8 +43,10 @@ router.get('/export/:location', async (req: Request, res: Response) => {
             csv += `${wrapCSV(row.physicianGroup)},${wrapCSV(row.services)},${wrapCSV(row.floor)},${wrapCSV(row.roomNumber)},${wrapCSV(row.telephone)},${wrapCSV(row.address)},${wrapCSV(row.hospital)}\n`;
         });
 
+        const attachmentName = `${location.charAt(0).toUpperCase() + location.slice(1)}_Directory.csv`;
+
         res.header('Content-Type', 'text/csv');
-        res.attachment('Chestnut Hill Directory.csv');
+        res.attachment(attachmentName);
         res.send(csv);
     } catch (err) {
         console.log('Error exporting CSV:', err);
@@ -130,8 +132,10 @@ function parseCSV(content: string): string[][] {
     return rows;
 }
 
+/*
+ */
 router.post(
-    '/import',
+    '/import/:location',
     upload.single('file'),
     async (req: Request, res: Response): Promise<void> => {
         if (!req.file) {
@@ -140,6 +144,7 @@ router.post(
         }
 
         const filePath = path.join(uploadDirectory, req.file.filename);
+        const location = req.params.location.toLowerCase(); // Ensure location is in lowercase for consistency
 
         try {
             const content = fs.readFileSync(filePath, 'utf-8');
@@ -150,14 +155,30 @@ router.post(
                 return;
             }
 
-            // Remove header
+            // Remove header row
             const dataRows = allRows.slice(1);
 
             // Sort alphabetically by physicianGroup (column 0)
             dataRows.sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
 
-            await PrismaClient.directory.deleteMany({});
+            // Check if hospital name in each row matches the expected hospital (e.g., "chestnut")
+            for (const row of dataRows) {
+                const hospital = row[6].toLowerCase(); // Assuming hospital is in column 7 (index 6)
 
+                if (hospital !== location) {
+                    res.status(400).send(`Hospital name mismatch in CSV file: expected ${location}, found ${hospital}`);
+                    return;
+                }
+            }
+
+            // If all rows are valid, delete only the records for the selected hospital
+            await PrismaClient.directory.deleteMany({
+                where: {
+                    hospital: location, // Only delete records for the specified hospital
+                },
+            });
+
+            // Import the new data for the selected hospital
             for (const row of dataRows) {
                 const [physicianGroup, services, floor, roomNumber, telephone, address, hospital] =
                     row;
@@ -175,15 +196,13 @@ router.post(
                 });
             }
 
-            res.status(200).send('File imported');
+            res.status(200).send('File imported successfully');
         } catch (err) {
             console.error('Error importing file:', err);
             res.status(500).send('Error importing CSV file');
         }
     }
 );
-
-
 
 
 router.get('/by-location/:location', async (req: Request, res: Response) => {
