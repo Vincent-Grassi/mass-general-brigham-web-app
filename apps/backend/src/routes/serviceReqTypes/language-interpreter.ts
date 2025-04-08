@@ -4,6 +4,11 @@ import PrismaClient from '../../bin/prisma-client.ts';
 
 const router: Router = express.Router();
 
+router.use((req: Request, res: Response, next: Function) => {
+    res.setHeader('Content-Type', 'application/json');
+    next();
+});
+
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
     const requests = await PrismaClient.languageInterpreter.findMany({
@@ -51,7 +56,5 @@ router.post('/', async function (req: Request, res: Response) {
         res.sendStatus(400);
     }
 });
-
-
 
 export default router;
