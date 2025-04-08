@@ -14,12 +14,12 @@ export default function GoogleMapComponent(props) {
     const startPosition = { lat: 42.0925767, lng: -71.2660824 };
     const [map, setMap] = useState(false);
     return (
-        <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
+        <APIProvider apiKey={import.meta.env.VITE_GOOGLE_API_KEY}>
             <div style={{ width: '100%', height: '100%' }}>
                 <Map
                     zoom={8} //15
                     center={props.startPosition}
-                    mapId={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
+                    mapId={import.meta.env.VITE_GOOGLE_API_KEY}
                     fullscreenControl={true}
                 >
                     disableDefaultUI={false}

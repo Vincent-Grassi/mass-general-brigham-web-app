@@ -3,7 +3,7 @@ export async function getCoordinate(address: string) {
     const response = await axios.get(`https://maps.googleapis.com/maps/api/geocode/json`, {
         params: {
             address: address,
-            key: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+            key: import.meta.env.VITE_GOOGLE_API_KEY,
         },
     });
     console.log(response);
@@ -18,7 +18,7 @@ export async function getPlaceID(address: string) {
     const response = await axios.get(`https://maps.googleapis.com/maps/api/geocode/json`, {
         params: {
             address: address,
-            key: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+            key: import.meta.env.VITE_GOOGLE_API_KEY,
         },
     });
     if (response.status === 200) {

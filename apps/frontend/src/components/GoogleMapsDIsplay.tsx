@@ -9,7 +9,7 @@ const cords2 = {
     lat: 42.2742930539835,
     lng: -71.80799855932509,
 };
-const placeid = await getPlaceID(address);
+// const placeid = await getPlaceID(address);
 const origin = '100 Institute Rd, Worcester, MA 01609';
 // const origincords = await getCoordinate(origin);
 const origincords = {
@@ -103,7 +103,7 @@ export const MapDisplay = ({ origin, address, useUser }) => {
     if (!address) {
         return (
             <LoadScript
-                googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
+                googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
                 onLoad={() => {
                     setLoaded(true);
                 }}
@@ -125,7 +125,7 @@ export const MapDisplay = ({ origin, address, useUser }) => {
     console.log(destination);
     return (
         <LoadScript
-            googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
+            googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
             onLoad={() => {
                 setLoaded(true);
             }}
