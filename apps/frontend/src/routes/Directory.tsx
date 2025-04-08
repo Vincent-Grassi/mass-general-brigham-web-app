@@ -40,6 +40,10 @@ const Directory = () => {
             );
         });
     };
+    const [showGoogleMap, setShowGoogleMap] = useState(true);
+    const toggleMap = () => {
+        setShowGoogleMap((prev) => !prev);
+    };
     const locations: { [key: string]: string[] } = {
         '850 Boylston St, Chestnut Hill': [
             'Allergy and Clinical Immunology',
@@ -80,6 +84,11 @@ const Directory = () => {
                         }}
                     >
                         <p> Use my Location</p>
+                    </Button>
+                </div>
+                <div className="pb-2">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() =>  toggleMap()}>
+                        <p> Switch View</p>
                     </Button>
                 </div>
                 <div className="bg-sky-50 p-4 flex justify-center">
@@ -130,19 +139,18 @@ const Directory = () => {
                     <p>{depLabel}</p> {/* Display the value of selected*/}
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                    {/*<GoogleMapComponent*/}
-                    {/*    startPosition={currentLocation}*/}
-                    {/*    origin={currentLocation}*/}
-                    {/*    destination={destination}*/}
-                    {/*></GoogleMapComponent>*/}
-                    <MapDisplay
-                        origin={currentLocation}
-                        address={destination}
-                        useUser={uselocation}
-                    />
-                    <Map />
+                    {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
+                    {/*<Map />*/}
+                    {showGoogleMap ?
+                        (<MapDisplay
+                            origin={currentLocation}
+                            address={destination}
+                            useUser={uselocation}
+                        />)
+                    :(<Map/>)}
                 </div>
             </div>
+
         </div>
     );
 };
