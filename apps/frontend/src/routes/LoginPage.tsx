@@ -60,7 +60,8 @@ const LoginPage = () => {
                             className="w-125 h-auto mb-10"
                         />
                         <div/>
-                        <h1 className="text-5xl font-bold ml-10 mt-30 mb-5 text-[#122140]">
+                        <div className="bg-[#FFFFFF] white rounded-xl shadow-lg p-10 mt-20 ml-10 mr-10">
+                        <h1 className="text-5xl font-bold ml-10 mb-5 text-[#122140]">
                             Find your way around the hospital
                         </h1>
                     <p className="text-lg ml-10 text-[#033F73]">
@@ -69,8 +70,9 @@ const LoginPage = () => {
                         Helps you get where you need to be easily and stress-free.
                     </p>
                 </div>
+                    </div>
 
-                <div className="w-full max-w-sm pt-20 mr-20 mt-18">
+                <div className="w-full max-w-sm pt-20 mr-20 mt-25">
                 <Card>
                     <CardHeader className="text-2xl">Log In</CardHeader>
                     <CardContent>
