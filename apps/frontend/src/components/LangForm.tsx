@@ -102,12 +102,14 @@ export default function LangForm() {
             // })
 
             submitServiceReq({
-                employeeID: values.employeeID,
+                serviceReq: {
+                    employeeID: values.employeeID,
+                    roomNum: Number(values.roomNum),
+                    requestTime: new Date(values.requestTime ?? '')
+                },
                 patient: values.patientName,
                 language: values.language,
-                roomNum: Number(values.roomNum),
-                requestTime: new Date(values.requestTime ?? ''),
-            })
+            });
             console.log("submit")
         } catch (error) {
             console.error('Form submission error', error);

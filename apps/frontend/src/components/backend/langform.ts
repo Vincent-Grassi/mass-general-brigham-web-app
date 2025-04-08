@@ -25,7 +25,7 @@ export async function submitlangintRequest(request: langintform) {
 
 // Post a language interpreter request (LanguageInterpreter type)
 export async function submitServiceReq(request: LanguageInterpreter) {
-    await axios.post(API_ROUTES.SERVICEREQS, request);
+    await axios.post(API_ROUTES.LANGUAGE_INTERPRETER, request);
 }
 
 // Verify an employee ID

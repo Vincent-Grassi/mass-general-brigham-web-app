@@ -26,4 +26,32 @@ router.get('/', async function (req: Request, res: Response) {
     }
 });
 
+router.post('/', async function (req: Request, res: Response) {
+    // Expecting req.body to have a nested serviceReq object along with patient and language
+    const { serviceReq, patient, language } = req.body;
+    // Destructure fields from serviceReq
+    const { employeeID, roomNum, requestTime } = serviceReq;
+
+    try {
+        // Create a new service request record with nested LanguageInterpreter info
+        const createdRecord = await PrismaClient.serviceReq.create({
+            data: {
+                employeeID,
+                roomNum,
+                requestTime,
+                LanguageInterpreter: {
+                    create: { patient, language },
+                },
+            },
+        });
+        console.log('Saved form:', createdRecord);
+        res.status(200).json(createdRecord);
+    } catch (err) {
+        console.error('Failed to save form', err);
+        res.sendStatus(400);
+    }
+});
+
+
+
 export default router;
