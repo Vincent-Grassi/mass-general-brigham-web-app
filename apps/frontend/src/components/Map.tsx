@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import { Graph } from '../../../backend/src/features/pathfinding.ts';
+import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode.ts';
 import 'leaflet/dist/leaflet.css';
 import floor1 from './../../public/Chestnut_Hill_Floor_1.png';
 
@@ -45,6 +46,45 @@ function populate_floor_one_graph() {
         }
     }
     floor_one_graph_populated = true;
+}
+
+const paths: leaflet.Polyline[] = [];
+
+let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
+
+function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
+    const path = floor_one_graph.find_path(start_node.getID(), end_node.getID());
+    const points_list: leaflet.LatLng[] = [];
+    for (let i = 0; i < path.length; i++) {
+        points_list.push(leaflet.latLng(path[i][0], path[i][1]));
+    }
+    previous_route.remove();
+    previous_route = leaflet
+        .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
+        .addTo(map);
+}
+
+let starting_node: PathfindingNode = premade_nodes.not_found;
+function set_starting_node(node: PathfindingNode, map: leaflet.Map) {
+    console.log(`Set ${node.getID()} as starting node`);
+    previous_route.remove();
+    if (!(starting_node === node)) {
+        starting_node = node;
+    } else {
+        starting_node = premade_nodes.not_found;
+    }
+}
+
+let ending_node: PathfindingNode = premade_nodes.not_found;
+function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
+    console.log(`Set ${node.getID()} as ending node`);
+    previous_route.remove();
+    if (!(ending_node === node)) {
+        ending_node = node;
+        draw_path(map, starting_node, ending_node);
+    } else {
+        ending_node = premade_nodes.not_found;
+    }
 }
 
 export default function Map() {
@@ -104,24 +144,33 @@ export default function Map() {
                         fillOpacity: 0.5,
                         radius: 1,
                     })
-                    .addTo(map);
+                    .addTo(map)
+                    .on('click', () => {
+                        if (
+                            !(starting_node.getID() >= 0) ||
+                            starting_node.getID() == node.getID()
+                        ) {
+                            set_starting_node(node, map);
+                        } else {
+                            set_ending_node(node, map);
+                        }
+                    });
             });
 
             floor_one_graph.getNodes().forEach((node) => {
                 floor_one_graph.get_neighbors(node).forEach((neighbor) => {
+                    const point_list = [
+                        new leaflet.LatLng(node.getLatitude(), node.getLongitude()),
+                        new leaflet.LatLng(neighbor.getLatitude(), neighbor.getLongitude()),
+                    ];
                     leaflet
-                        .polyline(
-                            [
-                                [leaflet.latLng(node.getLatitude(), node.getLongitude())],
-                                [leaflet.latLng(neighbor.getLatitude(), neighbor.getLongitude())],
-                            ],
-                            {
-                                color: 'green',
-                                fillColor: 'green',
-                                weight: 3,
-                            }
-                        )
+                        .polyline(point_list, {
+                            color: 'green',
+                            fillColor: 'green',
+                            weight: 3,
+                        })
                         .addTo(map);
+                    console.log(`Added line between ${node.getID()} and ${neighbor.getID()}`);
                 });
             });
 
