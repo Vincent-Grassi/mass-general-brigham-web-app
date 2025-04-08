@@ -17,9 +17,6 @@ import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 
 const Directory = () => {
-    const [departments, setDepartments] = useState<string[]>([]);
-    const [label, setLabel] = useState<string>('Pick Location');
-    const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
@@ -36,7 +33,9 @@ const Directory = () => {
 
             const data = await response.json();
             setDepartments(data);
-            setDepartments(locations[location]);
+            console.log(data);
+            console.log(location);
+            // setDepartments(locations[location]);
             setLabel(location);
             setDestination(location);
         } catch (err) {
@@ -46,7 +45,7 @@ const Directory = () => {
     };
 
     const locationOptions = [
-        { label: 'Chestnut Hill', value: 'chestnut' },
+        { label: 'Chestnut Hill', value: '850 Boylston St, Chestnut Hill' },
         { label: 'Patriot Place', value: 'patriot' },
         { label: 'Main Campus', value: 'main' },
         { label: 'Faulkner', value: 'faulkner' },
@@ -97,91 +96,109 @@ const Directory = () => {
     };
 
     return (
-
-        <div className="h-screen flex flex-row p-4 gap-4 h-full">
-            <div className="flex flex-col w-[20%]">
-                <div className="pb-2">
-                    <Button
-                        variant="ghost"
-                        className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                        onClick={() => {
-                            getLocation();
-                            setUselocation(uselocation + 1);
-                            console.log(true);
-                        }}
-                    >
-                        <p> Use my Location</p>
-                    </Button>
+        <div className="relative">
+            {' '}
+            {label !== 'Pick Location' && (
+                <div className="absolute top-4 right-4 z-50">
+                    <DirectoryComponent location={selectedLocation} />
                 </div>
-                <div className="pb-2">
-                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() =>  toggleMap()}>
-                        <p> Switch View</p>
-                    </Button>
-                </div>
-                <div className="bg-sky-50 p-4 flex justify-center">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger className="w-full">
-                            <div className="p-5">{label}</div>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-full">
-                            <DropdownMenuLabel>Locations</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuRadioGroup
-                                onValueChange={(val) => {
-                                    const selected = locationOptions.find(
-                                        (loc) => loc.value === val
-                                    );
-                                    if (selected) {
-                                        setLabel(selected.label);
-                                        setSelectedLocation(selected.value); // Set the selected location
-                                        handleLocation(selected.value);
-                                    }
-                                }}
-                            >
-                                {locationOptions.map((loc) => (
-                                    <DropdownMenuRadioItem key={loc.value} value={loc.value}>
-                                        {loc.label}
-                                    </DropdownMenuRadioItem>
-                                ))}
-                            </DropdownMenuRadioGroup>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
-                <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
-                    {/* Sidebar*/}
-                    <div>
-                        {departments.map((dept) => (
-                            <div key={dept} className="flex items-center justify-center w-full py-1">
-                                <Button
-                                    variant="ghost"
-                                    className="text-sm w-full text-center whitespace-break-spaces"
-                                    onClick={() => setDepartmentLabel(dept)}
-                                >
-                                    {dept} {/* Name on Button*/}
-                                </Button>
-                            </div>
-                        ))}
+            )}
+            <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                <p>{depLabel}</p> {/* Display the value of selected*/}
+            </div>
+            <div className="h-screen flex flex-row p-4 gap-4 h-full">
+                <div className="flex flex-col w-[20%]">
+                    <div className="pb-2">
+                        <Button
+                            variant="ghost"
+                            className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
+                            onClick={() => {
+                                getLocation();
+                                setUselocation(uselocation + 1);
+                                console.log(true);
+                            }}
+                        >
+                            <p> Use my Location</p>
+                        </Button>
                     </div>
-                </ScrollArea>
-            </div>
-
-            <div className="flex flex-col w-[80%]">
-                <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                    <p>{depLabel}</p> {/* Display the value of selected*/}
+                    <div className="pb-2">
+                        <Button
+                            variant="ghost"
+                            className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
+                            onClick={() => toggleMap()}
+                        >
+                            <p> Switch View</p>
+                        </Button>
+                    </div>
+                    <div className="bg-sky-50 p-4 flex justify-center">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger className="w-full">
+                                <div className="p-5">{label}</div>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className="w-full">
+                                <DropdownMenuLabel>Locations</DropdownMenuLabel>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuRadioGroup
+                                    onValueChange={(val) => {
+                                        const selected = locationOptions.find(
+                                            (loc) => loc.value === val
+                                        );
+                                        if (selected) {
+                                            setLabel(selected.label);
+                                            setSelectedLocation(selected.value); // Set the selected location
+                                            handleLocation(selected.value);
+                                        }
+                                    }}
+                                >
+                                    {locationOptions.map((loc) => (
+                                        <DropdownMenuRadioItem key={loc.value} value={loc.value}>
+                                            {loc.label}
+                                        </DropdownMenuRadioItem>
+                                    ))}
+                                </DropdownMenuRadioGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
+                    <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
+                        {/* Sidebar*/}
+                        <div>
+                            {departments.map((dept) => (
+                                <div
+                                    key={dept}
+                                    className="flex items-center justify-center w-full py-1"
+                                >
+                                    <Button
+                                        variant="ghost"
+                                        className="text-sm w-full text-center whitespace-break-spaces"
+                                        onClick={() => setDepartmentLabel(dept)}
+                                    >
+                                        {dept} {/* Name on Button*/}
+                                    </Button>
+                                </div>
+                            ))}
+                        </div>
+                    </ScrollArea>
                 </div>
-                <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                    {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
-                    {/*<Map />*/}
-                    {showGoogleMap ?
-                        (<MapDisplay
-                            origin={currentLocation}
-                            address={destination}
-                            useUser={uselocation}
-                        />)
-                    :(<Map/>)}
+
+                <div className="flex flex-col w-[80%]">
+                    <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                        <p>{depLabel}</p> {/* Display the value of selected*/}
+                    </div>
+                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                        {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
+                        {/*<Map />*/}
+                        {showGoogleMap ? (
+                            <MapDisplay
+                                origin={currentLocation}
+                                address={destination}
+                                useUser={uselocation}
+                            />
+                        ) : (
+                            <Map />
+                        )}
+                    </div>
                 </div>
             </div>
-
         </div>
     );
 };
