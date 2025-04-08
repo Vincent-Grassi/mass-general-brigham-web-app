@@ -227,35 +227,7 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
     }
 });
 
-router.get('details/:location/:department', async (req: Request, res: Response) => {
-    const { location, department } = req.params;
 
-    try {
-        const departmentDetails = await PrismaClient.directory.findMany({
-            where: {
-                hospital: location,
-                physicianGroup: department, // Filter by the selected department
-            },
-        });
-
-        if (!departmentDetails.length) {
-            res.status(404).send('Department not found');
-            return;
-        }
-
-        // Send the department details back as a response
-        res.json(departmentDetails);
-    } catch (error) {
-        console.error('Failed to fetch department details:', error);
-        res.status(500).send('Server Error');
-    }
-
-
-
-
-
-
-})
 
 
 export default router;
