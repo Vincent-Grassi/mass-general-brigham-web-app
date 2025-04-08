@@ -1,13 +1,38 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import './styles.css';
 import { Toaster } from 'sonner';
 
-// Entry point where root component is rendered into the DOM
+import ExamplePage from './routes/ExamplePage.tsx';
+import AssignedPage from './routes/AssignedPage.tsx';
+import EmployeePage from './routes/EmployeePage.tsx';
+import Directory from './routes/Directory.tsx';
+import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
+import FormPage from './routes/FormPage.tsx';
+import LoginPage from './routes/LoginPage.tsx';
+
+const router = createBrowserRouter([
+    {
+        path: '/',
+        element: <App />,
+        children: [
+            { path: '', element: <ExamplePage /> },
+            { path: 'directory', element: <Directory /> },
+            { path: 'form', element: <FormPage /> },
+            { path: 'assigned', element: <AssignedPage /> },
+            { path: 'employee', element: <EmployeePage /> },
+            { path: 'service-request', element: <ServiceRequestPage /> },
+            { path: 'login', element: <LoginPage /> },
+        ],
+    }
+]);
+
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
         <Toaster richColors position="top-right" visibleToasts={20} />
-        <App />
+        <RouterProvider router={router} />
     </React.StrictMode>
 );
+
