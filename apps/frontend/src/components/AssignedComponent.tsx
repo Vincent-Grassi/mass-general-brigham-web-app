@@ -20,11 +20,14 @@ const AssignedComponent = () => {
             console.log(res.data);
             setData(res.data);
             // HTTP 200 = OK (the request was successful)
+
+            return res;
         }
         catch (e) {
             console.error("Error",e);
         }
     }
+
 
     return (
         <div>
