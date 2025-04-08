@@ -1,34 +1,35 @@
-import axios from 'axios'
-import { API_ROUTES } from 'common/src/constants.ts';
-import {LanguageInterpreter} from './serviceReqsTypes.ts'
+import axios from 'axios'; // HTTP client
+import { API_ROUTES } from 'common/src/constants.ts'; // API endpoints
+import { LanguageInterpreter } from './serviceReqsTypes.ts'; // type defs
 
-
-export interface langintform{
+// Language interpreter form data
+export interface langintform {
     employeeID?: string;
     patientName: string;
-    language:string;
+    language: string;
     department: string;
     roomNum: number;
     requestTime: Date;
     comment?: string;
 }
 
-
-export interface employeeID{
+// Employee ID payload
+export interface employeeID {
     employeeID: string;
 }
 
-export async function submitlangintRequest(request:langintform){
+// Post a language interpreter request (langintform)
+export async function submitlangintRequest(request: langintform) {
     await axios.post(API_ROUTES.SERVICEREQS, request);
 }
 
-export async function submitServiceReq(request:LanguageInterpreter){
+// Post a language interpreter request (LanguageInterpreter type)
+export async function submitServiceReq(request: LanguageInterpreter) {
     await axios.post(API_ROUTES.SERVICEREQS, request);
 }
 
-export async function checkEmployeeID(request:employeeID){
+// Verify an employee ID
+export async function checkEmployeeID(request: employeeID) {
     const url = `${API_ROUTES.EMPLOYEE}/id`;
-    return await axios.get(url, {
-        params:request
-    });
+    return await axios.get(url, { params: request });
 }

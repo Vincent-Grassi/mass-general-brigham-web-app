@@ -1,7 +1,5 @@
 // ServiceReqsAccordions.tsx
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { API_ROUTES } from 'common/src/constants.ts';
 import Accordion from './Accordion';
 
 import {
