@@ -8,9 +8,15 @@ import Directory from './routes/Directory.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
+import HomePage from './routes/ExamplePage.tsx';
 
 function App() {
     const router = createBrowserRouter([
+        {
+            path: '/',
+            errorElement: <div />,
+            element: <HomePage />,
+        },
         {
             path: '/',
             errorElement: <div />,
@@ -41,7 +47,6 @@ function App() {
             element: <ServiceReqsPage />,
             errorElement: <div>Error: Page not found</div>,
         },
-
         {
             path: '/Login',
             errorElement: <div />,
@@ -51,5 +56,4 @@ function App() {
 
     return <RouterProvider router={router} />;
 }
-
 export default App;
