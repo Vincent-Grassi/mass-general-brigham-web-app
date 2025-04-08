@@ -35,7 +35,7 @@ export default function Map() {
     useEffect(() => {
         if (mapRef.current) {
 
-            const map = leaflet.map(mapRef.current).setView([42.326195221363406, -71.15011538462956], 18);
+            const map = leaflet.map(mapRef.current).setView([42.32598125688653, -71.14968776471345], 20);
 
 
             const imageUrl = floor1;
@@ -58,17 +58,17 @@ export default function Map() {
 
             // OPen Street Map Tile
             leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                maxZoom: 19,
+                maxZoom: 25,
                 attribution:
                     "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
             }).addTo(map);
 
-            // Go past Leaflet Pixels
-            leaflet
-                .gridLayer({
-                    maxZoom: 22,
-                })
-                .addTo(map);
+            // // Go past Leaflet Pixels
+            // leaflet
+            //     .gridLayer({
+            //         maxZoom: 22,
+            //     })
+            //     .addTo(map);
 
             nodes.forEach((node) => {
                 leaflet.circle(leaflet.latLng(node.coords as [number, number]), {

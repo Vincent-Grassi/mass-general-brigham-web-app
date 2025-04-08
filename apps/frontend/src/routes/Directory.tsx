@@ -29,7 +29,13 @@ const Directory = () => {
             setCurrentLocation(new google.maps.LatLng({lat: position.coords.latitude, lng: position.coords.longitude}));
             console.log("currentLocation:", currentLocation);
         })
-    }
+    };
+
+    const [showGoogleMap, setShowGoogleMap] = useState(true);
+    const toggleMap = () => {
+        setShowGoogleMap((prev) => !prev);
+    };
+
     const locations: { [key: string]: string[] } = {
         "850 Boylston St, Chestnut Hill": [
             "Allergy and Clinical Immunology",
@@ -65,6 +71,11 @@ const Directory = () => {
                 <div className="pb-2">
                     <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() => getLocation()}>
                         <p> Use my Location</p>
+                    </Button>
+                </div>
+                <div className="pb-2">
+                    <Button variant="ghost" className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces" onClick={() =>  toggleMap()}>
+                        <p> Switch View</p>
                     </Button>
                 </div>
                 <div className="bg-sky-50 p-4 flex justify-center">
@@ -109,7 +120,10 @@ const Directory = () => {
                 </div>
                 <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                     {/*<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>*/}
-                    <Map />
+                    {/*<Map />*/}
+                    {showGoogleMap ?
+                        (<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>)
+                    :(<Map/>)}
                 </div>
             </div>
 
