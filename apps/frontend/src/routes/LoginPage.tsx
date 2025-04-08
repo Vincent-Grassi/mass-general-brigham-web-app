@@ -77,57 +77,76 @@ const LoginPage = () => {
 
     return (
         <>
-            <div className={'flex min-h-svh w-full items-top p-6 justify-center'}>
-                <div className="w-full max-w-sm">
-                    <Card>
-                        <CardHeader className="text-2xl">Log In</CardHeader>
-                        <CardContent>
-                            <form onSubmit={handleSubmit}>
-                                <div className="flex flex-col gap-6">
-                                    <div className="grid gap-2">
-                                        <Input
-                                            type={'text'}
-                                            placeholder={'Username'}
-                                            value={username}
-                                            onChange={(e) => setUsername(e.target.value)}
-                                            required
-                                        />
-                                        <br />
+            <div className="min-h-screen bg-gradient-to-r from-[#F2F2F2] via-[#d9e4f5] to-[#B8C6D9]">
+                <div className="flex w-full items-start p-10 justify-center">
+                    <div className="flex-1 flex flex-col">
+                        <img src="/hospital-logo.PNG"
+                             alt="Hospital Logo"
+                             className="w-125 h-auto mb-10"
+                        />
+                        <div/>
+                        <div className="bg-white white rounded-xl shadow-lg p-10 mt-20 ml-10 mr-10">
+                            <h1 className="text-5xl font-bold ml-10 mb-5 text-[#122140]">
+                                Find your way around the hospital
+                            </h1>
+                            <p className="text-lg ml-10 text-[#033F73]">
+                                Use the kiosk to help you locate departments, services, and patient rooms quickly and easily.
+                                <br/>
+                                Helps you get where you need to be easily and stress free.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="w-full max-w-sm pt-20 mr-20 mt-25">
+                        <Card>
+                            <CardHeader className="text-2xl">Log In</CardHeader>
+                            <CardContent>
+                                <form onSubmit={handleSubmit}>
+                                    <div className="flex flex-col gap-6">
+                                        <div className="grid gap-2">
+                                            <Input
+                                                type={'text'}
+                                                placeholder={'Username'}
+                                                value={username}
+                                                onChange={(e) => setUsername(e.target.value)}
+                                                required/>
+                                            <br />
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex flex-col gap-6">
-                                    <div className="flex items-center">
-                                        <Input
-                                            type={'password'}
-                                            placeholder={'Password'}
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
-                                            required
-                                        />
+                                    <div className="flex flex-col gap-6">
+                                        <div className="flex items-center">
+                                            <Input
+                                                type={'password'}
+                                                placeholder={'Password'}
+                                                value={password}
+                                                onChange={(e) => setPassword(e.target.value)}
+                                                required
+                                            />
+                                        </div>
                                     </div>
-                                </div>
-                                <br />
-                                <div>
-                                    <Button
-                                        className="w-40 cursor-pointer"
-                                        variant="destructive"
-                                        type={'button'}
-                                        style={{ float: 'left' }}
-                                        onClick={loginCanceled}
-                                    >
-                                        Cancel
-                                    </Button>
-                                    <Button
-                                        type={'submit'}
-                                        className="w-40 cursor-pointer"
-                                        style={{ float: 'right' }}
-                                    >
-                                        Log In
-                                    </Button>
-                                </div>
-                            </form>
-                        </CardContent>
-                    </Card>
+                                    <br />
+                                    <div>
+                                        <Button
+                                            className="w-40 cursor-pointer"
+                                            variant="destructive"
+                                            type={'button'}
+                                            style={{ float: 'left' }}
+                                            onClick={loginCanceled}
+                                        >
+                                            Cancel
+                                        </Button>
+                                        <Button
+                                            type={'submit'}
+                                            className="w-40 cursor-pointer"
+                                            style={{ float: 'right' }}
+                                        >
+                                            Log In
+                                        </Button>
+                                    </div>
+                                </form>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </div>
             </div>
         </>
