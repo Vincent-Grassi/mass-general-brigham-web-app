@@ -4,6 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
+import {getAllAssignedTasks} from "@/components/backend/assigned.ts";
+import { toast } from "sonner"
+import {MapDisplay} from "@/components/GoogleMapsDIsplay.tsx";
+
+//admin username and password
+const adminUsername: string = 'admin';
+const adminPassword: string = 'admin';
 
 const LoginPage = () => {
     const [username, setUsername] = useState('');
@@ -18,15 +25,32 @@ const LoginPage = () => {
         return localStorage.getItem(username) === password;
     }
 
-    function successfullyLogIn(username: string) {
+    async function successfullyLogIn(username: string) {
         localStorage.setItem('username', username);
         alert('Logged In as ' + username);
+        try {
+            const tasks = await getAllAssignedTasks();
+            console.log(tasks);
+            for (const task of tasks.data) {
+                toast.success(`Task ${task.id}`);
+            }
+        }
+        catch (error) {
+            toast.error("Failed to locate task");
+            console.log(error);
+        }
         navigate('/');
     }
 
     function loginFailed() {
         setPassword('');
         alert('Incorrect Password');
+    }
+
+    function adminLogin(username: string) {
+        localStorage.setItem('username', username);
+        alert('Logged In as Administrator');
+        navigate('/');
     }
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -38,7 +62,9 @@ const LoginPage = () => {
         if (!localStorage.getItem(username)) {
             storeInformation(username, password);
         }
-        if (isValidUser(username, password)) {
+        if (username === adminUsername && password === adminPassword) {
+            adminLogin(username);
+        } else if (isValidUser(username, password)) {
             successfullyLogIn(username);
         } else {
             /*Incorrect Password*/
@@ -104,6 +130,7 @@ const LoginPage = () => {
                         </CardContent>
                     </Card>
                 </div>
+                <MapDisplay></MapDisplay>
             </div>
         </>
     );

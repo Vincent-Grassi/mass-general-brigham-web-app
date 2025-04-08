@@ -16,7 +16,7 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
             res.status(404).send('No service request found with an assigned employee');
             return;
         }
-        res.json(requests);
+        res.status(200).json(requests);
     } catch (err) {
         console.error('Error retrieving service requests:', err);
         res.sendStatus(404);
