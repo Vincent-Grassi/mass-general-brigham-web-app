@@ -204,6 +204,37 @@ router.post(
     }
 );
 
+router.get('/details/:location/:department', async (req: Request, res: Response) => {
+    const location = req.params.location;
+    const department = req.params.department;
+
+    try {
+        const departmentInfo = await PrismaClient.directory.findFirst({
+            where: {
+                hospital: location,
+                physicianGroup: department,
+            },
+            select: {
+                services: true,
+                floor: true,
+                telephone: true,
+                address: true,
+            },
+        });
+        console.log('Fetched department info:', departmentInfo);
+
+        if (!departmentInfo) {
+            res.status(404).json({ error: 'Department not found at this location' });
+            return;
+        }
+
+        res.json(departmentInfo);
+    } catch (error) {
+        console.error('Error fetching department info:', error);
+        res.status(500).send('Server Error');
+    }
+});
+
 
 router.get('/by-location/:location', async (req: Request, res: Response) => {
     const location = req.params.location;
@@ -226,6 +257,8 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
         res.status(500).send('Server Error');
     }
 });
+
+
 
 
 
