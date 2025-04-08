@@ -60,7 +60,7 @@ const LoginPage = () => {
                             className="w-125 h-auto mb-10"
                         />
                         <div/>
-                        <div className="bg-[#FFFFFF] white rounded-xl shadow-lg p-10 mt-20 ml-10 mr-10">
+                        <div className="bg-[#B8C6D9] white rounded-xl shadow-lg p-10 mt-20 ml-10 mr-10">
                         <h1 className="text-5xl font-bold ml-10 mb-5 text-[#122140]">
                             Find your way around the hospital
                         </h1>
