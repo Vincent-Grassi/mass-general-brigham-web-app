@@ -4,13 +4,15 @@ import { Graph } from '../../../backend/src/features/pathfinding.ts';
 import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode.ts';
 import 'leaflet/dist/leaflet.css';
 import floor1 from './../../public/Chestnut_Hill_Floor_1.png';
+import floor from './../../public/Chestnut.svg';
 
-type MapProps = {
-    path: [number, number][];
-};
+interface MapProps {
+    parkingID: number;
+    departmentID: number;
+}
 
 const floor_one_nodes = [
-    { id: 1, connected: [2], coords: [42.32575424052735, -71.14985774481117] },
+    { id: 1, connected: [2, 25], coords: [42.32575424052735, -71.14985774481117] },
     { id: 2, connected: [3, 6], coords: [42.32580876070927, -71.14985774481117] },
     { id: 3, connected: [2, 4], coords: [42.32581470836263, -71.14977994040747] },
     { id: 4, connected: [3, 5], coords: [42.32583056876881, -71.14975311130276] },
@@ -29,7 +31,15 @@ const floor_one_nodes = [
     { id: 17, connected: [16, 18], coords: [42.32612894191508, -71.14964177051816] },
     { id: 18, connected: [19], coords: [42.326127950644526, -71.14934530891098] },
     { id: 19, connected: [18], coords: [42.32594654786755, -71.14934396745574] },
+    { id: 20, connected: [21], coords: [42.326309264076336, -71.14951221682587] },
+    { id: 21, connected: [20,22,23], coords: [42.326277476369484, -71.14987528752445] },
+    { id: 22, connected: [21], coords: [42.3263536738661, -71.14989362106284] },
+    { id: 23, connected: [21,24], coords: [42.326255053714725, -71.1501718820456] },
+    { id: 24, connected: [23,25], coords: [42.32556141864511, -71.15011474633305] },
+    { id: 25, connected: [24,26], coords: [42.32558186316628, -71.14963970109129] },
+    { id: 26, connected: [1, 25], coords: [42.325579926073466, -71.14918734864156] },
 ];
+
 
 const floor_one_graph = new Graph(floor_one_nodes.length);
 let floor_one_graph_populated = false;
@@ -53,7 +63,11 @@ const paths: leaflet.Polyline[] = [];
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 
 function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
-    const path = floor_one_graph.find_path(start_node.getID(), end_node.getID());
+    const path = floor_one_graph.find_path(20, start_node.getID());
+    const path2 = floor_one_graph.find_path(start_node.getID(), 3);
+    const path3 = floor_one_graph.find_path(3, end_node.getID());
+    // const path = floor_one_graph.find_path(4, end_node.getID());
+    path.push(...path2, ...path3); //pushes every item into path
     const points_list: leaflet.LatLng[] = [];
     for (let i = 0; i < path.length; i++) {
         points_list.push(leaflet.latLng(path[i][0], path[i][1]));
@@ -87,7 +101,7 @@ function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
     }
 }
 
-export default function Map() {
+export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
 
     populate_floor_one_graph();
@@ -129,57 +143,56 @@ export default function Map() {
                 })
                 .addTo(map);
 
-            // // Go past Leaflet Pixels
-            // leaflet
-            //     .gridLayer({
-            //         maxZoom: 22,
-            //     })
-            //     .addTo(map);
+            // floor_one_graph.getNodes().forEach((node) => {
+            //     leaflet
+            //         .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
+            //             color: 'red',
+            //             fillColor: '#f03',
+            //             fillOpacity: 0.5,
+            //             radius: 1,
+            //         })
+            //         .addTo(map)
+            //     // if (node.getID() == parkingID) {
+            //     //     set_starting_node(node, map);
+            //     // }
+            //     // if (node.getID() == departmentID) {
+            //     //     set_ending_node(node, map);
+            //     // }
+            //     .on('click', () => {
+            //             if (
+            //                 !(starting_node.getID() >= 0) ||
+            //                 starting_node.getID() == node.getID()
+            //             ) {
+            //                 set_starting_node(node, map);
+            //             } else {
+            //                 set_ending_node(node, map);
+            //             }
+            //         });
+            // });
 
-            floor_one_graph.getNodes().forEach((node) => {
-                leaflet
-                    .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
-                        color: 'red',
-                        fillColor: '#f03',
-                        fillOpacity: 0.5,
-                        radius: 1,
-                    })
-                    .addTo(map)
-                    .on('click', () => {
-                        if (
-                            !(starting_node.getID() >= 0) ||
-                            starting_node.getID() == node.getID()
-                        ) {
-                            set_starting_node(node, map);
-                        } else {
-                            set_ending_node(node, map);
-                        }
-                    });
-            });
-
-            floor_one_graph.getNodes().forEach((node) => {
-                floor_one_graph.get_neighbors(node).forEach((neighbor) => {
-                    const point_list = [
-                        new leaflet.LatLng(node.getLatitude(), node.getLongitude()),
-                        new leaflet.LatLng(neighbor.getLatitude(), neighbor.getLongitude()),
-                    ];
-                    leaflet
-                        .polyline(point_list, {
-                            color: 'green',
-                            fillColor: 'green',
-                            weight: 3,
-                        })
-                        .addTo(map);
-                    console.log(`Added line between ${node.getID()} and ${neighbor.getID()}`);
-                });
-            });
-
+            // floor_one_graph.getNodes().forEach((node) => {
+            //     floor_one_graph.get_neighbors(node).forEach((neighbor) => {
+            //         const point_list = [
+            //             new leaflet.LatLng(node.getLatitude(), node.getLongitude()),
+            //             new leaflet.LatLng(neighbor.getLatitude(), neighbor.getLongitude()),
+            //         ];
+            //         leaflet
+            //             .polyline(point_list, {
+            //                 color: 'green',
+            //                 fillColor: 'green',
+            //                 weight: 3,
+            //             })
+            //             .addTo(map);
+            //         console.log(`Added line between ${node.getID()} and ${neighbor.getID()}`);
+            //     });
+            // });
+            draw_path(map, floor_one_graph.find_node_by_id(parkingID),floor_one_graph.find_node_by_id(departmentID))
             // Cleanup on unmount
             return () => {
                 map.remove();
             };
         }
-    }, []);
+    }, [parkingID, departmentID]);
 
     return <div id="map" ref={mapRef} style={{ height: '100vh', width: '100%' }}></div>;
 }

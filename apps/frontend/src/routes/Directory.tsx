@@ -63,6 +63,41 @@ const Directory = () => {
         "22 Patriot Pl, Foxborough MA": [
         ]
     }
+    const [departmentID, setDepartmentID] = useState<number>(3)
+    const [parkingID, setParkingID] = useState<number>(22)
+
+    const lookup = [
+        {name: "Allergy and Clinical Immunology", id: 3, parking: 22},
+        {name: "Backup Child Care Center", id: 3, parking: 22},
+        {name: "Brigham Obstetrics and Gynecology Group", id: 8, parking: 22},
+        {name: "Brigham Physicians Group", id: 3, parking: 22},
+        {name: "Brigham Psychiatric Specialities", id: 3, parking: 22},
+        {name: "Center for Pain Medicine", id: 3, parking: 22},
+        {name: "Crohn's and Colitis Center", id: 3, parking: 22},
+        {name: "Endoscopy Center", id: 3, parking: 22},
+        {name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22},
+        {name: "Laboratory", id: 12, parking: 22},
+        {name: "Multi-Speciality Clinic", id: 4, parking: 25},
+        {name: "Osher Clinical Center for Integrative Health", id: 3, parking: 22},
+        {name: "Patient Financial Services", id: 3, parking: 22},
+        {name: "Pharmacy", id: 3, parking: 22},
+        {name: "Radiology", id: 3, parking: 22},
+        {name: "Radiology, MRI/CT scan", id: 15, parking: 22},
+        {name: "Rehabilitation Services", id: 3, parking: 22},
+    ];
+    const handlePath = (location: string) => {
+        const depID = lookup.find(e=> e.name ===location);
+        if (depID) {
+            setDepartmentID(depID.id);
+            setParkingID(depID.parking);
+        }
+    }
+
+    const dropDownSubmit = (location:string) => {
+        setDepartmentLabel(location);
+        handlePath(location);
+        console.log("Hi, Im trying to go somewhere");
+    }
 
     return (
         <div className="h-screen flex flex-row p-4 gap-4 h-full">
@@ -105,7 +140,7 @@ const Directory = () => {
                     <div>
                         {departments.map((dept) => (
                                 <div key={dept}  className="flex items-center justify-center w-full py-1">
-                                    <Button variant="ghost" className="text-sm w-full text-center whitespace-break-spaces" onClick={() =>  setDepartmentLabel(dept)}>
+                                    <Button variant="ghost" className="text-sm w-full text-center whitespace-break-spaces" onClick={() =>  dropDownSubmit(dept)}>
                                         {dept} {/* Name on Button*/}
                                     </Button>
                                 </div>
@@ -123,7 +158,7 @@ const Directory = () => {
                     {/*<Map />*/}
                     {showGoogleMap ?
                         (<GoogleMapComponent startPosition={currentLocation} origin={currentLocation} destination={destination}></GoogleMapComponent>)
-                    :(<Map/>)}
+                    :(<Map parkingID={parkingID} departmentID={departmentID}/>)}
                 </div>
             </div>
 
