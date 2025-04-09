@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+
 import App from './App.tsx';
 import './styles.css';
 import { Toaster } from 'sonner';
@@ -12,6 +13,7 @@ import Directory from './routes/Directory.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
+import ServiceReqsPage from "@/routes/ServiceReqsPage.tsx";
 
 const router = createBrowserRouter([
     {
@@ -23,6 +25,7 @@ const router = createBrowserRouter([
             { path: 'form', element: <FormPage /> },
             { path: 'assigned', element: <AssignedPage /> },
             { path: 'employee', element: <EmployeePage /> },
+            { path: 'submitted-requests', element: <ServiceReqsPage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
         ],
