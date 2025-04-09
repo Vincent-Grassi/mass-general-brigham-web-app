@@ -14,7 +14,6 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
-import ServiceReqsPage from "@/routes/ServiceReqsPage.tsx";
 
 const router = createBrowserRouter([
     {
@@ -29,7 +28,6 @@ const router = createBrowserRouter([
             { path: 'submitted-requests', element: <ServiceReqsPage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
-            { path: 'servicereqs', element: <ServiceReqsPage /> },
         ],
     }
 ]);
