@@ -19,7 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import ConfirmDialog from "@/components/ConfirmDialog.tsx";
 
-import {submitlangintRequest, submitServiceReq} from "./backend/langform.ts";
+import {submitServiceReq} from "./backend/langform.ts";
 import {checkEmployeeID} from "./backend/langform.ts";
 
 const formSchema = z.object({
@@ -105,7 +105,8 @@ export default function LangForm() {
                 serviceReq: {
                     employeeID: values.employeeID,
                     roomNum: Number(values.roomNum),
-                    requestTime: new Date(values.requestTime ?? '')
+                    requestTime: new Date(values.requestTime ?? ''),
+                    comments: values.comment,
                 },
                 patient: values.patientName,
                 language: values.language,

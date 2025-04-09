@@ -28,11 +28,11 @@ router.get('/', async function (req: Request, res: Response) {
 
 router.post('/', async function (req: Request, res: Response) {
     {
-        const langInters: Prisma.ServiceRequestCreateInput = req.body;
+        const langInters: Prisma.ServiceReqCreateInput = req.body;
         try {
             console.log('await step');
             console.log(req.body);
-            await PrismaClient.serviceRequest.create({
+            await PrismaClient.serviceReq.create({
                 data: langInters,
             });
             console.log('saved form');
@@ -45,6 +45,5 @@ router.post('/', async function (req: Request, res: Response) {
         res.sendStatus(200);
     }
 });
-
 
 export default router;

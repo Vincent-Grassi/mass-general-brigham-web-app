@@ -13,7 +13,22 @@ router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
     const requests = await PrismaClient.languageInterpreter.findMany({
         include: {
-            serviceReq: true,
+            serviceReq: {
+                select: {
+                    roomNum: true,
+                    requestTime: true,
+                    employeeID: true,
+                    comments: true,
+                    employee: {
+                        select: {
+                            firstName: true,
+                            lastName: true,
+                            department: true,
+                            // add additional fields if needed
+                        },
+                    },
+                },
+            },
         },
     });
 

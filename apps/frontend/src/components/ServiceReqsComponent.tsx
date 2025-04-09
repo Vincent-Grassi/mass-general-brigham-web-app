@@ -192,7 +192,11 @@ const ServiceReqsComponent: React.FC = () => {
                 items={languageInterpreter}
                 renderItem={(item) => (
                     <div>
-                        {`Room ${item.serviceReq.roomNum} - Language: ${item.language} (${item.serviceReq.requestTime ? new Date(item.serviceReq.requestTime).toLocaleString() : 'No Date'})`}
+                        {`Employee: ${item.serviceReq.employeeID} 
+                        Employee Name: ${item.serviceReq.employee?.firstName} ${item.serviceReq.employee?.lastName} 
+                        Department: ${item.serviceReq.employee?.department} Room Number: ${item.serviceReq.roomNum} 
+                        Language: ${item.language} 
+                        Date: ${item.serviceReq.requestTime ? new Date(item.serviceReq.requestTime).toLocaleString() : 'No Date'}`}
                     </div>
                 )}
                 onSelect={(item) => console.log('Selected Language Interpreter:', item)}

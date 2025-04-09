@@ -7,7 +7,15 @@ export interface ServiceReq {
     id?: number; // auto-generated id
     roomNum: number;
     employeeID?: string;
+    employee?: Employee;
     requestTime: Date;
+    comments?: string;
+}
+
+export interface Employee{
+    firstName: string;
+    lastName: string;
+    department: string;
 }
 
 // AudioVisualRequest uses a service request and adds a type
