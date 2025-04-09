@@ -77,6 +77,7 @@ interface DepartmentInfo {
     floor: string;
     telephone: string;
     address: string;
+
 }
 
 interface DirectoryDepartmentDetailsProps {
@@ -89,11 +90,18 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
+    // Fetch department information when location or department changes
     useEffect(() => {
         const fetchDepartmentInfo = async () => {
             try {
+                // Make the API request
                 const response = await axios.get(`${API_ROUTES.DIRECTORY_DETAILS}/${location}/${department}`);
-                setData(response.data); // Set the fetched data
+
+                // Log the response data to ensure it matches your expectations
+                console.log('Fetched department info:', response.data);
+
+                // Assuming the API response structure is correct
+                setData(response.data);
             } catch (err) {
                 setError('Error fetching data');
                 console.error(err);
@@ -102,30 +110,35 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
             }
         };
 
-        fetchDepartmentInfo();
+        // Only fetch if location and department are available
+        if (location && department) {
+            fetchDepartmentInfo();
+        }
     }, [location, department]);
 
-    if (loading) return <div className="text-center p-4">Loading...</div>;
+    // Loading state
+    //if (loading) return <div className="text-center p-4">Loading...</div>;
+
+    // Error state
     if (error) return <div className="text-center p-4 text-red-500">{error}</div>;
+
+    // If no data, show a message
     if (!data) return <div className="text-center p-4 text-gray-500">No data available</div>;
 
+    // Display the department info in a table
     return (
         <div className="container mx-auto p-6">
-            {/* Remove overflow-x-auto and avoid horizontal scrolling */}
             <Table className="w-full max-w-screen-xl table-auto border border-gray-290 rounded-lg shadow-md">
                 <TableHeader>
                     <TableRow>
                         <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[200px]">Floor</TableHead>
                         <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[200px]">Telephone</TableHead>
-                        <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[300px]">Address</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     <TableRow>
-                        {/* Apply white-space: pre-line to handle newlines */}
-                        <TableCell className="px-6 py-4 text-sm text-gray-700 whitespace-pre-line">{data.floor}</TableCell>
-                        <TableCell className="px-6 py-4 text-sm text-gray-700 whitespace-pre-line">{data.telephone}</TableCell>
-                        <TableCell className="px-6 py-4 text-sm text-gray-700 whitespace-pre-line">{data.address}</TableCell>
+                        <TableCell className="px-6 py-4 text-sm text-gray-700" style={{ whiteSpace: 'pre-line' }}>{data.floor}</TableCell>
+                        <TableCell className="px-6 py-4 text-sm text-gray-700" style={{ whiteSpace: 'pre-line' }}>{data.telephone}</TableCell>
                     </TableRow>
                 </TableBody>
             </Table>
@@ -134,6 +147,7 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
 };
 
 export default DirectoryDepartmentDetails;
+
 
 
 

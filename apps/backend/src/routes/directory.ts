@@ -24,12 +24,11 @@ router.get('/', async (req: Request, res: Response) => {
 
 router.get('/export/:location', async (req: Request, res: Response) => {
     try {
-
         const location = req.params.location;
 
         const directory = await PrismaClient.directory.findMany({
             where: {
-                hospital: location,//Filter based on the location
+                hospital: location, //Filter based on the location
             },
         });
 
@@ -166,7 +165,9 @@ router.post(
                 const hospital = row[6].toLowerCase(); //Assuming hospital is in index 6
 
                 if (hospital !== location) {
-                    res.status(400).send(`Hospital name mismatch in CSV file: expected ${location}, found ${hospital}`);
+                    res.status(400).send(
+                        `Hospital name mismatch in CSV file: expected ${location}, found ${hospital}`
+                    );
                     return;
                 }
             }
@@ -234,7 +235,6 @@ router.get('/details/:location/:department', async (req: Request, res: Response)
         res.status(500).send('Server Error');
     }
 });
-
 
 router.get('/by-location/:location', async (req: Request, res: Response) => {
     const location = req.params.location;
