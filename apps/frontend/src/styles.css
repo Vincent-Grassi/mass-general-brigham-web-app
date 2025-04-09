@@ -137,3 +137,6 @@
     @apply bg-background text-foreground;
     }
 }
+
+#map { height: 100%; width:100% }
+

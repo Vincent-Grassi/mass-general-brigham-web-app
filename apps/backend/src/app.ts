@@ -8,13 +8,13 @@ import employeeRouter from './routes/employee';
 import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs.ts';
 import patientTransportRouter from './routes/serviceReqTypes/patient-transport.ts';
-import audioVisualRouter from './routes/audio-visual-reqs.ts';
+import audioVisualRouter from './routes/serviceReqTypes/audio-visual-reqs.ts';
 import medicalEquipmentDelivery from './routes/serviceReqTypes/medical-equipment-delivery.ts';
 import maintenance from './routes/serviceReqTypes/maintenance.ts';
 import sanitation from './routes/serviceReqTypes/sanitation.ts';
 import security from './routes/serviceReqTypes/security.ts';
 import languageInterpreter from './routes/serviceReqTypes/language-interpreter.ts';
-
+import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
 import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
 
@@ -63,6 +63,7 @@ app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.ASSIGNED, assignedRouter);
 app.use(API_ROUTES.SERVICEREQS, servicereqsRouter);
+app.use(API_ROUTES.DIRECTORY, directoryRouter);
 app.use(API_ROUTES.PATIENT_TRANSPORT, patientTransportRouter);
 app.use(API_ROUTES.AUDIO_VISUAL_REQUESTS, audioVisualRouter);
 app.use(API_ROUTES.MEDICAL_EQUIPMENT_DELIVERY, medicalEquipmentDelivery);

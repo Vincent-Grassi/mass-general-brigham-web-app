@@ -97,3 +97,16 @@ model LanguageInterpreter {
   patient String
   language String
 }
+
+
+model Directory{
+  id Int @id @default(autoincrement())
+  physicianGroup String
+  services String
+  floor String
+  roomNumber String
+  telephone String
+  address String
+  hospital String
+
+}
