@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
+    "@shadcn/ui": "^0.0.4",
     "@react-google-maps/api": "^2.20.6",
     "@vis.gl/react-google-maps": "^1.5.2",
     "common": "workspace:*",
@@ -48,6 +49,8 @@
     "leaflet": "^1.9.4",
     "leaflet-imageoverlay-rotated": "^0.2.1",
     "react-date-picker": "^11.0.0"
+    "react-date-picker": "^11.0.0",
+    "react-router-dom": "^7.5.0"
   },
   "resolutions": {
     "dotenv": "^16.4.7",

@@ -6,7 +6,7 @@ const router: Router = express.Router();
 
 router.get('/', async (req: Request, res: Response): Promise<void> => {
     try {
-        const requests = await prisma.serviceRequest.findMany({
+        const requests = await prisma.serviceReq.findMany({
             where: {
                 employeeID: { not: null },
             },

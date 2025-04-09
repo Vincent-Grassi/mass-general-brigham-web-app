@@ -9,54 +9,18 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import DirectoryPage from './routes/DirectoryPage.tsx';
+import { Outlet } from 'react-router-dom';
+import NavBar from './components/NavBarComponent.tsx';
 
 function App() {
-    const router = createBrowserRouter([
-        {
-            path: '/',
-            errorElement: <div />,
-            element: <ExamplePage />,
-        },
-        {
-            path: '/directory',
-            errorElement: <div />,
-            element: <Directory />,
-        },
-        {
-            path: '/form',
-            errorElement: <div />,
-            element: <FormPage />,
-        },
-        {
-            path: '/assigned',
-            element: <AssignedPage />,
-            errorElement: <div>Error: Page not found</div>,
-        },
-        {
-            path: '/employee',
-            element: <EmployeePage />,
-            errorElement: <div>Error: Page not found</div>,
-        },
-        {
-            path: '/servicereqs',
-            element: <ServiceReqsPage />,
-            errorElement: <div>Error: Page not found</div>,
-        },
-
-        {
-            path: '/Login',
-            errorElement: <div />,
-            element: <LoginPage />,
-        },
-        {
-            path: '/directorytest',
-            errorElement: <div />,
-            element: <DirectoryPage />,
-        },
-
-    ]);
-
-    return <RouterProvider router={router} />;
+    return (
+        <>
+            <NavBar />
+            <Outlet />
+        </>
+    );
 }
 
 export default App;
+
+

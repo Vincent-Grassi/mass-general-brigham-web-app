@@ -62,6 +62,70 @@ async function main() {
     //     ], skipDuplicates: true
     // });
 
+    await prismaClient.serviceReq.createMany({
+        data: [
+            { id: 2001, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001' },
+            { id: 2002, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002' },
+        ],
+        skipDuplicates: true,
+    });
+    //
+    // // Seed AudioVisualRequest records (one-to-one via same id)
+    // await prismaClient.audioVisualRequest.createMany({
+    //     data: [
+    //         { id: 2001, type: 'Projector Setup' }
+    //         // Add more records if needed, ensuring the id matches a serviceRequest id
+    //     ],
+    //     skipDuplicates: true,
+    // });
+    //
+    // // Seed PatientTransport records
+    // await prismaClient.patientTransport.createMany({
+    //     data: [
+    //         { id: 2002, patient: 'John Doe', building: 'East Wing', vehicle: 'Ambulance 1' }
+    //     ],
+    //     skipDuplicates: true,
+    // });
+    //
+    // // Seed MedicalEquipmentDelivery records
+    // await prismaClient.medicalEquipmentDelivery.createMany({
+    //     data: [
+    //         { id: 2001, equipment: 'X-Ray Machine', quantity: 1, roomNum: 201 }
+    //     ],
+    //     skipDuplicates: true,
+    // });
+    //
+    // // Seed Maintenance records
+    // await prismaClient.maintenance.createMany({
+    //     data: [
+    //         { id: 2002, reason: 'Air conditioning repair' }
+    //     ],
+    //     skipDuplicates: true,
+    // });
+    //
+    // // Seed Sanitation records
+    // await prismaClient.sanitation.createMany({
+    //     data: [
+    //         { id: 2001, reason: 'Spill cleanup' }
+    //     ],
+    //     skipDuplicates: true,
+    // });
+    //
+    // // Seed Security records
+    // await prismaClient.security.createMany({
+    //     data: [
+    //         { id: 2002, reason: 'Unauthorized access' }
+    //     ],
+    //     skipDuplicates: true,
+    // });
+    //
+    // // Seed LanguageInterpreter records
+    await prismaClient.languageInterpreter.createMany({
+        data: [
+            { id: 2001, patient: 'Jane Smith', language: 'Spanish' }
+        ],
+        skipDuplicates: true,
+    });
     await prismaClient.directory.createMany({
         data: [
             {
