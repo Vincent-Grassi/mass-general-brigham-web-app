@@ -8,7 +8,7 @@ import employeeRouter from './routes/employee';
 import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs.ts';
 import patientTransportRouter from './routes/serviceReqTypes/patient-transport.ts';
-import audioVisualRouter from './routes/audio-visual-reqs.ts';
+import audioVisualRouter from './routes/serviceReqTypes/audio-visual-reqs.ts';
 import medicalEquipmentDelivery from './routes/serviceReqTypes/medical-equipment-delivery.ts';
 import maintenance from './routes/serviceReqTypes/maintenance.ts';
 import sanitation from './routes/serviceReqTypes/sanitation.ts';

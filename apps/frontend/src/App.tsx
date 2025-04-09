@@ -9,7 +9,6 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import DirectoryPage from './routes/DirectoryPage.tsx';
-import { Outlet } from 'react-router-dom';
 import NavBar from './components/NavBarComponent.tsx';
 
 function App() {
@@ -22,5 +21,3 @@ function App() {
 }
 
 export default App;
-
-

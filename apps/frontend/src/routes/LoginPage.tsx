@@ -49,7 +49,7 @@ const LoginPage = () => {
     function adminLogin(username: string) {
         localStorage.setItem('username', username);
         alert('Logged In as Administrator');
-        navigate('/');
+        navigate('/directory');
     }
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -80,14 +80,15 @@ const LoginPage = () => {
             <div className="min-h-screen bg-gradient-to-r from-[#F2F2F2] via-[#d9e4f5] to-[#B8C6D9]">
                 <div className="flex w-full items-start p-10 justify-center">
                     <div className="flex-1 flex flex-col">
-                        <div/>
+                        <div />
                         <div className="bg-white white rounded-xl shadow-lg p-10 mt-30 ml-10 mr-10">
                             <h1 className="text-5xl font-bold ml-10 mb-5 text-[#122140]">
                                 Find your way around the hospital
                             </h1>
                             <p className="text-lg ml-10 text-[#033F73]">
-                                Use the kiosk to help you locate departments, services, and patient rooms quickly and easily.
-                                <br/>
+                                Use the kiosk to help you locate departments, services, and patient
+                                rooms quickly and easily.
+                                <br />
                                 Helps you get where you need to be easily and stress free.
                             </p>
                         </div>
@@ -105,7 +106,8 @@ const LoginPage = () => {
                                                 placeholder={'Username'}
                                                 value={username}
                                                 onChange={(e) => setUsername(e.target.value)}
-                                                required/>
+                                                required
+                                            />
                                             <br />
                                         </div>
                                     </div>

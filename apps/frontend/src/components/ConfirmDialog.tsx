@@ -8,8 +8,8 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
     AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -39,7 +39,12 @@ interface ConfirmDialogProps {
     selectedInterpreter: LanguageInterpreter | null;
 }
 
-export function ConfirmDialog({ open, onConfirm, onCancel, selectedInterpreter}: ConfirmDialogProps) {
+export function ConfirmDialog({
+    open,
+    onConfirm,
+    onCancel,
+    selectedInterpreter,
+}: ConfirmDialogProps) {
     const navigate = useNavigate();
     const [languageInterpreter, setLanguageInterpreter] = useState<LanguageInterpreter[]>([]);
 
@@ -75,11 +80,13 @@ export function ConfirmDialog({ open, onConfirm, onCancel, selectedInterpreter}:
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => navigate('/servicereqs')}>Submit</AlertDialogAction>
+                    <AlertDialogAction onClick={() => navigate('/submitted-requests')}>
+                        Submit
+                    </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
-    )
+    );
 }
 
 export default ConfirmDialog;
