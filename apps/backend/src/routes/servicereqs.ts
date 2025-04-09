@@ -4,29 +4,35 @@ import PrismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
+router.use((req: Request, res: Response, next: Function) => {
+    res.setHeader('Content-Type', 'application/json');
+    next();
+});
+
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
-    const langInters = await PrismaClient.serviceRequest.findMany();
+    const requests = await PrismaClient.serviceReq.findMany();
 
-    console.log(langInters);
+    console.log(requests);
+    res.json(requests);
     // If the score doesn't exist
-    if (langInters == null) {
+    if (requests == null) {
         // Log that (it's a problem)
         console.error('No langInters found in database!');
         res.sendStatus(204); // Send HTTP code 204 (no data)
     } else {
         // Otherwise, send the score
-        res.send(langInters);
+        res.send(requests);
     }
 });
 
 router.post('/', async function (req: Request, res: Response) {
     {
-        const langInters: Prisma.ServiceRequestCreateInput = req.body;
+        const langInters: Prisma.ServiceReqCreateInput = req.body;
         try {
             console.log('await step');
             console.log(req.body);
-            await PrismaClient.serviceRequest.create({
+            await PrismaClient.serviceReq.create({
                 data: langInters,
             });
             console.log('saved form');
