@@ -1337,7 +1337,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@prisma/client", [\
       ["npm:6.5.0", {\
-        "packageLocation": "./.yarn/unplugged/@prisma-client-virtual-3e6d59e2d4/node_modules/@prisma/client/",\
+        "packageLocation": "./.yarn/unplugged/@prisma-client-virtual-88e779ba37/node_modules/@prisma/client/",\
         "packageDependencies": [\
           ["@prisma/client", "npm:6.5.0"]\
         ],\
@@ -1359,6 +1359,23 @@ const RAW_RUNTIME_STATE =
           "typescript"\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.5.0", {\
+        "packageLocation": "./.yarn/unplugged/@prisma-client-virtual-88e779ba37/node_modules/@prisma/client/",\
+        "packageDependencies": [\
+          ["@prisma/client", "virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.5.0"],\
+          ["@types/prisma", null],\
+          ["@types/typescript", null],\
+          ["prisma", "virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.6.0"],\
+          ["typescript", "patch:typescript@npm%3A5.8.2#optional!builtin<compat/typescript>::version=5.8.2&hash=5786d5"]\
+        ],\
+        "packagePeers": [\
+          "@types/prisma",\
+          "@types/typescript",\
+          "prisma",\
+          "typescript"\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@prisma/config", [\
@@ -1370,6 +1387,15 @@ const RAW_RUNTIME_STATE =
           ["esbuild-register", "virtual:0a59a0d8c9e71cffad0e4ed5628cb8dc80c6c9b7edfdcaefd39e18b94852b70326bef20b7860d4c5906bb098c4ad1c6418e7985c3d9a3d40b03883a859bcc08b#npm:3.6.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:6.6.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-config-npm-6.6.0-b8287aeea7-10c0.zip/node_modules/@prisma/config/",\
+        "packageDependencies": [\
+          ["@prisma/config", "npm:6.6.0"],\
+          ["esbuild", "npm:0.25.1"],\
+          ["esbuild-register", "virtual:0a59a0d8c9e71cffad0e4ed5628cb8dc80c6c9b7edfdcaefd39e18b94852b70326bef20b7860d4c5906bb098c4ad1c6418e7985c3d9a3d40b03883a859bcc08b#npm:3.6.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@prisma/debug", [\
@@ -1377,6 +1403,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-debug-npm-6.5.0-a1b6093f91-10c0.zip/node_modules/@prisma/debug/",\
         "packageDependencies": [\
           ["@prisma/debug", "npm:6.5.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:6.6.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-debug-npm-6.6.0-d1ed6cb08f-10c0.zip/node_modules/@prisma/debug/",\
+        "packageDependencies": [\
+          ["@prisma/debug", "npm:6.6.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1392,6 +1425,17 @@ const RAW_RUNTIME_STATE =
           ["@prisma/get-platform", "npm:6.5.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:6.6.0", {\
+        "packageLocation": "./.yarn/unplugged/@prisma-engines-npm-6.6.0-3e761e32d7/node_modules/@prisma/engines/",\
+        "packageDependencies": [\
+          ["@prisma/engines", "npm:6.6.0"],\
+          ["@prisma/debug", "npm:6.6.0"],\
+          ["@prisma/engines-version", "npm:6.6.0-53.f676762280b54cd07c770017ed3711ddde35f37a"],\
+          ["@prisma/fetch-engine", "npm:6.6.0"],\
+          ["@prisma/get-platform", "npm:6.6.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@prisma/engines-version", [\
@@ -1399,6 +1443,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-engines-version-npm-6.5.0-73.173f8d54f8d52e692c7e27e72a88314ec7aeff60-322c95b528-10c0.zip/node_modules/@prisma/engines-version/",\
         "packageDependencies": [\
           ["@prisma/engines-version", "npm:6.5.0-73.173f8d54f8d52e692c7e27e72a88314ec7aeff60"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:6.6.0-53.f676762280b54cd07c770017ed3711ddde35f37a", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-engines-version-npm-6.6.0-53.f676762280b54cd07c770017ed3711ddde35f37a-cf39b86993-10c0.zip/node_modules/@prisma/engines-version/",\
+        "packageDependencies": [\
+          ["@prisma/engines-version", "npm:6.6.0-53.f676762280b54cd07c770017ed3711ddde35f37a"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1413,6 +1464,16 @@ const RAW_RUNTIME_STATE =
           ["@prisma/get-platform", "npm:6.5.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:6.6.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-fetch-engine-npm-6.6.0-b46589b1ff-10c0.zip/node_modules/@prisma/fetch-engine/",\
+        "packageDependencies": [\
+          ["@prisma/fetch-engine", "npm:6.6.0"],\
+          ["@prisma/debug", "npm:6.6.0"],\
+          ["@prisma/engines-version", "npm:6.6.0-53.f676762280b54cd07c770017ed3711ddde35f37a"],\
+          ["@prisma/get-platform", "npm:6.6.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@prisma/get-platform", [\
@@ -1421,6 +1482,14 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@prisma/get-platform", "npm:6.5.0"],\
           ["@prisma/debug", "npm:6.5.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:6.6.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@prisma-get-platform-npm-6.6.0-ef38acec11-10c0.zip/node_modules/@prisma/get-platform/",\
+        "packageDependencies": [\
+          ["@prisma/get-platform", "npm:6.6.0"],\
+          ["@prisma/debug", "npm:6.6.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -5812,7 +5881,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./packages/database/",\
         "packageDependencies": [\
           ["database", "workspace:packages/database"],\
-          ["@prisma/client", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
+          ["@prisma/client", "virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.5.0"],\
           ["@yarnpkg/pnpify", "npm:4.1.4"],\
           ["dotenv", "npm:16.4.7"],\
           ["dotenv-cli", "npm:7.4.4"],\
@@ -5820,7 +5889,7 @@ const RAW_RUNTIME_STATE =
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["prettier", "npm:3.5.3"],\
           ["prettier-config-custom", "workspace:configs/prettier-config-custom"],\
-          ["prisma", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
+          ["prisma", "virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.6.0"],\
           ["ts-config-custom", "workspace:configs/ts-config-custom"],\
           ["ts-node", "virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:10.9.2"],\
           ["tsx", "npm:4.19.3"],\
@@ -9417,12 +9486,35 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
+      ["npm:6.6.0", {\
+        "packageLocation": "./.yarn/unplugged/prisma-virtual-7acfd5e21b/node_modules/prisma/",\
+        "packageDependencies": [\
+          ["prisma", "npm:6.6.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
       ["virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0", {\
         "packageLocation": "./.yarn/unplugged/prisma-virtual-a85d656ac0/node_modules/prisma/",\
         "packageDependencies": [\
           ["prisma", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:6.5.0"],\
           ["@prisma/config", "npm:6.5.0"],\
           ["@prisma/engines", "npm:6.5.0"],\
+          ["@types/typescript", null],\
+          ["fsevents", "patch:fsevents@npm%3A2.3.3#optional!builtin<compat/fsevents>::version=2.3.3&hash=df0bf1"],\
+          ["typescript", "patch:typescript@npm%3A5.8.2#optional!builtin<compat/typescript>::version=5.8.2&hash=5786d5"]\
+        ],\
+        "packagePeers": [\
+          "@types/typescript",\
+          "typescript"\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.6.0", {\
+        "packageLocation": "./.yarn/unplugged/prisma-virtual-7acfd5e21b/node_modules/prisma/",\
+        "packageDependencies": [\
+          ["prisma", "virtual:fe27c481e11f854f2aaf80c4760560439cddfbeba750e60d2e16a63e1f6a6a95afa15077c31c3bb85454931e3cde1f859cec18d092f611e16a968032948f7247#npm:6.6.0"],\
+          ["@prisma/config", "npm:6.6.0"],\
+          ["@prisma/engines", "npm:6.6.0"],\
           ["@types/typescript", null],\
           ["fsevents", "patch:fsevents@npm%3A2.3.3#optional!builtin<compat/fsevents>::version=2.3.3&hash=df0bf1"],\
           ["typescript", "patch:typescript@npm%3A5.8.2#optional!builtin<compat/typescript>::version=5.8.2&hash=5786d5"]\
