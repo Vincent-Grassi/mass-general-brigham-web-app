@@ -14,7 +14,7 @@ import Map from './../components/Map';
 import GoogleMapComponent from '@/components/GoogleMapComponent.tsx';
 import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
-import DirectoryDepartmentDetails from "@/components/DirectoryDepartmentDetails.tsx";
+import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -36,11 +36,13 @@ const Directory = () => {
             if (!response.ok) throw new Error('Failed to fetch departments');
             const full = await fullresponse.json();
             const data = await response.json();
+            console.log(location, data);
+            console.log(full);
             setDepartments(data);
             setDestination(full[0].address); // Set the address for the destination
         } catch (err) {
             console.error(err);
-            setDepartments([]);  // Reset departments on error
+            setDepartments([]); // Reset departments on error
         }
     };
 
@@ -83,7 +85,6 @@ const Directory = () => {
                     <DirectoryComponent location={selectedLocation} />
                 </div>
             )}
-
             <div className="h-screen flex flex-row p-4 gap-4 h-full">
                 <div className="flex flex-col w-[20%]">
                     <div className="pb-2">
@@ -161,7 +162,8 @@ const Directory = () => {
 
                 <div className="flex flex-col w-[80%]">
                     <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                        <p>{depLabel}</p>{/* Display the value of selected*/}
+                        <p>{depLabel}</p>
+                        {/* Display the value of selected*/}
                     </div>
                     <div className="flex justify-start my-4 ml-[270px]">
                         {selectedLocation && selectedDepartment && (
@@ -191,4 +193,3 @@ const Directory = () => {
 };
 
 export default Directory;
-
