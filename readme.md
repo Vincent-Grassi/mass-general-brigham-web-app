@@ -6,7 +6,7 @@ repo, and explanations of the provided
 tooling, including why it was selected.
 
 Each "package" in this repo also contains a
-readme, providing fu rther details on its tooling,
+readme, providing further details on its tooling,
 and the reasoning for the tooling it has.
 
 Make sure you take time to read through this
@@ -98,7 +98,7 @@ These installation instructions assume you already have Git, Node.js and Postgre
     - User: `postgres`, Password: `postgres`, Database: `postgres`
     - You may change them to suit your specific environment. 
   
-- Run `yarkspace database push` to push the Prisma schema defined in the database package to your PostgreSQL database.
+- Run `yarn workspace database push` to push the Prisma schema defined in the database package to your PostgreSQL database.
 
 - Run `yarn dev` to start the development server.
 
