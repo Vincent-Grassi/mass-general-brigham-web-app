@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
-import {getAllAssignedTasks} from "@/components/backend/assigned.ts";
-import { toast } from "sonner"
-import {MapDisplay} from "@/components/GoogleMapsDIsplay.tsx";
+import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
+import { toast } from 'sonner';
+import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 
 //admin username and password
 const adminUsername: string = 'admin';
@@ -34,9 +34,8 @@ const LoginPage = () => {
             for (const task of tasks.data) {
                 toast.success(`Task ${task.id}`);
             }
-        }
-        catch (error) {
-            toast.error("Failed to locate task");
+        } catch (error) {
+            toast.error('Failed to locate task');
             console.log(error);
         }
         navigate('/');
@@ -130,7 +129,6 @@ const LoginPage = () => {
                         </CardContent>
                     </Card>
                 </div>
-                <MapDisplay></MapDisplay>
             </div>
         </>
     );
