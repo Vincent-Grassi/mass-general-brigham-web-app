@@ -1,5 +1,4 @@
 import express, { Router, Request, Response } from 'express';
-import { Prisma } from 'database';
 import PrismaClient from '../bin/prisma-client';
 import fs from 'fs';
 import path from 'path';
