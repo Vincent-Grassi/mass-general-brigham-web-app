@@ -1,11 +1,12 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import ExampleComponent from '../components/ExampleComponent.tsx';
 
 const ExamplePage = () => {
-    const navigate = useNavigate();
-
     return (
-        <div className="bg-blue-50 min-h-screen">
+        <div className="p-10">
+            <h1 className="font-bold text-xl pb-4">Example Page</h1>
+            <ExampleComponent></ExampleComponent>
         </div>
     );
 };
