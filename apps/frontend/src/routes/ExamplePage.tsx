@@ -1,12 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { LargeCarousel } from '@/components/WholeScreenCarousel.tsx';
+import { SparklesPreview } from '@/components/ui/sparkles-demo.tsx';
 
 const ExamplePage = () => {
     const navigate = useNavigate();
 
     return (
-        <div className="bg-blue-50 min-h-screen">
-        </div>
+        <>
+            {/*<SparklesPreview></SparklesPreview>*/}
+            <LargeCarousel />
+        </>
     );
 };
 

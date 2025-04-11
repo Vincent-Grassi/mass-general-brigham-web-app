@@ -59,7 +59,8 @@
     "prettier": "^3.5.3",
     "typescript": "^5.8.2",
     "eslint": "^9.23.0",
-    "vitest": "^3.0.9"
+    "vitest": "^3.0.9",
+    "embla-carousel": "^8.5.2"
   },
   "workspaces": [
     "apps/*",
