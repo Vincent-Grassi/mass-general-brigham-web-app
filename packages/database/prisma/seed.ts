@@ -133,7 +133,7 @@ async function main() {
                 services: 'Allergy, (environmental, food, medication, and\n' +
                     'venoms), asthma, anaphylaxis, angioedema,\n' +
                     'sinusitis, and immunodeficiency',
-                floor: '3rd floor\n5th floor',
+                floor: '3\n5',
                 roomNumber: '301\n540',
                 telephone: '617-732-9850',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -142,7 +142,7 @@ async function main() {
             {
                 physicianGroup: 'Backup Child Care Center',
                 services: 'Backup childcare for employees ',
-                floor: '2nd floor',
+                floor: '2',
                 roomNumber: '210',
                 telephone: '617-732-9543',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -151,7 +151,7 @@ async function main() {
             {
                 physicianGroup: 'Brigham Dermatology Associates',
                 services: 'Medical and surgical dermatology ',
-                floor: '3rd floor',
+                floor: '3',
                 roomNumber: '317',
                 telephone: '617-732-9080',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -160,7 +160,7 @@ async function main() {
             {
                 physicianGroup: 'Brigham Obstetrics and Gynecology Group',
                 services: 'Gynecology,obstetrics',
-                floor: '5th floor',
+                floor: '5',
                 roomNumber: '575',
                 telephone: '617-732-9100',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -169,7 +169,7 @@ async function main() {
             {
                 physicianGroup: 'Brigham Physicians Group',
                 services: 'Adult primary care ',
-                floor: '4th floor\n5th floor',
+                floor: '4\n5',
                 roomNumber: '428\n530',
                 telephone: '617-732-9900',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -178,7 +178,7 @@ async function main() {
             {
                 physicianGroup: 'Brigham Psychiatric Specialties',
                 services: 'Psychiatry, psychology, social work',
-                floor: '3rd floor',
+                floor: '3',
                 roomNumber: '303',
                 telephone: '617-732-9811',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -187,7 +187,7 @@ async function main() {
             {
                 physicianGroup: 'Center for Pain Medicine',
                 services: 'Multidisciplinary pain management ',
-                floor: '3rd floor',
+                floor: '3',
                 roomNumber: '320',
                 telephone: '617-732-9060',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -198,7 +198,7 @@ async function main() {
                 services: 'Crohns disease, inflammatory bowel disease,\n' +
                     'infusion services, microscopic colitis,\n' +
                     'pulmonary, rheumatology, ulcerative colitis ',
-                floor: '2nd floor',
+                floor: '2',
                 roomNumber: '201',
                 telephone: '617-732-6389',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -207,7 +207,7 @@ async function main() {
             {
                 physicianGroup: 'Endoscopy Center',
                 services: 'Bacterial overgrowth breath test, colonoscopy, H. Pylori breath test, lactose malabsorption breath test, upper endoscopy ',
-                floor: '2nd floor',
+                floor: '2',
                 roomNumber: '202',
                 telephone: '617-732-7426',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -223,7 +223,7 @@ async function main() {
                     'rheumatology, sleep medicine, Women’s Health\n' +
                     '(Menopause and Midlife Clinic, Obstetric Internal\n' +
                     'Medicine) ',
-                floor: '4th floor',
+                floor: '4',
                 roomNumber: '402',
                 telephone: '617-732-9300',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -232,7 +232,7 @@ async function main() {
             {
                 physicianGroup: 'Laboratory',
                 services: 'Blood work, lab services ',
-                floor: '1st floor',
+                floor: '1',
                 roomNumber: '100',
                 telephone: '617-732-9841',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -243,7 +243,7 @@ async function main() {
                 services: 'Orthopedic surgery, Vascular surgery, Contact\n' +
                     'Dermatitis and Occupational Dermatology\n' +
                     'Program, Pain Medicine and Travel Medicine ',
-                floor: '1st floor',
+                floor: '1',
                 roomNumber: '130',
                 telephone: '617-732-9500',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -254,7 +254,7 @@ async function main() {
                 services: 'Acupuncture, health coaching, chiropractic,\n' +
                     'craniosacral therapy, integrative medicine, structual massage & movement therapies,\n' +
                     'neurology(movement disorders and headache), echocardiography, and pulmonary ',
-                floor: '4th floor',
+                floor: '4',
                 roomNumber: '422',
                 telephone: '617-732-9700',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -263,7 +263,7 @@ async function main() {
             {
                 physicianGroup: 'Patient Financial Services',
                 services: 'Patient financial counseling ',
-                floor: '2nd floor',
+                floor: '2',
                 roomNumber: '204B',
                 telephone: '617-732-9677',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -272,7 +272,7 @@ async function main() {
             {
                 physicianGroup: 'Pharmacy',
                 services: 'Outpatient pharmacy services ',
-                floor: '3rd floor',
+                floor: '3',
                 roomNumber: '317',
                 telephone: '617-732-9040',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -282,7 +282,7 @@ async function main() {
                 physicianGroup: 'Radiology',
                 services: 'Bone density, Breast imaging/\n' +
                     'Mammography, ultrasound, X-Ray ',
-                floor: '5th floor',
+                floor: '5',
                 roomNumber: '560',
                 telephone: '617-732-9801',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -291,7 +291,7 @@ async function main() {
             {
                 physicianGroup: 'Radiology, MRI/CT scan',
                 services: 'CT scan, MRI, X-Ray',
-                floor: '1st floor',
+                floor: '1',
                 roomNumber: '102B',
                 telephone: '617-732-9821',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -303,7 +303,7 @@ async function main() {
                     'Physical Therapy, Men’s and Women’s pelvic\n' +
                     'floor Physical Therapy. Hand/Occupational\n' +
                     'Therapy, Speech Language Pathology ',
-                floor: '2nd floor',
+                floor: '2',
                 roomNumber: '200',
                 telephone: '617-732-9525',
                 address: '850 Boylston St, Chestnut Hill, MA',
@@ -311,31 +311,188 @@ async function main() {
             },
 
             {
-                physicianGroup: 'Orthopedic Specialists',
-                services: 'Orthopedics, Physical Therapy',
-                floor: '2',
-                roomNumber: '204',
-                telephone: '617-555-0102',
-                address: '75 Francis St, Boston, MA',
-                hospital: 'main',
-            },
-            {
-                physicianGroup: 'Sports Medicine',
-                services: 'Sports Injuries, Rehab, Physicals',
+                physicianGroup: 'Nurtrition',
+                services: 'Dietitian services',
                 floor: '4',
-                roomNumber: '410',
-                telephone: '508-555-0104',
-                address: '1 Patriot Pl, Foxborough, MA',
+                roomNumber: '',
+                telephone: '617-732-6054',
+                address: '20 Patriot Place, Foxborough, MA',
                 hospital: 'patriot',
             },
             {
-                physicianGroup: 'Family Medicine',
-                services: 'Primary care, Pediatrics',
+                physicianGroup: 'Pain Management',
+                services: 'Pain Management’s multidisciplinary staff, including experts in anesthesiology,\n' +
+                    ' neurology, orthopedics, internal medicine, pharmacy,\n' +
+                    ' psychiatry, psychology, nursing, physical therapy,\n' +
+                    ' dentistry, acupuncture and massage therapy, collaborate to provide innovative,\n' +
+                    ' compassionate, evidence-based assessment and treatment of pain',
+                floor: '4',
+                roomNumber: '',
+                telephone: '866-378-9164',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Physiatry',
+                services: 'spectrum of non-surgical spine care includes interventional spine procedures,\n' +
+                    ' electrodiagnostic medicine consultations and alternative \n' +
+                    'therapies such as medical acupuncture',
+                floor: '4',
+                roomNumber: '',
+                telephone: '866-378-9164',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Electromyography',
+                services: '',
+                floor: '4',
+                roomNumber: '',
+                telephone: '',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Pulmonary Function Testing',
+                services: '',
+                floor: '4',
+                roomNumber: '',
+                telephone: '',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Day Surgery Center',
+                services: '',
+                floor: '4',
+                roomNumber: '',
+                telephone: '508-718-4055',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Sports Medicine Center',
+                services: '',
+                floor: '3',
+                roomNumber: '',
+                telephone: '866-378-9164',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Surgical Specialities',
+                services: 'Audiology, ENT, General and Gastrointestinal Surgery,\n' +
+                    'Plastic Surgery, Thoracic Surgery, Vascular Surgery\n' +
+                    'Weight Management and Wellness',
+                floor: '3',
+                roomNumber: '',
+                telephone: '',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Orthopaedics',
+                services: 'Hand and Upper Extremity, Arthoplasty, Pediatric Trauma, \n' +
+                    'Physiatry, Podiatry',
                 floor: '2',
-                roomNumber: '215',
-                telephone: '617-555-0105',
-                address: '75 Francis St, Boston, MA',
-                hospital: 'main',
+                roomNumber: '',
+                telephone: '866-378-9164',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Rehabilitation Services',
+                services: 'Cardiac Rehab, Occupational Therapy, Physical Therapy,\n' +
+                    'Speech',
+                floor: '2',
+                roomNumber: '220',
+                telephone: '508-718-4040',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Blood Draw/Phlebotomy',
+                services: 'On-site laboratory testing and essential diagnostic testing',
+                floor: '1',
+                roomNumber: '',
+                telephone: '508-718-4000',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Pharmacy',
+                services: 'provide exceptional pharmaceutical care through excellence in pharmacy services,\n' +
+                    'medication safety, process improvement, education, research, and community service',
+                floor: '1',
+                roomNumber: '',
+                telephone: '',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Radiology',
+                services: 'provides a wide range of diagnostic imaging services',
+                floor: '1',
+                roomNumber: '',
+                telephone: '',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Cardiovascular Services',
+                services: '',
+                floor: '1',
+                roomNumber: '',
+                telephone: '',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Urology',
+                services: 'Provides diagnosis, treatment, and management for a wide spectrum of urologic conditions,\n' +
+                    ' including urologic cancers, benign urologic diseases,\n' +
+                    ' and urologic dysfunction',
+                floor: '1',
+                roomNumber: '',
+                telephone: '866-378-9164',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Urgent Care',
+                services: 'Provides care for non- life-threatening illness and injury for walk-in patients',
+                floor: '1',
+                roomNumber: '',
+                telephone: '508-718-4400',
+                address: '20 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Blood Draw/Phlebotomy',
+                services: 'on-site laboratory testing and essential diagnostic testing',
+                floor: '4',
+                roomNumber: '',
+                telephone: '508-718-400',
+                address: '22 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Community Room',
+                services: '',
+                floor: '4',
+                roomNumber: '',
+                telephone: '',
+                address: '22 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
+            },
+            {
+                physicianGroup: 'Primary Care',
+                services: '',
+                floor: '4',
+                roomNumber: '',
+                telephone: '508-718-4050',
+                address: '22 Patriot Place, Foxborough, MA',
+                hospital: 'patriot',
             },
         ],
         skipDuplicates: true,
