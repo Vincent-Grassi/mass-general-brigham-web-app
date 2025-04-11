@@ -41,7 +41,7 @@ const NavBar = () => {
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger>Directory</NavigationMenuTrigger>
+                                <NavigationMenuTrigger onClick={() => navigate('/directory')}>Directory</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
@@ -53,12 +53,13 @@ const NavBar = () => {
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger>Service Requests</NavigationMenuTrigger>
+                                <NavigationMenuTrigger onClick={() => navigate('/service-request')}>Service Requests</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink>Language Interpreter</NavigationMenuLink>
                                     <NavigationMenuLink>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink>Security</NavigationMenuLink>
                                     <NavigationMenuLink>Sanitation</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/submitted-requests')}>Submitted Request Forms</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
                         </NavigationMenuList>
