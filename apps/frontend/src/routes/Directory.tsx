@@ -81,8 +81,10 @@ const Directory = () => {
     const [parkingID, setParkingID] = useState<number>(22)
 
     const lookup = [
+        // Chestnut Hill
         {name: "Allergy and Clinical Immunology", id: 3, parking: 22},
         {name: "Backup Child Care Center", id: 3, parking: 22},
+        {name: "Brigham Dermatology Associates", id: 3, parking: 22},
         {name: "Brigham Obstetrics and Gynecology Group", id: 3, parking: 22},
         {name: "Brigham Physicians Group", id: 3, parking: 22},
         {name: "Brigham Psychiatric Specialities", id: 3, parking: 22},
@@ -98,6 +100,36 @@ const Directory = () => {
         {name: "Radiology", id: 3, parking: 22},
         {name: "Radiology, MRI/CT scan", id: 15, parking: 22},
         {name: "Rehabilitation Services", id: 3, parking: 22},
+
+        // 20 Patriot Place Floor 1
+        {name: "Blood Draw/Phlebotomy", id: 3, parking: 22},
+        {name: "Cardiovascular Services", id: 3, parking: 22},
+        {name: "Pharmacy", id: 3, parking: 22},
+        {name: "Radiology", id: 3, parking: 22},
+        {name: "Urgent Care Center", id: 3, parking: 22},
+        {name: "Urology", id: 3, parking: 22},
+
+        // 22 Patriot Place Floor 3
+        {name: "Allergy", id: 3, parking: 22},
+        {name: "Cardiac Arrhythmia", id: 3, parking: 22},
+        {name: "Dermatology", id: 3, parking: 22},
+        {name: "Endocrinology", id: 3, parking: 22},
+        {name: "Gastroenterology", id: 3, parking: 22},
+        {name: "Kidney (Renal) Medicine", id: 3, parking: 22},
+        {name: "Neurology", id: 3, parking: 22},
+        {name: "Neurosurgery", id: 3, parking: 22},
+        {name: "Ophthalmology", id: 3, parking: 22},
+        {name: "Optometry", id: 3, parking: 22},
+        {name: "Pulmonology", id: 3, parking: 22},
+        {name: "Rheumatology", id: 3, parking: 22},
+        {name: "Vein Care Services", id: 3, parking: 22},
+        {name: "Women's Health", id: 3, parking: 22},
+        {name: "Patient Financial Services", id: 3, parking: 22},
+
+        // 22 Patriot Place Floor 4
+        {name: "Blood Draw/Phlebotomy", id: 3, parking: 22},
+        {name: "Community Room", id: 3, parking: 22},
+        {name: "Primary Care", id: 3, parking: 22},
     ];
     const handlePath = (location: string) => {
         const depID = lookup.find(e=> e.name ===location);

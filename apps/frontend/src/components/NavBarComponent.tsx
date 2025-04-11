@@ -1,11 +1,29 @@
 import React from 'react';
-import {Button} from "@/components/ui/button.tsx";
 import {useNavigate} from 'react-router-dom';
+import {Button} from "@/components/ui/button.tsx";
+// import {
+//     NavigationMenu,
+//     NavigationMenuContent,
+//     NavigationMenuIndicator,
+//     NavigationMenuItem,
+//     NavigationMenuLink,
+//     NavigationMenuList,
+//     NavigationMenuTrigger,
+//     NavigationMenuViewport,
+// } from "@/components/ui/navigation-menu"
+
 
 
 
 const NavBar = () => {
     const navigate = useNavigate();
+
+    // return (
+    //     <nav className="bg-[#033F73] p-15"></nav>
+    //     <img className={}
+    //
+    //
+    // );
 
     return (
         <nav className="bg-blue-200 text-white p-4">
