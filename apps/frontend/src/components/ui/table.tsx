@@ -1,5 +1,7 @@
 import * as React from "react"
-
+import { LanguageInterpreter,
+fetchLanguageInterpreter
+} from '../backend/serviceReqsTypes.ts';
 import { cn } from "@/lib/utils"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
