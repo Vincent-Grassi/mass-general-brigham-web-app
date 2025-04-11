@@ -12,8 +12,6 @@ import {
     NavigationMenuViewport,
 } from "@/components/ui/navigation-menu"
 
-
-
 const NavBar = () => {
     const navigate = useNavigate();
 
@@ -24,7 +22,8 @@ const NavBar = () => {
                     <img
                     src="/logo.png"
                     alt="Hosital Logo"
-                    className="h-18 w-auto"
+                    className="h-18 w-auto cursor-pointer"
+                    onClick={() => navigate('/ExamplePage')}
                     />
                 </div>
                 <div>
@@ -59,7 +58,7 @@ const NavBar = () => {
                                     <NavigationMenuLink>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink>Security</NavigationMenuLink>
                                     <NavigationMenuLink>Sanitation</NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/submitted-requests')}>Submitted Request Forms</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/submitted-requests')}>Submitted Service Requests</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
                         </NavigationMenuList>
