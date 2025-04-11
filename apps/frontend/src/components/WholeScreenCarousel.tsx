@@ -8,14 +8,10 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
-import { SparklesCore } from '@/components/ui/sparkles.tsx';
-
 export function LargeCarousel() {
     const carouselItems = ['Hospital', 'Services', 'Navigation'];
     const carouselImages = ['/hospitalfront.jpeg', '/homepage-service.jpg', '/homepage-map.jpg'];
-    const colors = ['#F29F05', '#38bdf8', '#38bdf8'];
-
-    const autoplay = React.useRef(Autoplay({ delay: 3000, stopOnInteraction: false }));
+    const autoplay = React.useRef(Autoplay({ delay: 6000, stopOnInteraction: false }));
 
     return (
         <div className="flex justify-center">
@@ -44,14 +40,14 @@ export function LargeCarousel() {
                                             <div className="absolute inset-x-150 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-px w-1/4" />
 
                                             {/* Core component */}
-                                            <SparklesCore
-                                                background="transparent"
-                                                minSize={1}
-                                                maxSize={2}
-                                                particleDensity={1200}
-                                                className="w-full h-full"
-                                                particleColor={colors[index]}
-                                            />
+                                            {/*<SparklesCore*/}
+                                            {/*    background="transparent"*/}
+                                            {/*    minSize={1}*/}
+                                            {/*    maxSize={2}*/}
+                                            {/*    particleDensity={1200}*/}
+                                            {/*    className="w-full h-full"*/}
+                                            {/*    particleColor={colors[index]}*/}
+                                            {/*/>*/}
                                         </div>
                                     </div>
                                 </CardContent>
