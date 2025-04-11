@@ -77,50 +77,50 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const [departmentID, setDepartmentID] = useState<number>(3)
-    const [parkingID, setParkingID] = useState<number>(22)
+    const [departmentID, setDepartmentID] = useState<number>(3);
+    const [parkingID, setParkingID] = useState<number>(22);
 
     const lookup = [
-        {name: "Allergy and Clinical Immunology", id: 3, parking: 22},
-        {name: "Backup Child Care Center", id: 3, parking: 22},
-        {name: "Brigham Obstetrics and Gynecology Group", id: 8, parking: 22},
-        {name: "Brigham Physicians Group", id: 3, parking: 22},
-        {name: "Brigham Psychiatric Specialities", id: 3, parking: 22},
-        {name: "Center for Pain Medicine", id: 3, parking: 22},
-        {name: "Crohn's and Colitis Center", id: 3, parking: 22},
-        {name: "Endoscopy Center", id: 3, parking: 22},
-        {name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22},
-        {name: "Laboratory", id: 12, parking: 22},
-        {name: "Multi-Speciality Clinic", id: 4, parking: 25},
-        {name: "Osher Clinical Center for Integrative Health", id: 3, parking: 22},
-        {name: "Patient Financial Services", id: 3, parking: 22},
-        {name: "Pharmacy", id: 3, parking: 22},
-        {name: "Radiology", id: 3, parking: 22},
-        {name: "Radiology, MRI/CT scan", id: 15, parking: 22},
-        {name: "Rehabilitation Services", id: 3, parking: 22},
+        { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
+        { name: 'Backup Child Care Center', id: 3, parking: 22 },
+        { name: 'Brigham Obstetrics and Gynecology Group', id: 8, parking: 22 },
+        { name: 'Brigham Physicians Group', id: 3, parking: 22 },
+        { name: 'Brigham Psychiatric Specialities', id: 3, parking: 22 },
+        { name: 'Center for Pain Medicine', id: 3, parking: 22 },
+        { name: "Crohn's and Colitis Center", id: 3, parking: 22 },
+        { name: 'Endoscopy Center', id: 3, parking: 22 },
+        { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
+        { name: 'Laboratory', id: 12, parking: 22 },
+        { name: 'Multi-Speciality Clinic', id: 4, parking: 25 },
+        { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
+        { name: 'Patient Financial Services', id: 3, parking: 22 },
+        { name: 'Pharmacy', id: 3, parking: 22 },
+        { name: 'Radiology', id: 3, parking: 22 },
+        { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
+        { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
     const handlePath = (location: string) => {
-        const depID = lookup.find(e=> e.name ===location);
+        const depID = lookup.find((e) => e.name === location);
         if (depID) {
             setDepartmentID(depID.id);
             setParkingID(depID.parking);
         }
-    }
+    };
 
-    const dropDownSubmit = (location:string) => {
+    const dropDownSubmit = (location: string) => {
         setDepartmentLabel(location);
         handlePath(location);
-        console.log("Hi, Im trying to go somewhere");
-    }
+        console.log('Hi, Im trying to go somewhere');
+    };
 
     return (
         <div className="relative">
-            {' '}
-            {label !== 'Pick Location' && (
-                <div className="absolute top-4 right-4 z-50">
-                    <DirectoryComponent location={selectedLocation} />
-                </div>
-            )}
+            {/*{' '}*/}
+            {/*{label !== 'Pick Location' && (*/}
+            {/*    <div className="absolute top-4 right-4 z-50">*/}
+            {/*        <DirectoryComponent location={selectedLocation} />*/}
+            {/*    </div>*/}
+            {/*)}*/}
             <div className="h-screen flex flex-row p-4 gap-4 h-full">
                 <div className="flex flex-col w-[20%]">
                     <div className="pb-2">
@@ -144,9 +144,9 @@ const Directory = () => {
                             <p> Switch View</p>
                         </Button>
                     </div>
-                    <div className="bg-sky-50 p-4 flex justify-center">
+                    <div className="p-4 flex justify-center flex-col">
                         <DropdownMenu>
-                            <DropdownMenuTrigger className="w-full">
+                            <DropdownMenuTrigger className="w-full bg-sky-50">
                                 <div className="p-5">{label}</div>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent className="w-full">
@@ -159,7 +159,7 @@ const Directory = () => {
                                         );
                                         if (selected) {
                                             setLabel(selected.label);
-                                            setSelectedLocation(selected.value); //Set the selected location
+                                            setSelectedLocation(selected.value);
                                         }
                                     }}
                                 >
@@ -171,30 +171,53 @@ const Directory = () => {
                                 </DropdownMenuRadioGroup>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                    </div>
-                    <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
-                        {/* Sidebar*/}
-                        <div>
-                            {departments.map((dept) => (
-                                <div
-                                    key={dept}
-                                    className="flex items-center justify-center w-full py-1"
+
+                        <DropdownMenu>
+                            <DropdownMenuTrigger className="w-full bg-sky-700">
+                                <div className="p-5">{depLabel}</div>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className="w-full">
+                                <DropdownMenuLabel>Departments</DropdownMenuLabel>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuRadioGroup
+                                    onValueChange={(val) => {
+                                        setDepartmentLabel(val);
+                                        setSelectedDepartment(val);
+                                        dropDownSubmit(val);
+                                    }}
                                 >
-                                    <Button
-                                        variant="ghost"
-                                        className="text-sm w-full text-center whitespace-break-spaces"
-                                        onClick={() => {
-                                            // setDepartmentLabel(dept);
-                                            setSelectedDepartment(dept);
-                                            dropDownSubmit(dept)
-                                        }}
-                                    >
-                                        {dept} {/* Name on Button*/}
-                                    </Button>
-                                </div>
-                            ))}
-                        </div>
-                    </ScrollArea>
+                                    {departments.map((dept) => (
+                                        <DropdownMenuRadioItem key={dept} value={dept}>
+                                            {dept}
+                                        </DropdownMenuRadioItem>
+                                    ))}
+                                </DropdownMenuRadioGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
+                    {/*<ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">*/}
+                    {/*    /!* Sidebar*!/*/}
+                    {/*    <div>*/}
+                    {/*        {departments.map((dept) => (*/}
+                    {/*            <div*/}
+                    {/*                key={dept}*/}
+                    {/*                className="flex items-center justify-center w-full py-1"*/}
+                    {/*            >*/}
+                    {/*                <Button*/}
+                    {/*                    variant="ghost"*/}
+                    {/*                    className="text-sm w-full text-center whitespace-break-spaces"*/}
+                    {/*                    onClick={() => {*/}
+                    {/*                        // setDepartmentLabel(dept);*/}
+                    {/*                        setSelectedDepartment(dept);*/}
+                    {/*                        dropDownSubmit(dept)*/}
+                    {/*                    }}*/}
+                    {/*                >*/}
+                    {/*                    {dept} /!* Name on Button*!/*/}
+                    {/*                </Button>*/}
+                    {/*            </div>*/}
+                    {/*        ))}*/}
+                    {/*    </div>*/}
+                    {/*</ScrollArea>*/}
                 </div>
 
                 <div className="flex flex-col w-[80%]">
@@ -202,16 +225,16 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    <div className="flex justify-start my-4 ml-[270px]">
-                        {selectedLocation && selectedDepartment && (
-                            <div className="max-w-4xl">
-                                <DirectoryDepartmentDetails
-                                    location={selectedLocation}
-                                    department={selectedDepartment}
-                                />
-                            </div>
-                        )}
-                    </div>
+                    {/*<div className="flex justify-start my-4 ml-[270px]">*/}
+                    {/*    {selectedLocation && selectedDepartment && (*/}
+                    {/*        <div className="max-w-4xl">*/}
+                    {/*            <DirectoryDepartmentDetails*/}
+                    {/*                location={selectedLocation}*/}
+                    {/*                department={selectedDepartment}*/}
+                    {/*            />*/}
+                    {/*        </div>*/}
+                    {/*    )}*/}
+                    {/*</div>*/}
                     <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                         {showGoogleMap ? (
                             <MapDisplay
@@ -220,12 +243,11 @@ const Directory = () => {
                                 useUser={uselocation}
                             />
                         ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID}/>
+                            <Map parkingID={parkingID} departmentID={departmentID} />
                         )}
                     </div>
                 </div>
             </div>
-
         </div>
     );
 };
