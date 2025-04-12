@@ -15,6 +15,7 @@ import GoogleMapComponent from '@/components/GoogleMapComponent.tsx';
 import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
+import LocationDropdown from '@/components/LocationDropdown.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -145,32 +146,38 @@ const Directory = () => {
                         </Button>
                     </div>
                     <div className="p-4 flex justify-center flex-col">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger className="w-full bg-sky-50">
-                                <div className="p-5">{label}</div>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-full">
-                                <DropdownMenuLabel>Locations</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuRadioGroup
-                                    onValueChange={(val) => {
-                                        const selected = locationOptions.find(
-                                            (loc) => loc.value === val
-                                        );
-                                        if (selected) {
-                                            setLabel(selected.label);
-                                            setSelectedLocation(selected.value);
-                                        }
-                                    }}
-                                >
-                                    {locationOptions.map((loc) => (
-                                        <DropdownMenuRadioItem key={loc.value} value={loc.value}>
-                                            {loc.label}
-                                        </DropdownMenuRadioItem>
-                                    ))}
-                                </DropdownMenuRadioGroup>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                        <LocationDropdown
+                            onSelect={(value, label) => {
+                                setSelectedLocation(value);
+                                setLabel(label);
+                            }}
+                        />
+                        {/*<DropdownMenu>*/}
+                        {/*    <DropdownMenuTrigger className="w-full bg-sky-50">*/}
+                        {/*        <div className="p-5">{label}</div>*/}
+                        {/*    </DropdownMenuTrigger>*/}
+                        {/*    <DropdownMenuContent className="w-full">*/}
+                        {/*        <DropdownMenuLabel>Locations</DropdownMenuLabel>*/}
+                        {/*        <DropdownMenuSeparator />*/}
+                        {/*        <DropdownMenuRadioGroup*/}
+                        {/*            onValueChange={(val) => {*/}
+                        {/*                const selected = locationOptions.find(*/}
+                        {/*                    (loc) => loc.value === val*/}
+                        {/*                );*/}
+                        {/*                if (selected) {*/}
+                        {/*                    setLabel(selected.label);*/}
+                        {/*                    setSelectedLocation(selected.value);*/}
+                        {/*                }*/}
+                        {/*            }}*/}
+                        {/*        >*/}
+                        {/*            {locationOptions.map((loc) => (*/}
+                        {/*                <DropdownMenuRadioItem key={loc.value} value={loc.value}>*/}
+                        {/*                    {loc.label}*/}
+                        {/*                </DropdownMenuRadioItem>*/}
+                        {/*            ))}*/}
+                        {/*        </DropdownMenuRadioGroup>*/}
+                        {/*    </DropdownMenuContent>*/}
+                        {/*</DropdownMenu>*/}
 
                         <DropdownMenu>
                             <DropdownMenuTrigger className="w-full bg-sky-700">
@@ -225,16 +232,16 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    <div className="flex justify-start my-4 ml-[270px]">
-                        {selectedLocation && selectedDepartment && (
-                            <div className="max-w-4xl">
-                                <DirectoryDepartmentDetails
-                                    location={selectedLocation}
-                                    department={selectedDepartment}
-                                />
-                            </div>
-                        )}
-                    </div>
+                    {/*<div className="flex justify-start my-4 ml-[270px]">*/}
+                    {/*    {selectedLocation && selectedDepartment && (*/}
+                    {/*        <div className="max-w-4xl">*/}
+                    {/*            <DirectoryDepartmentDetails*/}
+                    {/*                location={selectedLocation}*/}
+                    {/*                department={selectedDepartment}*/}
+                    {/*            />*/}
+                    {/*        </div>*/}
+                    {/*    )}*/}
+                    {/*</div>*/}
                     <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                         {showGoogleMap ? (
                             <MapDisplay

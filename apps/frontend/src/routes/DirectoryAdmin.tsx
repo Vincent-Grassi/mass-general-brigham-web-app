@@ -9,6 +9,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
+import LocationDropdown from '@/components/LocationDropdown.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -59,30 +60,36 @@ const Directory = () => {
                 </div>
             )}
             <div className="bg-sky-50 p-4 flex justify-center">
-                <DropdownMenu>
-                    <DropdownMenuTrigger className="w-full">
-                        <div className="p-5">{label}</div>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-full">
-                        <DropdownMenuLabel>Locations</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuRadioGroup
-                            onValueChange={(val) => {
-                                const selected = locationOptions.find((loc) => loc.value === val);
-                                if (selected) {
-                                    setLabel(selected.label);
-                                    setSelectedLocation(selected.value); //Set the selected location
-                                }
-                            }}
-                        >
-                            {locationOptions.map((loc) => (
-                                <DropdownMenuRadioItem key={loc.value} value={loc.value}>
-                                    {loc.label}
-                                </DropdownMenuRadioItem>
-                            ))}
-                        </DropdownMenuRadioGroup>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                <LocationDropdown
+                    onSelect={(value, label) => {
+                        setSelectedLocation(value);
+                        setLabel(label);
+                    }}
+                />
+                {/*<DropdownMenu>*/}
+                {/*    <DropdownMenuTrigger className="w-full">*/}
+                {/*        <div className="p-5">{label}</div>*/}
+                {/*    </DropdownMenuTrigger>*/}
+                {/*    <DropdownMenuContent className="w-full">*/}
+                {/*        <DropdownMenuLabel>Locations</DropdownMenuLabel>*/}
+                {/*        <DropdownMenuSeparator />*/}
+                {/*        <DropdownMenuRadioGroup*/}
+                {/*            onValueChange={(val) => {*/}
+                {/*                const selected = locationOptions.find((loc) => loc.value === val);*/}
+                {/*                if (selected) {*/}
+                {/*                    setLabel(selected.label);*/}
+                {/*                    setSelectedLocation(selected.value); //Set the selected location*/}
+                {/*                }*/}
+                {/*            }}*/}
+                {/*        >*/}
+                {/*            {locationOptions.map((loc) => (*/}
+                {/*                <DropdownMenuRadioItem key={loc.value} value={loc.value}>*/}
+                {/*                    {loc.label}*/}
+                {/*                </DropdownMenuRadioItem>*/}
+                {/*            ))}*/}
+                {/*        </DropdownMenuRadioGroup>*/}
+                {/*    </DropdownMenuContent>*/}
+                {/*</DropdownMenu>*/}
             </div>
         </div>
     );
