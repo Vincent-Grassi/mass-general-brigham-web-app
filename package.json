@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
+    "@radix-ui/react-popover": "^1.1.7",
     "@react-google-maps/api": "^2.20.6",
     "@shadcn/ui": "^0.0.4",
     "@vis.gl/react-google-maps": "^1.5.2",

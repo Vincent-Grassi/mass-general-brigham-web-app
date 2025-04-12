@@ -1,5 +1,4 @@
 import express, { Router, Request, Response } from 'express';
-import { Prisma } from 'database';
 import PrismaClient from '../../bin/prisma-client.ts';
 
 const router: Router = express.Router();
@@ -59,11 +58,15 @@ router.post('/', async function (req: Request, res: Response) {
                 employeeID,
                 roomNum,
                 requestTime,
-                LanguageInterpreter: {
-                    create: { patient, language },
+                languageInterpreter: {
+                    create: {
+                        patient,
+                        language,
+                    },
                 },
             },
         });
+
         console.log('Saved form:', createdRecord);
         res.status(200).json(createdRecord);
     } catch (err) {

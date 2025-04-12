@@ -36,19 +36,19 @@ model ServiceReq {
   employee    Employee? @relation(fields: [employeeID], references: [id])
   comments    String?
 
-  AudioVisualRequest AudioVisualRequest?
+  audioVisualRequest AudioVisualRequest?
 
-  PatientTransport PatientTransport?
+  patientTransport PatientTransport?
 
-  MedicalEquipmentDelivery MedicalEquipmentDelivery?
+  medicalEquipmentDelivery MedicalEquipmentDelivery?
 
-  Maintenance Maintenance?
+  maintenance Maintenance?
 
-  Sanitation Sanitation?
+  sanitation Sanitation?
 
-  Security Security?
+  security Security?
 
-  LanguageInterpreter LanguageInterpreter?
+  languageInterpreter LanguageInterpreter?
 }
 
 model AudioVisualRequest {

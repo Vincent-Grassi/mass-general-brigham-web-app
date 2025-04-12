@@ -11,10 +11,14 @@ router.use((req: Request, res: Response, next: Function) => {
 
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
-    const requests = await PrismaClient.serviceReq.findMany();
+    const requests = await PrismaClient.serviceReq.findMany({
+        include: {
+            employee: true,
+            languageInterpreter: true,
+        },
+    });
 
     console.log(requests);
-    res.json(requests);
     // If the score doesn't exist
     if (requests == null) {
         // Log that (it's a problem)
@@ -22,7 +26,7 @@ router.get('/', async function (req: Request, res: Response) {
         res.sendStatus(204); // Send HTTP code 204 (no data)
     } else {
         // Otherwise, send the score
-        res.send(requests);
+        res.json(requests);
     }
 });
 
