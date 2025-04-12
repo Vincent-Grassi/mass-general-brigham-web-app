@@ -15,7 +15,7 @@ type LocationOption = {
 };
 
 interface LocationDropdownProps {
-    onSelect: (value: string, label: string) => void; //can call other function in other classes inside here
+    onSelect: (value: string) => void; //can call other function inside here
     defaultLabel?: string;
 }
 
@@ -36,7 +36,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
         const selected = locationOptions.find((loc) => loc.value === val);
         if (selected) {
             setLabel(selected.label);
-            onSelect(selected.value, selected.label);
+            onSelect(selected.value);
         }
     };
 
