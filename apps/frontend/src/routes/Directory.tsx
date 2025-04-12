@@ -225,16 +225,16 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    {/*<div className="flex justify-start my-4 ml-[270px]">*/}
-                    {/*    {selectedLocation && selectedDepartment && (*/}
-                    {/*        <div className="max-w-4xl">*/}
-                    {/*            <DirectoryDepartmentDetails*/}
-                    {/*                location={selectedLocation}*/}
-                    {/*                department={selectedDepartment}*/}
-                    {/*            />*/}
-                    {/*        </div>*/}
-                    {/*    )}*/}
-                    {/*</div>*/}
+                    <div className="flex justify-start my-4 ml-[270px]">
+                        {selectedLocation && selectedDepartment && (
+                            <div className="max-w-4xl">
+                                <DirectoryDepartmentDetails
+                                    location={selectedLocation}
+                                    department={selectedDepartment}
+                                />
+                            </div>
+                        )}
+                    </div>
                     <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                         {showGoogleMap ? (
                             <MapDisplay
