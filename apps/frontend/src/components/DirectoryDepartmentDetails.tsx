@@ -95,7 +95,8 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
         const fetchDepartmentInfo = async () => {
             try {
                 // Make the API request
-                const response = await axios.get(`${API_ROUTES.DIRECTORY_DETAILS}/${location}/${department}`);
+                const response = await axios.get(`${API_ROUTES.DIRECTORY_DETAILS}/${encodeURIComponent(location)}/${encodeURIComponent(department)}`);
+
 
                 // Log the response data to ensure it matches your expectations
                 console.log('Fetched department info:', response.data);
