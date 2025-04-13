@@ -8,17 +8,48 @@ const PageFooter: React.FC = () => {
             <img
                 src="/logo-symbol.png"
                 alt="Hosital Logo Symbol"
-                className="h-40 w-auto"
+                className="h-50 w-auto"
                 />
-            <div className="text-sm">
-                <Label className="text-white text-lg block mr-270 mb-1 whitespace-nowrap">
-                    Brigham and Women’s Hospital
-                </Label>
-                <p className="mr-270">
-                    <span>75 Francis Street</span><br />
-                    <span>Boston, MA 02115</span><br />
-                    <span>617-732-5500</span>
-                </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 text-sm w-full">
+                <div>
+                    <Label className="text-white text-lg block mb-1">
+                        Brigham and Women’s Hospital
+                    </Label>
+                    <p>
+                        75 Francis Street<br />
+                        Boston, MA 02115<br />
+                    </p>
+                </div>
+                <div>
+                    <Label className="text-white text-lg block mb-1">
+                        Brigham and Women’s Faulkner Hospital
+                    </Label>
+                    <p>
+                        1153 Centre Street<br />
+                        Jamaica Plain, MA 02130<br />
+                        617-983-7000
+                    </p>
+                </div>
+                <div>
+                    <Label className="text-white text-lg block mb-1">
+                        Mass General Brigham Healthcare Center (Chestnut Hill)
+                    </Label>
+                    <p>
+                        850 Boylston Street<br />
+                        Chestnut Hill, MA 02467<br />
+                        800-294-9999
+                    </p>
+                </div>
+                <div>
+                    <Label className="text-white text-lg block mb-1">
+                        Dana-Farber Brigham Cancer Center at Foxborough
+                    </Label>
+                    <p>
+                        22 Patriot Place<br />
+                        Boston, MA 02115<br />
+                        617-732-5500
+                    </p>
+                </div>
             </div>
             </div>
         </footer>
