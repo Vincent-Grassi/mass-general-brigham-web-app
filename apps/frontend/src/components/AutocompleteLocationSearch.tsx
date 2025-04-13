@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import {MapPin} from 'lucide-react'
 import { Input } from '@/components/ui/input.tsx'
 import { useState, useEffect } from 'react';
 import {
@@ -95,12 +96,12 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                         value={input}
                     />
                 </PopoverTrigger>
-                <PopoverContent className="w-[200px] p-0">
+                <PopoverContent className="w-flex p-0">
                     <ScrollArea>
                         <div>
                             <Button
                                 variant="ghost"
-                                className="text-sm w-full text-center whitespace-break-spaces"
+                                className="text-sm w-full text-left whitespace-break-spaces"
                                 onClick={() => {
                                     setInput("Current Location");
                                     setStartLocation(
@@ -111,7 +112,7 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                                     );
                                     setOpen(false);
                                 }}>
-                                {currentLocation === undefined ? "Location Disabled" : "Current Location"}
+                                <MapPin /> {currentLocation === undefined ? "Location Disabled" : "Current Location"}
                             </Button>
                             {suggestions.map((suggestion) => (
                                 <div
@@ -120,7 +121,7 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                                 >
                                     <Button
                                         variant="ghost"
-                                        className="text-sm w-full text-center whitespace-break-spaces"
+                                        className="text-sm w-full text-left whitespace-break-spaces"
                                         onClick={() => {
                                             const selectedText = suggestion.placePrediction.text.text;
                                             setInput(selectedText);
@@ -128,7 +129,7 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                                             setOpen(false);
                                         }}
                                     >
-                                        {suggestion.placePrediction.text.text} {/* Name on Button*/}
+                                        <MapPin />{suggestion.placePrediction.text.text} {/* Name on Button*/}
                                     </Button>
                                 </div>
                             ))}
