@@ -13,7 +13,7 @@ export function ServiceRequestGrid() {
                     description={item.description}
                     header={item.header}
                     icon={item.icon}
-                    className="max-w-[300px] max-h-[300px] text-[#033F73]"
+                    className="max-w-[300px] max-h-[300px] text-[#033F73] border-4 rounded-xl border-[#033F73]"
                 />
             ))}
         </div>
@@ -33,11 +33,11 @@ const items = [
                 <img
                     src="/language.png"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
             </Link>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
     {
         title: <span className="text-[#033F73]">Maintenance Request</span>,
@@ -49,11 +49,11 @@ const items = [
                 <img
                     src="/maintenance.png"
                     alt="Maintenance Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
     {
         title: <span className="text-[#033F73]">Security Request</span>,
@@ -63,11 +63,11 @@ const items = [
                 <img
                     src="/security.png"
                     alt="Security Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
     {
         title: <span className="text-[#033F73]">Sanitation Request</span>,
@@ -81,11 +81,11 @@ const items = [
                 <img
                     src="/sanitation.png"
                     alt="Sanitation Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
     {
         title: <span className="text-[#033F73]">Language Interpreter Request</span>,
@@ -97,11 +97,28 @@ const items = [
                 <img
                     src="/form.png"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+    },
+    {
+        // Form some reason I need to set color in span individually and cant do it from the bento item class
+        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        description: (
+            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+        ),
+        header: (
+            <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
+                <img
+                    src="/form.png"
+                    alt="Interpreter Request Form"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                />
+            </div>
+        ),
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
     {
         title: <span className="text-[#033F73]">Language Interpreter Request</span>,
@@ -113,23 +130,7 @@ const items = [
                 <img
                     src="/form.png"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
-                />
-            </div>
-        ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
-    },
-    {
-        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
-        description: (
-            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
-        ),
-        header: (
-            <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
-                <img
-                    src="/form.png"
-                    alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-120 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
             </div>
         ),
