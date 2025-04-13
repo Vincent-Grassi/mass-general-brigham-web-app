@@ -3,6 +3,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
+import DirectoryTable from '@/components/DirectoryTable.tsx';
 
 const DirectoryInfo = () => {
     const [departments, setDepartments] = useState<string[]>([]);
@@ -78,10 +79,11 @@ const DirectoryInfo = () => {
                 <div className="flex justify-start my-4 ml-[270px]">
                     {selectedLocation && selectedDepartment && (
                         <div className="max-w-4xl">
-                            <DirectoryDepartmentDetails
-                                location={selectedLocation}
-                                department={selectedDepartment}
-                            />
+                            {/*<DirectoryDepartmentDetails*/}
+                            {/*    location={selectedLocation}*/}
+                            {/*    department={selectedDepartment}*/}
+                            {/*/>*/}
+                            <DirectoryTable></DirectoryTable>
                         </div>
                     )}
                 </div>
