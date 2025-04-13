@@ -82,6 +82,7 @@ export const AnimatedTestimonials = ({
                                         src={testimonial.src}
                                         alt={testimonial.name}
                                         draggable={false}
+                                        loading="lazy"
                                         className="h-full w-full rounded-3xl object-cover object-center"
                                     />
                                 </motion.div>
