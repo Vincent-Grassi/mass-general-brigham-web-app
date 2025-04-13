@@ -7,22 +7,22 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/table.tsx";
 // Assuming you have an Input component from shadcn UI
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input.tsx";
 import { ServiceReq, fetchServiceReq } from "@/components/backend/serviceReqsTypes.ts";
 
 import { format } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
+import { cn } from "@/lib/utils.ts"
+import { Button } from "@/components/ui/button.tsx"
+import { Calendar } from "@/components/ui/calendar.tsx"
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/components/ui/popover.tsx"
 
 
 const ServiceRequestTable: React.FC = () => {

@@ -14,7 +14,7 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
-import ServiceRequestTable from "@/ServiceRequestTable.tsx";
+import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
 
 const router = createBrowserRouter([
     {
