@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate} from 'react-router-dom';
 import {
@@ -19,18 +20,18 @@ const NavBar = () => {
         <nav className="bg-[#033F73] p-3.5 border-b-10 border-accent">
             <div className="flex items-center justify-between w-full">
                 <div className="flex items-center justify-between">
-                    <img
-                    src="/logo.png"
-                    alt="Hosital Logo"
-                    className="h-18 w-auto cursor-pointer"
-                    onClick={() => navigate('/ExamplePage')}
-                    />
+                    <Link to="/">
+                        <img
+                            src="/logo.png"
+                            alt="Hosital Logo"
+                            className="h-18 w-auto cursor-pointer"/>
+                    </Link>
                 </div>
                 <div>
                     <NavigationMenu>
                         <NavigationMenuList>
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger>Locations</NavigationMenuTrigger>
+                                <NavigationMenuTrigger className="cursor-pointer">Plan a Visit</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink>Chestnut Hill</NavigationMenuLink>
                                     <NavigationMenuLink>Patriot Place</NavigationMenuLink>
@@ -40,21 +41,17 @@ const NavBar = () => {
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger onClick={() => navigate('/directory')}>Directory</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                </NavigationMenuContent>
+                                <NavigationMenuTrigger className="cursor-pointer" onClick={() => navigate('/directory')}>Directory</NavigationMenuTrigger>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger onClick={() => navigate('/directory')}>Navigation</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                </NavigationMenuContent>
+                                <NavigationMenuTrigger className="cursor-pointer" onClick={() => navigate('/directory')}>Navigation</NavigationMenuTrigger>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger onClick={() => navigate('/service-request')}>Service Requests</NavigationMenuTrigger>
+                                <NavigationMenuTrigger className="cursor-pointer" onClick={() => navigate('/service-request')}>Service Requests</NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink>Language Interpreter</NavigationMenuLink>
+                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/form')}>Language Interpreter</NavigationMenuLink>
                                     <NavigationMenuLink>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink>Security</NavigationMenuLink>
                                     <NavigationMenuLink>Sanitation</NavigationMenuLink>
