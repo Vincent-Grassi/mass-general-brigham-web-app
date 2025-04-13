@@ -109,76 +109,77 @@ const Directory = () => {
                 setGoogleLoaded(false);
             }}
         >
-        <div className="h-screen">
-            <div className="h-screen flex flex-row p-4 gap-4 h-full">
-                <div className="flex flex-col w-[20%]">
-                    <div className="pb-2">
-                        <Button
-                            variant="ghost"
-                            className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                            onClick={() => toggleMap()}
-                        >
-                            <p> Switch View</p>
-                        </Button>
-                    </div>
+            <div className="h-screen">
+                <div className="h-screen flex flex-row p-4 gap-4 h-full">
+                    <div className="flex flex-col w-[20%]">
+                        <div className="pb-2">
+                            <Button
+                                variant="ghost"
+                                className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
+                                onClick={() => toggleMap()}
+                            >
+                                <p> Switch View</p>
+                            </Button>
+                        </div>
 
-                    {googleLoaded ? (
-                        <AutocompleteLocationSearch setStartLocation={setStartLocation} />
-                    ) : (
-                        <p>The Google Maps API did not load. Please check your connection or try again later.</p>
-                    )}
-
-                    <div className="p-4 flex justify-center flex-col">
-                        <LocationDropdown
-                            onSelect={(value) => {
-                                setSelectedLocation(value);
-                            }}
-                        />
-                        <DropdownMenu>
-                            <DropdownMenuTrigger className="w-full bg-sky-700">
-                                <div className="p-5">{depLabel}</div>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-full">
-                                <DropdownMenuLabel>Departments</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuRadioGroup
-                                    onValueChange={(val) => {
-                                        setDepartmentLabel(val);
-                                        dropDownSubmit(val);
-                                    }}
-                                >
-                                    {departments.map((dept) => (
-                                        <DropdownMenuRadioItem key={dept} value={dept}>
-                                            {dept}
-                                        </DropdownMenuRadioItem>
-                                    ))}
-                                </DropdownMenuRadioGroup>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    </div>
-                </div>
-                <div className="flex flex-col w-[80%]">
-                    <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                        <p>{depLabel}</p>
-                        {/* Display the value of selected*/}
-                    </div>
-                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                        {showGoogleMap ? (
-                            googleLoaded ? (
-                                <MapDisplay
-                                    origin={startLocation}
-                                    address={destination}
-                                />
-                            ) : (
-                                <p>The Google Maps API did not load. Please check your connection or try again later.</p>
-                            )
+                        {googleLoaded ? (
+                            <AutocompleteLocationSearch setStartLocation={setStartLocation} />
                         ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID} />
+                            <p>The Google Maps API did not load. Please check your connection or try again later.</p>
                         )}
+
+                        <div className="p-4 flex justify-center flex-col">
+                            <LocationDropdown
+                                onSelect={(value) => {
+                                    setSelectedLocation(value);
+                                }}
+                            />
+                            <DropdownMenu>
+                                <DropdownMenuTrigger className="w-full bg-sky-700">
+                                    <div className="p-5">{depLabel}</div>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent className="w-full">
+                                    <DropdownMenuLabel>Departments</DropdownMenuLabel>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuRadioGroup
+                                        onValueChange={(val) => {
+                                            setDepartmentLabel(val);
+                                            dropDownSubmit(val);
+                                        }}
+                                    >
+                                        {departments.map((dept) => (
+                                            <DropdownMenuRadioItem key={dept} value={dept}>
+                                                {dept}
+                                            </DropdownMenuRadioItem>
+                                        ))}
+                                    </DropdownMenuRadioGroup>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
+                    </div>
+                    <div className="flex flex-col w-[80%]">
+                        <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                            <p>{depLabel}</p>
+                            {/* Display the value of selected*/}
+                        </div>
+                        <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                            {showGoogleMap ? (
+                                googleLoaded ? (
+                                    <MapDisplay
+                                        origin={startLocation}
+                                        address={destination}
+                                        useUser={false}
+                                    />
+                                ) : (
+                                    <p>The Google Maps API did not load. Please check your connection or try again later.</p>
+                                )
+                            ) : (
+                                <Map parkingID={parkingID} departmentID={departmentID} />
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         </LoadScript>
     );
 };
