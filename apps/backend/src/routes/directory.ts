@@ -4,9 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import multer from 'multer';
 
+/*
 interface MulterRequest extends Request {
     file: Express.Multer.File; //Type of the uploaded file
 }
+
+ */
 
 const router: Router = express.Router();
 
