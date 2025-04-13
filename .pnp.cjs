@@ -3660,6 +3660,429 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@tsparticles/basic", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-basic-npm-3.8.1-5a783da567-10c0.zip/node_modules/@tsparticles/basic/",\
+        "packageDependencies": [\
+          ["@tsparticles/basic", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"],\
+          ["@tsparticles/move-base", "npm:3.8.1"],\
+          ["@tsparticles/plugin-hex-color", "npm:3.8.1"],\
+          ["@tsparticles/plugin-hsl-color", "npm:3.8.1"],\
+          ["@tsparticles/plugin-rgb-color", "npm:3.8.1"],\
+          ["@tsparticles/shape-circle", "npm:3.8.1"],\
+          ["@tsparticles/updater-color", "npm:3.8.1"],\
+          ["@tsparticles/updater-opacity", "npm:3.8.1"],\
+          ["@tsparticles/updater-out-modes", "npm:3.8.1"],\
+          ["@tsparticles/updater-size", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/engine", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "./.yarn/unplugged/@tsparticles-engine-npm-3.8.1-b3237b6890/node_modules/@tsparticles/engine/",\
+        "packageDependencies": [\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-attract", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-attract-npm-3.8.1-5a4f2a2ea5-10c0.zip/node_modules/@tsparticles/interaction-external-attract/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-attract", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-bounce", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-bounce-npm-3.8.1-f07abc285c-10c0.zip/node_modules/@tsparticles/interaction-external-bounce/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-bounce", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-bubble", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-bubble-npm-3.8.1-77bab48f8c-10c0.zip/node_modules/@tsparticles/interaction-external-bubble/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-bubble", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-connect", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-connect-npm-3.8.1-47253be25d-10c0.zip/node_modules/@tsparticles/interaction-external-connect/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-connect", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-grab", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-grab-npm-3.8.1-54263cb58d-10c0.zip/node_modules/@tsparticles/interaction-external-grab/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-grab", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-pause", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-pause-npm-3.8.1-e5e1608bc0-10c0.zip/node_modules/@tsparticles/interaction-external-pause/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-pause", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-push", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-push-npm-3.8.1-868a9668c3-10c0.zip/node_modules/@tsparticles/interaction-external-push/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-push", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-remove", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-remove-npm-3.8.1-db7b6fe03e-10c0.zip/node_modules/@tsparticles/interaction-external-remove/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-remove", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-repulse", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-repulse-npm-3.8.1-db89aac131-10c0.zip/node_modules/@tsparticles/interaction-external-repulse/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-repulse", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-external-slow", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-external-slow-npm-3.8.1-9a788e20ba-10c0.zip/node_modules/@tsparticles/interaction-external-slow/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-external-slow", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-particles-attract", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-particles-attract-npm-3.8.1-882c256180-10c0.zip/node_modules/@tsparticles/interaction-particles-attract/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-particles-attract", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-particles-collisions", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-particles-collisions-npm-3.8.1-1587dca0a4-10c0.zip/node_modules/@tsparticles/interaction-particles-collisions/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-particles-collisions", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/interaction-particles-links", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-interaction-particles-links-npm-3.8.1-e2944160b7-10c0.zip/node_modules/@tsparticles/interaction-particles-links/",\
+        "packageDependencies": [\
+          ["@tsparticles/interaction-particles-links", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/move-base", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-move-base-npm-3.8.1-3e95f3c808-10c0.zip/node_modules/@tsparticles/move-base/",\
+        "packageDependencies": [\
+          ["@tsparticles/move-base", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/move-parallax", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-move-parallax-npm-3.8.1-e06b7306e1-10c0.zip/node_modules/@tsparticles/move-parallax/",\
+        "packageDependencies": [\
+          ["@tsparticles/move-parallax", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/plugin-easing-quad", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-plugin-easing-quad-npm-3.8.1-3a0e63dd82-10c0.zip/node_modules/@tsparticles/plugin-easing-quad/",\
+        "packageDependencies": [\
+          ["@tsparticles/plugin-easing-quad", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/plugin-hex-color", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-plugin-hex-color-npm-3.8.1-edd2933ce9-10c0.zip/node_modules/@tsparticles/plugin-hex-color/",\
+        "packageDependencies": [\
+          ["@tsparticles/plugin-hex-color", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/plugin-hsl-color", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-plugin-hsl-color-npm-3.8.1-95e011a042-10c0.zip/node_modules/@tsparticles/plugin-hsl-color/",\
+        "packageDependencies": [\
+          ["@tsparticles/plugin-hsl-color", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/plugin-rgb-color", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-plugin-rgb-color-npm-3.8.1-4225549678-10c0.zip/node_modules/@tsparticles/plugin-rgb-color/",\
+        "packageDependencies": [\
+          ["@tsparticles/plugin-rgb-color", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/react", [\
+      ["npm:3.0.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-react-npm-3.0.0-6c68d4d856-10c0.zip/node_modules/@tsparticles/react/",\
+        "packageDependencies": [\
+          ["@tsparticles/react", "npm:3.0.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:3.0.0", {\
+        "packageLocation": "./.yarn/__virtual__/@tsparticles-react-virtual-9a317ed959/3/AppData/Local/Yarn/Berry/cache/@tsparticles-react-npm-3.0.0-6c68d4d856-10c0.zip/node_modules/@tsparticles/react/",\
+        "packageDependencies": [\
+          ["@tsparticles/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:3.0.0"],\
+          ["@tsparticles/engine", "npm:3.8.1"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["@types/tsparticles__engine", null],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@tsparticles/engine",\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/tsparticles__engine",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-circle", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-circle-npm-3.8.1-e81ea111dd-10c0.zip/node_modules/@tsparticles/shape-circle/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-circle", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-emoji", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-emoji-npm-3.8.1-65260074e1-10c0.zip/node_modules/@tsparticles/shape-emoji/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-emoji", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-image", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-image-npm-3.8.1-5b6016d0c9-10c0.zip/node_modules/@tsparticles/shape-image/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-image", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-line", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-line-npm-3.8.1-c80033395c-10c0.zip/node_modules/@tsparticles/shape-line/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-line", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-polygon", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-polygon-npm-3.8.1-2ac92ba543-10c0.zip/node_modules/@tsparticles/shape-polygon/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-polygon", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-square", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-square-npm-3.8.1-9746dffff0-10c0.zip/node_modules/@tsparticles/shape-square/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-square", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/shape-star", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-shape-star-npm-3.8.1-0f76f0995a-10c0.zip/node_modules/@tsparticles/shape-star/",\
+        "packageDependencies": [\
+          ["@tsparticles/shape-star", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/slim", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-slim-npm-3.8.1-e746cff367-10c0.zip/node_modules/@tsparticles/slim/",\
+        "packageDependencies": [\
+          ["@tsparticles/slim", "npm:3.8.1"],\
+          ["@tsparticles/basic", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-attract", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-bounce", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-bubble", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-connect", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-grab", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-pause", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-push", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-remove", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-repulse", "npm:3.8.1"],\
+          ["@tsparticles/interaction-external-slow", "npm:3.8.1"],\
+          ["@tsparticles/interaction-particles-attract", "npm:3.8.1"],\
+          ["@tsparticles/interaction-particles-collisions", "npm:3.8.1"],\
+          ["@tsparticles/interaction-particles-links", "npm:3.8.1"],\
+          ["@tsparticles/move-parallax", "npm:3.8.1"],\
+          ["@tsparticles/plugin-easing-quad", "npm:3.8.1"],\
+          ["@tsparticles/shape-emoji", "npm:3.8.1"],\
+          ["@tsparticles/shape-image", "npm:3.8.1"],\
+          ["@tsparticles/shape-line", "npm:3.8.1"],\
+          ["@tsparticles/shape-polygon", "npm:3.8.1"],\
+          ["@tsparticles/shape-square", "npm:3.8.1"],\
+          ["@tsparticles/shape-star", "npm:3.8.1"],\
+          ["@tsparticles/updater-life", "npm:3.8.1"],\
+          ["@tsparticles/updater-rotate", "npm:3.8.1"],\
+          ["@tsparticles/updater-stroke-color", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-color", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-color-npm-3.8.1-3942277e18-10c0.zip/node_modules/@tsparticles/updater-color/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-color", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-life", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-life-npm-3.8.1-f54c65aedf-10c0.zip/node_modules/@tsparticles/updater-life/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-life", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-opacity", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-opacity-npm-3.8.1-68ca8a2e82-10c0.zip/node_modules/@tsparticles/updater-opacity/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-opacity", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-out-modes", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-out-modes-npm-3.8.1-caeb104849-10c0.zip/node_modules/@tsparticles/updater-out-modes/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-out-modes", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-rotate", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-rotate-npm-3.8.1-ce618ad0e2-10c0.zip/node_modules/@tsparticles/updater-rotate/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-rotate", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-size", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-size-npm-3.8.1-1922cf88e0-10c0.zip/node_modules/@tsparticles/updater-size/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-size", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tsparticles/updater-stroke-color", [\
+      ["npm:3.8.1", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@tsparticles-updater-stroke-color-npm-3.8.1-9d0d7130ab-10c0.zip/node_modules/@tsparticles/updater-stroke-color/",\
+        "packageDependencies": [\
+          ["@tsparticles/updater-stroke-color", "npm:3.8.1"],\
+          ["@tsparticles/engine", "npm:3.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/body-parser", [\
       ["npm:1.19.5", {\
         "packageLocation": "../../AppData/Local/Yarn/Berry/cache/@types-body-parser-npm-1.19.5-97fb106976-10c0.zip/node_modules/@types/body-parser/",\
@@ -6261,10 +6684,32 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["embla-carousel", [\
-      ["npm:8.5.2", {\
-        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/embla-carousel-npm-8.5.2-cf251de575-10c0.zip/node_modules/embla-carousel/",\
+      ["npm:8.6.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/embla-carousel-npm-8.6.0-7faf016bc5-10c0.zip/node_modules/embla-carousel/",\
         "packageDependencies": [\
-          ["embla-carousel", "npm:8.5.2"]\
+          ["embla-carousel", "npm:8.6.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["embla-carousel-autoplay", [\
+      ["npm:8.6.0", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/embla-carousel-autoplay-npm-8.6.0-a3f5feae4b-10c0.zip/node_modules/embla-carousel-autoplay/",\
+        "packageDependencies": [\
+          ["embla-carousel-autoplay", "npm:8.6.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:8.6.0", {\
+        "packageLocation": "./.yarn/__virtual__/embla-carousel-autoplay-virtual-97a760e310/3/AppData/Local/Yarn/Berry/cache/embla-carousel-autoplay-npm-8.6.0-a3f5feae4b-10c0.zip/node_modules/embla-carousel-autoplay/",\
+        "packageDependencies": [\
+          ["embla-carousel-autoplay", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:8.6.0"],\
+          ["@types/embla-carousel", null],\
+          ["embla-carousel", "npm:8.6.0"]\
+        ],\
+        "packagePeers": [\
+          "@types/embla-carousel",\
+          "embla-carousel"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -6282,7 +6727,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["embla-carousel-react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:8.5.2"],\
           ["@types/react", "npm:18.3.20"],\
-          ["embla-carousel", "npm:8.5.2"],\
+          ["embla-carousel", "npm:8.6.0"],\
           ["embla-carousel-reactive-utils", "virtual:0ed2d60904c4d504de1fc040de674c2e29d4e37cc90b6a862b2aca46c68cb0d47ac89fc193d949dd75fa48bb7a6b1d9e90ddaaba7ee758e05c3a3ac99e9daf61#npm:8.5.2"],\
           ["react", "npm:18.3.1"]\
         ],\
@@ -6306,7 +6751,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["embla-carousel-reactive-utils", "virtual:0ed2d60904c4d504de1fc040de674c2e29d4e37cc90b6a862b2aca46c68cb0d47ac89fc193d949dd75fa48bb7a6b1d9e90ddaaba7ee758e05c3a3ac99e9daf61#npm:8.5.2"],\
           ["@types/embla-carousel", null],\
-          ["embla-carousel", "npm:8.5.2"]\
+          ["embla-carousel", "npm:8.6.0"]\
         ],\
         "packagePeers": [\
           "@types/embla-carousel",\
@@ -7244,6 +7689,39 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["framer-motion", [\
+      ["npm:12.6.5", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/framer-motion-npm-12.6.5-cd8f22b2f7-10c0.zip/node_modules/framer-motion/",\
+        "packageDependencies": [\
+          ["framer-motion", "npm:12.6.5"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:12.6.5", {\
+        "packageLocation": "./.yarn/__virtual__/framer-motion-virtual-198f01e738/3/AppData/Local/Yarn/Berry/cache/framer-motion-npm-12.6.5-cd8f22b2f7-10c0.zip/node_modules/framer-motion/",\
+        "packageDependencies": [\
+          ["framer-motion", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:12.6.5"],\
+          ["@emotion/is-prop-valid", null],\
+          ["@types/emotion__is-prop-valid", null],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["motion-dom", "npm:12.6.5"],\
+          ["motion-utils", "npm:12.6.5"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "packagePeers": [\
+          "@emotion/is-prop-valid",\
+          "@types/emotion__is-prop-valid",\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["fresh", [\
       ["npm:0.5.2", {\
         "packageLocation": "../../AppData/Local/Yarn/Berry/cache/fresh-npm-0.5.2-ad2bb4c0a2-10c0.zip/node_modules/fresh/",\
@@ -7289,6 +7767,9 @@ const RAW_RUNTIME_STATE =
           ["@react-google-maps/api", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:2.20.6"],\
           ["@shadcn/ui", "npm:0.0.4"],\
           ["@tailwindcss/vite", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:4.0.17"],\
+          ["@tsparticles/engine", "npm:3.8.1"],\
+          ["@tsparticles/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:3.0.0"],\
+          ["@tsparticles/slim", "npm:3.8.1"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -7308,12 +7789,15 @@ const RAW_RUNTIME_STATE =
           ["date-fns", "npm:4.1.0"],\
           ["dotenv", "npm:16.4.7"],\
           ["dotenv-cli", "npm:7.4.4"],\
+          ["embla-carousel", "npm:8.6.0"],\
+          ["embla-carousel-autoplay", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:8.6.0"],\
           ["embla-carousel-react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:8.5.2"],\
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["eslint-plugin-react-compiler", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:19.0.0-beta-aeaed83-20250323"],\
           ["eslint-plugin-react-hooks", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:5.2.0"],\
           ["eslint-plugin-react-refresh", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:0.4.19"],\
+          ["framer-motion", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:12.6.5"],\
           ["input-otp", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:1.4.2"],\
           ["leaflet", "npm:1.9.4"],\
           ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
@@ -8915,6 +9399,25 @@ const RAW_RUNTIME_STATE =
           ["depd", "npm:2.0.0"],\
           ["on-finished", "npm:2.3.0"],\
           ["on-headers", "npm:1.0.2"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["motion-dom", [\
+      ["npm:12.6.5", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/motion-dom-npm-12.6.5-cab4f6145b-10c0.zip/node_modules/motion-dom/",\
+        "packageDependencies": [\
+          ["motion-dom", "npm:12.6.5"],\
+          ["motion-utils", "npm:12.6.5"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["motion-utils", [\
+      ["npm:12.6.5", {\
+        "packageLocation": "../../AppData/Local/Yarn/Berry/cache/motion-utils-npm-12.6.5-8ca9e6a344-10c0.zip/node_modules/motion-utils/",\
+        "packageDependencies": [\
+          ["motion-utils", "npm:12.6.5"]\
         ],\
         "linkType": "HARD"\
       }]\
