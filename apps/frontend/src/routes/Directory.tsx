@@ -13,8 +13,10 @@ import {
 import Map from './../components/Map';
 import GoogleMapComponent from '@/components/GoogleMapComponent.tsx';
 import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
+import { LoadScript } from '@react-google-maps/api';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
+import AutocompleteLocationSearch from "@/components/AutocompleteLocationSearch.tsx";
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -23,7 +25,10 @@ const Directory = () => {
     const [label, setLabel] = useState<string>('Pick Location');
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
+    const [startLocation, setStartLocation] = useState<string>('');
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
+    const [googleLoaded, setGoogleLoaded] = useState<boolean>(false);
+    const apiLibraries: google.maps.Library[] = ['places', 'maps', 'geocoding', 'geometry', 'core', 'drawing'];
 
     const handleLocation = async (location: string) => {
         try {
@@ -114,6 +119,18 @@ const Directory = () => {
     }
 
     return (
+        <LoadScript
+            googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
+            libraries = {apiLibraries}
+            onLoad={() => {
+                console.log('Google Maps API loaded successfully.');
+                setGoogleLoaded(true);
+            }}
+            onError={() => {
+                console.error('Error loading Google Maps API.');
+                setGoogleLoaded(false);
+            }}
+        >
         <div className="relative">
             {' '}
             {label !== 'Pick Location' && (
@@ -144,6 +161,13 @@ const Directory = () => {
                             <p> Switch View</p>
                         </Button>
                     </div>
+
+                    {googleLoaded ? (
+                        <AutocompleteLocationSearch setSelectedLocation={setStartLocation} />
+                    ) : (
+                        <p>The Google Maps API did not load. Please check your connection or try again later.</p>
+                    )}
+
                     <div className="bg-sky-50 p-4 flex justify-center">
                         <DropdownMenu>
                             <DropdownMenuTrigger className="w-full">
@@ -214,11 +238,15 @@ const Directory = () => {
                     </div>
                     <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                         {showGoogleMap ? (
-                            <MapDisplay
-                                origin={currentLocation}
-                                address={destination}
-                                useUser={uselocation}
-                            />
+                            googleLoaded ? (
+                                <MapDisplay
+                                    origin={startLocation}
+                                    address={destination}
+                                    useUser={uselocation}
+                                />
+                            ) : (
+                                <p>The Google Maps API did not load. Please check your connection or try again later.</p>
+                            )
                         ) : (
                             <Map parkingID={parkingID} departmentID={departmentID}/>
                         )}
@@ -227,6 +255,7 @@ const Directory = () => {
             </div>
 
         </div>
+        </LoadScript>
     );
 };
 

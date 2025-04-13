@@ -102,12 +102,12 @@ export const MapDisplay = ({ origin, address, useUser }) => {
 
     if (!address) {
         return (
-            <LoadScript
-                googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
-                onLoad={() => {
-                    setLoaded(true);
-                }}
-            >
+            // <LoadScript
+            //     googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
+            //     onLoad={() => {
+            //         setLoaded(true);
+            //     }}
+            // >
                 <GoogleMap
                     mapContainerStyle={{ width: '100%', height: '100%' }}
                     center={cords2}
@@ -117,19 +117,19 @@ export const MapDisplay = ({ origin, address, useUser }) => {
                     {/*<MarkerF position={currentLocation} />*/}
                     {directions && <DirectionsRenderer directions={directions} />}
                 </GoogleMap>
-            </LoadScript>
+            // </LoadScript>
         );
     }
 
     console.log(address);
     console.log(destination);
     return (
-        <LoadScript
-            googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
-            onLoad={() => {
-                setLoaded(true);
-            }}
-        >
+        // <LoadScript
+        //     googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
+        //     onLoad={() => {
+        //         setLoaded(true);
+        //     }}
+        // >
             <GoogleMap
                 mapContainerStyle={{ width: '100%', height: '100%' }}
                 center={destination}
@@ -147,6 +147,6 @@ export const MapDisplay = ({ origin, address, useUser }) => {
                 {/*    </div>*/}
                 {/*</InfoWindow>*/}
             </GoogleMap>
-        </LoadScript>
+        // </LoadScript>
     );
 };
