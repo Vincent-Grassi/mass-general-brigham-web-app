@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate} from 'react-router-dom';
 import {
@@ -11,7 +12,6 @@ import {
     NavigationMenuTrigger,
     NavigationMenuViewport,
 } from "@/components/ui/navigation-menu"
-import { Link } from 'react-router-dom';
 
 const NavBar = () => {
     const navigate = useNavigate();
@@ -20,12 +20,12 @@ const NavBar = () => {
         <nav className="bg-[#033F73] p-3.5 border-b-10 border-accent">
             <div className="flex items-center justify-between w-full">
                 <div className="flex items-center justify-between">
-                    <a href="/ExamplePage">
-                    <img
-                    src="/logo.png"
-                    alt="Hosital Logo"
-                    className="h-18 w-auto cursor-pointer"/>
-                    </a>
+                    <Link to="/">
+                        <img
+                            src="/logo.png"
+                            alt="Hosital Logo"
+                            className="h-18 w-auto cursor-pointer"/>
+                    </Link>
                 </div>
                 <div>
                     <NavigationMenu>
@@ -42,14 +42,10 @@ const NavBar = () => {
 
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger className="cursor-pointer" onClick={() => navigate('/directory')}>Directory</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                </NavigationMenuContent>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger className="cursor-pointer" onClick={() => navigate('/directory')}>Navigation</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                </NavigationMenuContent>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
@@ -59,7 +55,7 @@ const NavBar = () => {
                                     <NavigationMenuLink>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink>Security</NavigationMenuLink>
                                     <NavigationMenuLink>Sanitation</NavigationMenuLink>
-                                    <NavigationMenuLink  onClick={() => navigate('/submitted-requests')}>Submitted Service Requests</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/submitted-requests')}>Submitted Service Requests</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
                         </NavigationMenuList>
