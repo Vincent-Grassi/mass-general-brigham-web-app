@@ -31,7 +31,7 @@ const NavBar = () => {
                     <NavigationMenu>
                         <NavigationMenuList>
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger className="cursor-pointer">Locations</NavigationMenuTrigger>
+                                <NavigationMenuTrigger className="cursor-pointer">Plan a Visit</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink>Chestnut Hill</NavigationMenuLink>
                                     <NavigationMenuLink>Patriot Place</NavigationMenuLink>
@@ -51,7 +51,7 @@ const NavBar = () => {
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger className="cursor-pointer" onClick={() => navigate('/service-request')}>Service Requests</NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink>Language Interpreter</NavigationMenuLink>
+                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/form')}>Language Interpreter</NavigationMenuLink>
                                     <NavigationMenuLink>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink>Security</NavigationMenuLink>
                                     <NavigationMenuLink>Sanitation</NavigationMenuLink>
