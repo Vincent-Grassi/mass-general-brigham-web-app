@@ -168,7 +168,7 @@ const Directory = () => {
                                 useUser={uselocation}
                             />
                         ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID} />
+                            <Map1 parkingID={parkingID} departmentID={departmentID} />
                         )}
                     </div>
                 </div>
