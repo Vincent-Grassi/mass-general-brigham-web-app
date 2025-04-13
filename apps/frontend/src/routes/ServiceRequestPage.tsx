@@ -4,7 +4,9 @@ import { ServiceRequestGrid } from '@/components/ServiceRequestKanban.tsx';
 const ServiceRequestPage = () => {
     return (
         <div className="p-10">
-            <h1 className="font-bold text-center text-5xl pb-8">Service Requests</h1>
+            <h1 className="font-bold text-center text-5xl pb-8 text-[#122140] ">
+                Service Requests
+            </h1>
             {/*<Link to="/form" className="inline-flex flex-col items-center">*/}
             {/*    <img src="/form.png"*/}
             {/*         alt="Interpreter Request Form"*/}

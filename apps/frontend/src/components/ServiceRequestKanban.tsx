@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 export function ServiceRequestGrid() {
     return (
-        <div className="grid grid-cols-4 gap-4 max-w-[1240px] mx-auto">
+        <div className="grid grid-cols-4 gap-4 max-w-[1240px] mx-auto ">
             {items.map((item, i) => (
                 <BentoGridItem
                     key={i}
@@ -13,7 +13,7 @@ export function ServiceRequestGrid() {
                     description={item.description}
                     header={item.header}
                     icon={item.icon}
-                    className="max-w-[300px] max-h-[300px]"
+                    className="max-w-[300px] max-h-[300px] text-[#033F73]"
                 />
             ))}
         </div>
@@ -21,8 +21,10 @@ export function ServiceRequestGrid() {
 }
 const items = [
     {
-        title: 'Language Interpreter Request',
-        description: 'Request a language interpreter for a patient',
+        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        description: (
+            <span className="text-[#033F73]">Request a language interpreter for a patient </span>
+        ),
         header: (
             <Link
                 to="/form"
@@ -35,11 +37,13 @@ const items = [
                 />
             </Link>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
     {
-        title: 'Maintenance Request',
-        description: 'Request maintenance for hospital equipment',
+        title: <span className="text-[#033F73]">Maintenance Request</span>,
+        description: (
+            <span className="text-[#033F73]">Request maintenance for hospital equipment</span>
+        ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
                 <img
@@ -49,11 +53,11 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
     {
-        title: 'Security Request',
-        description: 'Request hospital security for help',
+        title: <span className="text-[#033F73]">Security Request</span>,
+        description: <span className="text-[#033F73]">Request hospital security for help</span>,
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
                 <img
@@ -63,11 +67,15 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
     {
-        title: 'Sanitation Request',
-        description: 'Request a location in the hospital to be sanitized',
+        title: <span className="text-[#033F73]">Sanitation Request</span>,
+        description: (
+            <span className="text-[#033F73]">
+                Request a location in the hospital to be sanitized
+            </span>
+        ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
                 <img
@@ -77,11 +85,13 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
     {
-        title: 'Language Interpreter Request ',
-        description: 'Request a language interpreter for a patient',
+        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        description: (
+            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+        ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
                 <img
@@ -91,11 +101,13 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
     {
-        title: 'Language Interpreter Request ',
-        description: 'Request a language interpreter for a patient',
+        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        description: (
+            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+        ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
                 <img
@@ -105,11 +117,13 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
     {
-        title: 'Language Interpreter Request ',
-        description: 'Request a language interpreter for a patient',
+        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        description: (
+            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+        ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
                 <img
@@ -119,6 +133,6 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-neutral-500" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
     },
 ];
