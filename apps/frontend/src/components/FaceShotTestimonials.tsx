@@ -1,36 +1,30 @@
 import { AnimatedTestimonials } from '@/components/ui/animated-testimonials';
 
-export function AnimatedTestimonialsDemo() {
+export function HospitalTestimonials() {
     const testimonials = [
         {
-            quote: "The attention to detail and innovative features have completely transformed our workflow. This is exactly what we've been looking for.",
-            name: 'Sarah Chen',
-            designation: 'Product Manager at TechFlow',
-            src: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=3560&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            quote: 'We must create a workflow and organization that is continuously benefiting the patient. Everything we do and think about is towards benefiting the patient while being mindful of our clinical teams.',
+            name: 'Giles W.L. Boland',
+            designation: "President of Brigham and Women's hospital",
+            src: '/giles-boland.jpg',
         },
         {
-            quote: "Implementation was seamless and the results exceeded our expectations. The platform's flexibility is remarkable.",
-            name: 'Michael Rodriguez',
-            designation: 'CTO at InnovateSphere',
-            src: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            quote: "WPI's founding principles of theory and practice resonate strongly with me, WPI is a world-class institution with a unique and vital approach to teaching, learning, and discovery.",
+            name: 'Grace Wong',
+            designation: 'President of Worcester Polytechnic Institute',
+            src: '/Grace-Wang.jpg',
         },
         {
-            quote: "This solution has significantly improved our team's productivity. The intuitive interface makes complex tasks simple.",
-            name: 'Emily Watson',
-            designation: 'Operations Director at CloudScale',
-            src: 'https://images.unsplash.com/photo-1623582854588-d60de57fa33f?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            quote: 'It is always exciting for me to see students come up with creative software features that take their applications to the next level!',
+            name: 'Professor Wong',
+            designation: 'PHD, MBA Professor of Our Software Engineering Course',
+            src: '/Prof-Wong.jpg',
         },
         {
-            quote: "Outstanding support and robust features. It's rare to find a product that delivers on all its promises.",
-            name: 'James Kim',
-            designation: 'Engineering Lead at DataPro',
-            src: 'https://images.unsplash.com/photo-1636041293178-808a6762ab39?q=80&w=3464&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-        },
-        {
-            quote: 'The scalability and performance have been game-changing for our organization. Highly recommend to any growing business.',
-            name: 'Lisa Thompson',
-            designation: 'VP of Technology at FutureNet',
-            src: 'https://images.unsplash.com/photo-1624561172888-ac93c696e10c?q=80&w=2592&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            quote: "I'm a temporary photo to add more content",
+            name: 'Temporary House MD',
+            designation: 'House MD',
+            src: '/doctor.jpg',
         },
     ];
     return <AnimatedTestimonials testimonials={testimonials} autoplay={true} />;
