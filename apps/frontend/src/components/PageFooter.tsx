@@ -6,7 +6,7 @@ const PageFooter: React.FC = () => {
         <footer className="bg-[#033F73] text-[#FFFFFF] py-6 mt-10 border-b-10 border-accent">
             <div className="px-4 flex flex-col md:flex-row items-start justify-between gap-10">
             <img
-                src="/logo-symbol.png"
+                src="/logo-symbol2.png"
                 alt="Hosital Logo Symbol"
                 className="h-50 w-auto"
                 />
