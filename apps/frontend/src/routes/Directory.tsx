@@ -20,12 +20,11 @@ import AutocompleteLocationSearch from "@/components/AutocompleteLocationSearch.
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
-    const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
     const [label, setLabel] = useState<string>('Pick Location');
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
-    const [startLocation, setStartLocation] = useState<string>('');
+    const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
     const [googleLoaded, setGoogleLoaded] = useState<boolean>(false);
     const apiLibraries: google.maps.Library[] = ['places', 'maps', 'geocoding', 'geometry', 'core', 'drawing'];
@@ -57,19 +56,6 @@ const Directory = () => {
         { label: 'Main Campus', value: 'main' },
         { label: 'Faulkner', value: 'faulkner' },
     ];
-
-    const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
-
-    const getLocation = () => {
-        navigator.geolocation.getCurrentPosition((position) => {
-            setCurrentLocation(
-                new google.maps.LatLng({
-                    lat: position.coords.latitude,
-                    lng: position.coords.longitude,
-                })
-            );
-        });
-    };
 
     const [showGoogleMap, setShowGoogleMap] = useState(true);
     const toggleMap = () => {
@@ -144,18 +130,6 @@ const Directory = () => {
                         <Button
                             variant="ghost"
                             className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                            onClick={() => {
-                                getLocation();
-                                setUselocation(uselocation + 1);
-                            }}
-                        >
-                            <p> Use my Location</p>
-                        </Button>
-                    </div>
-                    <div className="pb-2">
-                        <Button
-                            variant="ghost"
-                            className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
                             onClick={() => toggleMap()}
                         >
                             <p> Switch View</p>
@@ -163,7 +137,7 @@ const Directory = () => {
                     </div>
 
                     {googleLoaded ? (
-                        <AutocompleteLocationSearch setSelectedLocation={setStartLocation} />
+                        <AutocompleteLocationSearch setStartLocation={setStartLocation} />
                     ) : (
                         <p>The Google Maps API did not load. Please check your connection or try again later.</p>
                     )}
@@ -242,7 +216,6 @@ const Directory = () => {
                                 <MapDisplay
                                     origin={startLocation}
                                     address={destination}
-                                    useUser={uselocation}
                                 />
                             ) : (
                                 <p>The Google Maps API did not load. Please check your connection or try again later.</p>

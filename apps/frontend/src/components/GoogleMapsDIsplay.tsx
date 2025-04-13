@@ -27,6 +27,10 @@ export const MapDisplay = ({ origin, address, useUser }) => {
         lat: 0,
         lng: 0,
     });
+    const [start, setStart] = useState<{ lat: number; lng: number }>({
+        lat: 0,
+        lng: 0,
+    });
 
     useEffect(() => {
         if (typeof address === 'undefined') return;
@@ -36,6 +40,8 @@ export const MapDisplay = ({ origin, address, useUser }) => {
             console.log('changed destination', destination);
         });
     }, [address]);
+
+
     const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
     const [directionRenderer, setDirectionRenderer] =
         useState<google.maps.DirectionsRenderer | null>(null);
@@ -54,7 +60,6 @@ export const MapDisplay = ({ origin, address, useUser }) => {
         //             lng: newlocation.lng,
         //         });
         //         console.log('useUser', useUser);
-        if (!window.google || useUser < 1) return;
         //         console.log('hi again');
         //         const directionsService = new google.maps.DirectionsService();
         //         console.log('hi2');
@@ -121,8 +126,9 @@ export const MapDisplay = ({ origin, address, useUser }) => {
         );
     }
 
-    console.log(address);
+    console.log("Using end point of " + address);
     console.log(destination);
+    console.log("Using starting point of " + origin);
     return (
         // <LoadScript
         //     googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
@@ -136,7 +142,7 @@ export const MapDisplay = ({ origin, address, useUser }) => {
                 zoom={12}
             >
                 {/*<MarkerF position={cords}></MarkerF>*/}
-                <MarkerF position={currentLocation} />
+                <MarkerF position={origin} />
                 <MarkerF position={destination} />
                 {directions && <DirectionsRenderer directions={directions} />}
 

@@ -2,7 +2,6 @@
 import React from 'react';
 import { Input } from '@/components/ui/input.tsx'
 import { useState, useEffect } from 'react';
-import { cn } from "@/lib/utils"
 import {
     Popover,
     PopoverContent,
@@ -11,13 +10,10 @@ import {
 import{
     ScrollArea
 } from '@/components/ui/scroll-area'
-
-import { LoadScript } from '@react-google-maps/api';
-import {Check} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 
 type Props = {
-    setStartLocation: (location: string) => void;
+    setStartLocation: (location: google.maps.LatLng) => void;
 }
 type InitProps = {
     input: string;
@@ -46,19 +42,25 @@ async function fetchSuggestions(input: string ): Promise<{suggestions: google.ma
 
 const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
     const [input, setInput] = React.useState<string>('');
-    const [label, setLabel] = React.useState<string>("Starting Location");
     const [open, setOpen] = React.useState(false);
     const [suggestions, setSuggestions] = useState<google.maps.places.AutocompleteSuggestion[]>([]);
     const [loaded, setLoaded] = React.useState(false);
+    const [currentLocation, setCurrentLocation] = useState<GeolocationPosition>();
+
+    const getLocation = () => {
+        navigator.geolocation.getCurrentPosition((position) => {
+            setCurrentLocation(position);
+        });
+    };
 
     const handleLocationSelect = async (selected: google.maps.places.AutocompleteSuggestion)=>  {
         const place = selected.toPlace();
 
         await place.fetchFields({
-            fields: ["formattedAddress"],
+            fields: ["location"],
         });
 
-        setStartLocation(place.formattedAddress);
+        setStartLocation(place.location);
     };
     useEffect(() => {
         const getSuggestions = async () => {
@@ -78,23 +80,17 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
     }, [input]); //dependent on input in search box; anytime input changes the suggestions are updated i hope
 
     return(
-        // <LoadScript
-        //     googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
-        //     onLoad={() => {
-        //         setLoaded(true);
-        //     }}
-        // >
         <Popover open={open}>
                 <PopoverTrigger>
                     <Input
                         type="search"
                         placeholder="Start Location"
-                        onClick={() => setOpen(true)}
+                        onClick={() => {
+                            setOpen(true)
+                            getLocation();
+                        }}
                         onChange={(e) => {
                             setInput(e.target.value);
-                            // Optionally open the popover if there's input
-                            // if (!open) setOpen(true);
-                            // console.log(open);
                         }}
                         value={input}
                     />
@@ -102,6 +98,21 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                 <PopoverContent className="w-[200px] p-0">
                     <ScrollArea>
                         <div>
+                            <Button
+                                variant="ghost"
+                                className="text-sm w-full text-center whitespace-break-spaces"
+                                onClick={() => {
+                                    setInput("Current Location");
+                                    setStartLocation(
+                                        new google.maps.LatLng({
+                                            lat: currentLocation.coords.latitude,
+                                            lng: currentLocation.coords.longitude,
+                                        })
+                                    );
+                                    setOpen(false);
+                                }}>
+                                {currentLocation === undefined ? "Location Disabled" : "Current Location"}
+                            </Button>
                             {suggestions.map((suggestion) => (
                                 <div
                                     key={suggestion.placePrediction.placeId}
@@ -112,7 +123,6 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                                         className="text-sm w-full text-center whitespace-break-spaces"
                                         onClick={() => {
                                             const selectedText = suggestion.placePrediction.text.text;
-                                            setLabel(selectedText);
                                             setInput(selectedText);
                                             handleLocationSelect(suggestion.placePrediction);
                                             setOpen(false);
@@ -126,7 +136,6 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                     </ScrollArea>
                 </PopoverContent>
             </Popover>
-        // </LoadScript>
     )
 }
 
