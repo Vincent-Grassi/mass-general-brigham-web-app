@@ -85,7 +85,7 @@ export function HomePageCarousel() {
                                 }}
                                 className="w-full h-full bg-cover bg-center relative overflow-visible"
                             >
-                                <div className="absolute top-0 left-0 w-full h-[12px] bg-[#F2C063] z-10" />
+                                <div className="absolute top-0 left-0 w-full h-[12px] z-10" />
                                 <CardContent className="relative flex items-center justify-end h-full p-6">
                                     <div className="h-[40rem] w-fit flex flex-col items-end justify-center overflow-hidden rounded-md text-right">
                                         <h1 className="md:text-3xl text-5xl lg:text-6xl  font-medium text-center text-[#FFFFFF] relative z-20">
