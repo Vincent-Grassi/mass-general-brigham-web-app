@@ -198,80 +198,84 @@ export default function InterpreterDataTable() {
     return (
         <div className="w-full flex justify-center">
             <div className="w-full max-w-6xl">
-                <div className="flex items-center py-4">
-                    <Input
-                        placeholder="Filter by language..."
-                        value={(table.getColumn("language")?.getFilterValue() as string) ?? ""}
-                        onChange={(event) =>
-                            table.getColumn("language")?.setFilterValue(event.target.value)
-                        }
-                        className="max-w-sm"
-                    />
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <div className="flex items-center">
-                                {/* Button with Chevron Down */}
-                                <Button variant="outline" className="ml-auto flex items-center">
-                                    <Columns3 /* cute icon next to view*/
-                                        className="ml-2 opacity-60"
+                <div className="flex items-center justify-between py-4">
+                    {/* Filter and Status section */}
+                    <div className="flex items-center space-x-3">
+                        <Input
+                            placeholder="Filter by language..."
+                            value={(table.getColumn("language")?.getFilterValue() as string) ?? ""}
+                            onChange={(event) =>
+                                table.getColumn("language")?.setFilterValue(event.target.value)
+                            }
+                            className="max-w-sm"
+                        />
+                        <DropdownMenu>
+                            <DropdownMenuTrigger>
+                                <Button variant="outline" className="flex items-center">
+                                    View <ChevronDown />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                {/* Dynamically render columns for selection */}
+                                {table
+                                    .getAllColumns()
+                                    .filter((column) => column.getCanHide())
+                                    .map((column) => (
+                                        <DropdownMenuCheckboxItem
+                                            key={column.id}
+                                            checked={column.getIsVisible()}
+                                            onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                                        >
+                                            {column.id}
+                                        </DropdownMenuCheckboxItem>
+                                    ))}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        {/* Status button */}
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button variant="outline">
+                                    <Filter
+                                        className="-ms-1 me-2 opacity-60"
                                         size={16}
                                         strokeWidth={2}
                                         aria-hidden="true"
                                     />
-                                    View <ChevronDown />
+                                    Status
                                 </Button>
+                            </PopoverTrigger>
+                        </Popover>
+                    </div>
 
-                            </div>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent align="end">
-                            {/* Map through table columns */}
-                            {table
-                                .getAllColumns()
-                                .filter((column) => column.getCanHide())
-                                .map((column) => (
-                                    <DropdownMenuCheckboxItem
-                                        key={column.id}
-                                        className="capitalize"
-                                        checked={column.getIsVisible()}
-                                        onCheckedChange={(value) =>
-                                            column.toggleVisibility(!!value)
-                                        }
-                                    >
-                                        {column.id}
-                                    </DropdownMenuCheckboxItem>
-                                ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
-
-                    {/* Create Request Button */}
-                    <DropdownMenu>
-                        <DropdownMenuTrigger>
-                            <Button variant="outline">
-                                <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
-                                Create Request
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            <Link to="/form" className="inline-flex flex-col items-center">
-                                <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
-                            </Link>
-                            <br/>
-                            <Link to="/maintenance-form" className="inline-flex flex-col items-center">
-                                <DropdownMenuItem>Maintenance</DropdownMenuItem>
-                            </Link>
-                            <br/>
-                            <Link to="/security-form" className="inline-flex flex-col items-center">
-                                <DropdownMenuItem>Security</DropdownMenuItem>
-                            </Link>
-                            <br/>
-                            <Link to="/sanitation-form" className="inline-flex flex-col items-center">
-                                <DropdownMenuItem>Sanitation</DropdownMenuItem>
-                            </Link>
-                            {/* Add more request types as needed */}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                    {/* Create Request Button aligned to the right */}
+                    <div className="ml-auto">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger>
+                                <Button variant="outline" className="ml-auto">
+                                    <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+                                    Create Request
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <Link to="/form" className="inline-flex flex-col items-center">
+                                    <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
+                                </Link>
+                                <br />
+                                <Link to="/maintenance-form" className="inline-flex flex-col items-center">
+                                    <DropdownMenuItem>Maintenance</DropdownMenuItem>
+                                </Link>
+                                <br />
+                                <Link to="/security-form" className="inline-flex flex-col items-center">
+                                    <DropdownMenuItem>Security</DropdownMenuItem>
+                                </Link>
+                                <br />
+                                <Link to="/sanitation-form" className="inline-flex flex-col items-center">
+                                    <DropdownMenuItem>Sanitation</DropdownMenuItem>
+                                </Link>
+                                {/* Add more request types as needed */}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 </div>
 
                 <div className="rounded-md border">
@@ -319,6 +323,7 @@ export default function InterpreterDataTable() {
                         </TableBody>
                     </Table>
                 </div>
+
                 <div className="flex items-center justify-end space-x-2 py-4">
                     <div className="flex-1 text-sm text-muted-foreground">
                         {table.getFilteredSelectedRowModel().rows.length} of {" "}
