@@ -10,8 +10,8 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Map from './../components/Map';
-import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import { LoadScript } from '@react-google-maps/api';
+import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
 import AutocompleteLocationSearch from "@/components/AutocompleteLocationSearch.tsx";
@@ -96,19 +96,15 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.google && window.google.maps) {
+            setGoogleLoaded(true);
+        }
+    }, []);
+
+
     return (
-        <LoadScript
-            googleMapsApiKey={import.meta.env.VITE_GOOGLE_API_KEY}
-            libraries = {apiLibraries}
-            onLoad={() => {
-                console.log('Google Maps API loaded successfully.');
-                setGoogleLoaded(true);
-            }}
-            onError={() => {
-                console.error('Error loading Google Maps API.');
-                setGoogleLoaded(false);
-            }}
-        >
+        <>
             <div className="h-screen">
                 <div className="h-screen flex flex-row p-4 gap-4 h-full">
                     <div className="flex flex-col w-[20%]">
@@ -122,11 +118,7 @@ const Directory = () => {
                             </Button>
                         </div>
 
-                        {googleLoaded ? (
                             <AutocompleteLocationSearch setStartLocation={setStartLocation} />
-                        ) : (
-                            <p>The Google Maps API did not load. Please check your connection or try again later.</p>
-                        )}
 
                         <div className="p-4 flex justify-center flex-col">
                             <LocationDropdown
@@ -164,15 +156,11 @@ const Directory = () => {
                         </div>
                         <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                             {showGoogleMap ? (
-                                googleLoaded ? (
                                     <MapDisplay
                                         origin={startLocation}
                                         address={destination}
                                         useUser={false}
                                     />
-                                ) : (
-                                    <p>The Google Maps API did not load. Please check your connection or try again later.</p>
-                                )
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />
                             )}
@@ -180,7 +168,7 @@ const Directory = () => {
                     </div>
                 </div>
             </div>
-        </LoadScript>
+        </>
     );
 };
 
