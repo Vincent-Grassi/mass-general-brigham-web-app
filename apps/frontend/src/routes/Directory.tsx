@@ -72,7 +72,7 @@ const Directory = () => {
     const [departmentID, setDepartmentID] = useState<number>(3);
     const [parkingID, setParkingID] = useState<number>(22);
 
-    const lookup = [
+    const chestnutDepartments = [
         { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
         { name: 'Backup Child Care Center', id: 3, parking: 22 },
         { name: 'Brigham Obstetrics and Gynecology Group', id: 8, parking: 22 },
@@ -91,11 +91,51 @@ const Directory = () => {
         { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
         { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
+
+    const patriotFloor1 = [
+        { name: "Blood Draw/Phlebotomy", id: 1, parking: 20 },
+        { name: "Cardiovascular Services", id: 2, parking: 20 },
+        { name: "Pharmacy", id: 3, parking: 20 },
+        { name: "Radiology", id: 4, parking: 20 },
+        { name: "Urgent Care Center", id: 5, parking: 20 },
+        { name: "Urology", id: 6, parking: 20 },
+    ];
+
+    const patriotFloor3 = [
+        { name: "Allergy", id: 7, parking: 22 },
+        { name: "Cardiac Arrhythmia", id: 8, parking: 22 },
+        { name: "Dermatology", id: 9, parking: 22 },
+        { name: "Endocrinology", id: 10, parking: 22 },
+        { name: "Gastroenterology", id: 11, parking: 22 },
+        { name: "Kidney (Renal) Medicine", id: 12, parking: 22 },
+        { name: "Neurology", id: 13, parking: 22 },
+        { name: "Neurosurgery", id: 14, parking: 22 },
+        { name: "Ophthalmology", id: 15, parking: 22 },
+        { name: "Optometry", id: 16, parking: 22 },
+        { name: "Pulmonology", id: 17, parking: 22 },
+        { name: "Rheumatology", id: 18, parking: 22 },
+        { name: "Vein Care Services", id: 19, parking: 22 },
+        { name: "Women's Health", id: 20, parking: 22 },
+        { name: "Patient Financial Services", id: 21, parking: 22 },
+    ];
+
+    const patriotFloor4 = [
+        { name: "Blood Draw/Phlebotomy", id: 22, parking: 22 },
+        { name: "Community Room", id: 23, parking: 22 },
+        { name: "Primary Care", id: 24, parking: 22 },
+    ];
+
     const handlePath = (location: string) => {
-        const depID = lookup.find((e) => e.name === location);
-        if (depID) {
-            setDepartmentID(depID.id);
-            setParkingID(depID.parking);
+        const allDepartments = [
+            ...chestnutDepartments,
+            ...patriotFloor1,
+            ...patriotFloor3,
+            ...patriotFloor4,
+        ];
+        const match = allDepartments.find((e) => e.name === location);
+        if (match) {
+            setDepartmentID(match.id);
+            setParkingID(match.parking);
         }
     };
 
@@ -105,9 +145,20 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
+    const getDepartments = (): { name: string; id: number; parking: number }[] => {
+        if (selectedLocation?.toLowerCase().includes('chestnut')) {
+            return chestnutDepartments;
+        } else if (selectedLocation === 'patriot') {
+            if (floor === 1) return patriotFloor1;
+            if (floor === 3) return patriotFloor3;
+            if (floor === 4) return patriotFloor4;
+        }
+        return [];
+    };
+
     return (
         <div className="h-screen">
-            <div className="h-screen flex flex-row p-4 gap-4 h-full">
+            <div className="h-screen flex flex-row p-4 gap-4">
                 <div className="flex flex-col w-[20%]">
                     <div className="pb-2">
                         <Button
@@ -149,11 +200,13 @@ const Directory = () => {
                                         dropDownSubmit(val);
                                     }}
                                 >
-                                    {departments.map((dept) => (
-                                        <DropdownMenuRadioItem key={dept} value={dept}>
-                                            {dept}
-                                        </DropdownMenuRadioItem>
-                                    ))}
+                                    {getDepartments()
+                                        .sort((a, b) => a.name.localeCompare(b.name))
+                                        .map((dept) => (
+                                            <DropdownMenuRadioItem key={dept.name} value={dept.name}>
+                                                {dept.name}
+                                            </DropdownMenuRadioItem>
+                                        ))}
                                 </DropdownMenuRadioGroup>
                             </DropdownMenuContent>
                         </DropdownMenu>
