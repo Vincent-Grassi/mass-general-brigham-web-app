@@ -195,6 +195,15 @@ export default function InterpreterDataTable() {
         },
     })
 
+    const handleDeleteRows = () => {
+        const selectedRowIds = Object.keys(rowSelection);
+        if (selectedRowIds.length > 0) {
+            const updatedData = data.filter((item) => !selectedRowIds.includes(item.id));
+            setData(updatedData); // Remove the selected rows from the data
+            setRowSelection({}); // Clear row selection after deletion
+        }
+    };
+
     return (
         <div className="w-full flex justify-center">
             <div className="w-full max-w-6xl">
@@ -202,10 +211,10 @@ export default function InterpreterDataTable() {
                     {/* Filter and Status section */}
                     <div className="flex items-center space-x-3">
                         <Input
-                            placeholder="Filter by language..."
-                            value={(table.getColumn("language")?.getFilterValue() as string) ?? ""}
+                            placeholder="Filter by employee..."
+                            value={(table.getColumn("employeeName")?.getFilterValue() as string) ?? ""}
                             onChange={(event) =>
-                                table.getColumn("language")?.setFilterValue(event.target.value)
+                                table.getColumn("employeeName")?.setFilterValue(event.target.value)
                             }
                             className="max-w-sm"
                         />
@@ -247,8 +256,24 @@ export default function InterpreterDataTable() {
                         </Popover>
                     </div>
 
-                    {/* Create Request Button aligned to the right */}
+                    {/* Create Request Button  and delete aligned to the right */}
                     <div className="ml-auto">
+                        {/* Delete button */}
+                        {Object.keys(rowSelection).length > 0 && (
+                            <Button
+                                variant="outline"
+                                onClick={handleDeleteRows}
+                                className="ml-auto"
+                            >
+                                <Trash
+                                    className="-ms-1 me-2 opacity-60"
+                                    size={16}
+                                    strokeWidth={2}
+                                    aria-hidden="true"
+                                />
+                                Delete
+                            </Button>
+                        )}
                         <DropdownMenu>
                             <DropdownMenuTrigger>
                                 <Button variant="outline" className="ml-auto">
