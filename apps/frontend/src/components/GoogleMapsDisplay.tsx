@@ -3,8 +3,6 @@ import { getCoordinate, getPlaceID } from '@/components/backend/addressToCordina
 import { useEffect, useState } from 'react';
 import TravelMode = google.maps.TravelMode;
 
-
-
 const cords2 = {
     lat: 42.2742930539835,
     lng: -71.80799855932509,
@@ -17,7 +15,7 @@ const origincords = {
     longitude: -71.14954331684208,
 };
 
-export const MapDisplay = ({ origin, address, useUser }) => {
+export const MapDisplay = ({ origin, address, useUser, mode }) => {
     console.log('passed in origin', origin);
     const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number }>({
         lat: origincords.latitude,
@@ -41,7 +39,6 @@ export const MapDisplay = ({ origin, address, useUser }) => {
         });
     }, [address]);
 
-
     const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
     const [directionRenderer, setDirectionRenderer] =
         useState<google.maps.DirectionsRenderer | null>(null);
@@ -54,43 +51,42 @@ export const MapDisplay = ({ origin, address, useUser }) => {
             {
                 origin: origin,
                 destination: destination,
-                travelMode: google.maps.TravelMode.DRIVING,
+                travelMode: mode,
             },
             (result, status) => {
                 setDirections(result);
                 console.log('results', result);
             }
         );
-    }, [loaded, useUser, destination, origin]);
+    }, [loaded, useUser, destination, origin, mode]);
 
     if (!address) {
         return (
-                <GoogleMap
-                    mapContainerStyle={{ width: '100%', height: '100%' }}
-                    center={cords2}
-                    zoom={12}
-                >
-                    {/*<MarkerF position={cords}></MarkerF>*/}
-                    {/*<MarkerF position={currentLocation} />*/}
-                    {directions && <DirectionsRenderer directions={directions} />}
-                </GoogleMap>
-        );
-    }
-
-    console.log("Using end point of " + address);
-    console.log(destination);
-    console.log("Using starting point of " + origin);
-    return (
             <GoogleMap
                 mapContainerStyle={{ width: '100%', height: '100%' }}
-                center={destination}
+                center={cords2}
                 zoom={12}
             >
                 {/*<MarkerF position={cords}></MarkerF>*/}
-                <MarkerF position={origin} />
-                <MarkerF position={destination} />
+                {/*<MarkerF position={currentLocation} />*/}
                 {directions && <DirectionsRenderer directions={directions} />}
-
             </GoogleMap>
+        );
+    }
+
+    console.log('Using end point of ' + address);
+    console.log(destination);
+    console.log('Using starting point of ' + origin);
+    return (
+        <GoogleMap
+            mapContainerStyle={{ width: '100%', height: '100%' }}
+            center={destination}
+            zoom={12}
+        >
+            {/*<MarkerF position={cords}></MarkerF>*/}
+            <MarkerF position={origin} />
+            <MarkerF position={destination} />
+            {directions && <DirectionsRenderer directions={directions} />}
+        </GoogleMap>
     );
 };
