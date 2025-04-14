@@ -1,7 +1,5 @@
 "use client";
 import { Link } from 'react-router-dom';
-// In your _app.js or _app.tsx
-import '../styles.css';
 
 import { cn } from "@/lib/utils";
 import {
@@ -123,6 +121,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 }
                 onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
+
             />
         ),
         cell: ({ row }) => (
@@ -136,7 +135,6 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         enableHiding: false,
     },
 
-    // THESE ARE NOT PULLING FROM DATABASE ACCURATELY BECAUSE SOME FIELDS HAVE NOT BEEN CREATED IN THE DB YET (FIX)
     {
         accessorKey: "requestType",
         header: "Request Type",
@@ -151,14 +149,32 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         }
     },
     {
+        accessorKey: "priority",
+        header: "Priority",
+        cell: ({ row }) => {
+            const status = String(row.getValue("priority"));
+            const bgClass =
+                status === "Low"
+                    ? "bg-blue-500 text-white"
+                    : status === "Emergency"
+                        ? "bg-red-400 text-white"
+                        : status === "Medium"
+                            ? "bg-green-500 text-white"
+                            : status === "High"
+                                ? "bg-amber-400 text-black"
+                                : "bg-neutral-500 text-white";
+            return (
+                <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
+                    {status}
+                </Badge>
+            );
+        },
+
+    },
+    {
         accessorKey: "employeeName",
         header: "Employee",
         cell: ({ row }) => row.getValue("employeeName"),
-    },
-    {
-        accessorKey: "language",
-        header: "Priority",
-        cell: ({ row }) => row.getValue("language"),
     },
     {
         accessorKey: "roomNumber",
@@ -166,15 +182,11 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         cell: ({ row }) => row.getValue("roomNumber"),
     },
     {
-        accessorKey: "roomNumber",
-        header: "Status",
-        cell: ({ row }) => row.getValue("roomNumber"),
-    },
-    {
         accessorKey: "requestTime",
         header: "Request Time",
         cell: ({ row }) => row.getValue("requestTime"),
     },
+
     {
         header: "Status",
         accessorKey: "status",
@@ -200,11 +212,6 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         filterFn: statusFilterFn,
     },
 
-    {
-        accessorKey: "priority",
-        header: "Priority",
-        cell: ({ row }) => row.getValue("priority"),
-    },
 ]
 
 export default function InterpreterDataTable() {
@@ -333,7 +340,7 @@ export default function InterpreterDataTable() {
                         <DropdownMenu>
                             <DropdownMenuTrigger>
                                 <Button variant="outline" className="flex items-center">
-                                    <Columns3 className="ml-2" /> View <ChevronDown />
+                                    <Columns3 className="ml-2" />View
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
@@ -357,12 +364,9 @@ export default function InterpreterDataTable() {
                             <PopoverTrigger asChild>
                                 <Button variant="outline">
                                     <Filter
-                                        className="-ms-1 me-2 opacity-60"
-                                        size={16}
-                                        strokeWidth={2}
-                                        aria-hidden="true"
+                                        className="ml-2"
                                     />
-                                    Status <ChevronDown />
+                                    Status
                                     {selectedStatuses.length > 0 && (
                                         <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">{selectedStatuses.length}</span>
                                     )}
@@ -372,18 +376,19 @@ export default function InterpreterDataTable() {
                                 <div className="space-y-3">
                                     <div className="text-xs font-medium text-muted-foreground">Filters</div>
                                     <div className="space-y-3">
-                                        {["Unassigned", "Assigned", "Working", "Done"].map((status, i) => (
-                                            <div key={status} className="flex items-center gap-2">
+                                        {uniqueStatusValues.map((value, i) => (
+                                            <div key={value} className="flex items-center gap-2">
                                                 <Checkbox
                                                     id={`${id}-${i}`}
-                                                    checked={selectedStatuses.includes(status)}
-                                                    onCheckedChange={(checked: boolean) => handleStatusChange(checked, status)}
+                                                    checked={selectedStatuses.includes(value)}
+                                                    onCheckedChange={(checked: boolean) => handleStatusChange(checked, value)}
                                                 />
                                                 <Label
                                                     htmlFor={`${id}-${i}`}
                                                     className="flex grow justify-between gap-2 font-normal"
                                                 >
-                                                    {status}
+                                                    {value}{" "}
+                                                    <span className="ms-2 text-xs text-muted-foreground">{statusCounts.get(value)}</span>
                                                 </Label>
                                             </div>
                                         ))}
