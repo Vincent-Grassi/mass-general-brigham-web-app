@@ -156,6 +156,7 @@ export default function InterpreterDataTable() {
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = useState({})
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
     useEffect(() => {
         async function load() {
@@ -198,9 +199,11 @@ export default function InterpreterDataTable() {
     const handleDeleteRows = () => {
         const selectedRowIds = Object.keys(rowSelection);
         if (selectedRowIds.length > 0) {
+            // Filter out the selected rows
             const updatedData = data.filter((item) => !selectedRowIds.includes(item.id));
-            setData(updatedData); // Remove the selected rows from the data
+            setData(updatedData); // Update the data state with the remaining rows
             setRowSelection({}); // Clear row selection after deletion
+            setShowDeleteConfirm(false); // Close the confirmation dialog
         }
     };
 
@@ -258,21 +261,34 @@ export default function InterpreterDataTable() {
 
                     {/* Create Request Button  and delete aligned to the right */}
                     <div className="ml-auto">
-                        {/* Delete button */}
+                        {/* Delete Button */}
                         {Object.keys(rowSelection).length > 0 && (
-                            <Button
-                                variant="outline"
-                                onClick={handleDeleteRows}
-                                className="ml-auto"
-                            >
-                                <Trash
-                                    className="-ms-1 me-2 opacity-60"
-                                    size={16}
-                                    strokeWidth={2}
-                                    aria-hidden="true"
-                                />
-                                Delete
-                            </Button>
+                            <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+                                <AlertDialogTrigger asChild>
+                                    <Button variant="outline" className="ml-auto">
+                                        <Trash size={16} className="mr-2 opacity-60" />
+                                        Delete
+                                        <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
+                                        {Object.keys(rowSelection).length}
+                                    </span>
+                                    </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
+                                        <div className="flex size-9 items-center justify-center rounded-full border border-border">
+                                            <Trash className="opacity-80" size={16} strokeWidth={2} aria-hidden="true" />
+                                        </div>
+                                        <div className="flex flex-col gap-2">
+                                            <h3 className="font-semibold">Are you sure you want to delete {Object.keys(rowSelection).length} rows?</h3>
+                                            <p>This action cannot be undone. This will permanently delete the selected rows. (lol, it just deleting locally for now, just delete and reload :))</p>
+                                        </div>
+                                    </div>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel onClick={() => setShowDeleteConfirm(false)}>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={handleDeleteRows}>Delete</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         )}
                         <DropdownMenu>
                             <DropdownMenuTrigger>
