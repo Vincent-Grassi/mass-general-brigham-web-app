@@ -10,7 +10,7 @@ export interface employeeID {
 
 // Post a language interpreter request (LanguageInterpreter type)
 export async function submitServiceReq(request: LanguageInterpreter) {
-    await axios.post("https://localhost:3001" + API_ROUTES.LANGUAGE_INTERPRETER, request);
+    await axios.post("http://localhost:3001" + API_ROUTES.LANGUAGE_INTERPRETER, request);
 }
 
 // Verify an employee ID

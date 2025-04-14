@@ -1,126 +1,349 @@
-import React, { useState, useEffect } from 'react';
+"use client";
+import { Link } from 'react-router-dom';
+import { cn } from "@/lib/utils";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+    DropdownMenu,
+    DropdownMenuCheckboxItem,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuPortal,
+    DropdownMenuSeparator,
+    DropdownMenuShortcut,
+    DropdownMenuSub,
+    DropdownMenuSubContent,
+    DropdownMenuSubTrigger,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import {
     Table,
     TableBody,
-    TableCaption,
     TableCell,
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table.tsx";
-// Assuming you have an Input component from shadcn UI
-import { Input } from "@/components/ui/input.tsx";
-import { ServiceReq, fetchServiceReq } from "@/components/backend/serviceReqsTypes.ts";
-
-import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
-
-import { cn } from "@/lib/utils.ts"
-import { Button } from "@/components/ui/button.tsx"
-import { Calendar } from "@/components/ui/calendar.tsx"
+} from "@/components/ui/table";
 import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover.tsx"
+    ColumnDef,
+    ColumnFiltersState,
+    FilterFn,
+    PaginationState,
+    Row,
+    SortingState,
+    VisibilityState,
+    flexRender,
+    getCoreRowModel,
+    getFacetedUniqueValues,
+    getFilteredRowModel,
+    getPaginationRowModel,
+    getSortedRowModel,
+    useReactTable,
+} from "@tanstack/react-table";
+import {
+    ChevronDown,
+    ChevronFirst,
+    ChevronLast,
+    ChevronLeft,
+    ChevronRight,
+    ChevronUp,
+    CircleAlert,
+    CircleX,
+    Columns3,
+    Ellipsis,
+    Filter,
+    ListFilter,
+    Plus,
+    Trash,
+} from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { ServiceReq, fetchServiceReq } from "@/components/backend/serviceReqsTypes"
 
+export type InterpreterRow = {
+    id: string
+    employeeName: string
+    roomNumber: string
+    language?: string
+    requestTime: string
+}
 
-const ServiceRequestTable: React.FC = () => {
-    const [serviceReq, setServiceReq] = useState<ServiceReq[]>([]);
-    const [filter, setFilter] = useState<string>('');
-    const [filteredData, setFilteredData] = useState<ServiceReq[]>([]);
-    const [date, setDate] = React.useState<Date>();
+export const columns: ColumnDef<InterpreterRow>[] = [
+    {
+        id: "select",
+        header: ({ table }) => (
+            <Checkbox
+                checked={
+                    table.getIsAllPageRowsSelected() ||
+                    (table.getIsSomePageRowsSelected() && "indeterminate")
+                }
+                onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+                aria-label="Select all"
+            />
+        ),
+        cell: ({ row }) => (
+            <Checkbox
+                checked={row.getIsSelected()}
+                onCheckedChange={(value) => row.toggleSelected(!!value)}
+                aria-label="Select row"
+            />
+        ),
+        enableSorting: false,
+        enableHiding: false,
+    },
+
+    // THESE ARE NOT PULLING FROM DATABASE ACCURATELY BECAUSE SOME FIELDS HAVE NOT BEEN CREATED IN THE DB YET (FIX)
+    {
+        accessorKey: "employeeName",
+        header: "Request Type",
+        cell: ({ row }) => row.getValue("employeeName"),
+    },
+    {
+        accessorKey: "employeeName",
+        header: "Employee",
+        cell: ({ row }) => row.getValue("employeeName"),
+    },
+    {
+        accessorKey: "language",
+        header: "Priority",
+        cell: ({ row }) => row.getValue("language"),
+    },
+    {
+        accessorKey: "roomNumber",
+        header: "Location",
+        cell: ({ row }) => row.getValue("roomNumber"),
+    },
+    {
+        accessorKey: "roomNumber",
+        header: "Status",
+        cell: ({ row }) => row.getValue("roomNumber"),
+    },
+    {
+        accessorKey: "requestTime",
+        header: "Request Time",
+        cell: ({ row }) => row.getValue("requestTime"),
+    },
+]
+
+export default function InterpreterDataTable() {
+    const [data, setData] = useState<InterpreterRow[]>([])
+    const [filter, setFilter] = useState<string>("")
+    const [sorting, setSorting] = useState<SortingState>([])
+    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+    const [rowSelection, setRowSelection] = useState({})
 
     useEffect(() => {
-        async function loadLanguageInterpreter() {
+        async function load() {
             try {
-                const data = await fetchServiceReq();
-                setServiceReq(data);
-                setFilteredData(data);
-            } catch (error) {
-                console.error('Error fetching LanguageInterpreter:', error);
+                const rawData = await fetchServiceReq()
+                const formatted: InterpreterRow[] = rawData.map((item, index) => ({
+                    id: String(index),
+                    employeeName: item.employee?.firstName || "Unknown",
+                    roomNumber: String(item.roomNum),
+                    language: item.languageInterpreter?.language,
+                    requestTime: new Date(item.requestTime).toLocaleString(),
+                }))
+                setData(formatted)
+            } catch (err) {
+                console.error("Error fetching data:", err)
             }
         }
-        loadLanguageInterpreter();
-    }, []);
+        load()
+    }, [])
 
-    // Update filtered data when the filter or original data changes
-    useEffect(() => {
-        const lowerFilter = filter.toLowerCase();
-        const newFiltered = serviceReq.filter(item =>
-            // Customize these conditions depending on your data structure and desired filter criteria
-            item.employee?.firstName.toLowerCase().includes(lowerFilter) ||
-            item.roomNum.toString().toLowerCase().includes(lowerFilter) ||
-            item.languageInterpreter?.language.toLowerCase().includes(lowerFilter)
-        );
-        setFilteredData(newFiltered);
-    }, [filter, serviceReq]);
+    const table = useReactTable({
+        data,
+        columns,
+        onSortingChange: setSorting,
+        onColumnFiltersChange: setColumnFilters,
+        getCoreRowModel: getCoreRowModel(),
+        getPaginationRowModel: getPaginationRowModel(),
+        getSortedRowModel: getSortedRowModel(),
+        getFilteredRowModel: getFilteredRowModel(),
+        onColumnVisibilityChange: setColumnVisibility,
+        onRowSelectionChange: setRowSelection,
+        state: {
+            sorting,
+            columnFilters,
+            columnVisibility,
+            rowSelection,
+        },
+    })
 
     return (
-        <div>
-            {/* Filtering Input */}
-            <Input
-                type="text"
-                placeholder="Filter by employee, room, or department"
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-                className="mb-4"
-            />
-
-            <Popover>
-                <PopoverTrigger asChild>
-                    <Button
-                        variant={"outline"}
-                        className={cn(
-                            "w-[280px] justify-start text-left font-normal",
-                            !date && "text-muted-foreground"
-                        )}
-                    >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {date ? format(date, "PPP") : <span>Pick a date</span>}
-                    </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                    <Calendar
-                        mode="single"
-                        selected={date}
-                        onSelect={setDate}
-                        initialFocus
+        <div className="w-full flex justify-center">
+            <div className="w-full max-w-6xl">
+                <div className="flex items-center py-4">
+                    <Input
+                        placeholder="Filter by language..."
+                        value={(table.getColumn("language")?.getFilterValue() as string) ?? ""}
+                        onChange={(event) =>
+                            table.getColumn("language")?.setFilterValue(event.target.value)
+                        }
+                        className="max-w-sm"
                     />
-                </PopoverContent>
-            </Popover>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <div className="flex items-center">
+                                {/* Button with Chevron Down */}
+                                <Button variant="outline" className="ml-auto flex items-center">
+                                    <Columns3 /* cute icon next to view*/
+                                        className="ml-2 opacity-60"
+                                        size={16}
+                                        strokeWidth={2}
+                                        aria-hidden="true"
+                                    />
+                                    View <ChevronDown />
+                                </Button>
 
-            <Table>
-                <TableCaption></TableCaption>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead className="w-[100px]">Employee</TableHead>
-                        <TableHead>Room Number</TableHead>
-                        <TableHead>Language</TableHead>
-                        <TableHead className="text-right">Request Time</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {filteredData.map((service, index) => (
-                        <TableRow key={index}>
-                            <TableCell className="font-medium">
-                                {service.employee?.firstName}
-                            </TableCell>
-                            <TableCell>
-                                {service.roomNum}
-                            </TableCell>
-                            <TableCell>
-                                {service.languageInterpreter?.language}
-                            </TableCell>
-                            <TableCell className="text-right">
-                                {new Date(service.requestTime).toLocaleString()}
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
+                            </div>
+                        </DropdownMenuTrigger>
+
+                        <DropdownMenuContent align="end">
+                            {/* Map through table columns */}
+                            {table
+                                .getAllColumns()
+                                .filter((column) => column.getCanHide())
+                                .map((column) => (
+                                    <DropdownMenuCheckboxItem
+                                        key={column.id}
+                                        className="capitalize"
+                                        checked={column.getIsVisible()}
+                                        onCheckedChange={(value) =>
+                                            column.toggleVisibility(!!value)
+                                        }
+                                    >
+                                        {column.id}
+                                    </DropdownMenuCheckboxItem>
+                                ))}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+
+
+                    {/* Create Request Button */}
+                    <DropdownMenu>
+                        <DropdownMenuTrigger>
+                            <Button variant="outline">
+                                <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+                                Create Request
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <Link to="/form" className="inline-flex flex-col items-center">
+                                <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
+                            </Link>
+                            <br/>
+                            <Link to="/maintenance-form" className="inline-flex flex-col items-center">
+                                <DropdownMenuItem>Maintenance</DropdownMenuItem>
+                            </Link>
+                            <br/>
+                            <Link to="/security-form" className="inline-flex flex-col items-center">
+                                <DropdownMenuItem>Security</DropdownMenuItem>
+                            </Link>
+                            <br/>
+                            <Link to="/sanitation-form" className="inline-flex flex-col items-center">
+                                <DropdownMenuItem>Sanitation</DropdownMenuItem>
+                            </Link>
+                            {/* Add more request types as needed */}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+
+                <div className="rounded-md border">
+                    <Table>
+                        <TableHeader>
+                            {table.getHeaderGroups().map((headerGroup) => (
+                                <TableRow key={headerGroup.id}>
+                                    {headerGroup.headers.map((header) => (
+                                        <TableHead key={header.id}>
+                                            {header.isPlaceholder
+                                                ? null
+                                                : flexRender(
+                                                    header.column.columnDef.header,
+                                                    header.getContext()
+                                                )}
+                                        </TableHead>
+                                    ))}
+                                </TableRow>
+                            ))}
+                        </TableHeader>
+                        <TableBody>
+                            {table.getRowModel().rows?.length ? (
+                                table.getRowModel().rows.map((row) => (
+                                    <TableRow
+                                        key={row.id}
+                                        data-state={row.getIsSelected() && "selected"}
+                                    >
+                                        {row.getVisibleCells().map((cell) => (
+                                            <TableCell key={cell.id}>
+                                                {flexRender(
+                                                    cell.column.columnDef.cell,
+                                                    cell.getContext()
+                                                )}
+                                            </TableCell>
+                                        ))}
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={columns.length} className="h-24 text-center">
+                                        No results.
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
+                <div className="flex items-center justify-end space-x-2 py-4">
+                    <div className="flex-1 text-sm text-muted-foreground">
+                        {table.getFilteredSelectedRowModel().rows.length} of {" "}
+                        {table.getFilteredRowModel().rows.length} row(s) selected.
+                    </div>
+                    <div className="space-x-2">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => table.previousPage()}
+                            disabled={!table.getCanPreviousPage()}
+                        >
+                            Previous
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => table.nextPage()}
+                            disabled={!table.getCanNextPage()}
+                        >
+                            Next
+                        </Button>
+                    </div>
+                </div>
+            </div>
         </div>
-    );
-};
-
-export default ServiceRequestTable;
+    )
+}
