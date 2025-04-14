@@ -18,7 +18,7 @@ const DirectoryInfo = () => {
             const fullresponse = await fetch(
                 `/api/directory/by-location-all/${encodeURIComponent(location)}`
             );
-            if (!response.ok) throw new Error('Failed to fetch departments');
+            // if (!response.ok) throw new Error('Failed to fetch departments');
             const full = await fullresponse.json();
             const data = await response.json();
             console.log(location, data);
