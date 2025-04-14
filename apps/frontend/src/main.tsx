@@ -16,6 +16,7 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
+import {GoogleMapsProvider} from './components/GoogleMapsProvider.tsx'
 
 const router = createBrowserRouter([
     {
@@ -23,7 +24,7 @@ const router = createBrowserRouter([
         element: <App />,
         children: [
             { path: '', element: <ExamplePage /> },
-            { path: 'directory', element: <Directory /> },
+            { path: 'directory', element: <GoogleMapsProvider><Directory /></GoogleMapsProvider> },
             { path: 'directory-info', element: <DirectoryInfo /> },
             { path: 'directory-admin', element: <DirectoryAdmin /> },
             { path: 'login', element: <LoginPage /> },
