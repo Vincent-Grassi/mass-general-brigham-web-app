@@ -75,7 +75,7 @@ const LoginPage = () => {
 
     return (
         <>
-            <div className="flex flex-col items-center bg-[#F2F2F2] pt-16 pb-6">
+            <div className="flex flex-col items-center bg-[#F2F2F2] pt-14 pb-5">
                 <div className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
                      style={{
                          backgroundImage: `linear-gradient(to left, rgba(3, 63, 115, 0.7), transparent), url('/login-background.png')`,
