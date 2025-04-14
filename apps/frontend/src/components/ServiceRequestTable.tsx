@@ -1,5 +1,8 @@
 "use client";
 import { Link } from 'react-router-dom';
+// In your _app.js or _app.tsx
+import '../styles.css';
+
 import { cn } from "@/lib/utils";
 import {
     AlertDialog,
@@ -369,19 +372,18 @@ export default function InterpreterDataTable() {
                                 <div className="space-y-3">
                                     <div className="text-xs font-medium text-muted-foreground">Filters</div>
                                     <div className="space-y-3">
-                                        {uniqueStatusValues.map((value, i) => (
-                                            <div key={value} className="flex items-center gap-2">
+                                        {["Unassigned", "Assigned", "Working", "Done"].map((status, i) => (
+                                            <div key={status} className="flex items-center gap-2">
                                                 <Checkbox
                                                     id={`${id}-${i}`}
-                                                    checked={selectedStatuses.includes(value)}
-                                                    onCheckedChange={(checked: boolean) => handleStatusChange(checked, value)}
+                                                    checked={selectedStatuses.includes(status)}
+                                                    onCheckedChange={(checked: boolean) => handleStatusChange(checked, status)}
                                                 />
                                                 <Label
                                                     htmlFor={`${id}-${i}`}
                                                     className="flex grow justify-between gap-2 font-normal"
                                                 >
-                                                    {value}{" "}
-                                                    <span className="ms-2 text-xs text-muted-foreground">{statusCounts.get(value)}</span>
+                                                    {status}
                                                 </Label>
                                             </div>
                                         ))}
