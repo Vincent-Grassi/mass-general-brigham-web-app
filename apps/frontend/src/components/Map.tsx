@@ -44,7 +44,8 @@ const floor_one_nodes = [
     { id: 29, connected: [26, 30], coords: [42.32590637857449, -71.15035663701599] },
     { id: 30, connected: [29, 31], coords: [42.32607489503904, -71.1503217173219] },
     { id: 31, connected: [30, 32], coords: [42.326364345795135, -71.15031097280065] },
-    { id: 32, connected: [31], coords: [42.326385360673264, -71.14998863716306] },
+    { id: 32, connected: [31, 33], coords: [42.326385360673264, -71.14998863716306] },
+    { id: 33, connected: [31], coords: [42.326233444967336, -71.14996811765722] },
 ];
 
 const floor_one_graph = new Graph(floor_one_nodes.length + 1);
@@ -64,7 +65,7 @@ function populate_floor_one_graph() {
     floor_one_graph_populated = true;
 }
 
-const paths: leaflet.Polyline[] = [];
+// const paths: leaflet.Polyline[] = [];
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 
@@ -83,29 +84,29 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
         .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
         .addTo(map);
 }
-
-let starting_node: PathfindingNode = premade_nodes.not_found;
-function set_starting_node(node: PathfindingNode, map: leaflet.Map) {
-    console.log(`Set ${node.getID()} as starting node`);
-    previous_route.remove();
-    if (!(starting_node === node)) {
-        starting_node = node;
-    } else {
-        starting_node = premade_nodes.not_found;
-    }
-}
-
-let ending_node: PathfindingNode = premade_nodes.not_found;
-function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
-    console.log(`Set ${node.getID()} as ending node`);
-    previous_route.remove();
-    if (!(ending_node === node)) {
-        ending_node = node;
-        draw_path(map, starting_node, ending_node);
-    } else {
-        ending_node = premade_nodes.not_found;
-    }
-}
+//
+// let starting_node: PathfindingNode = premade_nodes.not_found;
+// function set_starting_node(node: PathfindingNode, map: leaflet.Map) {
+//     console.log(`Set ${node.getID()} as starting node`);
+//     previous_route.remove();
+//     if (!(starting_node === node)) {
+//         starting_node = node;
+//     } else {
+//         starting_node = premade_nodes.not_found;
+//     }
+// }
+//
+// let ending_node: PathfindingNode = premade_nodes.not_found;
+// function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
+//     console.log(`Set ${node.getID()} as ending node`);
+//     previous_route.remove();
+//     if (!(ending_node === node)) {
+//         ending_node = node;
+//         draw_path(map, starting_node, ending_node);
+//     } else {
+//         ending_node = premade_nodes.not_found;
+//     }
+// }
 
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
