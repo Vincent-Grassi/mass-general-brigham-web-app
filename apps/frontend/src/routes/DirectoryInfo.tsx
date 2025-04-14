@@ -3,7 +3,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
-import DirectoryTable from '@/components/DirectoryTable.tsx';
+import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage.tsx';
 
 const DirectoryInfo = () => {
     const [departments, setDepartments] = useState<string[]>([]);
@@ -76,14 +76,17 @@ const DirectoryInfo = () => {
                     <p>{depLabel}</p>
                     {/* Display the value of selected*/}
                 </div>
-                <div className="flex justify-start my-4 ml-[270px]">
+                <div className="flex justify-start max-w-full max-h-full">
                     {selectedLocation && selectedDepartment && (
-                        <div className="max-w-4xl">
+                        <div className="max-w-full">
                             {/*<DirectoryDepartmentDetails*/}
                             {/*    location={selectedLocation}*/}
                             {/*    department={selectedDepartment}*/}
                             {/*/>*/}
-                            <DirectoryTable></DirectoryTable>
+                            <DefaultDirectoryPage
+                                location={selectedLocation}
+                                department={selectedDepartment}
+                            ></DefaultDirectoryPage>
                         </div>
                     )}
                 </div>
