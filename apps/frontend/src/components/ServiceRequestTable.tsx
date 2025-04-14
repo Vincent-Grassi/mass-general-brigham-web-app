@@ -333,7 +333,7 @@ export default function InterpreterDataTable() {
                         <DropdownMenu>
                             <DropdownMenuTrigger>
                                 <Button variant="outline" className="flex items-center">
-                                    View <ChevronDown />
+                                    <Columns3 className="ml-2" /> View <ChevronDown />
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
@@ -362,7 +362,7 @@ export default function InterpreterDataTable() {
                                         strokeWidth={2}
                                         aria-hidden="true"
                                     />
-                                    Status
+                                    Status <ChevronDown />
                                     {selectedStatuses.length > 0 && (
                                         <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">{selectedStatuses.length}</span>
                                     )}
