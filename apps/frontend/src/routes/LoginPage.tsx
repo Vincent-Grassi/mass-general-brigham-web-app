@@ -75,33 +75,28 @@ const LoginPage = () => {
 
     return (
         <>
-            <div className="min-h-screen bg-gradient-to-r from-[#F2F2F2] via-[#d9e4f5] to-[#B8C6D9]">
-                <div className="flex w-full items-start p-10 justify-center">
-                    <div className="flex-1 flex flex-col">
-                        <div />
-                        <div className="bg-white white rounded-xl shadow-lg p-10 mt-30 ml-10 mr-10">
-                            <h1 className="text-5xl font-bold ml-10 mb-5 text-[#122140]">
-                                Find your way around the hospital
-                            </h1>
-                            <p className="text-lg ml-10 text-[#033F73]">
-                                Use the kiosk to help you locate departments, services, and patient
-                                rooms quickly and easily.
-                                <br />
-                                Helps you get where you need to be easily and stress free.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="w-full max-w-sm pt-5 mr-20 mt-25">
+            <div className="flex flex-col items-center bg-[#F2F2F2] pt-16 pb-6">
+                <div className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
+                     style={{
+                         backgroundImage: `linear-gradient(to left, rgba(3, 63, 115, 0.7), transparent), url('/login-background.png')`,
+                         backgroundRepeat: 'no-repeat',
+                     }}
+                >
+                    <div className="w-full max-w-sm bg-white bg-opacity-90 p-6 rounded-lg shadow-lg mr-15">
                         <Card>
-                            <CardHeader className="text-2xl">Log In</CardHeader>
+                            <CardHeader className="text-2xl">
+                                Employee Log In
+                                <p className="text-base text-gray-500 mt-1">
+                                    Please contact your manager if you are having problems logging in.
+                                </p>
+                            </CardHeader>
                             <CardContent>
                                 <form onSubmit={handleSubmit}>
                                     <div className="flex flex-col gap-6">
                                         <div className="grid gap-2">
                                             <Input
                                                 type={'text'}
-                                                placeholder={'Username'}
+                                                placeholder={'Employee ID'}
                                                 value={username}
                                                 onChange={(e) => setUsername(e.target.value)}
                                                 required
@@ -123,7 +118,7 @@ const LoginPage = () => {
                                     <br />
                                     <div>
                                         <Button
-                                            className="w-40 cursor-pointer"
+                                            className="w-30 cursor-pointer"
                                             variant="destructive"
                                             type={'button'}
                                             style={{ float: 'left' }}
@@ -133,7 +128,7 @@ const LoginPage = () => {
                                         </Button>
                                         <Button
                                             type={'submit'}
-                                            className="w-40 cursor-pointer"
+                                            className="w-30 cursor-pointer"
                                             style={{ float: 'right' }}
                                         >
                                             Log In
@@ -143,7 +138,7 @@ const LoginPage = () => {
                             </CardContent>
                         </Card>
                     </div>
-                </div>
+            </div>
             </div>
         </>
     );
