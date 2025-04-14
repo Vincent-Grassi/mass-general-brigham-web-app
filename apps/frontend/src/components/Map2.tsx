@@ -12,9 +12,12 @@ interface MapProps {
 const floor_one_nodes = [
     { id: 1, connected: [], coords: [42.09287932585067, -71.26548708629825] },
     { id: 2, connected: [], coords: [42.092802797066255, -71.26553479318852] },
-    { id: 3, connected: [2], coords: [42.092446616579025, -71.26632648442099] },
-    { id: 4, connected: [2], coords: [42.09257001948173, -71.26661106790493] },
-    { id: 5, connected: [2], coords: [42.09265991767667, -71.26673843626864] },
+    { id: 3, connected: [], coords: [42.092446616579025, -71.26632648442099] },
+    { id: 4, connected: [], coords: [42.09257001948173, -71.26661106790493] },
+    { id: 5, connected: [], coords: [42.09265991767667, -71.26673843626864] },
+    { id: 6, connected: [], coords: [42.09254219033414, -71.26684255057597] },
+    { id: 7, connected: [], coords: [42.09216932712944, -71.26714600099068] },
+    { id: 8, connected: [], coords: [42.092129831691636, -71.26707642194934] },
 ];
 
 const floor_one_graph = new Graph(floor_one_nodes.length + 1);

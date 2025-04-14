@@ -44,11 +44,10 @@ const floor_one_nodes = [
     { id: 29, connected: [26, 30], coords: [42.32590637857449, -71.15035663701599] },
     { id: 30, connected: [29, 31], coords: [42.32607489503904, -71.1503217173219] },
     { id: 31, connected: [30, 32], coords: [42.326364345795135, -71.15031097280065] },
-    { id: 32, connected: [31, 33], coords: [42.326385360673264, -71.14998863716306] },
-    { id: 33, connected: [32], coords: [42.32626442597072, -71.14986776129898] },
+    { id: 32, connected: [31], coords: [42.326385360673264, -71.14998863716306] },
 ];
 
-const floor_one_graph = new Graph(floor_one_nodes.length);
+const floor_one_graph = new Graph(floor_one_nodes.length + 1);
 let floor_one_graph_populated = false;
 
 function populate_floor_one_graph() {
@@ -148,33 +147,33 @@ export default function Map({ parkingID, departmentID }: MapProps) {
             //     })
             //     .addTo(map);
 
-            // floor_one_graph.getNodes().forEach((node) => {
-            //     leaflet
-            //         .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
-            //             color: 'red',
-            //             fillColor: '#f03',
-            //             fillOpacity: 0.5,
-            //             radius: 1,
-            //         })
-            //         .addTo(map)
-            //     // if (node.getID() == parkingID) {
-            //     //     set_starting_node(node, map);
-            //     // }
-            //     // if (node.getID() == departmentID) {
-            //     //     set_ending_node(node, map);
-            //     // }
-            //     .on('click', () => {
-            //             if (
-            //                 !(starting_node.getID() >= 0) ||
-            //                 starting_node.getID() == node.getID()
-            //             ) {
-            //                 set_starting_node(node, map);
-            //             } else {
-            //                 set_ending_node(node, map);
-            //             }
-            //         });
-            // });
-            //
+            floor_one_graph.getNodes().forEach((node) => {
+                leaflet
+                    .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
+                        color: 'red',
+                        fillColor: '#f03',
+                        fillOpacity: 0.5,
+                        radius: 1,
+                    })
+                    .addTo(map);
+                // if (node.getID() == parkingID) {
+                //     set_starting_node(node, map);
+                // }
+                // if (node.getID() == departmentID) {
+                //     set_ending_node(node, map);
+                // }
+                // .on('click', () => {
+                //         if (
+                //             !(starting_node.getID() >= 0) ||
+                //             starting_node.getID() == node.getID()
+                //         ) {
+                //             set_starting_node(node, map);
+                //         } else {
+                //             set_ending_node(node, map);
+                //         }
+                //     });
+            });
+
             // floor_one_graph.getNodes().forEach((node) => {
             //     floor_one_graph.get_neighbors(node).forEach((neighbor) => {
             //         const point_list = [
