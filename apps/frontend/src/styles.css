@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 @import "tw-animate-css";
+:root {
+    --gap: 2rem;
+    --duration: 20s;
+    --radix-accordion-content-height: 2rem;
+}
 
 @custom-variant dark (&:is(.dark *));
 :root {
@@ -127,7 +132,43 @@
       height: 0;
         }
     }
-}
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite
+;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+        }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+        }
+    }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+        }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+        }
+    }
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+        }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+        }
+    }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+        }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+        }
+    }}
 
 @layer base {
   * {
@@ -139,4 +180,3 @@
 }
 
 #map { height: 100%; width:100% }
-
