@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
-import { Graph } from '../../../backend/src/features/pathfinding.ts';
-import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode.ts';
+import { Graph } from '../../../backend/src/features/pathfindingGraph';
+import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode';
 import 'leaflet/dist/leaflet.css';
 import floor1 from './../../public/Chestnut_Hill_Floor_1.png';
 import floor from './../../public/Chestnut.svg';
