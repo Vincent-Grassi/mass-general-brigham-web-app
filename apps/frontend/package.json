@@ -59,7 +59,7 @@
         "embla-carousel": "^8.5.2",
         "embla-carousel-autoplay": "^8.5.2",
         "embla-carousel-react": "^8.5.2",
-        "framer-motion": "^12.6.3",
+        "framer-motion": "^12.6.5",
         "input-otp": "^1.4.2",
         "leaflet": "^1.9.4",
         "leaflet-imageoverlay-rotated": "^0.2.1",
