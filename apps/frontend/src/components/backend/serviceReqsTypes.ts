@@ -9,7 +9,9 @@ export interface ServiceReq {
     employeeID?: string;
     employee?: Employee;
     requestTime: Date;
-    comments?: string;
+    comments: string;
+    priority: string;
+    status: string;
     languageInterpreter?: LanguageInterpreter;
     maintenance?: Maintenance;
     security?: Security;

@@ -31,6 +31,8 @@ const formSchema = z.object({
     roomNum: z.string().min(1),
     requestTime: z.string().min(1).optional(),
     comment: z.string().optional(),
+    priority: z.string().min(1),
+    status: z.string().min(1),
 });
 
 
@@ -106,7 +108,9 @@ export default function LangForm() {
                     employeeID: values.employeeID,
                     roomNum: Number(values.roomNum),
                     requestTime: new Date(values.requestTime ?? ''),
-                    comments: values.comment,
+                    comments: values.comment ?? '',
+                    priority: values.priority,
+                    status: values.status,
                 },
                 patient: values.patientName,
                 language: values.language,
@@ -226,7 +230,40 @@ export default function LangForm() {
                             />
                         </div>
                     </div>
+                    <div className="grid grid-cols-12 gap-4">
+                        <div className="col-span-6">
+                            <FormField
+                                control={form.control}
+                                name="status"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Status:</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="" type="" {...field} />
+                                        </FormControl>
 
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+                        <div className="col-span-6">
+                            <FormField
+                                control={form.control}
+                                name="priority"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Priority:</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="" type="" {...field} />
+                                        </FormControl>
+
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+                    </div>
                     <FormField
                         control={form.control}
                         name="requestTime"

@@ -82,7 +82,8 @@ import {
     Trash,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ServiceReq, fetchServiceReq } from "@/components/backend/serviceReqsTypes"
+import {ServiceReq, fetchServiceReq, LanguageInterpreter} from "@/components/backend/serviceReqsTypes"
+import languageInterpreter from "../../../backend/src/routes/serviceReqTypes/language-interpreter.ts";
 
 export type InterpreterRow = {
     id: string
@@ -90,7 +91,23 @@ export type InterpreterRow = {
     roomNumber: string
     language?: string
     requestTime: string
+    status: string
+    priority: string
+    languageInterpreter?: LanguageInterpreter
 }
+
+// Custom filter function for multi-column searching
+const multiColumnFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue) => {
+    const searchableRowContent = `${row.original.employeeName} `.toLowerCase();
+    const searchTerm = (filterValue ?? "").toLowerCase();
+    return searchableRowContent.includes(searchTerm);
+};
+
+const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
+    if (!filterValue?.length) return true;
+    const status = row.getValue(columnId) as string;
+    return filterValue.includes(status);
+};
 
 export const columns: ColumnDef<InterpreterRow>[] = [
     {
@@ -118,9 +135,17 @@ export const columns: ColumnDef<InterpreterRow>[] = [
 
     // THESE ARE NOT PULLING FROM DATABASE ACCURATELY BECAUSE SOME FIELDS HAVE NOT BEEN CREATED IN THE DB YET (FIX)
     {
-        accessorKey: "employeeName",
+        accessorKey: "requestType",
         header: "Request Type",
-        cell: ({ row }) => row.getValue("employeeName"),
+        cell: ({ row }) => {
+            // Directly access the original languageInterpreter property
+            const languageInterpreter = row.original.languageInterpreter;
+            return languageInterpreter != null ? (
+                <span>Language Interpreter</span>
+            ) : (
+                <span className="italic text-muted-foreground">Unknown</span>
+            );
+        }
     },
     {
         accessorKey: "employeeName",
@@ -147,9 +172,40 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         header: "Request Time",
         cell: ({ row }) => row.getValue("requestTime"),
     },
+    {
+        header: "Status",
+        accessorKey: "status",
+        cell: ({ row }) => {
+            const status = String(row.getValue("status"));
+            const bgClass =
+                status === "Assigned"
+                    ? "bg-blue-500 text-white"
+                    : status === "Unassigned"
+                        ? "bg-red-400 text-white"
+                        : status === "Done"
+                            ? "bg-green-500 text-white"
+                            : status === "Working"
+                                ? "bg-amber-400 text-black"
+                                : "bg-neutral-500 text-white";
+            return (
+                <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
+                    {status}
+                </Badge>
+            );
+        },
+        size: 100,
+        filterFn: statusFilterFn,
+    },
+
+    {
+        accessorKey: "priority",
+        header: "Priority",
+        cell: ({ row }) => row.getValue("priority"),
+    },
 ]
 
 export default function InterpreterDataTable() {
+    const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
     const [filter, setFilter] = useState<string>("")
     const [sorting, setSorting] = useState<SortingState>([])
@@ -168,6 +224,9 @@ export default function InterpreterDataTable() {
                     roomNumber: String(item.roomNum),
                     language: item.languageInterpreter?.language,
                     requestTime: new Date(item.requestTime).toLocaleString(),
+                    status: item.status,
+                    priority: item.priority,
+                    languageInterpreter: item.languageInterpreter,
                 }))
                 setData(formatted)
             } catch (err) {
@@ -188,6 +247,7 @@ export default function InterpreterDataTable() {
         getFilteredRowModel: getFilteredRowModel(),
         onColumnVisibilityChange: setColumnVisibility,
         onRowSelectionChange: setRowSelection,
+        getFacetedUniqueValues: getFacetedUniqueValues(),
         state: {
             sorting,
             columnFilters,
@@ -195,6 +255,46 @@ export default function InterpreterDataTable() {
             rowSelection,
         },
     })
+
+
+    // Get unique status values
+    const uniqueStatusValues = useMemo(() => {
+        const statusColumn = table.getColumn("status");
+
+        if (!statusColumn) return [];
+
+        const values = Array.from(statusColumn.getFacetedUniqueValues().keys());
+
+        return values.sort();
+    }, [table.getColumn("status")?.getFacetedUniqueValues()]);
+
+    // Get counts for each status
+    const statusCounts = useMemo(() => {
+        const statusColumn = table.getColumn("status");
+        if (!statusColumn) return new Map();
+        return statusColumn.getFacetedUniqueValues();
+    }, [table.getColumn("status")?.getFacetedUniqueValues()]);
+
+    const selectedStatuses = useMemo(() => {
+        const filterValue = table.getColumn("status")?.getFilterValue() as string[];
+        return filterValue ?? [];
+    }, [table.getColumn("status")?.getFilterValue()]);
+
+    const handleStatusChange = (checked: boolean, value: string) => {
+        const filterValue = table.getColumn("status")?.getFilterValue() as string[];
+        const newFilterValue = filterValue ? [...filterValue] : [];
+
+        if (checked) {
+            newFilterValue.push(value);
+        } else {
+            const index = newFilterValue.indexOf(value);
+            if (index > -1) {
+                newFilterValue.splice(index, 1);
+            }
+        }
+
+        table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
+    };
 
     const handleDeleteRows = () => {
         const selectedRowIds = Object.keys(rowSelection);
@@ -243,7 +343,7 @@ export default function InterpreterDataTable() {
                                     ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        {/* Status button */}
+                        {/* Filter by status */}
                         <Popover>
                             <PopoverTrigger asChild>
                                 <Button variant="outline">
@@ -254,8 +354,34 @@ export default function InterpreterDataTable() {
                                         aria-hidden="true"
                                     />
                                     Status
+                                    {selectedStatuses.length > 0 && (
+                                        <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">{selectedStatuses.length}</span>
+                                    )}
                                 </Button>
                             </PopoverTrigger>
+                            <PopoverContent className="min-w-36 p-3" align="start">
+                                <div className="space-y-3">
+                                    <div className="text-xs font-medium text-muted-foreground">Filters</div>
+                                    <div className="space-y-3">
+                                        {uniqueStatusValues.map((value, i) => (
+                                            <div key={value} className="flex items-center gap-2">
+                                                <Checkbox
+                                                    id={`${id}-${i}`}
+                                                    checked={selectedStatuses.includes(value)}
+                                                    onCheckedChange={(checked: boolean) => handleStatusChange(checked, value)}
+                                                />
+                                                <Label
+                                                    htmlFor={`${id}-${i}`}
+                                                    className="flex grow justify-between gap-2 font-normal"
+                                                >
+                                                    {value}{" "}
+                                                    <span className="ms-2 text-xs text-muted-foreground">{statusCounts.get(value)}</span>
+                                                </Label>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </PopoverContent>
                         </Popover>
                     </div>
 
@@ -392,4 +518,6 @@ export default function InterpreterDataTable() {
             </div>
         </div>
     )
+
+
 }
