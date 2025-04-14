@@ -6,8 +6,6 @@ import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
 import { toast } from 'sonner';
-import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
-
 //admin username and password
 const adminUsername: string = 'admin';
 const adminPassword: string = 'admin';
