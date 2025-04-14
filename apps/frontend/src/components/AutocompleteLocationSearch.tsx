@@ -11,7 +11,7 @@ import {
 import{
     ScrollArea
 } from '@/components/ui/scroll-area'
-import {Button} from "@/components/ui/button.tsx";
+import {ListButton} from "@/components/ui/list-button.tsx";
 
 type Props = {
     setStartLocation: (location: google.maps.LatLng) => void;
@@ -85,6 +85,7 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                 <PopoverTrigger>
                     <Input
                         type="search"
+                        className="w-full"
                         placeholder="Start Location"
                         onClick={() => {
                             setOpen(true)
@@ -96,12 +97,12 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                         value={input}
                     />
                 </PopoverTrigger>
-                <PopoverContent className="w-flex p-0">
+                <PopoverContent className="w-full p-0">
                     <ScrollArea>
                         <div>
-                            <Button
+                            <ListButton
                                 variant="ghost"
-                                className="text-sm w-full text-left whitespace-break-spaces"
+                                className="text-sm w-full h-full text-left justify-left text-primary whitespace-break-spaces"
                                 onClick={() => {
                                     setInput("Current Location");
                                     setStartLocation(
@@ -113,15 +114,15 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                                     setOpen(false);
                                 }}>
                                 <MapPin /> {currentLocation === undefined ? "Location Disabled" : "Current Location"}
-                            </Button>
+                            </ListButton>
                             {suggestions.map((suggestion) => (
                                 <div
                                     key={suggestion.placePrediction.placeId}
-                                    className="flex items-center justify-center w-full py-1"
+                                    className="flex items-left justify-left w-full py-1"
                                 >
-                                    <Button
+                                    <ListButton
                                         variant="ghost"
-                                        className="text-sm w-full text-left whitespace-break-spaces"
+                                        className=" text-sm w-full h-full text-left justify-left text-primary"
                                         onClick={() => {
                                             const selectedText = suggestion.placePrediction.text.text;
                                             setInput(selectedText);
@@ -129,8 +130,8 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                                             setOpen(false);
                                         }}
                                     >
-                                        <MapPin />{suggestion.placePrediction.text.text} {/* Name on Button*/}
-                                    </Button>
+                                        <MapPin />{suggestion.placePrediction.mainText.text} <h3 className="text-xs text-right text-muted-foreground">{suggestion.placePrediction.secondaryText.text}</h3> {/* Name on Button*/}
+                                    </ListButton>
                                 </div>
                             ))}
                         </div>

@@ -2571,6 +2571,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tabler/icons-react@npm:^3.31.0":
+  version: 3.31.0
+  resolution: "@tabler/icons-react@npm:3.31.0"
+  dependencies:
+    "@tabler/icons": "npm:3.31.0"
+  peerDependencies:
+    react: ">= 16"
+  checksum: 10c0/aceefe1b6c12a2e64921900f49c09c0c24bcd837dfb3d4274914065e33a5175944f1e25ce9a80d110272e5ae0fefc24062a38f1ec75a4ec79c63d40acb9d1d12
+  languageName: node
+  linkType: hard
+
+"@tabler/icons@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@tabler/icons@npm:3.31.0"
+  checksum: 10c0/03fcfff0b705e1474030acee2ff0523bfa1fda7a29a33d031a9fd8e3b52ecc2e0380f9cf5e81bd054b30dc0acdb819b1e08ab746805be8d660934a08b2c3545e
+  languageName: node
+  linkType: hard
+
 "@tailwindcss/node@npm:4.0.17":
   version: 4.0.17
   resolution: "@tailwindcss/node@npm:4.0.17"
@@ -6087,11 +6105,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:^12.6.3":
-  version: 12.6.5
-  resolution: "framer-motion@npm:12.6.5"
+"framer-motion@npm:^12.6.5":
+  version: 12.7.1
+  resolution: "framer-motion@npm:12.7.1"
   dependencies:
-    motion-dom: "npm:^12.6.5"
+    motion-dom: "npm:^12.7.1"
     motion-utils: "npm:^12.6.5"
     tslib: "npm:^2.4.0"
   peerDependencies:
@@ -6105,7 +6123,7 @@ __metadata:
       optional: true
     react-dom:
       optional: true
-  checksum: 10c0/31a75726fb65c38f902e5f0ad2065804449f5498ce475366e01fa57d18c329f845f9cb4910299a06a4f2df22b54032bce88dd14ce269bfd0399a9e0154cfc69f
+  checksum: 10c0/bd8afbdb8b10e41ac2a28fabab2bd94c356d942f9aa8343bb86f1935dcf5abe795ded02a7eab4a46549a6395df864b45f214a21f112bfcfddf6491a38817c3cb
   languageName: node
   linkType: hard
 
@@ -6150,6 +6168,7 @@ __metadata:
     "@radix-ui/react-tooltip": "npm:^1.1.8"
     "@react-google-maps/api": "npm:^2.20.6"
     "@shadcn/ui": "npm:^0.0.4"
+    "@tabler/icons-react": "npm:^3.31.0"
     "@tailwindcss/vite": "npm:^4.0.17"
     "@tsparticles/engine": "npm:^3.8.1"
     "@tsparticles/react": "npm:^3.0.0"
@@ -6181,7 +6200,7 @@ __metadata:
     eslint-plugin-react-compiler: "npm:19.0.0-beta-aeaed83-20250323"
     eslint-plugin-react-hooks: "npm:^5.2.0"
     eslint-plugin-react-refresh: "npm:^0.4.19"
-    framer-motion: "npm:^12.6.3"
+    framer-motion: "npm:^12.6.5"
     input-otp: "npm:^1.4.2"
     leaflet: "npm:^1.9.4"
     leaflet-imageoverlay-rotated: "npm:^0.2.1"
@@ -7628,12 +7647,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"motion-dom@npm:^12.6.5":
-  version: 12.6.5
-  resolution: "motion-dom@npm:12.6.5"
+"motion-dom@npm:^12.7.1":
+  version: 12.7.1
+  resolution: "motion-dom@npm:12.7.1"
   dependencies:
     motion-utils: "npm:^12.6.5"
-  checksum: 10c0/1e2dd988986b96d04311aed681309fcbc08c6546621feeec3308cdf03b6de59ba9bb7d92fa34d4143852cf389bfd46c359aba09f8811c0baa8af2e90ebe14dc3
+  checksum: 10c0/e7549ef788ce68adedb951c442d933f1d7ee17b5f456d3cfe6854c432d4243838a3a7ffee9a23cc16b27866d231df195c32d77e8365b5142f193235377de6db9
   languageName: node
   linkType: hard
 
