@@ -140,13 +140,13 @@ export default function Map({ parkingID, departmentID }: MapProps) {
             });
 
             // OPen Street Map Tile
-            leaflet
-                .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 25,
-                    attribution:
-                        "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
-                })
-                .addTo(map);
+            // leaflet
+            //     .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            //         maxZoom: 25,
+            //         attribution:
+            //             "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
+            //     })
+            //     .addTo(map);
 
             // floor_one_graph.getNodes().forEach((node) => {
             //     leaflet

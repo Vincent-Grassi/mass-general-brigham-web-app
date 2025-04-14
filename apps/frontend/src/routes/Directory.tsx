@@ -10,6 +10,9 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Map from './../components/Map';
+import Map1 from './../components/Map1';
+import Map2 from './../components/Map2';
+import Map3 from './../components/Map3';
 import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 
@@ -19,6 +22,7 @@ const Directory = () => {
     const [departments, setDepartments] = useState<string[]>([]);
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
+    const [floor, setFloor] = useState<number>(1);
 
     const handleLocation = async (location: string) => {
         try {
@@ -154,6 +158,19 @@ const Directory = () => {
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
+                    {selectedLocation === 'patriot' && (
+                        <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
+                            <Button variant={'ghost'} onClick={() => setFloor(1)}>
+                                Floor 1
+                            </Button>
+                            <Button variant={'ghost'} onClick={() => setFloor(2)}>
+                                Floor 2
+                            </Button>
+                            <Button variant={'ghost'} onClick={() => setFloor(3)}>
+                                Floor 3
+                            </Button>
+                        </div>
+                    )}
                 </div>
                 <div className="flex flex-col w-[80%]">
                     <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
@@ -167,8 +184,16 @@ const Directory = () => {
                                 address={destination}
                                 useUser={uselocation}
                             />
+                        ) : selectedLocation === 'patriot' ? (
+                            floor === 1 ? (
+                                <Map1 parkingID={parkingID} departmentID={departmentID} />
+                            ) : floor === 2 ? (
+                                <Map2 parkingID={parkingID} departmentID={departmentID} />
+                            ) : (
+                                <Map3 parkingID={parkingID} departmentID={departmentID} />
+                            )
                         ) : (
-                            <Map1 parkingID={parkingID} departmentID={departmentID} />
+                            <Map parkingID={parkingID} departmentID={departmentID} />
                         )}
                     </div>
                 </div>
