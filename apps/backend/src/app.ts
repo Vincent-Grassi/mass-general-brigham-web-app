@@ -19,7 +19,13 @@ import { API_ROUTES } from 'common/src/constants';
 import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
 
 const app: Express = express(); // Setup the backend
-const port = 3001;
+const cors = require('cors');
+// Setup the backend
+app.use(
+    cors({
+        origin: 'http://localhost:3000',
+    })
+);
 
 //page for just localhost3001
 app.get('/', (req, res) => {
