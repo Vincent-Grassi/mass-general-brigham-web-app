@@ -1,4 +1,4 @@
-import { Graph } from './pathfindingGraph.ts';
+import { Graph } from './pathfindingGraph';
 export class PathfindingNode {
     private m_id: string;
     private m_latitude: number;

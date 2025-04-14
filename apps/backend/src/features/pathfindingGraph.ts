@@ -67,11 +67,11 @@ export class Graph {
         const distances: Map<string, number> = new Map();
         const visited: Map<string, boolean> = new Map();
         const predecessors: Map<string, string> = new Map();
-        for (const [id, _node] of this.getNodes()) {
+        this.getNodes().forEach((_node, id) => {
             distances.set(id, Number.MAX_VALUE);
             visited.set(id, false);
             predecessors.set(id, premade_nodes.not_found.getID());
-        }
+        });
 
         distances.set(start_node_id, 0);
 
@@ -79,12 +79,12 @@ export class Graph {
             let min_distance: number = Number.MAX_VALUE;
             let node_a: PathfindingNode = premade_nodes.not_found;
 
-            for (const [id, neighbor_node] of this.getNodes()) {
+            this.getNodes().forEach((neighbor_node, id) => {
                 if (!visited.get(id) && distances.get(id)! < min_distance) {
                     min_distance = distances.get(id)!;
                     node_a = neighbor_node;
                 }
-            }
+            });
 
             if (node_a === premade_nodes.not_found || node_a === end_node) {
                 break;
@@ -92,7 +92,7 @@ export class Graph {
 
             visited.set(node_a.getID(), true);
 
-            for (const [_id, node_b] of this.getNodes()) {
+            this.getNodes().forEach((node_b, _id) => {
                 const edge_a_b = this.get_edge_between_if_exists(node_a, node_b);
                 if (edge_a_b && !visited.get(node_b.getID())) {
                     const alt: number = distances.get(node_a.getID())! + edge_a_b.getLength();
@@ -101,7 +101,7 @@ export class Graph {
                         predecessors.set(node_b.getID(), node_a.getID());
                     }
                 }
-            }
+            });
         }
 
         return this.get_path(predecessors, start_node_id, end_node_id);
@@ -119,7 +119,7 @@ export class Graph {
         for (let i = 0; i < path_nodes.length; i++) {
             path_positions.push([path_nodes[i].getLatitude(), path_nodes[i].getLongitude()]);
         }
-        return path_positions.toReversed();
+        return path_positions.reverse();
     }
 
     private get_path(
