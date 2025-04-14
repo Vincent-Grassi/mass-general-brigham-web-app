@@ -43,6 +43,7 @@
         "@shadcn/ui": "^0.0.4",
         "@tabler/icons-react": "^3.31.0",
         "@tailwindcss/vite": "^4.0.17",
+        "@tanstack/react-table": "^8.21.2",
         "@tsparticles/engine": "^3.8.1",
         "@tsparticles/react": "^3.0.0",
         "@tsparticles/slim": "^3.8.1",
