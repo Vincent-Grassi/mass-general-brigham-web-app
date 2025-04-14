@@ -61,7 +61,9 @@ import {
 import {
     Textarea
 } from "@/components/ui/textarea"
-import DepartmentDropdown from "@/components/DepartmentDropdown"; // adjust the import path
+
+import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
+
 
 
 const formSchema = z.object({
@@ -73,7 +75,8 @@ const formSchema = z.object({
     needMHP: z.boolean(),
     date: z.coerce.date().optional(),
     status: z.string(),
-    comments: z.string().optional()
+    comments: z.string().optional(),
+    hospital: z.string().min(1)
 });
 
 export default function MyForm() {
@@ -84,11 +87,14 @@ export default function MyForm() {
             "date": new Date()
         },
     })
+
+    const [currentLocation, setCurrentLocation] = useState<string>('');
     const [currentDepartment, setCurrentDepartment] = useState<string>("");
-    const handleDepartmentChange = (department: string) => {
+    const handleDepartmentChange = (location: string, department: string) => {
+        setCurrentLocation(location);
         setCurrentDepartment(department);
-        // Update the number of entries or filter your table accordingly
     };
+
 
     function onSubmit(values: z.infer < typeof formSchema > ) {
         try {
@@ -189,24 +195,31 @@ export default function MyForm() {
                         </FormItem>
                     )}
                 />
-
-
-                <FormField
-                    control={form.control}
-                    name="physicianGroup"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Directory</FormLabel>
-                            <div>
-                                <DepartmentDropdown onDepartmentChange={handleDepartmentChange} />
-                                {/* Render your table or other components, using the currentDepartment state */}
-                                <p>Selected Department: {currentDepartment}</p>
-                            </div>
-
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                <>
+                    <FormField
+                        control={form.control}
+                        name="hospital"
+                        render={({ field }) => (
+                            <input type="hidden" {...field} />
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="physicianGroup"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Directory</FormLabel>
+                                <div>
+                                    <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                    <p>
+                                        Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                    </p>
+                                </div>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                </>
 
                 <FormField
                     control={form.control}
