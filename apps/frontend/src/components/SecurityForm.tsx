@@ -21,7 +21,6 @@ import {
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -84,8 +83,17 @@ export default function MyForm() {
     const form = useForm < z.infer < typeof formSchema >> ({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            "date": new Date()
-        },
+            firstName: "",
+            lastName: "",
+            priority: "",
+            physicianGroup: "",
+            asstNeeded: "",
+            needMHP: false,
+            date: new Date(),
+            status: "",
+            comments: "",
+            hospital: ""
+        }
     })
 
     const [currentLocation, setCurrentLocation] = useState<string>('');
@@ -280,27 +288,25 @@ export default function MyForm() {
                     name="date"
                     render={({ field }) => (
                         <FormItem className="flex flex-col">
-                            <FormLabel>Date of birth</FormLabel>
+                            <FormLabel>Schedule Ahead</FormLabel>
                             <Popover>
                                 <PopoverTrigger asChild>
-                                    <FormControl>
-                                        <Button
-                                            variant={"outline"}
-                                            className={cn(
-                                                "w-[240px] pl-3 text-left font-normal",
-                                                !field.value && "text-muted-foreground"
-                                            )}
-                                        >
-                                            {field.value ? (
-                                                format(field.value, "PPP")
-                                            ) : (
-                                                <span>Pick a date</span>
-                                            )}
-                                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                        </Button>
-                                    </FormControl>
+                                    <Button
+                                        variant="outline"
+                                        className={cn(
+                                            "w-[240px] justify-start text-left font-normal",
+                                            !field.value && "text-muted-foreground"
+                                        )}
+                                    >
+                                        {field.value ? (
+                                            format(field.value, "PPP")
+                                        ) : (
+                                            <span>Pick a date</span>
+                                        )}
+                                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                    </Button>
                                 </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0" align="start">
+                                <PopoverContent className="w-auto p-0 z-50" align="start">
                                     <Calendar
                                         mode="single"
                                         selected={field.value}
@@ -309,7 +315,6 @@ export default function MyForm() {
                                     />
                                 </PopoverContent>
                             </Popover>
-                            <FormDescription>Your date of birth is used to calculate your age.</FormDescription>
                             <FormMessage />
                         </FormItem>
                     )}

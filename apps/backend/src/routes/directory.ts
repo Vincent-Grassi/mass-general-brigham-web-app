@@ -293,5 +293,4 @@ router.get('/locations-json', async (req: Request, res: Response) => {
     }
 });
 
-
 export default router;
