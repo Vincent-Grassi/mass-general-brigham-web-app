@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -11,19 +10,19 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Map from './../components/Map';
-import GoogleMapComponent from '@/components/GoogleMapComponent.tsx';
+import Map1 from './../components/Map1';
+import Map2 from './../components/Map2';
+import Map3 from './../components/Map3';
 import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
-import DirectoryComponent from '@/components/DirectoryComponent.tsx';
-import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
+import LocationDropdown from '@/components/LocationDropdown.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
-    const [label, setLabel] = useState<string>('Pick Location');
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
-    const [selectedDepartment, setSelectedDepartment] = useState<string>('');
+    const [floor, setFloor] = useState<number>(1);
 
     const handleLocation = async (location: string) => {
         try {
@@ -45,13 +44,6 @@ const Directory = () => {
             setDepartments([]); // Reset departments on error
         }
     };
-
-    const locationOptions = [
-        { label: 'Chestnut Hill', value: 'chestnut' },
-        { label: 'Patriot Place', value: 'patriot' },
-        { label: 'Main Campus', value: 'main' },
-        { label: 'Faulkner', value: 'faulkner' },
-    ];
 
     const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
 
@@ -77,82 +69,44 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const [departmentID, setDepartmentID] = useState<number>(3)
-    const [parkingID, setParkingID] = useState<number>(22)
+    const [departmentID, setDepartmentID] = useState<number>(3);
+    const [parkingID, setParkingID] = useState<number>(22);
 
     const lookup = [
-        // Chestnut Hill
-        {name: "Allergy and Clinical Immunology", id: 3, parking: 22},
-        {name: "Backup Child Care Center", id: 3, parking: 22},
-        {name: "Brigham Dermatology Associates", id: 3, parking: 22},
-        {name: "Brigham Obstetrics and Gynecology Group", id: 3, parking: 22},
-        {name: "Brigham Physicians Group", id: 3, parking: 22},
-        {name: "Brigham Psychiatric Specialities", id: 3, parking: 22},
-        {name: "Center for Pain Medicine", id: 3, parking: 22},
-        {name: "Crohn's and Colitis Center", id: 3, parking: 22},
-        {name: "Endoscopy Center", id: 3, parking: 22},
-        {name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22},
-        {name: "Laboratory", id: 12, parking: 22},
-        {name: "Multi-Speciality Clinic", id: 4, parking: 22},
-        {name: "Osher Clinical Center for Integrative Health", id: 3, parking: 22},
-        {name: "Patient Financial Services", id: 3, parking: 22},
-        {name: "Pharmacy", id: 3, parking: 22},
-        {name: "Radiology", id: 3, parking: 22},
-        {name: "Radiology, MRI/CT scan", id: 15, parking: 22},
-        {name: "Rehabilitation Services", id: 3, parking: 22},
-
-        // 20 Patriot Place Floor 1
-        {name: "Blood Draw/Phlebotomy", id: 3, parking: 22},
-        {name: "Cardiovascular Services", id: 3, parking: 22},
-        {name: "Pharmacy", id: 3, parking: 22},
-        {name: "Radiology", id: 3, parking: 22},
-        {name: "Urgent Care Center", id: 3, parking: 22},
-        {name: "Urology", id: 3, parking: 22},
-
-        // 22 Patriot Place Floor 3
-        {name: "Allergy", id: 3, parking: 22},
-        {name: "Cardiac Arrhythmia", id: 3, parking: 22},
-        {name: "Dermatology", id: 3, parking: 22},
-        {name: "Endocrinology", id: 3, parking: 22},
-        {name: "Gastroenterology", id: 3, parking: 22},
-        {name: "Kidney (Renal) Medicine", id: 3, parking: 22},
-        {name: "Neurology", id: 3, parking: 22},
-        {name: "Neurosurgery", id: 3, parking: 22},
-        {name: "Ophthalmology", id: 3, parking: 22},
-        {name: "Optometry", id: 3, parking: 22},
-        {name: "Pulmonology", id: 3, parking: 22},
-        {name: "Rheumatology", id: 3, parking: 22},
-        {name: "Vein Care Services", id: 3, parking: 22},
-        {name: "Women's Health", id: 3, parking: 22},
-        {name: "Patient Financial Services", id: 3, parking: 22},
-
-        // 22 Patriot Place Floor 4
-        {name: "Blood Draw/Phlebotomy", id: 3, parking: 22},
-        {name: "Community Room", id: 3, parking: 22},
-        {name: "Primary Care", id: 3, parking: 22},
+        { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
+        { name: 'Backup Child Care Center', id: 3, parking: 22 },
+        { name: 'Brigham Obstetrics and Gynecology Group', id: 8, parking: 22 },
+        { name: 'Brigham Physicians Group', id: 3, parking: 22 },
+        { name: 'Brigham Psychiatric Specialities', id: 3, parking: 22 },
+        { name: 'Center for Pain Medicine', id: 3, parking: 22 },
+        { name: "Crohn's and Colitis Center", id: 3, parking: 22 },
+        { name: 'Endoscopy Center', id: 3, parking: 22 },
+        { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
+        { name: 'Laboratory', id: 12, parking: 22 },
+        { name: 'Multi-Speciality Clinic', id: 4, parking: 25 },
+        { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
+        { name: 'Patient Financial Services', id: 3, parking: 22 },
+        { name: 'Pharmacy', id: 3, parking: 22 },
+        { name: 'Radiology', id: 3, parking: 22 },
+        { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
+        { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
     const handlePath = (location: string) => {
-        const depID = lookup.find(e=> e.name ===location);
+        const depID = lookup.find((e) => e.name === location);
         if (depID) {
             setDepartmentID(depID.id);
             setParkingID(depID.parking);
         }
-    }
+    };
 
-    const dropDownSubmit = (location:string) => {
+    const dropDownSubmit = (location: string) => {
         setDepartmentLabel(location);
         handlePath(location);
-        console.log("Hi, Im trying to go somewhere");
-    }
+        console.log('Hi, Im trying to go somewhere');
+    };
 
     return (
-        <div className="relative">
-            {' '}
-            {label !== 'Pick Location' && (
-                <div className="absolute top-4 right-4 z-50">
-                    <DirectoryComponent location={selectedLocation} />
-                </div>
-            )}
+        <div className="h-screen">
             <div className="h-screen flex flex-row p-4 gap-4 h-full">
                 <div className="flex flex-col w-[20%]">
                     <div className="pb-2">
@@ -176,73 +130,52 @@ const Directory = () => {
                             <p> Switch View</p>
                         </Button>
                     </div>
-                    <div className="bg-sky-50 p-4 flex justify-center">
+                    <div className="p-4 flex justify-center flex-col">
+                        <LocationDropdown
+                            onSelect={(value) => {
+                                setSelectedLocation(value);
+                            }}
+                        />
                         <DropdownMenu>
-                            <DropdownMenuTrigger className="w-full">
-                                <div className="p-5">{label}</div>
+                            <DropdownMenuTrigger className="w-full bg-sky-700">
+                                <div className="p-5">{depLabel}</div>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent className="w-full">
-                                <DropdownMenuLabel>Locations</DropdownMenuLabel>
+                                <DropdownMenuLabel>Departments</DropdownMenuLabel>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuRadioGroup
                                     onValueChange={(val) => {
-                                        const selected = locationOptions.find(
-                                            (loc) => loc.value === val
-                                        );
-                                        if (selected) {
-                                            setLabel(selected.label);
-                                            setSelectedLocation(selected.value); //Set the selected location
-                                        }
+                                        setDepartmentLabel(val);
+                                        dropDownSubmit(val);
                                     }}
                                 >
-                                    {locationOptions.map((loc) => (
-                                        <DropdownMenuRadioItem key={loc.value} value={loc.value}>
-                                            {loc.label}
+                                    {departments.map((dept) => (
+                                        <DropdownMenuRadioItem key={dept} value={dept}>
+                                            {dept}
                                         </DropdownMenuRadioItem>
                                     ))}
                                 </DropdownMenuRadioGroup>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
-                    <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
-                        {/* Sidebar*/}
-                        <div>
-                            {departments.map((dept) => (
-                                <div
-                                    key={dept}
-                                    className="flex items-center justify-center w-full py-1"
-                                >
-                                    <Button
-                                        variant="ghost"
-                                        className="text-sm w-full text-center whitespace-break-spaces"
-                                        onClick={() => {
-                                            // setDepartmentLabel(dept);
-                                            setSelectedDepartment(dept);
-                                            dropDownSubmit(dept)
-                                        }}
-                                    >
-                                        {dept} {/* Name on Button*/}
-                                    </Button>
-                                </div>
-                            ))}
+                    {selectedLocation === 'patriot' && (
+                        <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
+                            <Button variant={'ghost'} onClick={() => setFloor(1)}>
+                                Floor 1
+                            </Button>
+                            <Button variant={'ghost'} onClick={() => setFloor(2)}>
+                                Floor 2
+                            </Button>
+                            <Button variant={'ghost'} onClick={() => setFloor(3)}>
+                                Floor 3
+                            </Button>
                         </div>
-                    </ScrollArea>
+                    )}
                 </div>
-
                 <div className="flex flex-col w-[80%]">
                     <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
-                    </div>
-                    <div className="flex justify-start my-4 ml-[270px]">
-                        {selectedLocation && selectedDepartment && (
-                            <div className="max-w-4xl">
-                                <DirectoryDepartmentDetails
-                                    location={selectedLocation}
-                                    department={selectedDepartment}
-                                />
-                            </div>
-                        )}
                     </div>
                     <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                         {showGoogleMap ? (
@@ -251,13 +184,20 @@ const Directory = () => {
                                 address={destination}
                                 useUser={uselocation}
                             />
+                        ) : selectedLocation === 'patriot' ? (
+                            floor === 1 ? (
+                                <Map1 parkingID={parkingID} departmentID={departmentID} />
+                            ) : floor === 2 ? (
+                                <Map2 parkingID={parkingID} departmentID={departmentID} />
+                            ) : (
+                                <Map3 parkingID={parkingID} departmentID={departmentID} />
+                            )
                         ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID}/>
+                            <Map parkingID={parkingID} departmentID={departmentID} />
                         )}
                     </div>
                 </div>
             </div>
-
         </div>
     );
 };
