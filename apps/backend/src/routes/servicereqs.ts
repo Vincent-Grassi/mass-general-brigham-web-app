@@ -16,6 +16,8 @@ router.get('/', async function (req: Request, res: Response) {
             employee: true,
             languageInterpreter: true,
             security: true,
+            sanitation: true,
+            maintenance: true,
         },
     });
 
