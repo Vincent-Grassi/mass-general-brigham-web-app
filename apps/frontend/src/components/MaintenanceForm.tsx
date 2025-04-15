@@ -20,12 +20,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 //import ConfirmDialog from '@/components/ConfirmDialog.tsx';
 
-import {LocationDepartmentSelector} from "@/components/LocationDepartmentSelector.tsx";
-import ConfirmDialog from "@/components/ConfirmDialog.tsx";
-import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group.tsx";
-import {checkEmployeeID, submitMaintenanceRequest, submitSecurityRequest} from "@/components/backend/langform.ts";
-
-
+import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector.tsx';
+import ConfirmDialog from '@/components/ConfirmDialog.tsx';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group.tsx';
+import {
+    checkEmployeeID,
+    submitMaintenanceRequest,
+    submitSecurityRequest,
+} from '@/components/backend/langform.ts';
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -37,16 +39,15 @@ const formSchema = z.object({
     comments: z.string().optional(),
     hospital: z.string().min(1),
     requestTime: z.string().min(1),
-    category: z.string()
+    category: z.string(),
 });
-
 
 export function MaintenanceForm() {
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [file, setFile] = useState<File | null>(null);
     const [currentLocation, setCurrentLocation] = useState<string>('');
-    const [currentDepartment, setCurrentDepartment] = useState<string>("");
+    const [currentDepartment, setCurrentDepartment] = useState<string>('');
     const handleDepartmentChange = (location: string, department: string) => {
         setCurrentLocation(location);
         setCurrentDepartment(department);
@@ -54,46 +55,41 @@ export function MaintenanceForm() {
         form.setValue('department', department);
     };
 
-    const form = useForm < z.infer < typeof formSchema >> ({
+    const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            employeeID: "",
-            priority: "",
-            department: "",
-            roomNum: "",
-            reason: "",
-            comments: "",
-            hospital: "",
-            requestTime: "",
-            category: ""
-
-        }
-    })
+            employeeID: '',
+            priority: '',
+            department: '',
+            roomNum: '',
+            reason: '',
+            comments: '',
+            hospital: '',
+            requestTime: '',
+            category: '',
+        },
+    });
 
     const watchemployeeID = form.watch('employeeID');
     const [valid, setValid] = useState<boolean>(false);
 
-    useEffect(() =>{
-        const validate = async () =>{
-            if(watchemployeeID){
+    useEffect(() => {
+        const validate = async () => {
+            if (watchemployeeID) {
                 try {
-                    const result = await checkEmployeeID({employeeID:watchemployeeID})
-                    console.log("result",result)
-                    if (!result.data)
-                        setValid(false);
+                    const result = await checkEmployeeID({ employeeID: watchemployeeID });
+                    console.log('result', result);
+                    if (!result.data) setValid(false);
                     else setValid(true);
+                } catch {
+                    console.log('not found');
                 }
-                catch {
-                    console.log("not found");
-                }
-
             }
-        }
+        };
         validate();
-    },[watchemployeeID])
+    }, [watchemployeeID]);
 
-
-    function onSubmit(values: z.infer < typeof formSchema > ) {
+    function onSubmit(values: z.infer<typeof formSchema>) {
         setIsDialogOpen(true);
         try {
             console.log(values);
@@ -111,16 +107,15 @@ export function MaintenanceForm() {
                 },
                 reason: values.reason,
                 category: values.category,
-
             });
             toast(
                 <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <code className="text-white">{JSON.stringify(values, null, 2)}</code>
-        </pre>
+                    <code className="text-white">{JSON.stringify(values, null, 2)}</code>
+                </pre>
             );
         } catch (error) {
-            console.error("Form submission error", error);
-            toast.error("Failed to submit the form. Please try again.");
+            console.error('Form submission error', error);
+            toast.error('Failed to submit the form. Please try again.');
         }
     }
 
@@ -170,9 +165,7 @@ export function MaintenanceForm() {
                                 <FormField
                                     control={form.control}
                                     name="hospital"
-                                    render={({ field }) => (
-                                        <input type="hidden" {...field} />
-                                    )}
+                                    render={({ field }) => <input type="hidden" {...field} />}
                                 />
                                 <FormField
                                     control={form.control}
@@ -181,9 +174,12 @@ export function MaintenanceForm() {
                                         <FormItem>
                                             <FormLabel>Directory</FormLabel>
                                             <div>
-                                                <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                                <LocationDepartmentSelector
+                                                    onChange={handleDepartmentChange}
+                                                />
                                                 <p>
-                                                    Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                                    Selected Hospital: {currentLocation} Selected
+                                                    Department: {currentDepartment}
                                                 </p>
                                             </div>
                                             <FormMessage />
@@ -220,12 +216,15 @@ export function MaintenanceForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Low", "low"],
-                                            ["Medium", "medium"],
-                                            ["High", "high"],
-                                            ["Emergency", "emergency"]
+                                            ['Low', 'Low'],
+                                            ['Medium', 'Medium'],
+                                            ['High', 'High'],
+                                            ['Emergency', 'Emergency'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -254,12 +253,15 @@ export function MaintenanceForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Unassigned", "unassigned"],
-                                            ["Assigned", "assigned"],
-                                            ["Working", "working"],
-                                            ["Done", "done"]
+                                            ['Unassigned', 'Unassigned'],
+                                            ['Assigned', 'Assigned'],
+                                            ['Working', 'Working'],
+                                            ['Done', 'Done'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -288,16 +290,19 @@ export function MaintenanceForm() {
                                     >
                                         <FormLabel>Repair Category</FormLabel>
                                         {[
-                                            ["Custodial", "custodial"],
-                                            ["Electrical", "electrical"],
-                                            ["Furniture", "furniture"],
-                                            ["HVAC", "hvac"],
-                                            ["Painting", "painting"],
-                                            ["Pest Control", "pest control"],
-                                            ["Plumbing", "plumbing"],
-                                            ["Safety", "safety"]
+                                            ['Custodial', 'custodial'],
+                                            ['Electrical', 'electrical'],
+                                            ['Furniture', 'furniture'],
+                                            ['HVAC', 'hvac'],
+                                            ['Painting', 'painting'],
+                                            ['Pest Control', 'pest control'],
+                                            ['Plumbing', 'plumbing'],
+                                            ['Safety', 'safety'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -306,7 +311,6 @@ export function MaintenanceForm() {
                                                 </FormLabel>
                                             </FormItem>
                                         ))}
-
                                     </RadioGroup>
                                 </FormControl>
                             </FormItem>
@@ -348,7 +352,9 @@ export function MaintenanceForm() {
                         name="requestTime"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormLabel>
+                                    Schedule ahead? Enter appointment date and time.
+                                </FormLabel>
                                 <FormControl>
                                     <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
                                 </FormControl>
@@ -376,7 +382,6 @@ export function MaintenanceForm() {
                 onCancel={handleCancel}
                 selectedInterpreter={submittedData}
             />
-
         </div>
     );
 }
