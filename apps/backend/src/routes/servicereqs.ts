@@ -15,6 +15,7 @@ router.get('/', async function (req: Request, res: Response) {
         include: {
             employee: true,
             languageInterpreter: true,
+            security: true,
         },
     });
 

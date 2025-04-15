@@ -92,7 +92,7 @@ export function ConfirmDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => navigate('/submitted-requests')}>
+                    <AlertDialogAction onClick={() => navigate('/service-request-table')}>
                         Submit
                     </AlertDialogAction>
                 </AlertDialogFooter>

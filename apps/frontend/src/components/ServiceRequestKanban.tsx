@@ -27,7 +27,7 @@ const items = [
         ),
         header: (
             <Link
-                to="/form"
+                to="/lang-form"
                 className="w-full h-40 flex items-center justify-center rounded-xl bg-white "
             >
                 <img

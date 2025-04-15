@@ -65,7 +65,7 @@ const NavBar = () => {
                                     <NavigationMenuLink>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink>Security</NavigationMenuLink>
                                     <NavigationMenuLink>Sanitation</NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/submitted-requests')}>Submitted
+                                    <NavigationMenuLink onClick={() => navigate('/service-request-table')}>Submitted
                                         Service Requests</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
