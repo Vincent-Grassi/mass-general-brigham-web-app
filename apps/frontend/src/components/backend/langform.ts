@@ -1,6 +1,6 @@
 import axios from 'axios'; // HTTP client
 import { API_ROUTES } from 'common/src/constants.ts'; // API endpoints
-import { LanguageInterpreter, Security } from './serviceReqsTypes.ts'; // type defs
+import { LanguageInterpreter } from './serviceReqsTypes.ts'; // type defs
 
 
 // Employee ID payload
