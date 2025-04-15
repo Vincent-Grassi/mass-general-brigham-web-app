@@ -22,13 +22,14 @@ import { Label } from '@/components/ui/label';
 
 import {LocationDepartmentSelector} from "@/components/LocationDepartmentSelector.tsx";
 import ConfirmDialog from "@/components/ConfirmDialog.tsx";
+import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group.tsx";
 
 
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
     priority: z.string(),
-    department: z.string().min(1),
+    department: z.string(),
     status: z.string().min(1),
     roomNum: z.string().optional(),
     reason: z.string().min(1),
@@ -106,20 +107,31 @@ export function MaintenanceForm() {
                     </div>
                     <div className="grid grid-cols-12 gap-4">
                         <div className="col-span-6">
-                            <FormField
-                                control={form.control}
-                                name="department"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Department</FormLabel>
-                                        <FormControl>
-                                            <LocationDepartmentSelector onChange={handleDepartmentChange}/>
-                                        </FormControl>
-
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
+                            <>
+                                <FormField
+                                    control={form.control}
+                                    name="hospital"
+                                    render={({ field }) => (
+                                        <input type="hidden" {...field} />
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="department"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Directory</FormLabel>
+                                            <div>
+                                                <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                                <p>
+                                                    Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                                </p>
+                                            </div>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                            </>
                         </div>
                         <div className="col-span-6">
                             <FormField
@@ -136,6 +148,74 @@ export function MaintenanceForm() {
                             />
                         </div>
                     </div>
+
+                    <FormField
+                        control={form.control}
+                        name="priority"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormLabel>Priority</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Low", "low"],
+                                            ["Medium", "medium"],
+                                            ["High", "high"],
+                                            ["Emergency", "emergency"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="status"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormLabel>Status</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Unassigned", "unassigned"],
+                                            ["Assigned", "assigned"],
+                                            ["Working", "working"],
+                                            ["Done", "done"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
 
                     <FormField
                         control={form.control}
