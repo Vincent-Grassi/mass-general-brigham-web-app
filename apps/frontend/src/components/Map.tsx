@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
-import { Graph } from '../../../backend/src/features/pathfinding.ts';
-import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode.ts';
+import { Graph } from '../../../backend/src/features/pathfindingGraph';
+import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode';
 import 'leaflet/dist/leaflet.css';
 import floor1 from './../../public/Chestnut_Hill_Floor_1.png';
 import floor from './../../public/Chestnut.svg';
+import axios from 'axios';
 
 interface MapProps {
     parkingID: number;
@@ -45,34 +46,40 @@ const floor_one_nodes = [
     { id: 30, connected: [29, 31], coords: [42.32607489503904, -71.1503217173219] },
     { id: 31, connected: [30, 32], coords: [42.326364345795135, -71.15031097280065] },
     { id: 32, connected: [31, 33], coords: [42.326385360673264, -71.14998863716306] },
-    { id: 33, connected: [31], coords: [42.326233444967336, -71.14996811765722] },
+    { id: 33, connected: [32], coords: [42.32626442597072, -71.14986776129898] },
 ];
 
-const floor_one_graph = new Graph(floor_one_nodes.length + 1);
+const floor_one_graph = new Graph(floor_one_nodes.length);
 let floor_one_graph_populated = false;
 
 function populate_floor_one_graph() {
     if (!floor_one_graph_populated) {
         for (const node of floor_one_nodes) {
-            floor_one_graph.add_node(node.id, node.coords[0], node.coords[1]);
+            const newNode = new PathfindingNode(
+                node.id.toString(),
+                node.coords[0],
+                node.coords[1],
+                1,
+                'chestnut',
+                false,
+                'node'
+            );
+            floor_one_graph.add_node(newNode);
         }
         for (const node of floor_one_nodes) {
             for (const connection of node.connected) {
-                floor_one_graph.add_edge(node.id, connection);
+                floor_one_graph.add_edge(node.id.toString(), connection.toString());
             }
         }
+        floor_one_graph_populated = true;
     }
-    floor_one_graph_populated = true;
 }
 
-// const paths: leaflet.Polyline[] = [];
-
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
-
 function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
-    const path = floor_one_graph.find_path(20, start_node.getID());
-    const path2 = floor_one_graph.find_path(start_node.getID(), 3);
-    const path3 = floor_one_graph.find_path(3, end_node.getID());
+    const path = floor_one_graph.find_path('20', start_node.getID());
+    const path2 = floor_one_graph.find_path(start_node.getID(), '3');
+    const path3 = floor_one_graph.find_path('3', end_node.getID());
     // const path = floor_one_graph.find_path(4, end_node.getID());
     path.push(...path2, ...path3); //pushes every item into path
     const points_list: leaflet.LatLng[] = [];
@@ -84,33 +91,42 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
         .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
         .addTo(map);
 }
-//
-// let starting_node: PathfindingNode = premade_nodes.not_found;
-// function set_starting_node(node: PathfindingNode, map: leaflet.Map) {
-//     console.log(`Set ${node.getID()} as starting node`);
-//     previous_route.remove();
-//     if (!(starting_node === node)) {
-//         starting_node = node;
-//     } else {
-//         starting_node = premade_nodes.not_found;
-//     }
-// }
-//
-// let ending_node: PathfindingNode = premade_nodes.not_found;
-// function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
-//     console.log(`Set ${node.getID()} as ending node`);
-//     previous_route.remove();
-//     if (!(ending_node === node)) {
-//         ending_node = node;
-//         draw_path(map, starting_node, ending_node);
-//     } else {
-//         ending_node = premade_nodes.not_found;
-//     }
-// }
+
+let starting_node: PathfindingNode = premade_nodes.not_found;
+function set_starting_node(node: PathfindingNode, map: leaflet.Map) {
+    console.log(`Set ${node.getID()} as starting node`);
+    previous_route.remove();
+    if (!(starting_node === node)) {
+        starting_node = node;
+    } else {
+        starting_node = premade_nodes.not_found;
+    }
+}
+
+let ending_node: PathfindingNode = premade_nodes.not_found;
+function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
+    console.log(`Set ${node.getID()} as ending node`);
+    previous_route.remove();
+    if (!(ending_node === node)) {
+        ending_node = node;
+        draw_path(map, starting_node, ending_node);
+    } else {
+        ending_node = premade_nodes.not_found;
+    }
+}
+
+const fetchChestnutNodes = async () => {
+    try {
+        const response = await axios.get('/chestnut1nodes');
+        console.log('Fetched nodes:', response.data);
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+};
 
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
-
+    fetchChestnutNodes();
     populate_floor_one_graph();
 
     useEffect(() => {
@@ -121,8 +137,8 @@ export default function Map({ parkingID, departmentID }: MapProps) {
 
             const imageUrl = floor;
             const latLngBounds: [number, number][] = [
-                [42.32791996342603, -71.15113540939724], // NW (shifted left)
-                [42.32490187550619, -71.14515578962148], // SE (shifted left)
+                [42.32791996342603, -71.15113540939724],
+                [42.32490187550619, -71.14515578962148],
             ];
 
             const overlay = leaflet
@@ -133,23 +149,22 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                 .addTo(map);
 
             // For finding point
-
             map.on('click', function (e) {
                 const node: [number, number] = [e.latlng.lat, e.latlng.lng];
                 console.log('Clicked location:', node);
             });
 
             // OPen Street Map Tile
-            // leaflet
-            //     .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            //         maxZoom: 25,
-            //         attribution:
-            //             "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
-            //     })
-            //     .addTo(map);
+            leaflet
+                .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 25,
+                    attribution:
+                        "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
+                })
+                .addTo(map);
 
             floor_one_graph.getNodes().forEach((node) => {
-                leaflet
+                const circle = leaflet
                     .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
                         color: 'red',
                         fillColor: '#f03',
@@ -157,45 +172,35 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                         radius: 1,
                     })
                     .addTo(map);
-                // if (node.getID() == parkingID) {
-                //     set_starting_node(node, map);
-                // }
-                // if (node.getID() == departmentID) {
-                //     set_ending_node(node, map);
-                // }
-                // .on('click', () => {
-                //         if (
-                //             !(starting_node.getID() >= 0) ||
-                //             starting_node.getID() == node.getID()
-                //         ) {
-                //             set_starting_node(node, map);
-                //         } else {
-                //             set_ending_node(node, map);
-                //         }
-                //     });
+                circle
+                    .bindTooltip(node.getID(), { permanent: true, direction: 'top' })
+                    .openTooltip();
             });
 
-            // floor_one_graph.getNodes().forEach((node) => {
-            //     floor_one_graph.get_neighbors(node).forEach((neighbor) => {
-            //         const point_list = [
-            //             new leaflet.LatLng(node.getLatitude(), node.getLongitude()),
-            //             new leaflet.LatLng(neighbor.getLatitude(), neighbor.getLongitude()),
-            //         ];
-            //         leaflet
-            //             .polyline(point_list, {
-            //                 color: 'green',
-            //                 fillColor: 'green',
-            //                 weight: 3,
-            //             })
-            //             .addTo(map);
-            //         console.log(`Added line between ${node.getID()} and ${neighbor.getID()}`);
-            //     });
-            // });
-            draw_path(
-                map,
-                floor_one_graph.find_node_by_id(parkingID),
-                floor_one_graph.find_node_by_id(departmentID)
-            );
+            floor_one_graph.getEdges().forEach((edge) => {
+                const nodeA = edge.getNodeA();
+                const nodeB = edge.getNodeB();
+
+                const edgeLine = leaflet
+                    .polyline(
+                        [
+                            [nodeA.getLatitude(), nodeA.getLongitude()],
+                            [nodeB.getLatitude(), nodeB.getLongitude()],
+                        ],
+                        {
+                            color: 'red',
+                            weight: 1,
+                            opacity: 0.5,
+                        }
+                    )
+                    .addTo(map);
+            });
+
+            // draw_path(
+            //     map,
+            //     floor_one_graph.find_node_by_id(parkingID.toString()),
+            //     floor_one_graph.find_node_by_id(departmentID.toString())
+            // );
             // Cleanup on unmount
             return () => {
                 map.remove();
