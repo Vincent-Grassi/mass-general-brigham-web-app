@@ -14,6 +14,9 @@ export interface ServiceReq {
     status: string;
     department: string;
     hospital: string;
+    languageInterpreter?: LanguageInterpreter;
+    security?: Security;
+    sanitation?: Sanitation;
 }
 
 export interface Employee{
@@ -53,7 +56,8 @@ export interface Maintenance {
 // Sanitation request info
 export interface Sanitation {
     serviceReq: ServiceReq;
-    reason: string;
+    sanitationType: string;
+    description: string;
 }
 
 // Security request info
@@ -103,17 +107,16 @@ export async function fetchSanitation(): Promise<Sanitation[]> {
 
 // Get security requests
 export async function fetchSecurity(): Promise<Security[]> {
-    const res = await axios.get(API_ROUTES.SECURITY);
+    const res = await axios.get('http://localhost:3001' + API_ROUTES.SECURITY);
+    return res.data;
+}
+export async function fetchServiceReq(): Promise<ServiceReq[]> {
+    const res = await axios.get('http://localhost:3001' + API_ROUTES.SERVICEREQS);
     return res.data;
 }
 
 // Get language interpreter requests
 export async function fetchLanguageInterpreter(): Promise<LanguageInterpreter[]> {
-    const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
-    return res.data;
-}
-
-export async function fetchServiceReq(): Promise<LanguageInterpreter[]> {
-    const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
+    const res = await axios.get('http://localhost:3001' + API_ROUTES.LANGUAGE_INTERPRETER);
     return res.data;
 }

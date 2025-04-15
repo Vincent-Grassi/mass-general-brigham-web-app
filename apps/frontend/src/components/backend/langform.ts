@@ -18,21 +18,8 @@ export async function submitSecurityRequest(request: Security) {
     await axios.post("http://localhost:3001" + API_ROUTES.SECURITY, request);
 }
 
-export async function submitSanitationRequest(request: {
-    serviceReq: {
-        employeeID: string | undefined;
-        roomNum: number;
-        requestTime: Date;
-        comments: string | undefined;
-        status: string | undefined;
-        priority: string | undefined;
-        department: string | undefined;
-        hospital: string | undefined;
-    };
-    sanitationType: string | undefined;
-    description: string | undefined;
-}) {
-    await axios.post('http://localhost:3001' + API_ROUTES.SANITATION, request);
+export async function submitSanitationRequest(request: Sanitation) {
+    await axios.post("http://localhost:3001" + API_ROUTES.SANITATION, request);
 }
 
 // Verify an employee ID

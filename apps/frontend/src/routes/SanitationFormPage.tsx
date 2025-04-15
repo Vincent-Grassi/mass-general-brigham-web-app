@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import SanitationForm from '../components/SanitationForm.tsx';
 
-const SecurityFormPage = () => {
+const SanitationFormPage = () => {
     return (
         <div className="p-10">
             <h1 className="font-bold text-3xl pb-4">Sanitation Request Form</h1>
@@ -17,4 +17,4 @@ const SecurityFormPage = () => {
     );
 };
 
-export default SecurityFormPage;
+export default SanitationFormPage;
