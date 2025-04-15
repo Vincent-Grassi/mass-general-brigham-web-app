@@ -83,7 +83,13 @@ import {
     Trash,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import {fetchServiceReq, LanguageInterpreter, Security, Sanitation} from "@/components/backend/serviceReqsTypes"
+import {
+    fetchServiceReq,
+    LanguageInterpreter,
+    Security,
+    Sanitation,
+    Maintenance
+} from "@/components/backend/serviceReqsTypes"
 
 export type InterpreterRow = {
     id: string
@@ -97,6 +103,7 @@ export type InterpreterRow = {
     languageInterpreter?: LanguageInterpreter
     security?: Security
     sanitation?: Sanitation
+    maintenance?: Maintenance
 }
 
 // Custom filter function for multi-column searching
@@ -141,16 +148,16 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: "requestType",
         header: "Request Type",
         cell: ({ row }) => {
-            const { languageInterpreter, security, sanitation} = row.original;
+            const { languageInterpreter, security, sanitation, maintenance} = row.original;
 
             if (languageInterpreter != null) {
                 return <span>Language Interpreter</span>;
             } else if (security != null) {
                 return <span>Security</span>;
-            // } else if (maintenance != null) {
-            //     return <span>Maintenance Request</span>;
+             } else if (maintenance != null) {
+                 return <span>Maintenance</span>;
              } else if (sanitation != null) {
-                 return <span>Sanitation Request</span>;
+                 return <span>Sanitation</span>;
             }
             else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
@@ -258,6 +265,7 @@ export default function InterpreterDataTable() {
                     languageInterpreter: item.languageInterpreter,
                     security: item.security,
                     sanitation: item.sanitation,
+                    maintenance: item.maintenance
 
                 }))
                 setData(formatted)

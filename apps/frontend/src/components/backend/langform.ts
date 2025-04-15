@@ -1,6 +1,6 @@
 import axios from 'axios'; // HTTP client
 import { API_ROUTES } from 'common/src/constants.ts'; // API endpoints
-import {LanguageInterpreter, Sanitation, Security} from './serviceReqsTypes.ts'; // type defs
+import {LanguageInterpreter, Sanitation, Security, Maintenance} from './serviceReqsTypes.ts'; // type defs
 
 
 // Employee ID payload
@@ -22,6 +22,9 @@ export async function submitSanitationRequest(request: Sanitation) {
     await axios.post("http://localhost:3001" + API_ROUTES.SANITATION, request);
 }
 
+export async function submitMaintenanceRequest(request: Maintenance) {
+    await axios.post("http://localhost:3001" + API_ROUTES.MAINTENANCE, request);
+}
 // Verify an employee ID
 export async function checkEmployeeID(request: employeeID) {
     const url = `${API_ROUTES.EMPLOYEE}/id`;

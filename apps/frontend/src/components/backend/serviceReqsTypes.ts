@@ -17,6 +17,7 @@ export interface ServiceReq {
     languageInterpreter?: LanguageInterpreter;
     security?: Security;
     sanitation?: Sanitation;
+    maintenance?: Maintenance;
 }
 
 export interface Employee{

@@ -23,6 +23,7 @@ import { Label } from '@/components/ui/label';
 import {LocationDepartmentSelector} from "@/components/LocationDepartmentSelector.tsx";
 import ConfirmDialog from "@/components/ConfirmDialog.tsx";
 import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group.tsx";
+import {checkEmployeeID, submitMaintenanceRequest, submitSecurityRequest} from "@/components/backend/langform.ts";
 
 
 
@@ -31,10 +32,11 @@ const formSchema = z.object({
     priority: z.string(),
     department: z.string(),
     status: z.string().min(1),
-    roomNum: z.string().optional(),
+    roomNum: z.string(),
     reason: z.string().min(1),
-    comment: z.string().optional(),
-    hospital: z.string().min(1)
+    comments: z.string().optional(),
+    hospital: z.string().min(1),
+    requestTime: z.string().min(1)
 });
 
 
@@ -47,6 +49,8 @@ export function MaintenanceForm() {
     const handleDepartmentChange = (location: string, department: string) => {
         setCurrentLocation(location);
         setCurrentDepartment(department);
+        form.setValue('hospital', location);
+        form.setValue('department', department);
     };
 
     const form = useForm < z.infer < typeof formSchema >> ({
@@ -57,8 +61,9 @@ export function MaintenanceForm() {
             department: "",
             roomNum: "",
             reason: "",
-            comment: "",
-            hospital: ""
+            comments: "",
+            hospital: "",
+            requestTime: ""
 
         }
     })
@@ -66,11 +71,45 @@ export function MaintenanceForm() {
     const watchemployeeID = form.watch('employeeID');
     const [valid, setValid] = useState<boolean>(false);
 
+    useEffect(() =>{
+        const validate = async () =>{
+            if(watchemployeeID){
+                try {
+                    const result = await checkEmployeeID({employeeID:watchemployeeID})
+                    console.log("result",result)
+                    if (!result.data)
+                        setValid(false);
+                    else setValid(true);
+                }
+                catch {
+                    console.log("not found");
+                }
+
+            }
+        }
+        validate();
+    },[watchemployeeID])
+
 
     function onSubmit(values: z.infer < typeof formSchema > ) {
+        setIsDialogOpen(true);
         try {
             console.log(values);
-            setIsDialogOpen(true);
+            setSubmittedData(values);
+            submitMaintenanceRequest({
+                serviceReq: {
+                    employeeID: values.employeeID,
+                    roomNum: Number(values.roomNum),
+                    requestTime: new Date(values.requestTime ?? ''),
+                    comments: values.comments,
+                    status: values.status,
+                    priority: values.priority,
+                    department: values.department,
+                    hospital: values.hospital,
+                },
+                reason: values.reason,
+
+            });
             toast(
                 <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
           <code className="text-white">{JSON.stringify(values, null, 2)}</code>
@@ -82,6 +121,23 @@ export function MaintenanceForm() {
         }
     }
 
+    function handleConfirm() {
+        try {
+            setSubmittedData(submittedData);
+            toast(
+                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
+                    <code className="text-white">{JSON.stringify(submittedData, null, 2)}</code>
+                </pre>
+            );
+        } catch (error) {
+            console.error('Form submission error', error);
+            toast.error('Failed to submit the form. Please try again.');
+        }
+    }
+    function handleCancel() {
+        setIsDialogOpen(false);
+    }
+
     return (
         <div>
             <Form {...form}>
@@ -89,21 +145,21 @@ export function MaintenanceForm() {
                     onSubmit={form.handleSubmit(onSubmit)}
                     className="space-y-8 max-w-3xl mx-auto py-10"
                 >
-                    <div className="grid grid-cols-12 gap-4">
-                        <div className="col-span-6">
-                            <FormField
-                                control={form.control}
-                                name="employeeID"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Employee ID</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="" type="" {...field} />
-                                        </FormControl>
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
+                    <div className="col-span-6">
+                        <FormField
+                            control={form.control}
+                            name="employeeID"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Employee ID {valid ? ' ✅' : ' ❌'}</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="" type="" {...field} />
+                                    </FormControl>
+
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
                     </div>
                     <div className="grid grid-cols-12 gap-4">
                         <div className="col-span-6">
@@ -229,14 +285,10 @@ export function MaintenanceForm() {
                             </FormItem>
                         )}
                     />
-                    <div className="grid w-full max-w-sm items-center gap-1.5">
-                        <Label htmlFor="picture">Picture</Label>
-                        <Input id="picture" type="file" />
-                    </div>
 
                     <FormField
                         control={form.control}
-                        name="comment"
+                        name="comments"
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Additional Comments</FormLabel>
@@ -246,6 +298,20 @@ export function MaintenanceForm() {
                                         className="resize-none"
                                         {...field}
                                     />
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="requestTime"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
                                 </FormControl>
 
                                 <FormMessage />
@@ -265,7 +331,12 @@ export function MaintenanceForm() {
                     </pre>
                 </div>
             )}
-
+            <ConfirmDialog
+                open={isDialogOpen}
+                onConfirm={handleConfirm}
+                onCancel={handleCancel}
+                selectedInterpreter={submittedData}
+            />
 
         </div>
     );
