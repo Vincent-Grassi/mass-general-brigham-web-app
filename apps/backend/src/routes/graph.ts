@@ -1,10 +1,9 @@
 import express, { Router, Request, Response } from 'express';
-import { Prisma } from 'database';
 import PrismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
-router.get('/chestnut1nodes', async (req: Request, res: Response) => {
+router.get('/chestnut1', async (req: Request, res: Response) => {
     try {
         const nodes = await PrismaClient.nodes.findMany({
             where: {
@@ -16,7 +15,8 @@ router.get('/chestnut1nodes', async (req: Request, res: Response) => {
 
         if (nodes.length === 0) {
             console.log('No nodes');
-            return res.sendStatus(404);
+            res.sendStatus(404);
+            return;
         }
 
         res.status(200).send(nodes);

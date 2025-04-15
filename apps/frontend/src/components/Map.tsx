@@ -4,7 +4,7 @@ import { Graph } from '../../../backend/src/features/pathfindingGraph';
 import { PathfindingNode } from '../../../backend/src/features/pathfindingNode';
 import 'leaflet/dist/leaflet.css';
 import floor from './../../public/Chestnut.svg';
-import axios from 'axios';
+import { fetchChestnutNodes } from '@/components/backend/graph.ts';
 
 interface MapProps {
     parkingID: number;
@@ -90,15 +90,6 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
         .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
         .addTo(map);
 }
-
-const fetchChestnutNodes = async () => {
-    try {
-        const response = await axios.get('/chestnut1nodes');
-        console.log('Fetched nodes:', response.data);
-    } catch (error) {
-        console.error('Error fetching nodes:', error);
-    }
-};
 
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
