@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import { Graph } from '../../../backend/src/features/pathfindingGraph';
-import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode';
+import { PathfindingNode } from '../../../backend/src/features/pathfindingNode';
 import 'leaflet/dist/leaflet.css';
-import floor1 from './../../public/Chestnut_Hill_Floor_1.png';
 import floor from './../../public/Chestnut.svg';
 import axios from 'axios';
 
@@ -90,29 +89,6 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
     previous_route = leaflet
         .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
         .addTo(map);
-}
-
-let starting_node: PathfindingNode = premade_nodes.not_found;
-function set_starting_node(node: PathfindingNode, map: leaflet.Map) {
-    console.log(`Set ${node.getID()} as starting node`);
-    previous_route.remove();
-    if (!(starting_node === node)) {
-        starting_node = node;
-    } else {
-        starting_node = premade_nodes.not_found;
-    }
-}
-
-let ending_node: PathfindingNode = premade_nodes.not_found;
-function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
-    console.log(`Set ${node.getID()} as ending node`);
-    previous_route.remove();
-    if (!(ending_node === node)) {
-        ending_node = node;
-        draw_path(map, starting_node, ending_node);
-    } else {
-        ending_node = premade_nodes.not_found;
-    }
 }
 
 const fetchChestnutNodes = async () => {
