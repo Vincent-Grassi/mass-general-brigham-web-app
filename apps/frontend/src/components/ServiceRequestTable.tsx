@@ -83,18 +83,20 @@ import {
     Trash,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import {ServiceReq, fetchServiceReq, LanguageInterpreter} from "@/components/backend/serviceReqsTypes"
+import {ServiceReq, fetchServiceReq, LanguageInterpreter, Security} from "@/components/backend/serviceReqsTypes"
 import languageInterpreter from "../../../backend/src/routes/serviceReqTypes/language-interpreter.ts";
 
 export type InterpreterRow = {
     id: string
     employeeName: string
     roomNumber: string
-    language?: string
+    department: string
+    hospital: string
     requestTime: string
     status: string
     priority: string
     languageInterpreter?: LanguageInterpreter
+    security?: Security
 }
 
 // Custom filter function for multi-column searching
@@ -139,13 +141,19 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: "requestType",
         header: "Request Type",
         cell: ({ row }) => {
-            // Directly access the original languageInterpreter property
-            const languageInterpreter = row.original.languageInterpreter;
-            return languageInterpreter != null ? (
-                <span>Language Interpreter</span>
-            ) : (
-                <span className="italic text-muted-foreground">Unknown</span>
-            );
+            const { languageInterpreter, security} = row.original;
+
+            if (languageInterpreter != null) {
+                return <span>Language Interpreter</span>;
+            } else if (security != null) {
+                return <span>Security</span>;
+            // } else if (maintenance != null) {
+            //     return <span>Maintenance Request</span>;
+            // } else if (sanitation != null) {
+            //     return <span>Sanitation Request</span>;
+            } else {
+                return <span className="italic text-muted-foreground">Unknown</span>;
+            }
         }
     },
     {
@@ -218,6 +226,10 @@ export default function InterpreterDataTable() {
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
     const [filter, setFilter] = useState<string>("")
+    const [pagination, setPagination] = useState<PaginationState>({
+        pageIndex: 0,
+        pageSize: 10,
+    });
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = useState({})
@@ -237,11 +249,14 @@ export default function InterpreterDataTable() {
                     id: String(index),
                     employeeName: item.employee?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
-                    language: item.languageInterpreter?.language,
+                    department: item.department,
                     requestTime: new Date(item.requestTime).toLocaleString(),
                     status: item.status,
                     priority: item.priority,
+                    hospital: item.hospital,
                     languageInterpreter: item.languageInterpreter,
+                    security: item.security,
+
                 }))
                 setData(formatted)
             } catch (err) {
@@ -258,6 +273,7 @@ export default function InterpreterDataTable() {
         onColumnFiltersChange: setColumnFilters,
         getCoreRowModel: getCoreRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
+        onPaginationChange: setPagination,
         getSortedRowModel: getSortedRowModel(),
         enableSortingRemoval: false,
         getFilteredRowModel: getFilteredRowModel(),
@@ -269,6 +285,7 @@ export default function InterpreterDataTable() {
             columnFilters,
             columnVisibility,
             rowSelection,
+            pagination,
         },
     })
 
@@ -437,7 +454,7 @@ export default function InterpreterDataTable() {
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                                <Link to="/form" className="inline-flex flex-col items-center">
+                                <Link to="/lang-form" className="inline-flex flex-col items-center">
                                     <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
                                 </Link>
                                 <br />
@@ -544,28 +561,73 @@ export default function InterpreterDataTable() {
                     </Table>
                 </div>
 
+
+
                 <div className="flex items-center justify-end space-x-2 py-4">
                     <div className="flex-1 text-sm text-muted-foreground">
                         {table.getFilteredSelectedRowModel().rows.length} of {" "}
                         {table.getFilteredRowModel().rows.length} row(s) selected.
                     </div>
                     <div className="space-x-2">
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => table.previousPage()}
-                            disabled={!table.getCanPreviousPage()}
-                        >
-                            Previous
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => table.nextPage()}
-                            disabled={!table.getCanNextPage()}
-                        >
-                            Next
-                        </Button>
+                        {/* Pagination buttons */}
+                        <div>
+                            <Pagination>
+                                <PaginationContent>
+                                    {/* First page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.firstPage()}
+                                            disabled={!table.getCanPreviousPage()}
+                                            aria-label="Go to first page"
+                                        >
+                                            <ChevronFirst size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                    {/* Previous page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.previousPage()}
+                                            disabled={!table.getCanPreviousPage()}
+                                            aria-label="Go to previous page"
+                                        >
+                                            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                    {/* Next page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.nextPage()}
+                                            disabled={!table.getCanNextPage()}
+                                            aria-label="Go to next page"
+                                        >
+                                            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                    {/* Last page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.lastPage()}
+                                            disabled={!table.getCanNextPage()}
+                                            aria-label="Go to last page"
+                                        >
+                                            <ChevronLast size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                </PaginationContent>
+                            </Pagination>
+                        </div>
                     </div>
                 </div>
             </div>
