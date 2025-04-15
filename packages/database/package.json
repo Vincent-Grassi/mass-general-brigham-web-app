@@ -35,7 +35,7 @@
         "eslint-config-custom": "*",
         "prettier": "*",
         "prettier-config-custom": "*",
-        "prisma": "^6.5.0",
+        "prisma": "6.5.0",
         "ts-config-custom": "*",
         "ts-node": "^10.9.2",
         "tsx": "^4.19.3",

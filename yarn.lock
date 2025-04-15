@@ -5368,7 +5368,7 @@ __metadata:
     eslint-config-custom: "npm:*"
     prettier: "npm:*"
     prettier-config-custom: "npm:*"
-    prisma: "npm:^6.5.0"
+    prisma: "npm:6.5.0"
     ts-config-custom: "npm:*"
     ts-node: "npm:^10.9.2"
     tsx: "npm:^4.19.3"
@@ -8746,7 +8746,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prisma@npm:^6.5.0":
+"prisma@npm:6.5.0":
   version: 6.5.0
   resolution: "prisma@npm:6.5.0"
   dependencies:
@@ -9805,7 +9805,6 @@ __metadata:
     multer: "npm:^1.4.5-lts.2"
     prettier: "npm:^3.5.3"
     prettier-config-custom: "workspace:*"
-    prisma: "npm:^6.5.0"
     react-date-picker: "npm:^11.0.0"
     react-router-dom: "npm:^7.5.0"
     ts-config-custom: "workspace:*"
