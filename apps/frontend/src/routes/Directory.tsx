@@ -10,15 +10,22 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Map from './../components/Map';
-import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
+import { LoadScript } from '@react-google-maps/api';
+import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
+import DirectoryComponent from '@/components/DirectoryComponent.tsx';
+import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
+import AutocompleteLocationSearch from "@/components/AutocompleteLocationSearch.tsx";
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
-    const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
+    const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
+    const [selectedDepartment, setSelectedDepartment] = useState<string>('');
+    const [googleLoaded, setGoogleLoaded] = useState<boolean>(false);
+    const apiLibraries: google.maps.Library[] = ['places', 'maps', 'geocoding', 'geometry', 'core', 'drawing'];
 
     const handleLocation = async (location: string) => {
         try {
@@ -41,18 +48,6 @@ const Directory = () => {
         }
     };
 
-    const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
-
-    const getLocation = () => {
-        navigator.geolocation.getCurrentPosition((position) => {
-            setCurrentLocation(
-                new google.maps.LatLng({
-                    lat: position.coords.latitude,
-                    lng: position.coords.longitude,
-                })
-            );
-        });
-    };
 
     const [showGoogleMap, setShowGoogleMap] = useState(true);
     const toggleMap = () => {
@@ -101,79 +96,79 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.google && window.google.maps) {
+            setGoogleLoaded(true);
+        }
+    }, []);
+
+
     return (
-        <div className="h-screen">
-            <div className="h-screen flex flex-row p-4 gap-4 h-full">
-                <div className="flex flex-col w-[20%]">
-                    <div className="pb-2">
-                        <Button
-                            variant="ghost"
-                            className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                            onClick={() => {
-                                getLocation();
-                                setUselocation(uselocation + 1);
-                            }}
-                        >
-                            <p> Use my Location</p>
-                        </Button>
-                    </div>
-                    <div className="pb-2">
-                        <Button
-                            variant="ghost"
-                            className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                            onClick={() => toggleMap()}
-                        >
-                            <p> Switch View</p>
-                        </Button>
-                    </div>
-                    <div className="p-4 flex justify-center flex-col">
-                        <LocationDropdown
-                            onSelect={(value) => {
-                                setSelectedLocation(value);
-                            }}
-                        />
-                        <DropdownMenu>
-                            <DropdownMenuTrigger className="w-full bg-sky-700">
-                                <div className="p-5">{depLabel}</div>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-full">
-                                <DropdownMenuLabel>Departments</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuRadioGroup
-                                    onValueChange={(val) => {
-                                        setDepartmentLabel(val);
-                                        dropDownSubmit(val);
-                                    }}
-                                >
-                                    {departments.map((dept) => (
-                                        <DropdownMenuRadioItem key={dept} value={dept}>
-                                            {dept}
-                                        </DropdownMenuRadioItem>
-                                    ))}
-                                </DropdownMenuRadioGroup>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    </div>
-                </div>
-                <div className="flex flex-col w-[80%]">
-                    <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                        <p>{depLabel}</p>
-                        {/* Display the value of selected*/}
-                    </div>
-                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                        {showGoogleMap ? (
-                            <MapDisplay
-                                origin={currentLocation}
-                                address={destination}
-                                useUser={uselocation}
+        <>
+            <div className="h-screen">
+                <div className="h-screen flex flex-row p-4 gap-4 h-full">
+                    <div className="flex flex-col w-[20%]">
+                        <div className="pb-2">
+                            <Button
+                                variant="ghost"
+                                className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
+                                onClick={() => toggleMap()}
+                            >
+                                <p> Switch View</p>
+                            </Button>
+                        </div>
+
+                            <AutocompleteLocationSearch setStartLocation={setStartLocation} />
+
+                        <div className="p-4 flex justify-center flex-col">
+                            <LocationDropdown
+                                onSelect={(value) => {
+                                    setSelectedLocation(value);
+                                }}
                             />
-                        ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID} />
-                        )}
+                            <DropdownMenu>
+                                <DropdownMenuTrigger className="w-full bg-sky-700">
+                                    <div className="p-5">{depLabel}</div>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent className="w-full">
+                                    <DropdownMenuLabel>Departments</DropdownMenuLabel>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuRadioGroup
+                                        onValueChange={(val) => {
+                                            setDepartmentLabel(val);
+                                            dropDownSubmit(val);
+                                        }}
+                                    >
+                                        {departments.map((dept) => (
+                                            <DropdownMenuRadioItem key={dept} value={dept}>
+                                                {dept}
+                                            </DropdownMenuRadioItem>
+                                        ))}
+                                    </DropdownMenuRadioGroup>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
+                    </div>
+                    <div className="flex flex-col w-[80%]">
+                        <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                            <p>{depLabel}</p>
+                            {/* Display the value of selected*/}
+                        </div>
+                        <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                            {showGoogleMap ? (
+                                    <MapDisplay
+                                        origin={startLocation}
+                                        address={destination}
+                                        useUser={false}
+                                    />
+                            ) : (
+                                <Map parkingID={parkingID} departmentID={departmentID} />
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 };
 

@@ -19,94 +19,98 @@ model Score {
 }
 
 model Employee {
-  id             String           @id @default(uuid())
-  firstName      String
-  lastName       String
-  department     String
-  language       String
+  id         String @id @default(uuid())
+  firstName  String
+  lastName   String
+  department String
+  language   String
 
   ServiceReq ServiceReq[]
 }
 
 model ServiceReq {
   id          Int       @id @default(autoincrement())
+  department  String
   roomNum     Int
   requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
   comments    String?
+  status      String
+  priority    String
+  hospital    String
 
-  AudioVisualRequest AudioVisualRequest?
+  audioVisualRequest AudioVisualRequest?
 
-  PatientTransport PatientTransport?
+  patientTransport PatientTransport?
 
-  MedicalEquipmentDelivery MedicalEquipmentDelivery?
+  medicalEquipmentDelivery MedicalEquipmentDelivery?
 
-  Maintenance Maintenance?
+  maintenance Maintenance?
 
-  Sanitation Sanitation?
+  sanitation Sanitation?
 
-  Security Security?
+  security Security?
 
-  LanguageInterpreter LanguageInterpreter?
+  languageInterpreter LanguageInterpreter?
 }
 
 model AudioVisualRequest {
-  id         Int         @id
-  serviceReq ServiceReq  @relation(fields: [id], references: [id])
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id])
   type       String
 }
 
 model PatientTransport {
-  id          Int        @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  patient     String
-  building    String
-  vehicle     String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id])
+  patient    String
+  building   String
+  vehicle    String
 }
 
 model MedicalEquipmentDelivery {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  equipment String
-  quantity Int
-  roomNum     Int
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id])
+  equipment  String
+  quantity   Int
+  roomNum    Int
 }
 
 model Maintenance {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id])
+  reason     String
 }
 
 model Sanitation {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  id             Int        @id
+  serviceReq     ServiceReq @relation(fields: [id], references: [id])
+  sanitationType String
+  description    String
 }
 
 model Security {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id])
+  needMHP    Boolean
+  asstNeeded String
 }
 
 model LanguageInterpreter {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  patient String
-  language String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id])
+  patient    String
+  language   String
 }
 
-
-model Directory{
-  id Int @id @default(autoincrement())
+model Directory {
+  id             Int    @id @default(autoincrement())
   physicianGroup String
-  services String
-  floor String
-  roomNumber String
-  telephone String
-  address String
-  hospital String
-
+  services       String
+  floor          String
+  roomNumber     String
+  telephone      String
+  address        String
+  hospital       String
 }

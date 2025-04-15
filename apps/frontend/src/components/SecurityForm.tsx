@@ -1,5 +1,6 @@
 "use client"
 import {
+    useEffect,
     useState
 } from "react"
 import {
@@ -61,21 +62,21 @@ import {
     Textarea
 } from "@/components/ui/textarea"
 
+import ConfirmDialog from "@/components/ConfirmDialog.tsx";
+import {submitSecurityRequest, checkEmployeeID, submitLanguageRequest} from "./backend/langform.ts";
 import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
 
-
-
 const formSchema = z.object({
-    firstName: z.string().min(1),
-    lastName: z.string().min(1),
+    employeeID: z.string().min(1).optional(),
     priority: z.string(),
-    physicianGroup: z.string(),
+    department: z.string(),
+    roomNum: z.string(),
     asstNeeded: z.string(),
     needMHP: z.boolean(),
-    date: z.coerce.date().optional(),
+    requestTime: z.string().min(1),
     status: z.string(),
     comments: z.string().optional(),
-    hospital: z.string().min(1)
+    hospital: z.string().min(1),
 });
 
 export default function MyForm() {
@@ -83,298 +84,344 @@ export default function MyForm() {
     const form = useForm < z.infer < typeof formSchema >> ({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            firstName: "",
-            lastName: "",
+            employeeID: "",
             priority: "",
-            physicianGroup: "",
+            department: "",
             asstNeeded: "",
             needMHP: false,
-            date: new Date(),
+            requestTime: "",
             status: "",
             comments: "",
             hospital: ""
         }
     })
-
+    const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [currentLocation, setCurrentLocation] = useState<string>('');
     const [currentDepartment, setCurrentDepartment] = useState<string>("");
     const handleDepartmentChange = (location: string, department: string) => {
         setCurrentLocation(location);
         setCurrentDepartment(department);
+        form.setValue('hospital', location);
+        form.setValue('department', department);
     };
 
+    const watchemployeeID = form.watch('employeeID');
+    const [valid, setValid] = useState<boolean>(false);
 
-    function onSubmit(values: z.infer < typeof formSchema > ) {
+    useEffect(() =>{
+        const validate = async () =>{
+            if(watchemployeeID){
+                try {
+                    const result = await checkEmployeeID({employeeID:watchemployeeID})
+                    console.log("result",result)
+                    if (!result.data)
+                        setValid(false);
+                    else setValid(true);
+                }
+                catch {
+                    console.log("not found");
+                }
+
+            }
+        }
+        validate();
+    },[watchemployeeID])
+
+    function handleConfirm() {
         try {
-            console.log(values);
+            setSubmittedData(submittedData);
             toast(
                 <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <code className="text-white">{JSON.stringify(values, null, 2)}</code>
-        </pre>
+                    <code className="text-white">{JSON.stringify(submittedData, null, 2)}</code>
+                </pre>
             );
         } catch (error) {
-            console.error("Form submission error", error);
-            toast.error("Failed to submit the form. Please try again.");
+            console.error('Form submission error', error);
+            toast.error('Failed to submit the form. Please try again.');
+        }
+    }
+    function handleCancel() {
+        setIsDialogOpen(false); // Close the dialog without submitting
+    }
+
+    function onSubmit(values: z.infer<typeof formSchema>) {
+        setIsDialogOpen(true);
+        try {
+            console.log(values);
+            setSubmittedData(values);
+            toast(
+                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
+                    <code className="text-white">{JSON.stringify(values, null, 2)}</code>
+                </pre>
+            );
+
+            submitSecurityRequest({
+                serviceReq: {
+                    employeeID: values.employeeID,
+                    roomNum: Number(values.roomNum),
+                    requestTime: new Date(values.requestTime ?? ''),
+                    comments: values.comments,
+                    status: values.status,
+                    priority: values.priority,
+                    department: values.department,
+                    hospital: values.hospital,
+                },
+                asstNeeded: values.asstNeeded,
+                needMHP: values.needMHP,
+            });
+            console.log("submit")
+        } catch (error) {
+            console.error('Form submission error', error);
+            toast.error('Failed to submit the form. Please try again.');
         }
     }
 
     return (
-        <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl mx-auto py-10">
+        <div>
+            <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl mx-auto py-10">
 
-                <div className="grid grid-cols-12 gap-4">
+                    <div className="grid grid-cols-12 gap-4">
 
-                    <div className="col-span-6">
+                        <div className="col-span-6">
+                            <FormField
+                                control={form.control}
+                                name="employeeID"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Employee ID {valid ? ' ✅' : ' ❌'}</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="" type="" {...field} />
+                                        </FormControl>
 
-                        <FormField
-                            control={form.control}
-                            name="firstName"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>First Name</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder=""
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
 
-                                            type="text"
-                                            {...field} />
-                                    </FormControl>
-
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
                     </div>
 
-                    <div className="col-span-6">
-
-                        <FormField
-                            control={form.control}
-                            name="lastName"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Last Name</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder=""
-
-                                            type="text"
-                                            {...field} />
-                                    </FormControl>
-
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
-
-                </div>
-
-                <FormField
-                    control={form.control}
-                    name="priority"
-                    render={({ field }) => (
-                        <FormItem className="space-y-3">
-                            <FormLabel>Priority</FormLabel>
-                            <FormControl>
-                                <RadioGroup
-                                    onValueChange={field.onChange}
-                                    className="flex flex-col space-y-1"
-                                >
-                                    {[
-                                        ["Low", "low"],
-                                        ["Medium", "medium"],
-                                        ["High", "high"],
-                                        ["Emergency", "emergency"]
-                                    ].map((option, index) => (
-                                        <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
-                                            <FormControl>
-                                                <RadioGroupItem value={option[1]} />
-                                            </FormControl>
-                                            <FormLabel className="font-normal">
-                                                {option[0]}
-                                            </FormLabel>
-                                        </FormItem>
-                                    ))}
-                                </RadioGroup>
-                            </FormControl>
-
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <>
                     <FormField
                         control={form.control}
-                        name="hospital"
+                        name="priority"
                         render={({ field }) => (
-                            <input type="hidden" {...field} />
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="physicianGroup"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Directory</FormLabel>
-                                <div>
-                                    <LocationDepartmentSelector onChange={handleDepartmentChange} />
-                                    <p>
-                                        Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
-                                    </p>
-                                </div>
+                            <FormItem className="space-y-3">
+                                <FormLabel>Priority</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Low", "low"],
+                                            ["Medium", "medium"],
+                                            ["High", "high"],
+                                            ["Emergency", "emergency"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
+
                                 <FormMessage />
                             </FormItem>
                         )}
                     />
-                </>
+                    <>
+                        <FormField
+                            control={form.control}
+                            name="hospital"
+                            render={({ field }) => (
+                                <input type="hidden" {...field} />
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="department"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Directory</FormLabel>
+                                    <div>
+                                        <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                        <p>
+                                            Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                        </p>
+                                    </div>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </>
 
-                <FormField
-                    control={form.control}
-                    name="asstNeeded"
-                    render={({ field }) => (
-                        <FormItem className="space-y-3">
-                            <FormLabel>Level of Assistance Needed</FormLabel>
-                            <FormControl>
-                                <RadioGroup
-                                    onValueChange={field.onChange}
-                                    className="flex flex-col space-y-1"
-                                >
-                                    {[
-                                        ["Minimal", "minimal"],
-                                        ["Moderate", "moderate"],
-                                        ["Extensive", "extensive"]
-                                    ].map((option, index) => (
-                                        <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
-                                            <FormControl>
-                                                <RadioGroupItem value={option[1]} />
-                                            </FormControl>
-                                            <FormLabel className="font-normal">
-                                                {option[0]}
-                                            </FormLabel>
-                                        </FormItem>
-                                    ))}
-                                </RadioGroup>
-                            </FormControl>
+                    <div className="grid grid-cols-12 gap-4">
+                        <div className="col-span-6">
+                            <FormField
+                                control={form.control}
+                                name="roomNum"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Room Number:</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="" type="" {...field} />
+                                        </FormControl>
 
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+                    </div>
 
-                <FormField
-                    control={form.control}
-                    name="needMHP"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                            <FormControl>
-                                <Checkbox
-                                    checked={field.value}
-                                    onCheckedChange={field.onChange}
-
-                                />
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                                <FormLabel>Do you need a mental health professional?</FormLabel>
+                    <FormField
+                        control={form.control}
+                        name="asstNeeded"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormLabel>Level of Assistance Needed</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Minimal", "minimal"],
+                                            ["Moderate", "moderate"],
+                                            ["Extensive", "extensive"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
 
                                 <FormMessage />
-                            </div>
-                        </FormItem>
-                    )}
-                />
+                            </FormItem>
+                        )}
+                    />
 
-                <FormField
-                    control={form.control}
-                    name="date"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-col">
-                            <FormLabel>Schedule Ahead</FormLabel>
-                            <Popover>
-                                <PopoverTrigger asChild>
-                                    <Button
-                                        variant="outline"
-                                        className={cn(
-                                            "w-[240px] justify-start text-left font-normal",
-                                            !field.value && "text-muted-foreground"
-                                        )}
-                                    >
-                                        {field.value ? (
-                                            format(field.value, "PPP")
-                                        ) : (
-                                            <span>Pick a date</span>
-                                        )}
-                                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                    </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0 z-50" align="start">
-                                    <Calendar
-                                        mode="single"
-                                        selected={field.value}
-                                        onSelect={field.onChange}
-                                        initialFocus
+                    <FormField
+                        control={form.control}
+                        name="needMHP"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                                <FormControl>
+                                    <Checkbox
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+
                                     />
-                                </PopoverContent>
-                            </Popover>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                                </FormControl>
+                                <div className="space-y-1 leading-none">
+                                    <FormLabel>Do you need a mental health professional?</FormLabel>
 
-                <FormField
-                    control={form.control}
-                    name="status"
-                    render={({ field }) => (
-                        <FormItem className="space-y-3">
-                            <FormLabel>Status</FormLabel>
-                            <FormControl>
-                                <RadioGroup
-                                    onValueChange={field.onChange}
-                                    className="flex flex-col space-y-1"
-                                >
-                                    {[
-                                        ["Unassigned", "unassigned"],
-                                        ["Assigned", "assigned"],
-                                        ["Working", "working"],
-                                        ["Done", "done"]
-                                    ].map((option, index) => (
-                                        <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
-                                            <FormControl>
-                                                <RadioGroupItem value={option[1]} />
-                                            </FormControl>
-                                            <FormLabel className="font-normal">
-                                                {option[0]}
-                                            </FormLabel>
-                                        </FormItem>
-                                    ))}
-                                </RadioGroup>
-                            </FormControl>
+                                    <FormMessage />
+                                </div>
+                            </FormItem>
+                        )}
+                    />
 
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                    <FormField
+                        control={form.control}
+                        name="requestTime"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="status"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormLabel>Status</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Unassigned", "unassigned"],
+                                            ["Assigned", "assigned"],
+                                            ["Working", "working"],
+                                            ["Done", "done"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
 
 
-                <FormField
-                    control={form.control}
-                    name="comments"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Additional Comments</FormLabel>
-                            <FormControl>
-                                <Textarea
-                                    placeholder=""
-                                    className="resize-none"
-                                    {...field}
-                                />
-                            </FormControl>
+                    <FormField
+                        control={form.control}
+                        name="comments"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Additional Comments</FormLabel>
+                                <FormControl>
+                                    <Textarea
+                                        placeholder=""
+                                        className="resize-none"
+                                        {...field}
+                                    />
+                                </FormControl>
 
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <Button type="submit">Submit</Button>
-            </form>
-        </Form>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <Button type="submit">Submit</Button>
+                </form>
+            </Form>
+
+        {submittedData && (
+            <div className="mt-8 p-4 bg-slate-200">
+                <h2 className="text-xl font-bold">Submitted Data:</h2>
+                <pre className="mt-2 p-4 bg-slate-950 text-white">
+                            <code>{JSON.stringify(submittedData, null, 2)}</code>
+                        </pre>
+            </div>
+        )}
+
+        <ConfirmDialog
+            open={isDialogOpen}
+            onConfirm={handleConfirm}
+            onCancel={handleCancel}
+            selectedInterpreter={submittedData}
+        />
+    </div>
     )
 }
