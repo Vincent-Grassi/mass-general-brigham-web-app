@@ -47,7 +47,7 @@ const items = [
         ),
         header: (
             <Link
-                to="/maitenance-form"
+                to="/maintenance-form"
                 className="w-full h-40 flex items-center justify-center rounded-xl bg-white "
             >
                 <img
