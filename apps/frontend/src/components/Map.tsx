@@ -49,7 +49,7 @@ const floor_one_nodes = [
     { id: 33, connected: [32], coords: [42.32626442597072, -71.14986776129898] },
 ];
 
-const floor_one_graph = new Graph(floor_one_nodes.length);
+const floor_one_graph = new Graph();
 let floor_one_graph_populated = false;
 
 function populate_floor_one_graph() {
@@ -196,12 +196,12 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                     .addTo(map);
             });
 
-            // draw_path(
-            //     map,
-            //     floor_one_graph.find_node_by_id(parkingID.toString()),
-            //     floor_one_graph.find_node_by_id(departmentID.toString())
-            // );
-            // Cleanup on unmount
+            draw_path(
+                map,
+                floor_one_graph.find_node_by_id(parkingID.toString()),
+                floor_one_graph.find_node_by_id(departmentID.toString())
+            );
+
             return () => {
                 map.remove();
             };
