@@ -7,10 +7,7 @@ import {
     AlertDialogAction,
     AlertDialogCancel,
     AlertDialogContent,
-    AlertDialogDescription,
     AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -20,28 +17,13 @@ import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
-    DropdownMenuGroup,
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuPortal,
-    DropdownMenuSeparator,
-    DropdownMenuShortcut,
-    DropdownMenuSub,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 import {
     Table,
     TableBody,
@@ -55,7 +37,6 @@ import {
     ColumnFiltersState,
     FilterFn,
     PaginationState,
-    Row,
     SortingState,
     VisibilityState,
     flexRender,
@@ -73,16 +54,12 @@ import {
     ChevronLeft,
     ChevronRight,
     ChevronUp,
-    CircleAlert,
-    CircleX,
     Columns3,
-    Ellipsis,
     Filter,
-    ListFilter,
     Plus,
     Trash,
 } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
     fetchServiceReq,
     LanguageInterpreter,
@@ -106,7 +83,6 @@ export type InterpreterRow = {
     maintenance?: Maintenance
 }
 
-// Custom filter function for multi-column searching
 const multiColumnFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue) => {
     const searchableRowContent = `${row.original.employeeName} `.toLowerCase();
     const searchTerm = (filterValue ?? "").toLowerCase();
@@ -123,6 +99,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
     {
         id: "select",
         header: ({ table }) => (
+
             <Checkbox
                 checked={
                     table.getIsAllPageRowsSelected() ||
@@ -130,16 +107,21 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 }
                 onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
+                className="translate-y-[2px]"
 
             />
         ),
         cell: ({ row }) => (
             <Checkbox
+
                 checked={row.getIsSelected()}
                 onCheckedChange={(value) => row.toggleSelected(!!value)}
                 aria-label="Select row"
+                className="translate-y-[2px]"
             />
+
         ),
+        size: 10,
         enableSorting: false,
         enableHiding: false,
     },
@@ -344,9 +326,9 @@ export default function InterpreterDataTable() {
         if (selectedRowIds.length > 0) {
             // Filter out the selected rows
             const updatedData = data.filter((item) => !selectedRowIds.includes(item.id));
-            setData(updatedData); // Update the data state with the remaining rows
-            setRowSelection({}); // Clear row selection after deletion
-            setShowDeleteConfirm(false); // Close the confirmation dialog
+            setData(updatedData);
+            setRowSelection({});
+            setShowDeleteConfirm(false);
         }
     };
 
@@ -354,7 +336,7 @@ export default function InterpreterDataTable() {
         <div className="w-full flex justify-center">
             <div className="w-full max-w-6xl">
                 <div className="flex items-center justify-between py-4">
-                    {/* Filter and Status section */}
+                    {/* filter and status */}
                     <div className="flex items-center space-x-3">
                         <Input
                             placeholder="Filter by employee..."
@@ -371,7 +353,6 @@ export default function InterpreterDataTable() {
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                                {/* Dynamically render columns for selection */}
                                 {table
                                     .getAllColumns()
                                     .filter((column) => column.getCanHide())
@@ -386,7 +367,6 @@ export default function InterpreterDataTable() {
                                     ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        {/* Filter by status */}
                         <Popover>
                             <PopoverTrigger asChild>
                                 <Button variant="outline">
@@ -425,9 +405,8 @@ export default function InterpreterDataTable() {
                         </Popover>
                     </div>
 
-                    {/* Create Request Button  and delete aligned to the right */}
+                    {/* create request and delete button aligned to table on right */}
                     <div className="ml-auto">
-                        {/* Delete Button */}
                         {Object.keys(rowSelection).length > 0 && (
                             <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
@@ -479,7 +458,6 @@ export default function InterpreterDataTable() {
                                 <Link to="/sanitation-form" className="inline-flex flex-col items-center">
                                     <DropdownMenuItem>Sanitation</DropdownMenuItem>
                                 </Link>
-                                {/* Add more request types as needed */}
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
@@ -504,7 +482,6 @@ export default function InterpreterDataTable() {
                                                     )}
                                                     onClick={header.column.getToggleSortingHandler()}
                                                     onKeyDown={(e) => {
-                                                        // Enhanced keyboard handling for sorting
                                                         if (
                                                             header.column.getCanSort() &&
                                                             (e.key === "Enter" || e.key === " ")
@@ -579,11 +556,11 @@ export default function InterpreterDataTable() {
                         {table.getFilteredRowModel().rows.length} row(s) selected.
                     </div>
                     <div className="space-x-2">
-                        {/* Pagination buttons */}
+                        {/* pagination buttons */}
                         <div>
                             <Pagination>
                                 <PaginationContent>
-                                    {/* First page button */}
+                                    {/* first page button */}
                                     <PaginationItem>
                                         <Button
                                             size="icon"
@@ -596,7 +573,7 @@ export default function InterpreterDataTable() {
                                             <ChevronFirst size={16} strokeWidth={2} aria-hidden="true" />
                                         </Button>
                                     </PaginationItem>
-                                    {/* Previous page button */}
+                                    {/* previous page button */}
                                     <PaginationItem>
                                         <Button
                                             size="icon"
@@ -609,7 +586,7 @@ export default function InterpreterDataTable() {
                                             <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
                                         </Button>
                                     </PaginationItem>
-                                    {/* Next page button */}
+                                    {/* next page button */}
                                     <PaginationItem>
                                         <Button
                                             size="icon"
@@ -622,7 +599,7 @@ export default function InterpreterDataTable() {
                                             <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
                                         </Button>
                                     </PaginationItem>
-                                    {/* Last page button */}
+                                    {/* last page button */}
                                     <PaginationItem>
                                         <Button
                                             size="icon"
