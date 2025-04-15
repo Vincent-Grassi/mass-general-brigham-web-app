@@ -15,6 +15,7 @@ import DirectoryAdmin from './routes/DirectoryAdmin.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import LangFormPage from './routes/LangFormPage.tsx';
 import SecurityFormPage from './routes/SecurityFormPage.tsx';
+import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
 import MaintenanceForm from "@/components/MaintenanceForm.tsx";
@@ -35,14 +36,15 @@ const router = createBrowserRouter([
             { path: 'login', element: <LoginPage /> },
             { path: 'lang-form', element: <LangFormPage /> },
             { path: 'security-form', element: <SecurityFormPage /> },
+            {path: 'sanitation-form', element: <SanitationFormPage /> },
             { path: 'assigned', element: <AssignedPage /> },
             { path: 'employee', element: <EmployeePage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
             { path: 'service-request-table', element: <ServiceRequestTable /> },
             { path: 'maintenance-form', element: <MaintenanceForm /> },
-            { path: 'security-form', element: <SecurityForm/> },
-            { path: 'sanitation-form', element: <SanitationForm /> }
+           // { path: 'security-form', element: <SecurityForm/> },
+            //{ path: 'sanitation-form', element: <SanitationForm /> }
         ],
     }
 ]);
