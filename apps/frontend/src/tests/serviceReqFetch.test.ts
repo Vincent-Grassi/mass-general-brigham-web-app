@@ -1,14 +1,18 @@
 import { expect, test, describe, vi } from 'vitest';
 import axios from 'axios';
 import { fetchLanguageInterpreter } from '../components/backend/serviceReqsTypes.ts';
-import {submitServiceReq} from "@/components/backend/langform.ts";
-import { API_ROUTES } from "common/src/constants.ts";
+import { submitServiceReq } from '@/components/backend/langform.ts';
+import { API_ROUTES } from 'common/src/constants.ts';
 
 describe('fetchLanguageInterpreter', () => {
     test('fetches language interpreters', async () => {
         const mockInterpreters = [
             {
-                serviceReq: { roomNum: 101, requestTime: new Date('2025-04-08T12:00:00Z'), employeeID: 'emp123' },
+                serviceReq: {
+                    roomNum: 101,
+                    requestTime: new Date('2025-04-08T12:00:00Z'),
+                    employeeID: 'emp123',
+                },
                 patient: 'John Doe',
                 language: 'Spanish',
             },
@@ -26,7 +30,11 @@ describe('fetchLanguageInterpreter', () => {
 describe('submitServiceReq', () => {
     test('calls axios.post with the correct URL and request payload', async () => {
         const mockRequest = {
-            serviceReq: { roomNum: 101, requestTime: new Date('2025-04-08T12:00:00Z'), employeeID: 'emp123' },
+            serviceReq: {
+                roomNum: 101,
+                requestTime: new Date('2025-04-08T12:00:00Z'),
+                employeeID: 'emp123',
+            },
             patient: 'John Doe',
             language: 'Spanish',
         };
