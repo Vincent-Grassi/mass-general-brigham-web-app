@@ -39,6 +39,7 @@ import SanitationConfirmDialog from "@/components/SanitationConfirmDialog.tsx";
 import {submitSanitationRequest, checkEmployeeID} from "./backend/langform.ts";
 import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
 import { Label } from "@/components/ui/label";
+import ConfirmDialog from "@/components/ConfirmDialog";
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -388,11 +389,11 @@ export default function MyForm() {
                 </div>
             )}
 
-            <SanitationConfirmDialog
+            <ConfirmDialog
                 open={isDialogOpen}
                 onConfirm={handleConfirm}
                 onCancel={handleCancel}
-                data={submittedData}
+                selectedInterpreter={submittedData}
             />
         </div>
     )
