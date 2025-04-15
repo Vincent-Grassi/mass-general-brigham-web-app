@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
-import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
+import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage.tsx';
+import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
 const DirectoryInfo = () => {
     const [departments, setDepartments] = useState<string[]>([]);
-    const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
 
@@ -18,7 +18,7 @@ const DirectoryInfo = () => {
             const fullresponse = await fetch(
                 `/api/directory/by-location-all/${encodeURIComponent(location)}`
             );
-            if (!response.ok) throw new Error('Failed to fetch departments');
+            // if (!response.ok) throw new Error('Failed to fetch departments');
             const full = await fullresponse.json();
             const data = await response.json();
             console.log(location, data);
@@ -58,7 +58,6 @@ const DirectoryInfo = () => {
                                     variant="ghost"
                                     className="text-sm w-full text-center whitespace-break-spaces"
                                     onClick={() => {
-                                        setDepartmentLabel(dept);
                                         setSelectedDepartment(dept);
                                     }}
                                 >
@@ -71,16 +70,28 @@ const DirectoryInfo = () => {
             </div>
 
             <div className="flex flex-col w-full">
-                <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
-                    <p>{depLabel}</p>
-                    {/* Display the value of selected*/}
-                </div>
-                <div className="flex justify-start my-4 ml-[270px]">
+                <div className="flex justify-start max-w-full max-h-full">
                     {selectedLocation && selectedDepartment && (
-                        <div className="max-w-4xl">
-                            <DirectoryDepartmentDetails
+                        <div className="max-w-full">
+                            {/*<DirectoryDepartmentDetails*/}
+                            {/*    location={selectedLocation}*/}
+                            {/*    department={selectedDepartment}*/}
+                            {/*/>*/}
+                            <DefaultDirectoryPage
                                 location={selectedLocation}
                                 department={selectedDepartment}
+                            ></DefaultDirectoryPage>
+                        </div>
+                    )}
+                    {!selectedDepartment && (
+                        <div className="relative rounded-lg w-full min-h-[1000px] bg-background  border">
+                            <FlickeringGrid
+                                className="z-0 absolute inset-0 size-full"
+                                squareSize={10}
+                                gridGap={6}
+                                color="#033F73"
+                                maxOpacity={0.5}
+                                flickerChance={0.1}
                             />
                         </div>
                     )}
