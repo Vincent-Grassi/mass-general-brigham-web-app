@@ -12,16 +12,17 @@ const PageFooter: React.FC = () => {
                 />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 text-sm w-full">
                 <div>
-                    <Label className="text-white text-lg block mb-1">
+                    <Label className="text-white text-base block mb-1">
                         Brigham and Women’s Hospital
                     </Label>
                     <p>
                         75 Francis Street<br />
                         Boston, MA 02115<br />
+                        (617) 732-5500
                     </p>
                 </div>
                 <div>
-                    <Label className="text-white text-lg block mb-1">
+                    <Label className="text-white text-base block mb-1">
                         Brigham and Women’s Faulkner Hospital
                     </Label>
                     <p>
@@ -31,7 +32,7 @@ const PageFooter: React.FC = () => {
                     </p>
                 </div>
                 <div>
-                    <Label className="text-white text-lg block mb-1">
+                    <Label className="text-white text-base block mb-1">
                         Mass General Brigham Healthcare Center (Chestnut Hill)
                     </Label>
                     <p>
@@ -41,7 +42,7 @@ const PageFooter: React.FC = () => {
                     </p>
                 </div>
                 <div>
-                    <Label className="text-white text-lg block mb-1">
+                    <Label className="text-white text-base block mb-1">
                         Dana-Farber Brigham Cancer Center at Foxborough
                     </Label>
                     <p>

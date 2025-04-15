@@ -16,6 +16,12 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
 import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
+import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
+import MaintenanceForm from "@/components/MaintenanceForm.tsx";
+import SecurityForm from "@/components/SecurityForm.tsx";
+import SanitationForm from "@/components/SanitationForm.tsx";
+
+import {GoogleMapsProvider} from './components/GoogleMapsProvider.tsx'
 
 const router = createBrowserRouter([
     {
@@ -23,7 +29,7 @@ const router = createBrowserRouter([
         element: <App />,
         children: [
             { path: '', element: <ExamplePage /> },
-            { path: 'directory', element: <Directory /> },
+            { path: 'directory', element: <GoogleMapsProvider><Directory /></GoogleMapsProvider> },
             { path: 'directory-info', element: <DirectoryInfo /> },
             { path: 'directory-admin', element: <DirectoryAdmin /> },
             { path: 'login', element: <LoginPage /> },
@@ -33,8 +39,12 @@ const router = createBrowserRouter([
             { path: 'submitted-requests', element: <ServiceReqsPage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
+            { path: 'service-request-table', element: <ServiceRequestTable /> },
+            { path: 'maintenance-form', element: <MaintenanceForm /> },
+            { path: 'security-form', element: <SecurityForm/> },
+            { path: 'sanitation-form', element: <SanitationForm /> }
         ],
-    },
+    }
 ]);
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
@@ -43,3 +53,4 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
         <RouterProvider router={router} />
     </React.StrictMode>
 );
+

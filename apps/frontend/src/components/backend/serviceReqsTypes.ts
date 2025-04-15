@@ -9,7 +9,12 @@ export interface ServiceReq {
     employeeID?: string;
     employee?: Employee;
     requestTime: Date;
-    comments?: string;
+    comments: string;
+    priority: string;
+    status: string;
+    languageInterpreter?: LanguageInterpreter;
+    maintenance?: Maintenance;
+    security?: Security;
 }
 
 export interface Employee{
@@ -105,5 +110,10 @@ export async function fetchSecurity(): Promise<Security[]> {
 // Get language interpreter requests
 export async function fetchLanguageInterpreter(): Promise<LanguageInterpreter[]> {
     const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
+    return res.data;
+}
+
+export async function fetchServiceReq(): Promise<ServiceReq[]> {
+    const res = await axios.get(API_ROUTES.SERVICEREQS);
     return res.data;
 }

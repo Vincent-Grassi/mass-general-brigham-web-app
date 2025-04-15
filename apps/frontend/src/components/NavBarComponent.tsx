@@ -31,7 +31,8 @@ const NavBar = () => {
                     <NavigationMenu className="ml-25">
                         <NavigationMenuList>
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger className="cursor-pointer">Plan a Visit</NavigationMenuTrigger>
+                                <NavigationMenuTrigger className="cursor-pointer"
+                                                       onClick={() => navigate('/directory')}>Plan a Visit</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink>Chestnut Hill</NavigationMenuLink>
                                     <NavigationMenuLink>Patriot Place</NavigationMenuLink>
@@ -42,7 +43,11 @@ const NavBar = () => {
 
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger className="cursor-pointer"
-                                                       onClick={() => navigate('/directory')}>Directory</NavigationMenuTrigger>
+                                                       onClick={() => navigate('/directory-info')}>Directory</NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                    <NavigationMenuLink
+                                        onClick={() => navigate('/directory-admin')}>Directory Admin</NavigationMenuLink>
+                                </NavigationMenuContent>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
