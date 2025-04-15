@@ -157,7 +157,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                 .addTo(map);
 
             floor_one_graph.getNodes().forEach((node) => {
-                leaflet
+                const circle = leaflet
                     .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
                         color: 'red',
                         fillColor: '#f03',
@@ -165,29 +165,35 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                         radius: 1,
                     })
                     .addTo(map);
+                circle
+                    .bindTooltip(node.getID(), { permanent: true, direction: 'top' })
+                    .openTooltip();
             });
-            //
-            // floor_one_graph.getNodes().forEach((node) => {
-            //     floor_one_graph.get_neighbors(node).forEach((neighbor) => {
-            //         const point_list = [
-            //             new leaflet.LatLng(node.getLatitude(), node.getLongitude()),
-            //             new leaflet.LatLng(neighbor.getLatitude(), neighbor.getLongitude()),
-            //         ];
-            //         leaflet
-            //             .polyline(point_list, {
-            //                 color: 'green',
-            //                 fillColor: 'green',
-            //                 weight: 3,
-            //             })
-            //             .addTo(map);
-            //         console.log(`Added line between ${node.getID()} and ${neighbor.getID()}`);
-            //     });
-            // });
-            draw_path(
-                map,
-                floor_one_graph.find_node_by_id(parkingID.toString()),
-                floor_one_graph.find_node_by_id(departmentID.toString())
-            );
+
+            floor_one_graph.getEdges().forEach((edge) => {
+                const nodeA = edge.getNodeA();
+                const nodeB = edge.getNodeB();
+
+                const edgeLine = leaflet
+                    .polyline(
+                        [
+                            [nodeA.getLatitude(), nodeA.getLongitude()],
+                            [nodeB.getLatitude(), nodeB.getLongitude()],
+                        ],
+                        {
+                            color: 'red',
+                            weight: 1,
+                            opacity: 0.5,
+                        }
+                    )
+                    .addTo(map);
+            });
+
+            // draw_path(
+            //     map,
+            //     floor_one_graph.find_node_by_id(parkingID.toString()),
+            //     floor_one_graph.find_node_by_id(departmentID.toString())
+            // );
             // Cleanup on unmount
             return () => {
                 map.remove();
