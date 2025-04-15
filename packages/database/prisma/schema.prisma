@@ -30,13 +30,15 @@ model Employee {
 
 model ServiceReq {
   id          Int       @id @default(autoincrement())
+  department  String
   roomNum     Int
   requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
-  comments    String
+  comments    String?
   status      String
   priority    String
+  hospital    String
 
   audioVisualRequest AudioVisualRequest?
 
@@ -90,7 +92,8 @@ model Sanitation {
 model Security {
   id Int @id
   serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  needMHP Boolean
+  asstNeeded  String
 }
 
 model LanguageInterpreter {

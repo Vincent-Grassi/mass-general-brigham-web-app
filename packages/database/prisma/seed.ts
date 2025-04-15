@@ -62,15 +62,13 @@ async function main() {
     //     ], skipDuplicates: true
     // });
 
-    await prismaClient.serviceReq.createMany({
-        data: [
-            { id: 2001, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency' },
-            { id: 2002, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002',  comments: 'Interpreter is not trilingual', status: 'Unassigned', priority: 'Low'},
-            { id: 2003, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002',  comments: 'Interpreter is not trilingual', status: 'Done', priority: 'Medium'},
-            { id: 2004, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002',  comments: 'Interpreter is not trilingual', status: 'Working', priority: 'High'},
-        ],
-        skipDuplicates: true,
-    });
+    // await prismaClient.serviceReq.createMany({
+    //     data: [
+    //         { id: 2001, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001' },
+    //         { id: 2002, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002' },
+    //     ],
+    //     skipDuplicates: true,
+    // });
     //
     // // Seed AudioVisualRequest records (one-to-one via same id)
     // await prismaClient.audioVisualRequest.createMany({
@@ -122,12 +120,12 @@ async function main() {
     // });
     //
     // // Seed LanguageInterpreter records
-    await prismaClient.languageInterpreter.createMany({
-        data: [
-            { id: 2001, patient: 'Jane Smith', language: 'Spanish' }
-        ],
-        skipDuplicates: true,
-    });
+    // await prismaClient.languageInterpreter.createMany({
+    //     data: [
+    //         { id: 2001, patient: 'Jane Smith', language: 'Spanish' }
+    //     ],
+    //     skipDuplicates: true,
+    // });
     await prismaClient.directory.createMany({
         data: [
             {
