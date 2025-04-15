@@ -44,32 +44,54 @@ const DirectoryComponent = ({ location }: { location: string }) => {
     };
 
     return (
-        <div className="p-6 space-y-4 bg-white rounded-lg shadow-lg w-[60%] mx-auto mt-8">
-            {/* Export Button */}
-            <Button
-                className="cursor-pointer bg-blue-800 hover:bg-blue-900 text-white w-full"
-                onClick={handleExport}
-            >
-                Export Directory
-            </Button>
+        <div className="px-6 space-y-10">
+            <div className="grid grid-cols-2 gap-10">
+                {/* Export Button */}
+                <div className="flex flex-col items-center">
+                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-15 flex flex-col items-center">
+                    <img
+                        src="/export-icon.png"
+                        alt="Export Icon"
+                        className="w-auto h-60 border-secondary"
+                    />
+                    <Button
+                        className="cursor-pointer mt-8 px-9 py-5"
+                        onClick={handleExport}
+                    >
+                        Export Directory
+                    </Button>
+                </div>
+                </div>
 
-            {/* Import Toggle Button */}
-            <Button
-                className="cursor-pointer bg-blue-800 hover:bg-blue-900 text-white w-full"
-                onClick={() => setShowFileInput(!showFileInput)}
-            >
-                {showFileInput ? 'Cancel Import' : 'Import Directory'}
-            </Button>
-            
+                {/* Import Section */}
+                <div className="flex flex-col items-center">
+                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-15 flex flex-col items-center">
+                    <img
+                        src="/import-icon.png"
+                        alt="Import Icon"
+                        className="w-auto h-60 border-secondary"
+                    />
+                    <Button
+                        className="cursor-pointer mt-8 px-9 py-5"
+                        onClick={() => setShowFileInput(true)}
+                    >
+                        Import Directory
+                    </Button>
+                </div>
+                </div>
+
+            </div>
+
+            {/* File Input */}
             {showFileInput && (
-                <div className="space-y-4 mt-4">
+                <div className="flex flex-col items-center space-y-4">
                     <input
                         type="file"
                         onChange={handleFileChange}
-                        className="block w-full text-sm text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
+                        className="block w-full max-w-md text-base bg-white text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
                     />
                     <Button
-                        className="cursor-pointer bg-blue-800 hover:bg-blue-900 text-white w-full"
+                        className="cursor-pointer px-9 py-5"
                         onClick={handleFileUpload}
                     >
                         Upload File
@@ -77,6 +99,41 @@ const DirectoryComponent = ({ location }: { location: string }) => {
                 </div>
             )}
         </div>
+
+        // <div className="p-6 space-y-4 bg-white border-10 border-secondary rounded-xl shadow-lg w-[60%] mx-auto">
+        //     {/*<div className="p-6 space-y-4 bg-white rounded-xl shadow-lg w-[60%]">*/}
+        //     {/* Export Button */}
+        //     <Button
+        //         className="cursor-pointer"
+        //         onClick={handleExport}
+        //     >
+        //         Export Directory
+        //     </Button>
+        //
+        //     {/* Import Toggle Button */}
+        //     <Button
+        //         className="cursor-pointer"
+        //         onClick={() => setShowFileInput(!showFileInput)}
+        //     >
+        //         {showFileInput ? 'Cancel Import' : 'Import Directory'}
+        //     </Button>
+        //
+        //     {showFileInput && (
+        //         <div className="space-y-4 mt-4">
+        //             <input
+        //                 type="file"
+        //                 onChange={handleFileChange}
+        //                 className="block w-full text-sm text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
+        //             />
+        //             <Button
+        //                 className="cursor-pointer"
+        //                 onClick={handleFileUpload}
+        //             >
+        //                 Upload File
+        //             </Button>
+        //         </div>
+        //     )}
+        // </div>
     );
 };
 

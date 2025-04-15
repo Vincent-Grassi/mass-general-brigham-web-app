@@ -17,6 +17,7 @@ type LocationOption = {
 interface LocationDropdownProps {
     onSelect: (value: string) => void; //can call other function inside here
     defaultLabel?: string;
+    className?: string;
 }
 
 const locationOptions: LocationOption[] = [
@@ -42,7 +43,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="w-full bg-sky-50">
+            <DropdownMenuTrigger className="w-70 border-5 bg-white border-gray-200 rounded-md shadow-sm focus:outline-none">
                 <div className="p-5">{label}</div>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-full">
