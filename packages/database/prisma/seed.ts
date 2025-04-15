@@ -7,29 +7,29 @@ async function main() {
         data: [
             {
                 id: '1000001',
-                firstName: 'John',
-                lastName: 'Doe',
+                firstName: 'Tiffany',
+                lastName: 'Francisco',
                 department: 'Department',
                 language: 'Language',
             },
             {
                 id: '1000002',
-                firstName: 'John',
-                lastName: 'Doe',
+                firstName: 'Kathy',
+                lastName: 'Smith',
                 department: 'Department',
                 language: 'Language',
             },
             {
                 id: '1000003',
-                firstName: 'John',
-                lastName: 'Doe',
+                firstName: 'James',
+                lastName: 'Davis',
                 department: 'Department',
                 language: 'Language',
             },
             {
                 id: '1000004',
-                firstName: 'John',
-                lastName: 'Doe',
+                firstName: 'Johnathon',
+                lastName: 'Krisch',
                 department: 'Department',
                 language: 'Language',
             },
@@ -64,10 +64,29 @@ async function main() {
 
     await prismaClient.serviceReq.createMany({
         data: [
-            { id: 2001, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency' },
-            { id: 2002, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002',  comments: 'Interpreter is not trilingual', status: 'Unassigned', priority: 'Low'},
-            { id: 2003, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002',  comments: 'Interpreter is not trilingual', status: 'Done', priority: 'Medium'},
-            { id: 2004, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002',  comments: 'Interpreter is not trilingual', status: 'Working', priority: 'High'},
+            { id: 2001, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Cardiology', hospital: 'Chestnut Hill' },
+            { id: 2002, roomNum: 102, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Radiology', hospital: 'Chestnut Hill' },
+            { id: 2003, roomNum: 304, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000003', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'ENT', hospital: 'Patriot Place' },
+            { id: 2004, roomNum: 509, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000004', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Emergency Room', hospital: 'Patriot Place' },
+            { id: 2005, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Cardiology', hospital: 'Chestnut Hill' },
+            { id: 2006, roomNum: 102, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Radiology', hospital: 'Chestnut Hill' },
+            { id: 2007, roomNum: 304, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000003', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'ENT', hospital: 'Patriot Place' },
+            { id: 2008, roomNum: 509, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000004', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Emergency Room', hospital: 'Patriot Place' },
+            { id: 2009, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Cardiology', hospital: 'Chestnut Hill' },
+            { id: 2010, roomNum: 102, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Radiology', hospital: 'Chestnut Hill' },
+            { id: 2011, roomNum: 304, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000003', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'ENT', hospital: 'Patriot Place' },
+            { id: 2012, roomNum: 509, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000004', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Emergency Room', hospital: 'Patriot Place' },
+            { id: 2013, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Cardiology', hospital: 'Chestnut Hill' },
+            { id: 2014, roomNum: 102, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Radiology', hospital: 'Chestnut Hill' },
+            { id: 2015, roomNum: 304, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000003', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'ENT', hospital: 'Patriot Place' },
+            { id: 2016, roomNum: 509, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000004', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Emergency Room', hospital: 'Patriot Place' },
+            { id: 2017, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Cardiology', hospital: 'Chestnut Hill' },
+            { id: 2018, roomNum: 102, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Radiology', hospital: 'Chestnut Hill' },
+            { id: 2019, roomNum: 304, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000003', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'ENT', hospital: 'Patriot Place' },
+            { id: 2020, roomNum: 509, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000004', comments: 'Interpreter is trilingual', status: 'Assigned', priority: 'Emergency', department: 'Emergency Room', hospital: 'Patriot Place' },
+
+
+
         ],
         skipDuplicates: true,
     });

@@ -60,12 +60,12 @@ const NavBar = () => {
                                                        onClick={() => navigate('/service-request')}>Service
                                     Requests</NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/form')}>Language
+                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/lang-form')}>Language
                                         Interpreter</NavigationMenuLink>
-                                    <NavigationMenuLink>Maintenance</NavigationMenuLink>
-                                    <NavigationMenuLink>Security</NavigationMenuLink>
-                                    <NavigationMenuLink>Sanitation</NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/submitted-requests')}>Submitted
+                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/maintenance-form')}>Maintenance</NavigationMenuLink>
+                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/security-form')}>Security</NavigationMenuLink>
+                                    <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/sanitation-form')}>Sanitation</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/service-request-table')}>Submitted
                                         Service Requests</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>

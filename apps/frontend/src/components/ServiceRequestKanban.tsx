@@ -27,7 +27,7 @@ const items = [
         ),
         header: (
             <Link
-                to="/form"
+                to="/lang-form"
                 className="w-full h-40 flex items-center justify-center rounded-xl bg-white "
             >
                 <img
@@ -46,14 +46,17 @@ const items = [
             <span className="text-[#033F73]">Request maintenance for hospital equipment</span>
         ),
         header: (
-            <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
+            <Link
+                to="/maitenance-form"
+                className="w-full h-40 flex items-center justify-center rounded-xl bg-white "
+            >
                 <img
                     src="/maintenance.png"
                     loading="lazy"
-                    alt="Maintenance Request Form"
+                    alt="Interpreter Request Form"
                     className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
-            </div>
+            </Link>
         ),
         icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
@@ -61,14 +64,17 @@ const items = [
         title: <span className="text-[#033F73]">Security Request</span>,
         description: <span className="text-[#033F73]">Request hospital security for help</span>,
         header: (
-            <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
+            <Link
+                to="/security-form"
+                className="w-full h-40 flex items-center justify-center rounded-xl bg-white "
+            >
                 <img
                     src="/security.png"
                     loading="lazy"
-                    alt="Security Request Form"
+                    alt="Interpreter Request Form"
                     className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
-            </div>
+            </Link>
         ),
         icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
@@ -80,14 +86,17 @@ const items = [
             </span>
         ),
         header: (
-            <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
+            <Link
+                to="/sanitation-form"
+                className="w-full h-40 flex items-center justify-center rounded-xl bg-white "
+            >
                 <img
                     src="/sanitation.png"
                     loading="lazy"
-                    alt="Sanitation Request Form"
+                    alt="Interpreter Request Form"
                     className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
                 />
-            </div>
+            </Link>
         ),
         icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },

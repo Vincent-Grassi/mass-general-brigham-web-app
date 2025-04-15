@@ -4,12 +4,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {useEffect, useState} from 'react';
 import * as z from 'zod';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -18,27 +16,37 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import ConfirmDialog from "@/components/ConfirmDialog.tsx";
+import {submitLanguageRequest, checkEmployeeID} from "./backend/langform.ts";
+import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group.tsx";
+import {LocationDepartmentSelector} from "@/components/LocationDepartmentSelector.tsx";
 
-import {submitServiceReq} from "./backend/langform.ts";
-import {checkEmployeeID} from "./backend/langform.ts";
 
 const formSchema = z.object({
-    // employeeName: z.string().min(1).optional(),
     employeeID: z.string().min(1).optional(),
     patientName: z.string().min(1),
     language: z.string().min(1),
     department: z.string().min(1),
     roomNum: z.string().min(1),
-    requestTime: z.string().min(1).optional(),
+    requestTime: z.string().min(1),
     comment: z.string().optional(),
-    priority: z.string().min(1),
     status: z.string().min(1),
+    priority: z.string().min(1),
+    hospital: z.string().min(1),
 });
 
 
 export default function LangForm() {
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [currentLocation, setCurrentLocation] = useState<string>('');
+    const [currentDepartment, setCurrentDepartment] = useState<string>("");
+    const handleDepartmentChange = (location: string, department: string) => {
+        setCurrentLocation(location);
+        setCurrentDepartment(department);
+        form.setValue('hospital', location);
+        form.setValue('department', department);
+    };
+
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
     });
@@ -92,25 +100,17 @@ export default function LangForm() {
                     <code className="text-white">{JSON.stringify(values, null, 2)}</code>
                 </pre>
             );
-            // submitlangintRequest({
-            //     employeeID: values.employeeID,
-            //     patientName:values.patientName,
-            //     language: values.language,
-            //     department: values.department,
-            //     roomNum: Number(values.roomNum),
-            //     requestTime: new Date(values.requestTime ?? ''),
-            //     comment: values.comment
-            //
-            // })
 
-            submitServiceReq({
+            submitLanguageRequest({
                 serviceReq: {
                     employeeID: values.employeeID,
                     roomNum: Number(values.roomNum),
                     requestTime: new Date(values.requestTime ?? ''),
-                    comments: values.comment ?? '',
-                    priority: values.priority,
+                    comments: values.comment,
                     status: values.status,
+                    priority: values.priority,
+                    department: values.department,
+                    hospital: values.hospital,
                 },
                 patient: values.patientName,
                 language: values.language,
@@ -130,22 +130,6 @@ export default function LangForm() {
                     className="space-y-8 max-w-3xl mx-auto py-10"
                 >
                     <div className="grid grid-cols-12 gap-4">
-                        {/*<div className="col-span-6">*/}
-                        {/*    <FormField*/}
-                        {/*        control={form.control}*/}
-                        {/*        name="name_6330091027"*/}
-                        {/*        render={({ field }) => (*/}
-                        {/*            <FormItem>*/}
-                        {/*                <FormLabel>Employee Name</FormLabel>*/}
-                        {/*                <FormControl>*/}
-                        {/*                    <Input placeholder="" type="" {...field} />*/}
-                        {/*                </FormControl>*/}
-
-                        {/*                <FormMessage />*/}
-                        {/*            </FormItem>*/}
-                        {/*        )}*/}
-                        {/*    />*/}
-                        {/*</div>*/}
 
                         <div className="col-span-6">
                             <FormField
@@ -199,23 +183,6 @@ export default function LangForm() {
                         <div className="col-span-6">
                             <FormField
                                 control={form.control}
-                                name="department"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Department</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="" type="" {...field} />
-                                        </FormControl>
-
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-
-                        <div className="col-span-6">
-                            <FormField
-                                control={form.control}
                                 name="roomNum"
                                 render={({ field }) => (
                                     <FormItem>
@@ -230,40 +197,7 @@ export default function LangForm() {
                             />
                         </div>
                     </div>
-                    <div className="grid grid-cols-12 gap-4">
-                        <div className="col-span-6">
-                            <FormField
-                                control={form.control}
-                                name="status"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Status:</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="" type="" {...field} />
-                                        </FormControl>
 
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-                        <div className="col-span-6">
-                            <FormField
-                                control={form.control}
-                                name="priority"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Priority:</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="" type="" {...field} />
-                                        </FormControl>
-
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-                    </div>
                     <FormField
                         control={form.control}
                         name="requestTime"
@@ -278,6 +212,99 @@ export default function LangForm() {
                             </FormItem>
                         )}
                     />
+
+                    <FormField
+                        control={form.control}
+                        name="status"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormLabel>Status</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Unassigned", "Unassigned"],
+                                            ["Assigned", "Assigned"],
+                                            ["Working", "Working"],
+                                            ["Done", "Done"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="priority"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormLabel>Priority</FormLabel>
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        {[
+                                            ["Low", "Low"],
+                                            ["Medium", "Medium"],
+                                            ["High", "High"],
+                                            ["Emergency", "Emergency"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <>
+                        <FormField
+                            control={form.control}
+                            name="hospital"
+                            render={({ field }) => (
+                                <input type="hidden" {...field} />
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="department"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Directory</FormLabel>
+                                    <div>
+                                        <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                        <p>
+                                            Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                        </p>
+                                    </div>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </>
 
                     <FormField
                         control={form.control}
@@ -300,6 +327,7 @@ export default function LangForm() {
                     <Button type="submit">Submit</Button>
                 </form>
             </Form>
+
 
             {submittedData && (
                 <div className="mt-8 p-4 bg-slate-200">

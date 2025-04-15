@@ -18,7 +18,7 @@ import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
 import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
 
-const app: Express = express();
+const app: Express = express(); // Setup the backend
 const cors = require('cors');
 // Setup the backend
 app.use(
@@ -31,6 +31,10 @@ app.use(
 app.get('/', (req, res) => {
     res.send('Hello, world!');
 });
+//
+// app.listen(port, () => {
+//     console.log(`Server running at http://localhost:${port}`);
+// });
 
 app.get('/employee', (req, res) => {
     res.send('Employee Page');
