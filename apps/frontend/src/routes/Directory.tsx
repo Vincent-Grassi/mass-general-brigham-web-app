@@ -123,6 +123,7 @@ const Directory = () => {
                             <LocationDropdown
                                 onSelect={(value) => {
                                     setSelectedLocation(value);
+                                    setDepartmentLabel('');
                                 }}
                             />
                             <DropdownMenu>
