@@ -10,12 +10,14 @@ import FormPage from './routes/FormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import DirectoryPage from './routes/DirectoryPage.tsx';
 import NavBar from './components/NavBarComponent.tsx';
+import PageFooter from "@/components/PageFooter.tsx";
 
 function App() {
     return (
         <>
             <NavBar />
             <Outlet />
+            <PageFooter />
         </>
     );
 }

@@ -10,12 +10,11 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Map from './../components/Map';
-import { LoadScript } from '@react-google-maps/api';
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
-import DirectoryComponent from '@/components/DirectoryComponent.tsx';
-import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
-import AutocompleteLocationSearch from "@/components/AutocompleteLocationSearch.tsx";
+import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
+import { Card, CardContent } from '@/components/ui/card.tsx';
+import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -23,9 +22,15 @@ const Directory = () => {
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
-    const [selectedDepartment, setSelectedDepartment] = useState<string>('');
-    const [googleLoaded, setGoogleLoaded] = useState<boolean>(false);
-    const apiLibraries: google.maps.Library[] = ['places', 'maps', 'geocoding', 'geometry', 'core', 'drawing'];
+    const [travelMode, setTravelMode] = useState<string>('DRIVING');
+    const apiLibraries: google.maps.Library[] = [
+        'places',
+        'maps',
+        'geocoding',
+        'geometry',
+        'core',
+        'drawing',
+    ];
 
     const handleLocation = async (location: string) => {
         try {
@@ -47,7 +52,6 @@ const Directory = () => {
             setDepartments([]); // Reset departments on error
         }
     };
-
 
     const [showGoogleMap, setShowGoogleMap] = useState(true);
     const toggleMap = () => {
@@ -96,12 +100,7 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
-    useEffect(() => {
-        if (typeof window !== 'undefined' && window.google && window.google.maps) {
-            setGoogleLoaded(true);
-        }
-    }, []);
-
+    useEffect(() => {}, []);
 
     return (
         <>
@@ -118,12 +117,13 @@ const Directory = () => {
                             </Button>
                         </div>
 
-                            <AutocompleteLocationSearch setStartLocation={setStartLocation} />
+                        <AutocompleteLocationSearch setStartLocation={setStartLocation} />
 
                         <div className="p-4 flex justify-center flex-col">
                             <LocationDropdown
                                 onSelect={(value) => {
                                     setSelectedLocation(value);
+                                    setDepartmentLabel('');
                                 }}
                             />
                             <DropdownMenu>
@@ -147,6 +147,46 @@ const Directory = () => {
                                     </DropdownMenuRadioGroup>
                                 </DropdownMenuContent>
                             </DropdownMenu>
+                            <Card>
+                                <CardContent className="flex justify-between items-center w-full mt-0">
+                                    <div
+                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                        ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
+                                        onClick={() => {
+                                            setTravelMode('WALKING');
+                                        }}
+                                    >
+                                        <IconWalk className="h-7 w-7 text-[#F2C063]"></IconWalk>
+                                    </div>
+                                    <div
+                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                        ${travelMode === 'BICYCLING' ? 'bg-[#033F73]' : ''}`}
+                                        onClick={() => {
+                                            setTravelMode('BICYCLING');
+                                        }}
+                                    >
+                                        <IconBike className="h-7 w-7 text-[#F2C063]"></IconBike>
+                                    </div>
+                                    <div
+                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                        ${travelMode === 'DRIVING' ? 'bg-[#033F73]' : ''}`}
+                                        onClick={() => {
+                                            setTravelMode('DRIVING');
+                                        }}
+                                    >
+                                        <IconCar className="h-7 w-7 text-[#F2C063]"></IconCar>
+                                    </div>
+                                    <div
+                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                        ${travelMode === 'TRANSIT' ? 'bg-[#033F73]' : ''}`}
+                                        onClick={() => {
+                                            setTravelMode('TRANSIT');
+                                        }}
+                                    >
+                                        <IconTrain className="h-7 w-7 text-[#F2C063]"></IconTrain>
+                                    </div>
+                                </CardContent>
+                            </Card>
                         </div>
                     </div>
                     <div className="flex flex-col w-[80%]">
@@ -156,11 +196,12 @@ const Directory = () => {
                         </div>
                         <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                             {showGoogleMap ? (
-                                    <MapDisplay
-                                        origin={startLocation}
-                                        address={destination}
-                                        useUser={false}
-                                    />
+                                <MapDisplay
+                                    origin={startLocation}
+                                    address={destination}
+                                    useUser={false}
+                                    mode={travelMode}
+                                />
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />
                             )}
