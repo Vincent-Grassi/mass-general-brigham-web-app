@@ -55,7 +55,8 @@ export interface Maintenance {
 // Sanitation request info
 export interface Sanitation {
     serviceReq: ServiceReq;
-    reason: string;
+    sanitationType: string;
+    description: string;
 }
 
 // Security request info
