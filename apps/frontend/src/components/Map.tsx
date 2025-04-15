@@ -54,7 +54,6 @@ const floor_one_nodes = [
 
 const floor_one_graph = new Graph();
 let floor_one_graph_populated = false;
-
 function populate_floor_one_graph() {
     if (!floor_one_graph_populated) {
         for (const node of floor_one_nodes) {
