@@ -93,7 +93,7 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
 
 const fetchChestnutNodes = async () => {
     try {
-        const response = await axios.get('/chestnut1nodes');
+        const response = await axios.get('/api/chestnut1nodes');
         console.log('Fetched nodes:', response.data);
     } catch (error) {
         console.error('Error fetching nodes:', error);

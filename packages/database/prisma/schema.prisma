@@ -34,7 +34,7 @@ model ServiceReq {
   requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
-  comments    String
+  comments    String?
   status      String
   priority    String
 

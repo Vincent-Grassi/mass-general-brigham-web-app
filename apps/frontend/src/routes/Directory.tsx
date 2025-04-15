@@ -239,7 +239,7 @@ const Directory = () => {
                                 ) : floor === 2 ? (
                                     <Map2 parkingID={parkingID} departmentID={departmentID} />
                                 ) : (
-                                    <Map3 parkingID={parkingID} departmentID={departmentID} />
+                                    <Map3 mustStopNodes={['1', '4', '8']} />
                                 )
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />

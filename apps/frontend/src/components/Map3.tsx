@@ -49,12 +49,15 @@ function populate_floor_one_graph() {
 }
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
-function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
-    const path = floor_one_graph.find_path('1', '4');
-    const path2 = floor_one_graph.find_path('4', '6');
-    const path3 = floor_one_graph.find_path('6', '8');
-    // const path = floor_one_graph.find_path(4, end_node.getID());
-    path.push(...path2, ...path3); //pushes every item into path
+function draw_path(map: leaflet.Map, mustStopNodes: PathfindingNode[]) {
+    const path: string[] = [];
+    for (let i = 0; i < mustStopNodes.length - 1; i++) {
+        const start = mustStopNodes[i].getID();
+        const end = mustStopNodes[i + 1].getID();
+        const section = floor_one_graph.find_path(start, end);
+        path.push(...section);
+    }
+
     const points_list: leaflet.LatLng[] = [];
     for (let i = 0; i < path.length; i++) {
         points_list.push(leaflet.latLng(path[i][0], path[i][1]));
@@ -74,13 +77,14 @@ const fetchChestnutNodes = async () => {
     }
 };
 
-export default function Map({ parkingID, departmentID }: MapProps) {
+export default function Map3(mustStopNodes: string[]) {
+    console.log('Map Input', mustStopNodes);
     const mapRef = useRef<HTMLDivElement | null>(null);
     populate_floor_one_graph();
 
     useEffect(() => {
         if (mapRef.current) {
-            const map = leaflet.map(mapRef.current).setView([42.09272, -71.26613], 19);
+            const map3 = leaflet.map(mapRef.current).setView([42.09272, -71.26613], 19);
 
             const imageUrl = floor;
             const latLngBounds: [number, number][] = [
@@ -93,10 +97,10 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                     opacity: 0.4,
                     interactive: true,
                 })
-                .addTo(map);
+                .addTo(map3);
 
             // For finding point
-            map.on('click', function (e) {
+            map3.on('click', function (e) {
                 const node: [number, number] = [e.latlng.lat, e.latlng.lng];
                 console.log('Clicked location:', node);
             });
@@ -108,7 +112,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                     attribution:
                         "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
                 })
-                .addTo(map);
+                .addTo(map3);
 
             floor_one_graph.getNodes().forEach((node) => {
                 const circle = leaflet
@@ -118,7 +122,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                         fillOpacity: 0.5,
                         radius: 1,
                     })
-                    .addTo(map);
+                    .addTo(map3);
                 circle
                     .bindTooltip(node.getID(), { permanent: true, direction: 'top' })
                     .openTooltip();
@@ -140,20 +144,24 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                             opacity: 0.5,
                         }
                     )
-                    .addTo(map);
+                    .addTo(map3);
             });
-
-            draw_path(
-                map,
-                floor_one_graph.find_node_by_id(parkingID.toString()),
-                floor_one_graph.find_node_by_id(departmentID.toString())
-            );
+            const nodes: PathfindingNode[] = [];
+            mustStopNodes.forEach((node_id) => {
+                nodes.push(floor_one_graph.find_node_by_id(node_id));
+            });
+            console.log('mustSTopafter', mustStopNodes);
+            console.log('Nodes', nodes);
+            draw_path(map3, [
+                floor_one_graph.find_node_by_id('1'),
+                floor_one_graph.find_node_by_id('5'),
+            ]);
             // Cleanup on unmount
             return () => {
-                map.remove();
+                map3.remove();
             };
         }
-    }, [parkingID, departmentID]);
+    }, [mustStopNodes]);
 
     return <div id="map" ref={mapRef} style={{ height: '100vh', width: '100%' }}></div>;
 }

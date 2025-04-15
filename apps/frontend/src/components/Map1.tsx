@@ -85,13 +85,13 @@ const fetchChestnutNodes = async () => {
     }
 };
 
-export default function Map({ parkingID, departmentID }: MapProps) {
+export default function Map1({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
     populate_floor_one_graph();
 
     useEffect(() => {
         if (mapRef.current) {
-            const map = leaflet.map(mapRef.current).setView([42.09272, -71.26613], 19);
+            const map1 = leaflet.map(mapRef.current).setView([42.09272, -71.26613], 19);
 
             const imageUrl = floor;
             const latLngBounds: [number, number][] = [
@@ -104,10 +104,10 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                     opacity: 0.4,
                     interactive: true,
                 })
-                .addTo(map);
+                .addTo(map1);
 
             // For finding point
-            map.on('click', function (e) {
+            map1.on('click', function (e) {
                 const node: [number, number] = [e.latlng.lat, e.latlng.lng];
                 console.log('Clicked location:', node);
             });
@@ -119,7 +119,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                     attribution:
                         "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
                 })
-                .addTo(map);
+                .addTo(map1);
 
             floor_one_graph.getNodes().forEach((node) => {
                 const circle = leaflet
@@ -129,7 +129,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                         fillOpacity: 0.5,
                         radius: 1,
                     })
-                    .addTo(map);
+                    .addTo(map1);
                 circle
                     .bindTooltip(node.getID(), { permanent: true, direction: 'top' })
                     .openTooltip();
@@ -151,17 +151,17 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                             opacity: 0.5,
                         }
                     )
-                    .addTo(map);
+                    .addTo(map1);
             });
 
             draw_path(
-                map,
+                map1,
                 floor_one_graph.find_node_by_id(parkingID.toString()),
                 floor_one_graph.find_node_by_id(departmentID.toString())
             );
             // Cleanup on unmount
             return () => {
-                map.remove();
+                map1.remove();
             };
         }
     }, [parkingID, departmentID]);
