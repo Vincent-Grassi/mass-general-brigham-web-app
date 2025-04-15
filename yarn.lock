@@ -5607,7 +5607,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"embla-carousel-autoplay@npm:^8.5.2":
+"embla-carousel-autoplay@npm:^8.5.2, embla-carousel-autoplay@npm:^8.6.0":
   version: 8.6.0
   resolution: "embla-carousel-autoplay@npm:8.6.0"
   peerDependencies:
@@ -9796,6 +9796,7 @@ __metadata:
     common: "workspace:*"
     dotenv: "npm:^16.4.7"
     dotenv-cli: "npm:^7.4.4"
+    embla-carousel-autoplay: "npm:^8.6.0"
     eslint: "npm:^9.23.0"
     eslint-config-custom: "workspace:*"
     husky: "npm:^9.1.7"
