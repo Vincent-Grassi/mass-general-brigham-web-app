@@ -34,21 +34,23 @@ model ServiceReq {
   requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
-  comments    String?
+  comments    String
+  status      String
+  priority    String
 
-  AudioVisualRequest AudioVisualRequest?
+  audioVisualRequest AudioVisualRequest?
 
-  PatientTransport PatientTransport?
+  patientTransport PatientTransport?
 
-  MedicalEquipmentDelivery MedicalEquipmentDelivery?
+  medicalEquipmentDelivery MedicalEquipmentDelivery?
 
-  Maintenance Maintenance?
+  maintenance Maintenance?
 
-  Sanitation Sanitation?
+  sanitation Sanitation?
 
-  Security Security?
+  security Security?
 
-  LanguageInterpreter LanguageInterpreter?
+  languageInterpreter LanguageInterpreter?
 }
 
 model AudioVisualRequest {
