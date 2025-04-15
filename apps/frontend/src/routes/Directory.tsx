@@ -14,7 +14,7 @@ import { LoadScript } from '@react-google-maps/api';
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
-import AutocompleteLocationSearch from "@/components/AutocompleteLocationSearch.tsx";
+import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 
 const Directory = () => {
@@ -25,7 +25,14 @@ const Directory = () => {
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
     const [googleLoaded, setGoogleLoaded] = useState<boolean>(false);
-    const apiLibraries: google.maps.Library[] = ['places', 'maps', 'geocoding', 'geometry', 'core', 'drawing'];
+    const apiLibraries: google.maps.Library[] = [
+        'places',
+        'maps',
+        'geocoding',
+        'geometry',
+        'core',
+        'drawing',
+    ];
 
     const handleLocation = async (location: string) => {
         try {
@@ -47,7 +54,6 @@ const Directory = () => {
             setDepartments([]); // Reset departments on error
         }
     };
-
 
     const [showGoogleMap, setShowGoogleMap] = useState(true);
     const toggleMap = () => {
@@ -74,7 +80,7 @@ const Directory = () => {
         { name: 'Endoscopy Center', id: 3, parking: 22 },
         { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
         { name: 'Laboratory', id: 12, parking: 22 },
-        { name: 'Multi-Speciality Clinic', id: 4, parking: 25 },
+        { name: 'Multi-Speciality Clinic', id: 4, parking: 22 },
         { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
         { name: 'Patient Financial Services', id: 3, parking: 22 },
         { name: 'Pharmacy', id: 3, parking: 22 },
@@ -102,7 +108,6 @@ const Directory = () => {
         }
     }, []);
 
-
     return (
         <>
             <div className="h-screen">
@@ -118,7 +123,7 @@ const Directory = () => {
                             </Button>
                         </div>
 
-                            <AutocompleteLocationSearch setStartLocation={setStartLocation} />
+                        <AutocompleteLocationSearch setStartLocation={setStartLocation} />
 
                         <div className="p-4 flex justify-center flex-col">
                             <LocationDropdown
@@ -156,11 +161,11 @@ const Directory = () => {
                         </div>
                         <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                             {showGoogleMap ? (
-                                    <MapDisplay
-                                        origin={startLocation}
-                                        address={destination}
-                                        useUser={false}
-                                    />
+                                <MapDisplay
+                                    origin={startLocation}
+                                    address={destination}
+                                    useUser={false}
+                                />
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />
                             )}
