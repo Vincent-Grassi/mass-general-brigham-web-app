@@ -62,7 +62,7 @@ import {
     Textarea
 } from "@/components/ui/textarea"
 
-import ConfirmDialog from "@/components/ConfirmDialog.tsx";
+import SanitationConfirmDialog from "@/components/SanitationConfirmDialog.tsx";
 import {submitSanitationRequest, checkEmployeeID, submitLanguageRequest} from "./backend/langform.ts";
 import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
 
@@ -280,7 +280,7 @@ export default function MyForm() {
 
                     <FormField
                         control={form.control}
-                        name="typeNeeded"
+                        name="sanitationType"
                         render={({ field }) => (
                             <FormItem className="space-y-3">
                                 <FormLabel>Sanitation Service Required:</FormLabel>
@@ -413,11 +413,11 @@ export default function MyForm() {
                 </div>
             )}
 
-            <ConfirmDialog
+            <SanitationConfirmDialog
                 open={isDialogOpen}
                 onConfirm={handleConfirm}
                 onCancel={handleCancel}
-                selectedInterpreter={submittedData}
+                data={submittedData}
             />
         </div>
     )
