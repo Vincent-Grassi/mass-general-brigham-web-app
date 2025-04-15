@@ -77,6 +77,7 @@ const RAW_RUNTIME_STATE =
           ["common", "workspace:packages/common"],\
           ["dotenv", "npm:16.4.7"],\
           ["dotenv-cli", "npm:7.4.4"],\
+          ["embla-carousel-autoplay", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:8.6.0"],\
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
@@ -4877,11 +4878,30 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/google-maps", [\
+      ["npm:4.0.0", {\
+        "packageLocation": "../../.yarn/berry/cache/@types-google-maps-npm-4.0.0-be082562af-10c0.zip/node_modules/@types/google-maps/",\
+        "packageDependencies": [\
+          ["@types/google-maps", "npm:4.0.0"],\
+          ["google-maps", "npm:4.3.3"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/google.maps", [\
       ["npm:3.58.1", {\
         "packageLocation": "../../.yarn/berry/cache/@types-google.maps-npm-3.58.1-df719add21-10c0.zip/node_modules/@types/google.maps/",\
         "packageDependencies": [\
           ["@types/google.maps", "npm:3.58.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/googlemaps", [\
+      ["npm:3.43.3", {\
+        "packageLocation": "../../.yarn/berry/cache/@types-googlemaps-npm-3.43.3-939f03d9ce-10c0.zip/node_modules/@types/googlemaps/",\
+        "packageDependencies": [\
+          ["@types/googlemaps", "npm:3.43.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -7281,6 +7301,19 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
+      ["virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:8.6.0", {\
+        "packageLocation": "./.yarn/__virtual__/embla-carousel-autoplay-virtual-7cd3e7fd80/3/.yarn/berry/cache/embla-carousel-autoplay-npm-8.6.0-a3f5feae4b-10c0.zip/node_modules/embla-carousel-autoplay/",\
+        "packageDependencies": [\
+          ["embla-carousel-autoplay", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:8.6.0"],\
+          ["@types/embla-carousel", null],\
+          ["embla-carousel", null]\
+        ],\
+        "packagePeers": [\
+          "@types/embla-carousel",\
+          "embla-carousel"\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:8.6.0", {\
         "packageLocation": "./.yarn/__virtual__/embla-carousel-autoplay-virtual-97a760e310/3/.yarn/berry/cache/embla-carousel-autoplay-npm-8.6.0-a3f5feae4b-10c0.zip/node_modules/embla-carousel-autoplay/",\
         "packageDependencies": [\
@@ -8353,6 +8386,7 @@ const RAW_RUNTIME_STATE =
           ["@tsparticles/engine", "npm:3.8.1"],\
           ["@tsparticles/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:3.0.0"],\
           ["@tsparticles/slim", "npm:3.8.1"],\
+          ["@types/google-maps", "npm:4.0.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -8596,6 +8630,16 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../.yarn/berry/cache/globals-npm-14.0.0-5fc3d8d5da-10c0.zip/node_modules/globals/",\
         "packageDependencies": [\
           ["globals", "npm:14.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["google-maps", [\
+      ["npm:4.3.3", {\
+        "packageLocation": "../../.yarn/berry/cache/google-maps-npm-4.3.3-2c068ee7fe-10c0.zip/node_modules/google-maps/",\
+        "packageDependencies": [\
+          ["google-maps", "npm:4.3.3"],\
+          ["@types/googlemaps", "npm:3.43.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -12189,6 +12233,7 @@ const RAW_RUNTIME_STATE =
           ["common", "workspace:packages/common"],\
           ["dotenv", "npm:16.4.7"],\
           ["dotenv-cli", "npm:7.4.4"],\
+          ["embla-carousel-autoplay", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:8.6.0"],\
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\

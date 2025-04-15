@@ -9,10 +9,10 @@ const Directory = () => {
 
     const handleLocation = async (location: string) => {
         try {
-            const response = await fetch(
+            const response: Response = await fetch(
                 `/api/directory/by-location/${encodeURIComponent(location)}`
             );
-            const fullresponse = await fetch(
+            const fullresponse: Response = await fetch(
                 `/api/directory/by-location-all/${encodeURIComponent(location)}`
             );
             if (!response.ok) throw new Error('Failed to fetch departments');
@@ -28,7 +28,7 @@ const Directory = () => {
         }
     };
 
-    useEffect(() => {
+    useEffect((): void => {
         if (selectedLocation) {
             handleLocation(selectedLocation);
         }
@@ -41,7 +41,7 @@ const Directory = () => {
             </div>
             <div className="bg-sky-50 p-4 flex justify-center">
                 <LocationDropdown
-                    onSelect={(value) => {
+                    onSelect={(value: string): void => {
                         setSelectedLocation(value);
                     }}
                 />

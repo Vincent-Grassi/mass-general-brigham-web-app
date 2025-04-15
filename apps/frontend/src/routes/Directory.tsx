@@ -23,25 +23,17 @@ const Directory = () => {
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const apiLibraries: google.maps.Library[] = [
-        'places',
-        'maps',
-        'geocoding',
-        'geometry',
-        'core',
-        'drawing',
-    ];
 
     const handleLocation = async (location: string) => {
         try {
             const response = await fetch(
                 `/api/directory/by-location/${encodeURIComponent(location)}`
             );
-            const fullresponse = await fetch(
+            const fullResponse = await fetch(
                 `/api/directory/by-location-all/${encodeURIComponent(location)}`
             );
             if (!response.ok) throw new Error('Failed to fetch departments');
-            const full = await fullresponse.json();
+            const full = await fullResponse.json();
             const data = await response.json();
             console.log(location, data);
             console.log(full);
@@ -54,11 +46,11 @@ const Directory = () => {
     };
 
     const [showGoogleMap, setShowGoogleMap] = useState(true);
-    const toggleMap = () => {
+    const toggleMap = (): void => {
         setShowGoogleMap((prev) => !prev);
     };
 
-    useEffect(() => {
+    useEffect((): void => {
         if (selectedLocation) {
             handleLocation(selectedLocation);
         }
