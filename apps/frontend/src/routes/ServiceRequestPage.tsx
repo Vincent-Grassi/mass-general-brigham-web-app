@@ -19,6 +19,13 @@ const ServiceRequestPage = () => {
                      shadow-lg hover:shadow-lg hover:shadow-gray-400 transform hover:scale-105 transition: all duration-300 mb-3 " />
                 <span className="font-semibold text-lg text-black hover:underline">Security Interpreter Form</span>
             </Link>
+            <Link to="/maintenance-form" className="inline-flex flex-col items-center">
+                <img src="/form.png"
+                     alt="Maintenance Request Form"
+                     className="w-60 h-auto cursor-pointer border-5 pt-5 pb-5
+                     shadow-lg hover:shadow-lg hover:shadow-gray-400 transform hover:scale-105 transition: all duration-300 mb-3 " />
+                <span className="font-semibold text-lg text-black hover:underline">Maintenance Request Form</span>
+            </Link>
         </div>
     );
 };
