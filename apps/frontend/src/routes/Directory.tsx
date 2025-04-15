@@ -10,10 +10,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Map from './../components/Map';
-import { LoadScript } from '@react-google-maps/api';
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
-import DirectoryComponent from '@/components/DirectoryComponent.tsx';
-import DirectoryDepartmentDetails from '@/components/DirectoryDepartmentDetails.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { Card, CardContent } from '@/components/ui/card.tsx';
@@ -25,8 +22,6 @@ const Directory = () => {
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
-    const [selectedDepartment, setSelectedDepartment] = useState<string>('');
-    const [googleLoaded, setGoogleLoaded] = useState<boolean>(false);
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
     const apiLibraries: google.maps.Library[] = [
         'places',
@@ -105,11 +100,7 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
-    useEffect(() => {
-        if (typeof window !== 'undefined' && window.google && window.google.maps) {
-            setGoogleLoaded(true);
-        }
-    }, []);
+    useEffect(() => {}, []);
 
     return (
         <>
@@ -177,7 +168,7 @@ const Directory = () => {
                                     </div>
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
-                                        ${travelMode === 'DIVING' ? 'bg-[#033F73]' : ''}`}
+                                        ${travelMode === 'DRIVING' ? 'bg-[#033F73]' : ''}`}
                                         onClick={() => {
                                             setTravelMode('DRIVING');
                                         }}
