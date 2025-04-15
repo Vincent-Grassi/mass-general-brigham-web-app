@@ -116,4 +116,21 @@ router.get('/chestnutEdges', async (req: Request, res: Response) => {
     }
 });
 
+router.get('/chestnutNode', async (req: Request, res: Response) => {
+    try {
+        const id = req.query.id as string;
+        const node = await PrismaClient.nodes.findUnique({
+            where: { id_building: { id: id, building: 'chestnut' } },
+        });
+        console.log(node);
+        if (!node) {
+            res.status(201).send(node);
+            return;
+        }
+        res.status(200).send(node);
+    } catch (error) {
+        res.status(404).send(null);
+    }
+});
+
 export default router;

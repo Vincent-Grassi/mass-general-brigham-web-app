@@ -45,3 +45,12 @@ export async function fetchChestnutEdges() {
         console.error('Error fetching edges:', error);
     }
 }
+
+export async function fetchChestnutNode(id: string) {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/chestnutNode', { params: { id } });
+        console.log('Fetched node:', response.data);
+    } catch (error) {
+        console.error('Error fetching node', error);
+    }
+}
