@@ -1,5 +1,4 @@
 import express, { Router, Request, Response } from 'express';
-import { Prisma } from 'database';
 import PrismaClient from '../../bin/prisma-client.ts';
 
 const router: Router = express.Router();
@@ -19,6 +18,8 @@ router.get('/', async function (req: Request, res: Response) {
                     requestTime: true,
                     employeeID: true,
                     comments: true,
+                    status: true,
+                    priority: true,
                     employee: {
                         select: {
                             firstName: true,
@@ -50,7 +51,7 @@ router.post('/', async function (req: Request, res: Response) {
     // Expecting req.body to have a nested serviceReq object along with patient and language
     const { serviceReq, patient, language } = req.body;
     // Destructure fields from serviceReq
-    const { employeeID, roomNum, requestTime } = serviceReq;
+    const { employeeID, roomNum, requestTime, status, priority, comments } = serviceReq;
 
     try {
         // Create a new service request record with nested LanguageInterpreter info
@@ -59,11 +60,18 @@ router.post('/', async function (req: Request, res: Response) {
                 employeeID,
                 roomNum,
                 requestTime,
-                LanguageInterpreter: {
-                    create: { patient, language },
+                status,
+                priority,
+                comments,
+                languageInterpreter: {
+                    create: {
+                        patient,
+                        language,
+                    },
                 },
             },
         });
+
         console.log('Saved form:', createdRecord);
         res.status(200).json(createdRecord);
     } catch (err) {
