@@ -115,7 +115,7 @@ model Nodes {
   latitude  Float
   longitude Float
   floor     Int
-  outside   Boolean
+  outside   Boolean @default(false)
   type      String
   EdgesTo   Edges[] @relation("originEdges")
   EdgesFrom Edges[] @relation("destinationEdges")

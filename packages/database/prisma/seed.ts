@@ -1,5 +1,4 @@
 import { PrismaClient } from 'database';
-
 const prismaClient = new PrismaClient();
 
 async function main() {
@@ -64,8 +63,18 @@ async function main() {
 
     await prismaClient.serviceReq.createMany({
         data: [
-            { id: 2001, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000001' },
-            { id: 2002, roomNum: 201, requestTime: new Date('2025-04-02T04:00:00'), employeeID: '1000002' },
+            {
+                id: 2001,
+                roomNum: 201,
+                requestTime: new Date('2025-04-02T04:00:00'),
+                employeeID: '1000001',
+            },
+            {
+                id: 2002,
+                roomNum: 201,
+                requestTime: new Date('2025-04-02T04:00:00'),
+                employeeID: '1000002',
+            },
         ],
         skipDuplicates: true,
     });
@@ -121,16 +130,15 @@ async function main() {
     //
     // // Seed LanguageInterpreter records
     await prismaClient.languageInterpreter.createMany({
-        data: [
-            { id: 2001, patient: 'Jane Smith', language: 'Spanish' }
-        ],
+        data: [{ id: 2001, patient: 'Jane Smith', language: 'Spanish' }],
         skipDuplicates: true,
     });
     await prismaClient.directory.createMany({
         data: [
             {
                 physicianGroup: 'Allergy and Clinical Immunology',
-                services: 'Allergy, (environmental, food, medication, and\n' +
+                services:
+                    'Allergy, (environmental, food, medication, and\n' +
                     'venoms), asthma, anaphylaxis, angioedema,\n' +
                     'sinusitis, and immunodeficiency',
                 floor: '3\n5',
@@ -195,7 +203,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Crohns and Colitis Center',
-                services: 'Crohns disease, inflammatory bowel disease,\n' +
+                services:
+                    'Crohns disease, inflammatory bowel disease,\n' +
                     'infusion services, microscopic colitis,\n' +
                     'pulmonary, rheumatology, ulcerative colitis ',
                 floor: '2',
@@ -206,7 +215,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Endoscopy Center',
-                services: 'Bacterial overgrowth breath test, colonoscopy, H. Pylori breath test, lactose malabsorption breath test, upper endoscopy ',
+                services:
+                    'Bacterial overgrowth breath test, colonoscopy, H. Pylori breath test, lactose malabsorption breath test, upper endoscopy ',
                 floor: '2',
                 roomNumber: '202',
                 telephone: '617-732-7426',
@@ -215,7 +225,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Center for Women’s Health',
-                services: 'Cardiology, dermatology (cosmetic, medical,\n' +
+                services:
+                    'Cardiology, dermatology (cosmetic, medical,\n' +
                     'and surgical), endocrinology, gastroenterology,\n' +
                     'gynecology, hematology, infectious diseases,\n' +
                     'mental health (social work), general neurology,\n' +
@@ -240,7 +251,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Multi-Speciality Clinic',
-                services: 'Orthopedic surgery, Vascular surgery, Contact\n' +
+                services:
+                    'Orthopedic surgery, Vascular surgery, Contact\n' +
                     'Dermatitis and Occupational Dermatology\n' +
                     'Program, Pain Medicine and Travel Medicine ',
                 floor: '1',
@@ -251,7 +263,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Clinical Center for Integrative Health',
-                services: 'Acupuncture, health coaching, chiropractic,\n' +
+                services:
+                    'Acupuncture, health coaching, chiropractic,\n' +
                     'craniosacral therapy, integrative medicine, structual massage & movement therapies,\n' +
                     'neurology(movement disorders and headache), echocardiography, and pulmonary ',
                 floor: '4',
@@ -280,8 +293,7 @@ async function main() {
             },
             {
                 physicianGroup: 'Radiology',
-                services: 'Bone density, Breast imaging/\n' +
-                    'Mammography, ultrasound, X-Ray ',
+                services: 'Bone density, Breast imaging/\n' + 'Mammography, ultrasound, X-Ray ',
                 floor: '5',
                 roomNumber: '560',
                 telephone: '617-732-9801',
@@ -299,7 +311,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Rehabilitation Services',
-                services: 'Orthopedic, sports, neurologic and vestibular\n' +
+                services:
+                    'Orthopedic, sports, neurologic and vestibular\n' +
                     'Physical Therapy, Men’s and Women’s pelvic\n' +
                     'floor Physical Therapy. Hand/Occupational\n' +
                     'Therapy, Speech Language Pathology ',
@@ -321,7 +334,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Pain Management',
-                services: 'Pain Management’s multidisciplinary staff, including experts in anesthesiology,\n' +
+                services:
+                    'Pain Management’s multidisciplinary staff, including experts in anesthesiology,\n' +
                     ' neurology, orthopedics, internal medicine, pharmacy,\n' +
                     ' psychiatry, psychology, nursing, physical therapy,\n' +
                     ' dentistry, acupuncture and massage therapy, collaborate to provide innovative,\n' +
@@ -334,7 +348,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Physiatry',
-                services: 'spectrum of non-surgical spine care includes interventional spine procedures,\n' +
+                services:
+                    'spectrum of non-surgical spine care includes interventional spine procedures,\n' +
                     ' electrodiagnostic medicine consultations and alternative \n' +
                     'therapies such as medical acupuncture',
                 floor: '4',
@@ -381,7 +396,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Surgical Specialities',
-                services: 'Audiology, ENT, General and Gastrointestinal Surgery,\n' +
+                services:
+                    'Audiology, ENT, General and Gastrointestinal Surgery,\n' +
                     'Plastic Surgery, Thoracic Surgery, Vascular Surgery\n' +
                     'Weight Management and Wellness',
                 floor: '3',
@@ -392,7 +408,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Orthopaedics',
-                services: 'Hand and Upper Extremity, Arthoplasty, Pediatric Trauma, \n' +
+                services:
+                    'Hand and Upper Extremity, Arthoplasty, Pediatric Trauma, \n' +
                     'Physiatry, Podiatry',
                 floor: '2',
                 roomNumber: '',
@@ -402,8 +419,7 @@ async function main() {
             },
             {
                 physicianGroup: 'Rehabilitation Services',
-                services: 'Cardiac Rehab, Occupational Therapy, Physical Therapy,\n' +
-                    'Speech',
+                services: 'Cardiac Rehab, Occupational Therapy, Physical Therapy,\n' + 'Speech',
                 floor: '2',
                 roomNumber: '220',
                 telephone: '508-718-4040',
@@ -421,7 +437,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Pharmacy',
-                services: 'provide exceptional pharmaceutical care through excellence in pharmacy services,\n' +
+                services:
+                    'provide exceptional pharmaceutical care through excellence in pharmacy services,\n' +
                     'medication safety, process improvement, education, research, and community service',
                 floor: '1',
                 roomNumber: '',
@@ -449,7 +466,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Urology',
-                services: 'Provides diagnosis, treatment, and management for a wide spectrum of urologic conditions,\n' +
+                services:
+                    'Provides diagnosis, treatment, and management for a wide spectrum of urologic conditions,\n' +
                     ' including urologic cancers, benign urologic diseases,\n' +
                     ' and urologic dysfunction',
                 floor: '1',
@@ -460,7 +478,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Urgent Care',
-                services: 'Provides care for non- life-threatening illness and injury for walk-in patients',
+                services:
+                    'Provides care for non- life-threatening illness and injury for walk-in patients',
                 floor: '1',
                 roomNumber: '',
                 telephone: '508-718-4400',
@@ -514,7 +533,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Dermatology',
-                services: 'full-service dermatologic care – including evaluation, diagnosis,\n' +
+                services:
+                    'full-service dermatologic care – including evaluation, diagnosis,\n' +
                     ' and medical and surgical treatment – for a wide spectrum of skin conditions',
                 floor: '3',
                 roomNumber: '',
@@ -524,7 +544,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Endocrinology',
-                services: 'provides the highest quality of clinical care for patients with endocrinological disorders',
+                services:
+                    'provides the highest quality of clinical care for patients with endocrinological disorders',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -533,7 +554,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Gastroenterology',
-                services: 'provides a full range of services for adult patients (age 18 and over) with disorders of the gastrointestinal tract,\n' +
+                services:
+                    'provides a full range of services for adult patients (age 18 and over) with disorders of the gastrointestinal tract,\n' +
                     ' pancreas, biliary tree and liver',
                 floor: '3',
                 roomNumber: '',
@@ -543,7 +565,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Kidney Medicine',
-                services: 'provides comprehensive evaluation and management services for a wide spectrum of conditions that affect the kidney',
+                services:
+                    'provides comprehensive evaluation and management services for a wide spectrum of conditions that affect the kidney',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -552,7 +575,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Neurology',
-                services: 'provides patient-focused, world-class neurological care. A multidisciplinary staff of specialists provides comprehensive consultation,\n' +
+                services:
+                    'provides patient-focused, world-class neurological care. A multidisciplinary staff of specialists provides comprehensive consultation,\n' +
                     ' evaluation and management services for a wide spectrum of neurologic complications',
                 floor: '3',
                 roomNumber: '',
@@ -562,7 +586,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Neurosurgery',
-                services: 'provide complete management of pre-surgical and post-operative care for neurological conditions',
+                services:
+                    'provide complete management of pre-surgical and post-operative care for neurological conditions',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -589,7 +614,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Pulmonology',
-                services: 'provides consultation, diagnosis, and treatment for the entire spectrum of respiratory diseases',
+                services:
+                    'provides consultation, diagnosis, and treatment for the entire spectrum of respiratory diseases',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -598,7 +624,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Rheumatology',
-                services: 'offers diagnostic care, treatment and education for a spectrum of rheumatologic diseases',
+                services:
+                    'offers diagnostic care, treatment and education for a spectrum of rheumatologic diseases',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -607,7 +634,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Vein Care',
-                services: 'offer a comprehensive range of treatment options for symptomatic varicose veins',
+                services:
+                    'offer a comprehensive range of treatment options for symptomatic varicose veins',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -616,7 +644,8 @@ async function main() {
             },
             {
                 physicianGroup: 'Vein Care',
-                services: 'offer a comprehensive range of treatment options for symptomatic varicose veins',
+                services:
+                    'offer a comprehensive range of treatment options for symptomatic varicose veins',
                 floor: '3',
                 roomNumber: '',
                 telephone: '866-378-9164',
@@ -631,6 +660,292 @@ async function main() {
                 telephone: '',
                 address: '22 Patriot Place, Foxborough, MA',
                 hospital: 'patriot',
+            },
+        ],
+        skipDuplicates: true,
+    });
+
+    await prismaClient.nodes.createMany({
+        data: [
+            {
+                id: '1',
+                building: 'chestnut',
+                latitude: -71.14954124,
+                longitude: 42.32612596,
+                floor: 1,
+                type: 'entrance',
+            },
+            {
+                id: '2',
+                building: 'chestnut',
+                latitude: -71.14954254,
+                longitude: 42.32605464,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '3',
+                building: 'chestnut',
+                latitude: -71.14963936,
+                longitude: 42.3260487,
+                floor: 1,
+                type: 'reception desk',
+            },
+            {
+                id: '4',
+                building: 'chestnut',
+                latitude: -71.14965523,
+                longitude: 42.32602372,
+                floor: 1,
+                type: 'clinic',
+            },
+            {
+                id: '5',
+                building: 'chestnut',
+                latitude: -71.14965247,
+                longitude: 42.32591774,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '6',
+                building: 'chestnut',
+                latitude: -71.1495371,
+                longitude: 42.32593661,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '7',
+                building: 'chestnut',
+                latitude: -71.14953715,
+                longitude: 42.32584145,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '8',
+                building: 'chestnut',
+                latitude: -71.1495264,
+                longitude: 42.32578594,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '9',
+                building: 'chestnut',
+                latitude: -71.14938672,
+                longitude: 42.32584343,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '10',
+                building: 'chestnut',
+                latitude: -71.14937463,
+                longitude: 42.32578792,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '11',
+                building: 'chestnut',
+                latitude: -71.14927256,
+                longitude: 42.32579387,
+                floor: 1,
+                type: 'laboratory',
+            },
+            {
+                id: '12',
+                building: 'chestnut',
+                latitude: -71.1492645,
+                longitude: 42.32583451,
+                floor: 1,
+                type: 'entrance',
+            },
+            {
+                id: '13',
+                building: 'chestnut',
+                latitude: -71.14920138,
+                longitude: 42.32579486,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '14',
+                building: 'chestnut',
+                latitude: -71.1493612,
+                longitude: 42.32551433,
+                floor: 1,
+                type: 'radiology',
+            },
+            {
+                id: '15',
+                building: 'chestnut',
+                latitude: -71.14959745,
+                longitude: 42.32550968,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '16',
+                building: 'chestnut',
+                latitude: -71.14978279,
+                longitude: 42.32550175,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '17',
+                building: 'chestnut',
+                latitude: -71.14978279,
+                longitude: 42.32557213,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '18',
+                building: 'chestnut',
+                latitude: -71.15014811,
+                longitude: 42.32556281,
+                floor: 1,
+                type: 'hall',
+            },
+            {
+                id: '19',
+                building: 'chestnut',
+                latitude: -71.15016691,
+                longitude: 42.3258364,
+                floor: 1,
+                type: 'start',
+            },
+            {
+                id: '20',
+                building: 'chestnut',
+                latitude: -71.149583,
+                longitude: 42.32628466,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '21',
+                building: 'chestnut',
+                latitude: -71.14957226,
+                longitude: 42.3261776,
+                floor: 1,
+                type: 'parking lot',
+            },
+            {
+                id: '22',
+                building: 'chestnut',
+                latitude: -71.14930633,
+                longitude: 42.32618157,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '23',
+                building: 'chestnut',
+                latitude: -71.14902966,
+                longitude: 42.3261895,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '24',
+                building: 'chestnut',
+                latitude: -71.14906995,
+                longitude: 42.32580489,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '25',
+                building: 'chestnut',
+                latitude: -71.14916934,
+                longitude: 42.32550354,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '26',
+                building: 'chestnut',
+                latitude: -71.15028408,
+                longitude: 42.32541829,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '27',
+                building: 'chestnut',
+                latitude: -71.15026528,
+                longitude: 42.32534097,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '28',
+                building: 'chestnut',
+                latitude: -71.14977992,
+                longitude: 42.32535323,
+                floor: 1,
+                type: 'parking lot',
+            },
+            {
+                id: '29',
+                building: 'chestnut',
+                latitude: -71.15035664,
+                longitude: 42.32590638,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '30',
+                building: 'chestnut',
+                latitude: -71.15032172,
+                longitude: 42.3260749,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '31',
+                building: 'chestnut',
+                latitude: -71.15031097,
+                longitude: 42.32636435,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '32',
+                building: 'chestnut',
+                latitude: -71.14998864,
+                longitude: 42.32638536,
+                floor: 1,
+                type: 'street',
+            },
+            {
+                id: '33',
+                building: 'chestnut',
+                latitude: -71.14996812,
+                longitude: 42.32623344,
+                floor: 1,
+                type: 'parking lot',
+            },
+            {
+                id: '1',
+                building: 'patriot',
+                latitude: 0,
+                longitude: 0,
+                floor: 1,
+                type: 'start',
+            },
+            {
+                id: '2',
+                building: 'patriot',
+                latitude: -71,
+                longitude: 42,
+                floor: 3,
+                type: 'end',
             },
         ],
         skipDuplicates: true,
