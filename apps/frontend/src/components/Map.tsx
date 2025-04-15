@@ -4,7 +4,11 @@ import { Graph } from '../../../backend/src/features/pathfindingGraph';
 import { PathfindingNode } from '../../../backend/src/features/pathfindingNode';
 import 'leaflet/dist/leaflet.css';
 import floor from './../../public/Chestnut.svg';
-import axios from 'axios';
+import {
+    fetchChestnutEdges,
+    fetchChestnutNode,
+    fetchChestnutNodes1,
+} from '@/components/backend/graph.ts';
 
 interface MapProps {
     parkingID: number;
@@ -91,18 +95,11 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
         .addTo(map);
 }
 
-const fetchChestnutNodes = async () => {
-    try {
-        const response = await axios.get('/api/chestnut1nodes');
-        console.log('Fetched nodes:', response.data);
-    } catch (error) {
-        console.error('Error fetching nodes:', error);
-    }
-};
-
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
-    fetchChestnutNodes();
+    fetchChestnutNodes1();
+    fetchChestnutEdges();
+    fetchChestnutNode('1');
     populate_floor_one_graph();
 
     useEffect(() => {

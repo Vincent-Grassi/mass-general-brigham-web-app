@@ -16,7 +16,7 @@ import security from './routes/serviceReqTypes/security.ts';
 import languageInterpreter from './routes/serviceReqTypes/language-interpreter.ts';
 import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
-import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
+import graph from './routes/graph.ts';
 
 const app: Express = express();
 const cors = require('cors');
@@ -29,6 +29,10 @@ app.use(
 
 //page for just localhost3001
 app.get('/', (req, res) => {
+    res.send('Hello, world!');
+});
+
+app.get('/graph', (req, res) => {
     res.send('Hello, world!');
 });
 
@@ -73,6 +77,7 @@ app.use(API_ROUTES.MAINTENANCE, maintenance);
 app.use(API_ROUTES.SANITATION, sanitation);
 app.use(API_ROUTES.SECURITY, security);
 app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
+app.use(API_ROUTES.GRAPH, graph);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
