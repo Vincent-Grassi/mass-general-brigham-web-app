@@ -83,8 +83,7 @@ import {
     Trash,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import {ServiceReq, fetchServiceReq, LanguageInterpreter, Security} from "@/components/backend/serviceReqsTypes"
-import languageInterpreter from "../../../backend/src/routes/serviceReqTypes/language-interpreter.ts";
+import {fetchServiceReq, LanguageInterpreter, Security, Sanitation} from "@/components/backend/serviceReqsTypes"
 
 export type InterpreterRow = {
     id: string
@@ -97,6 +96,7 @@ export type InterpreterRow = {
     priority: string
     languageInterpreter?: LanguageInterpreter
     security?: Security
+    sanitation?: Sanitation
 }
 
 // Custom filter function for multi-column searching
@@ -141,7 +141,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: "requestType",
         header: "Request Type",
         cell: ({ row }) => {
-            const { languageInterpreter, security} = row.original;
+            const { languageInterpreter, security, sanitation} = row.original;
 
             if (languageInterpreter != null) {
                 return <span>Language Interpreter</span>;
@@ -149,9 +149,10 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Security</span>;
             // } else if (maintenance != null) {
             //     return <span>Maintenance Request</span>;
-            // } else if (sanitation != null) {
-            //     return <span>Sanitation Request</span>;
-            } else {
+             } else if (sanitation != null) {
+                 return <span>Sanitation Request</span>;
+            }
+            else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
             }
         }
@@ -256,6 +257,7 @@ export default function InterpreterDataTable() {
                     hospital: item.hospital,
                     languageInterpreter: item.languageInterpreter,
                     security: item.security,
+                    sanitation: item.sanitation,
 
                 }))
                 setData(formatted)

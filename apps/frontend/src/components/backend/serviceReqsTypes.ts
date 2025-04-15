@@ -16,6 +16,7 @@ export interface ServiceReq {
     hospital: string;
     languageInterpreter?: LanguageInterpreter;
     security?: Security;
+    sanitation?: Sanitation;
 }
 
 export interface Employee{
