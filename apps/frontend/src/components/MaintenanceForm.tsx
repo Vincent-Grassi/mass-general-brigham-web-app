@@ -36,7 +36,8 @@ const formSchema = z.object({
     reason: z.string().min(1),
     comments: z.string().optional(),
     hospital: z.string().min(1),
-    requestTime: z.string().min(1)
+    requestTime: z.string().min(1),
+    category: z.string()
 });
 
 
@@ -63,7 +64,8 @@ export function MaintenanceForm() {
             reason: "",
             comments: "",
             hospital: "",
-            requestTime: ""
+            requestTime: "",
+            category: ""
 
         }
     })
@@ -108,6 +110,7 @@ export function MaintenanceForm() {
                     hospital: values.hospital,
                 },
                 reason: values.reason,
+                category: values.category,
 
             });
             toast(
@@ -273,6 +276,42 @@ export function MaintenanceForm() {
                         )}
                     />
 
+                    <FormField
+                        control={form.control}
+                        name="category"
+                        render={({ field }) => (
+                            <FormItem className="space-y-3">
+                                <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        className="flex flex-col space-y-1"
+                                    >
+                                        <FormLabel>Repair Category</FormLabel>
+                                        {[
+                                            ["Custodial", "custodial"],
+                                            ["Electrical", "electrical"],
+                                            ["Furniture", "furniture"],
+                                            ["HVAC", "hvac"],
+                                            ["Painting", "painting"],
+                                            ["Pest Control", "pest control"],
+                                            ["Plumbing", "plumbing"],
+                                            ["Safety", "safety"]
+                                        ].map((option, index) => (
+                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={option[1]} />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                    {option[0]}
+                                                </FormLabel>
+                                            </FormItem>
+                                        ))}
+
+                                    </RadioGroup>
+                                </FormControl>
+                            </FormItem>
+                        )}
+                    />
                     <FormField
                         control={form.control}
                         name="reason"

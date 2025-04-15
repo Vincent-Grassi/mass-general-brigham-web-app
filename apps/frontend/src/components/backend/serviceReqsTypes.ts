@@ -52,6 +52,7 @@ export interface MedicalEquipmentDelivery {
 export interface Maintenance {
     serviceReq: ServiceReq;
     reason: string;
+    category: string;
 }
 
 // Sanitation request info
