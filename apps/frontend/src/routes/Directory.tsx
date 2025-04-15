@@ -9,10 +9,10 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import Map from './../components/Map';
-import Map1 from './../components/Map1';
-import Map2 from './../components/Map2';
-import Map3 from './../components/Map3';
+import Map from './../components/Map'; // Chestnut
+import Map1 from './../components/Map1'; // Partiot 1
+import Map2 from './../components/Map2'; // Patriot 3
+import Map3 from './../components/Map3'; // Patriot 4
 import { MapDisplay } from '@/components/GoogleMapsDIsplay.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';

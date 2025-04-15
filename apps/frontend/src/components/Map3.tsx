@@ -77,7 +77,7 @@ const fetchChestnutNodes = async () => {
     }
 };
 
-export default function Map3(mustStopNodes: string[]) {
+export default function Map3({ mustStopNodes }: { mustStopNodes: string[] }) {
     console.log('Map Input', mustStopNodes);
     const mapRef = useRef<HTMLDivElement | null>(null);
     populate_floor_one_graph();
@@ -146,17 +146,24 @@ export default function Map3(mustStopNodes: string[]) {
                     )
                     .addTo(map3);
             });
-            const nodes: PathfindingNode[] = [];
-            mustStopNodes.forEach((node_id) => {
-                nodes.push(floor_one_graph.find_node_by_id(node_id));
-            });
+            // const nodes: PathfindingNode[] = [];
+            // mustStopNodes.forEach((node_id) => {
+            //     nodes.push(floor_one_graph.find_node_by_id(node_id));
+            // });
+
+            console.log('minA WAs here', mustStopNodes);
+            const mustStopDuplicate = [...mustStopNodes];
+            const nodes = mustStopDuplicate.forEach((id) => floor_one_graph.find_node_by_id(id));
+
             console.log('mustSTopafter', mustStopNodes);
             console.log('Nodes', nodes);
             draw_path(map3, [
                 floor_one_graph.find_node_by_id('1'),
                 floor_one_graph.find_node_by_id('5'),
             ]);
+
             // Cleanup on unmount
+
             return () => {
                 map3.remove();
             };
