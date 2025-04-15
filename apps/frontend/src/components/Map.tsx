@@ -4,7 +4,7 @@ import { Graph } from '../../../backend/src/features/pathfindingGraph';
 import { PathfindingNode } from '../../../backend/src/features/pathfindingNode';
 import 'leaflet/dist/leaflet.css';
 import floor from './../../public/Chestnut.svg';
-import { fetchChestnutNodes } from '@/components/backend/graph.ts';
+import { fetchChestnutEdges, fetchChestnutNodes1 } from '@/components/backend/graph.ts';
 
 interface MapProps {
     parkingID: number;
@@ -93,7 +93,8 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
 
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
-    fetchChestnutNodes();
+    fetchChestnutNodes1();
+    fetchChestnutEdges();
     populate_floor_one_graph();
 
     useEffect(() => {
