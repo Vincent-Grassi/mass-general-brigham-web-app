@@ -235,10 +235,10 @@ export function MaintenanceForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Low", "low"],
-                                            ["Medium", "medium"],
-                                            ["High", "high"],
-                                            ["Emergency", "emergency"]
+                                            ["Low", "Low"],
+                                            ["Medium", "Medium"],
+                                            ["High", "High"],
+                                            ["Emergency", "Emergency"]
                                         ].map((option, index) => (
                                             <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
                                                 <FormControl>
@@ -269,10 +269,10 @@ export function MaintenanceForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Unassigned", "unassigned"],
-                                            ["Assigned", "assigned"],
-                                            ["Working", "working"],
-                                            ["Done", "done"]
+                                            ["Unassigned", "Unassigned"],
+                                            ["Assigned", "Assigned"],
+                                            ["Working", "Working"],
+                                            ["Done", "Done"]
                                         ].map((option, index) => (
                                             <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
                                                 <FormControl>
