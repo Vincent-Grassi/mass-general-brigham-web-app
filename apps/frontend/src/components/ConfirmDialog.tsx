@@ -44,11 +44,25 @@ interface SecurityRequest {
     asstNeeded: string;
 }
 
+interface SanitationRequest {
+    id?: string;
+    roomNum: string;
+    employeeID?: string;
+    requestTime?: string;
+    comments?: string;
+    priority: string;
+    status: string;
+    department: string;
+    hospital: string;
+    sanitationType: string;
+    description: string;
+}
+
 interface ConfirmDialogProps {
     open: boolean;
     onConfirm: () => void;
     onCancel: () => void;
-    selectedInterpreter: LanguageInterpreter | SecurityRequest |null;
+    selectedInterpreter: LanguageInterpreter | SecurityRequest | SanitationRequest | null;
 }
 
 export function ConfirmDialog({

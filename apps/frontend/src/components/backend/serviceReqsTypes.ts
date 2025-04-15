@@ -112,3 +112,8 @@ export async function fetchLanguageInterpreter(): Promise<LanguageInterpreter[]>
     const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
     return res.data;
 }
+
+export async function fetchServiceReq(): Promise<LanguageInterpreter[]> {
+    const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
+    return res.data;
+}
