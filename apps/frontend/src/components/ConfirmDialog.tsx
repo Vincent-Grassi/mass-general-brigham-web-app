@@ -14,29 +14,41 @@ import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-
-interface ServiceReq {
-    id: number;
-    roomNum: number;
-    requestTime: string;
-    employeeID?: string;
-}
+import {Employee} from "@/components/backend/serviceReqsTypes.ts";
 
 interface LanguageInterpreter {
-    patientName: string;
-    language: string;
-    department: string;
+    id?: string;
     roomNum: string;
     employeeID?: string;
     requestTime?: string;
-    comment?: string;
+    comments?: string;
+    priority: string;
+    status: string;
+    department: string;
+    hospital: string;
+    patientName: string;
+    language: string;
+}
+
+interface SecurityRequest {
+    id?: string;
+    roomNum: string;
+    employeeID?: string;
+    requestTime?: string;
+    comments?: string;
+    priority: string;
+    status: string;
+    department: string;
+    hospital: string;
+    needMHP: boolean;
+    asstNeeded: string;
 }
 
 interface ConfirmDialogProps {
     open: boolean;
     onConfirm: () => void;
     onCancel: () => void;
-    selectedInterpreter: LanguageInterpreter | null;
+    selectedInterpreter: LanguageInterpreter | SecurityRequest |null;
 }
 
 export function ConfirmDialog({
@@ -68,9 +80,9 @@ export function ConfirmDialog({
                     <AlertDialogDescription>
                         {selectedInterpreter ? (
                             <div>
-                                <div>{`Patient: ${selectedInterpreter.patientName}`}</div>
+                                <div>{`Patient: ${selectedInterpreter.roomNum}`}</div>
                                 <div>{`Room: ${selectedInterpreter.roomNum}`}</div>
-                                <div>{`Language: ${selectedInterpreter.language}`}</div>
+                                <div>{`Language: ${selectedInterpreter.roomNum}`}</div>
                                 <div>{`Request Time: ${selectedInterpreter.requestTime ?? ''}`}</div>
                             </div>
                         ) : (

@@ -1,6 +1,6 @@
 import axios from 'axios'; // HTTP client
 import { API_ROUTES } from 'common/src/constants.ts'; // API endpoints
-import { LanguageInterpreter } from './serviceReqsTypes.ts'; // type defs
+import { LanguageInterpreter, Security } from './serviceReqsTypes.ts'; // type defs
 
 
 // Employee ID payload
@@ -9,8 +9,13 @@ export interface employeeID {
 }
 
 // Post a language interpreter request (LanguageInterpreter type)
-export async function submitServiceReq(request: LanguageInterpreter) {
+export async function submitLanguageRequest(request: LanguageInterpreter) {
     await axios.post("http://localhost:3001" + API_ROUTES.LANGUAGE_INTERPRETER, request);
+}
+
+// Post a language interpreter request (Security type)
+export async function submitSecurityRequest(request: Security) {
+    await axios.post("http://localhost:3001" + API_ROUTES.SECURITY, request);
 }
 
 // Verify an employee ID
