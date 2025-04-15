@@ -1,26 +1,22 @@
 'use client';
 import React from 'react';
-import {MapPin} from 'lucide-react'
-import { Input } from '@/components/ui/input.tsx'
+import { MapPin } from 'lucide-react';
+import { Input } from '@/components/ui/input.tsx';
 import { useState, useEffect } from 'react';
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover"
-import{
-    ScrollArea
-} from '@/components/ui/scroll-area'
-import {ListButton} from "@/components/ui/list-button.tsx";
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { ListButton } from '@/components/ui/list-button.tsx';
 
 type Props = {
     setStartLocation: (location: google.maps.LatLng) => void;
-}
+};
 type InitProps = {
     input: string;
-}
+};
 
-async function fetchSuggestions(input: string ): Promise<{suggestions: google.maps.places.AutocompleteSuggestion[]}>{
+async function fetchSuggestions(
+    input: string
+): Promise<{ suggestions: google.maps.places.AutocompleteSuggestion[] }> {
     const sessionToken = new google.maps.places.AutocompleteSessionToken();
 
     // Define request options.
@@ -35,11 +31,10 @@ async function fetchSuggestions(input: string ): Promise<{suggestions: google.ma
         },
     };
 
-    const result = await google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+    const result =
+        await google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
     return result;
 }
-
-
 
 const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
     const [input, setInput] = React.useState<string>('');
@@ -54,11 +49,11 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
         });
     };
 
-    const handleLocationSelect = async (selected: google.maps.places.AutocompleteSuggestion)=>  {
+    const handleLocationSelect = async (selected: google.maps.places.AutocompleteSuggestion) => {
         const place = selected.toPlace();
 
         await place.fetchFields({
-            fields: ["location"],
+            fields: ['location'],
         });
 
         setStartLocation(place.location);
@@ -72,74 +67,79 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
                 console.error('Error fetching suggestions:', error);
             }
         };
-        if (input) { //input may be empty so check, and if so set suggestions to empty array
+        if (input) {
+            //input may be empty so check, and if so set suggestions to empty array
             getSuggestions();
         } else {
             setSuggestions([]);
         }
-
     }, [input]); //dependent on input in search box; anytime input changes the suggestions are updated i hope
 
-    return(
+    return (
         <Popover open={open}>
-                <PopoverTrigger>
-                    <Input
-                        type="search"
-                        className="w-full"
-                        placeholder="Start Location"
-                        onClick={() => {
-                            setOpen(true)
-                            getLocation();
-                        }}
-                        onChange={(e) => {
-                            setInput(e.target.value);
-                        }}
-                        value={input}
-                    />
-                </PopoverTrigger>
-                <PopoverContent className="w-full p-0">
-                    <ScrollArea>
-                        <div>
-                            <ListButton
-                                variant="ghost"
-                                className="text-sm w-full h-full text-left justify-left text-primary whitespace-break-spaces"
-                                onClick={() => {
-                                    setInput("Current Location");
-                                    setStartLocation(
-                                        new google.maps.LatLng({
-                                            lat: currentLocation.coords.latitude,
-                                            lng: currentLocation.coords.longitude,
-                                        })
-                                    );
-                                    setOpen(false);
-                                }}>
-                                <MapPin /> {currentLocation === undefined ? "Location Disabled" : "Current Location"}
-                            </ListButton>
-                            {suggestions.map((suggestion) => (
-                                <div
-                                    key={suggestion.placePrediction.placeId}
-                                    className="flex items-left justify-left w-full py-1"
+            <PopoverTrigger>
+                <Input
+                    type="search"
+                    className="w-full"
+                    placeholder="Start Location"
+                    onClick={() => {
+                        setOpen(true);
+                        getLocation();
+                    }}
+                    onChange={(e) => {
+                        setInput(e.target.value);
+                    }}
+                    value={input}
+                />
+            </PopoverTrigger>
+            <PopoverContent className="w-full p-0">
+                <ScrollArea>
+                    <div>
+                        <ListButton
+                            variant="ghost"
+                            className="text-sm w-full inline-flex h-full text-left justify-right text-primary whitespace-break-spaces"
+                            onClick={() => {
+                                setInput('Current Location');
+                                setStartLocation(
+                                    new google.maps.LatLng({
+                                        lat: currentLocation.coords.latitude,
+                                        lng: currentLocation.coords.longitude,
+                                    })
+                                );
+                                setOpen(false);
+                            }}
+                        >
+                            <MapPin />{' '}
+                            {currentLocation === undefined
+                                ? 'Location Disabled'
+                                : 'Current Location'}
+                        </ListButton>
+                        {suggestions.map((suggestion) => (
+                            <div key={suggestion.placePrediction.placeId}>
+                                <ListButton
+                                    variant="ghost"
+                                    className="text-sm w-full inline-flex h-full text-left justify-left text-primary whitespace-break-spaces"
+                                    onClick={() => {
+                                        const selectedText = suggestion.placePrediction.text.text;
+                                        setInput(selectedText);
+                                        handleLocationSelect(suggestion.placePrediction);
+                                        setOpen(false);
+                                    }}
                                 >
-                                    <ListButton
-                                        variant="ghost"
-                                        className=" text-sm w-full h-full text-left justify-left text-primary"
-                                        onClick={() => {
-                                            const selectedText = suggestion.placePrediction.text.text;
-                                            setInput(selectedText);
-                                            handleLocationSelect(suggestion.placePrediction);
-                                            setOpen(false);
-                                        }}
-                                    >
-                                        <MapPin />{suggestion.placePrediction.mainText.text} <h3 className="text-xs text-right text-muted-foreground">{suggestion.placePrediction.secondaryText.text}</h3> {/* Name on Button*/}
-                                    </ListButton>
-                                </div>
-                            ))}
-                        </div>
-                    </ScrollArea>
-                </PopoverContent>
-            </Popover>
-    )
-}
+                                    <MapPin />
+                                    {suggestion.placePrediction.mainText.text}{' '}
+                                    <h3 className="text-xs text-right text-muted-foreground">
+                                        {suggestion.placePrediction.secondaryText.text}
+                                    </h3>{' '}
+                                    {/* Name on Button*/}
+                                </ListButton>
+                            </div>
+                        ))}
+                    </div>
+                </ScrollArea>
+            </PopoverContent>
+        </Popover>
+    );
+};
 
 export default AutocompleteLocationSearch;
-
