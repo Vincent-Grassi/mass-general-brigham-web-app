@@ -5,6 +5,7 @@ import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pa
 import 'leaflet/dist/leaflet.css';
 import floor1 from './../../public/Chestnut_Hill_Floor_1.png';
 import floor from './../../public/Chestnut.svg';
+import axios from 'axios';
 
 interface MapProps {
     parkingID: number;
@@ -74,10 +75,7 @@ function populate_floor_one_graph() {
     }
 }
 
-const paths: leaflet.Polyline[] = [];
-
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
-
 function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
     const path = floor_one_graph.find_path('20', start_node.getID());
     const path2 = floor_one_graph.find_path(start_node.getID(), '3');
@@ -117,9 +115,18 @@ function set_ending_node(node: PathfindingNode, map: leaflet.Map) {
     }
 }
 
+const fetchChestnutNodes = async () => {
+    try {
+        const response = await axios.get('/chestnut1nodes');
+        console.log('Fetched nodes:', response.data);
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+};
+
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
-
+    fetchChestnutNodes();
     populate_floor_one_graph();
 
     useEffect(() => {

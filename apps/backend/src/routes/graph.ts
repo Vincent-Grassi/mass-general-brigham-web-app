@@ -4,27 +4,24 @@ import PrismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
-router.get('/', async (req: Request, res: Response) => {
+router.get('/chestnut1nodes', async (req: Request, res: Response) => {
     try {
         const nodes = await PrismaClient.nodes.findMany({
             where: {
                 floor: 1,
                 building: 'chestnut',
             },
-            include: {
-                EdgesTo: true,
-            },
         });
-
         console.log('Nodes fetched:', nodes);
 
-        if (!nodes || nodes.length === 0) {
+        if (nodes.length === 0) {
             console.log('No nodes');
             return res.sendStatus(404);
         }
 
         res.status(200).send(nodes);
     } catch (error) {
+        console.error('Error fetching nodes:', error);
         res.sendStatus(500);
     }
 });
