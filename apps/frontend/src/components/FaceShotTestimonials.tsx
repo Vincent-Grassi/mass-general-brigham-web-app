@@ -10,7 +10,7 @@ export function HospitalTestimonials() {
         },
         {
             quote: "WPI's founding principles of theory and practice resonate strongly with me, WPI is a world-class institution with a unique and vital approach to teaching, learning, and discovery.",
-            name: 'Grace Wong',
+            name: 'Grace Wang',
             designation: 'President of Worcester Polytechnic Institute',
             src: '/Grace-Wang.jpg',
         },
