@@ -1,0 +1,21 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import {MaintenanceForm} from "@/components/MaintenanceForm.tsx";
+
+
+const MaintenanceFormPage = () => {
+    return (
+        <div className="p-10">
+            {/*<h1 className="font-bold text-3xl pb-4">Maintenance Form</h1>*/}
+            {/*<h4>Zahra Karim and Dominic DiPofi</h4>*/}
+            <MaintenanceForm></MaintenanceForm>
+            <Link to="/">
+                <Button className="inline-flex items-center text-md font-bold border-1 border-black bg-white text-black">← Go Back
+                </Button>
+            </Link>
+        </div>
+    );
+};
+
+export default MaintenanceFormPage;
