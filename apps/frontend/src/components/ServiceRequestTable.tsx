@@ -7,10 +7,7 @@ import {
     AlertDialogAction,
     AlertDialogCancel,
     AlertDialogContent,
-    AlertDialogDescription,
     AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -20,28 +17,13 @@ import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
-    DropdownMenuGroup,
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuPortal,
-    DropdownMenuSeparator,
-    DropdownMenuShortcut,
-    DropdownMenuSub,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 import {
     Table,
     TableBody,
@@ -55,7 +37,6 @@ import {
     ColumnFiltersState,
     FilterFn,
     PaginationState,
-    Row,
     SortingState,
     VisibilityState,
     flexRender,
@@ -73,31 +54,38 @@ import {
     ChevronLeft,
     ChevronRight,
     ChevronUp,
-    CircleAlert,
-    CircleX,
     Columns3,
-    Ellipsis,
     Filter,
-    ListFilter,
     Plus,
     Trash,
 } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import {ServiceReq, fetchServiceReq, LanguageInterpreter} from "@/components/backend/serviceReqsTypes"
-import languageInterpreter from "../../../backend/src/routes/serviceReqTypes/language-interpreter.ts";
+import { useEffect, useId, useMemo, useState } from "react";
+import {
+    fetchServiceReq,
+    LanguageInterpreter,
+    Security,
+    Sanitation,
+    Maintenance
+} from "@/components/backend/serviceReqsTypes"
+import {API_ROUTES} from "common/src/constants.ts";
+import axios from "axios";
 
 export type InterpreterRow = {
+    key: string;
     id: string
     employeeName: string
     roomNumber: string
-    language?: string
+    department: string
+    hospital: string
     requestTime: string
     status: string
     priority: string
     languageInterpreter?: LanguageInterpreter
+    security?: Security
+    sanitation?: Sanitation
+    maintenance?: Maintenance
 }
 
-// Custom filter function for multi-column searching
 const multiColumnFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue) => {
     const searchableRowContent = `${row.original.employeeName} `.toLowerCase();
     const searchTerm = (filterValue ?? "").toLowerCase();
@@ -114,6 +102,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
     {
         id: "select",
         header: ({ table }) => (
+
             <Checkbox
                 checked={
                     table.getIsAllPageRowsSelected() ||
@@ -121,16 +110,21 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 }
                 onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
+                className="translate-y-[2px]"
 
             />
         ),
         cell: ({ row }) => (
             <Checkbox
+
                 checked={row.getIsSelected()}
                 onCheckedChange={(value) => row.toggleSelected(!!value)}
                 aria-label="Select row"
+                className="translate-y-[2px]"
             />
+
         ),
+        size: 10,
         enableSorting: false,
         enableHiding: false,
     },
@@ -139,13 +133,20 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: "requestType",
         header: "Request Type",
         cell: ({ row }) => {
-            // Directly access the original languageInterpreter property
-            const languageInterpreter = row.original.languageInterpreter;
-            return languageInterpreter != null ? (
-                <span>Language Interpreter</span>
-            ) : (
-                <span className="italic text-muted-foreground">Unknown</span>
-            );
+            const { languageInterpreter, security, sanitation, maintenance} = row.original;
+
+            if (languageInterpreter != null) {
+                return <span>Language Interpreter</span>;
+            } else if (security != null) {
+                return <span>Security</span>;
+             } else if (maintenance != null) {
+                 return <span>Maintenance</span>;
+             } else if (sanitation != null) {
+                 return <span>Sanitation</span>;
+            }
+            else {
+                return <span className="italic text-muted-foreground">Unknown</span>;
+            }
         }
     },
     {
@@ -155,13 +156,13 @@ export const columns: ColumnDef<InterpreterRow>[] = [
             const status = String(row.getValue("priority"));
             const bgClass =
                 status === "Low"
-                    ? "bg-blue-500 text-white"
+                    ? "bg-green-500 text-white"
                     : status === "Emergency"
-                        ? "bg-red-400 text-white"
+                        ? "bg-red-500 text-white"
                         : status === "Medium"
-                            ? "bg-green-500 text-white"
+                            ? "bg-amber-400 text-white"
                             : status === "High"
-                                ? "bg-amber-400 text-black"
+                                ? "bg-orange-500 text-white"
                                 : "bg-neutral-500 text-white";
             return (
                 <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
@@ -194,13 +195,13 @@ export const columns: ColumnDef<InterpreterRow>[] = [
             const status = String(row.getValue("status"));
             const bgClass =
                 status === "Assigned"
-                    ? "bg-blue-500 text-white"
+                    ? "bg-blue-400 text-white"
                     : status === "Unassigned"
-                        ? "bg-red-400 text-white"
+                        ? "bg-blue-300 text-white"
                         : status === "Done"
-                            ? "bg-green-500 text-white"
+                            ? "bg-blue-900 text-white"
                             : status === "Working"
-                                ? "bg-amber-400 text-black"
+                                ? "bg-blue-600 text-white"
                                 : "bg-neutral-500 text-white";
             return (
                 <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
@@ -218,6 +219,10 @@ export default function InterpreterDataTable() {
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
     const [filter, setFilter] = useState<string>("")
+    const [pagination, setPagination] = useState<PaginationState>({
+        pageIndex: 0,
+        pageSize: 10,
+    });
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = useState({})
@@ -235,13 +240,19 @@ export default function InterpreterDataTable() {
                 const rawData = await fetchServiceReq()
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
                     id: String(index),
+                    key: String(item.id),
                     employeeName: item.employee?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
-                    language: item.languageInterpreter?.language,
+                    department: item.department,
                     requestTime: new Date(item.requestTime).toLocaleString(),
                     status: item.status,
                     priority: item.priority,
+                    hospital: item.hospital,
                     languageInterpreter: item.languageInterpreter,
+                    security: item.security,
+                    sanitation: item.sanitation,
+                    maintenance: item.maintenance
+
                 }))
                 setData(formatted)
             } catch (err) {
@@ -258,6 +269,7 @@ export default function InterpreterDataTable() {
         onColumnFiltersChange: setColumnFilters,
         getCoreRowModel: getCoreRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
+        onPaginationChange: setPagination,
         getSortedRowModel: getSortedRowModel(),
         enableSortingRemoval: false,
         getFilteredRowModel: getFilteredRowModel(),
@@ -269,6 +281,7 @@ export default function InterpreterDataTable() {
             columnFilters,
             columnVisibility,
             rowSelection,
+            pagination,
         },
     })
 
@@ -312,14 +325,29 @@ export default function InterpreterDataTable() {
         table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
-    const handleDeleteRows = () => {
-        const selectedRowIds = Object.keys(rowSelection);
-        if (selectedRowIds.length > 0) {
-            // Filter out the selected rows
-            const updatedData = data.filter((item) => !selectedRowIds.includes(item.id));
-            setData(updatedData); // Update the data state with the remaining rows
-            setRowSelection({}); // Clear row selection after deletion
-            setShowDeleteConfirm(false); // Close the confirmation dialog
+    const handleDeleteRows = async () => {
+        const selectedID = Object.keys(rowSelection);
+        const selectedDBID = selectedID
+            .map(ID => {
+                const row = data.find(item => item.id === ID);
+                return row ? row.key : null;
+            })
+            .filter(Boolean);
+
+        if (selectedDBID.length > 0) {
+            try {
+                await Promise.all(
+                    selectedDBID.map(DBID =>
+                        axios.delete(`http://localhost:3001/api/servicereqs/${DBID}`)
+                    )
+                );
+                const updatedData = data.filter(item => !selectedDBID.includes(item.key));
+                setData(updatedData);
+                setRowSelection({});
+                setShowDeleteConfirm(false);
+            } catch (error) {
+                console.error("Error deleting rows:", error);
+            }
         }
     };
 
@@ -327,7 +355,7 @@ export default function InterpreterDataTable() {
         <div className="w-full flex justify-center">
             <div className="w-full max-w-6xl">
                 <div className="flex items-center justify-between py-4">
-                    {/* Filter and Status section */}
+                    {/* filter and status */}
                     <div className="flex items-center space-x-3">
                         <Input
                             placeholder="Filter by employee..."
@@ -339,12 +367,11 @@ export default function InterpreterDataTable() {
                         />
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="flex items-center">
+                                <Button variant="outline" className="bg-[#033F73] flex items-center">
                                     <Columns3 className="ml-2" />View
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                                {/* Dynamically render columns for selection */}
                                 {table
                                     .getAllColumns()
                                     .filter((column) => column.getCanHide())
@@ -359,10 +386,9 @@ export default function InterpreterDataTable() {
                                     ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        {/* Filter by status */}
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button variant="outline">
+                                <Button variant="outline" className="bg-[#033F73] flex items-center">
                                     <Filter
                                         className="ml-2"
                                     />
@@ -398,13 +424,12 @@ export default function InterpreterDataTable() {
                         </Popover>
                     </div>
 
-                    {/* Create Request Button  and delete aligned to the right */}
+                    {/* create request and delete button aligned to table on right */}
                     <div className="ml-auto">
-                        {/* Delete Button */}
                         {Object.keys(rowSelection).length > 0 && (
                             <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="ml-auto">
+                                    <Button variant="outline" className="bg-[#033F73] flex items-center">
                                         <Trash size={16} className="mr-2 opacity-60" />
                                         Delete
                                         <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
@@ -431,13 +456,13 @@ export default function InterpreterDataTable() {
                         )}
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="ml-auto">
+                                <Button variant="outline" className="bg-[#033F73] flex items-center">
                                     <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
                                     Create Request
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                                <Link to="/form" className="inline-flex flex-col items-center">
+                                <Link to="/lang-form" className="inline-flex flex-col items-center">
                                     <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
                                 </Link>
                                 <br />
@@ -452,17 +477,16 @@ export default function InterpreterDataTable() {
                                 <Link to="/sanitation-form" className="inline-flex flex-col items-center">
                                     <DropdownMenuItem>Sanitation</DropdownMenuItem>
                                 </Link>
-                                {/* Add more request types as needed */}
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
                 </div>
 
-                <div className="rounded-md border">
-                    <Table>
+                <div className="rounded-md border-4 border-solid border-[#033F73]">
+                    <Table className="bg-white">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow key={headerGroup.id}>
+                                <TableRow className="border-b-4 border-[#033F73]" key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
                                         <TableHead
                                             key={header.id}
@@ -477,7 +501,6 @@ export default function InterpreterDataTable() {
                                                     )}
                                                     onClick={header.column.getToggleSortingHandler()}
                                                     onKeyDown={(e) => {
-                                                        // Enhanced keyboard handling for sorting
                                                         if (
                                                             header.column.getCanSort() &&
                                                             (e.key === "Enter" || e.key === " ")
@@ -519,7 +542,7 @@ export default function InterpreterDataTable() {
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow
+                                    <TableRow className=""
                                         key={row.id}
                                         data-state={row.getIsSelected() && "selected"}
                                     >
@@ -544,28 +567,73 @@ export default function InterpreterDataTable() {
                     </Table>
                 </div>
 
+
+
                 <div className="flex items-center justify-end space-x-2 py-4">
                     <div className="flex-1 text-sm text-muted-foreground">
                         {table.getFilteredSelectedRowModel().rows.length} of {" "}
                         {table.getFilteredRowModel().rows.length} row(s) selected.
                     </div>
                     <div className="space-x-2">
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => table.previousPage()}
-                            disabled={!table.getCanPreviousPage()}
-                        >
-                            Previous
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => table.nextPage()}
-                            disabled={!table.getCanNextPage()}
-                        >
-                            Next
-                        </Button>
+                        {/* pagination buttons */}
+                        <div>
+                            <Pagination>
+                                <PaginationContent>
+                                    {/* first page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.firstPage()}
+                                            disabled={!table.getCanPreviousPage()}
+                                            aria-label="Go to first page"
+                                        >
+                                            <ChevronFirst size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                    {/* previous page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.previousPage()}
+                                            disabled={!table.getCanPreviousPage()}
+                                            aria-label="Go to previous page"
+                                        >
+                                            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                    {/* next page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.nextPage()}
+                                            disabled={!table.getCanNextPage()}
+                                            aria-label="Go to next page"
+                                        >
+                                            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                    {/* last page button */}
+                                    <PaginationItem>
+                                        <Button
+                                            size="icon"
+                                            variant="outline"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            onClick={() => table.lastPage()}
+                                            disabled={!table.getCanNextPage()}
+                                            aria-label="Go to last page"
+                                        >
+                                            <ChevronLast size={16} strokeWidth={2} aria-hidden="true" />
+                                        </Button>
+                                    </PaginationItem>
+                                </PaginationContent>
+                            </Pagination>
+                        </div>
                     </div>
                 </div>
             </div>
