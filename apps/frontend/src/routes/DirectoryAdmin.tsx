@@ -35,7 +35,7 @@ const Directory = () => {
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
     return (
-        <div className="w-full h-full bg-background py-6 mt-8">
+        <div className="w-full h-screen bg-background py-6 mt-8">
             <div className="flex justify-center">
                 <LocationDropdown
                     onSelect={(value) => {
