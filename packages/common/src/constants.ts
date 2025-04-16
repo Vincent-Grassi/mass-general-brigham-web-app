@@ -16,4 +16,5 @@ export const API_ROUTES = {
     SECURITY: '/api/security',
     LANGUAGE_INTERPRETER: '/api/language-interpreter',
     GRAPH: '/api/graph',
+    PATHFINDING: '/api/pathfinding',
 };
