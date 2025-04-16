@@ -67,8 +67,11 @@ import {
     Sanitation,
     Maintenance
 } from "@/components/backend/serviceReqsTypes"
+import {API_ROUTES} from "common/src/constants.ts";
+import axios from "axios";
 
 export type InterpreterRow = {
+    key: string;
     id: string
     employeeName: string
     roomNumber: string
@@ -237,6 +240,7 @@ export default function InterpreterDataTable() {
                 const rawData = await fetchServiceReq()
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
                     id: String(index),
+                    key: String(item.id),
                     employeeName: item.employee?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
                     department: item.department,
@@ -321,14 +325,29 @@ export default function InterpreterDataTable() {
         table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
-    const handleDeleteRows = () => {
-        const selectedRowIds = Object.keys(rowSelection);
-        if (selectedRowIds.length > 0) {
-            // Filter out the selected rows
-            const updatedData = data.filter((item) => !selectedRowIds.includes(item.id));
-            setData(updatedData);
-            setRowSelection({});
-            setShowDeleteConfirm(false);
+    const handleDeleteRows = async () => {
+        const selectedID = Object.keys(rowSelection);
+        const selectedDBID = selectedID
+            .map(ID => {
+                const row = data.find(item => item.id === ID);
+                return row ? row.key : null;
+            })
+            .filter(Boolean);
+
+        if (selectedDBID.length > 0) {
+            try {
+                await Promise.all(
+                    selectedDBID.map(DBID =>
+                        axios.delete(`http://localhost:3001/api/servicereqs/${DBID}`)
+                    )
+                );
+                const updatedData = data.filter(item => !selectedDBID.includes(item.key));
+                setData(updatedData);
+                setRowSelection({});
+                setShowDeleteConfirm(false);
+            } catch (error) {
+                console.error("Error deleting rows:", error);
+            }
         }
     };
 

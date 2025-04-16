@@ -43,13 +43,27 @@ router.post('/', async function (req: Request, res: Response) {
                 data: langInters,
             });
             console.log('saved form');
-        } catch (err) {
-            console.log('failed to save form', err);
+        } catch (error) {
+            console.log('failed to save form', error);
             res.sendStatus(400);
             return;
         }
 
         res.sendStatus(200);
+    }
+});
+
+router.delete('/:id', async (req: Request, res: Response) => {
+    try {
+        const requestID = parseInt(req.params.id, 10);
+        const deletedRecord = await PrismaClient.serviceReq.delete({
+            where: { id: requestID },
+        });
+        res.status(200).json({ message: 'Record deleted successfully', data: deletedRecord });
+    } catch (error: any) {
+        console.log('Error deleting record:', error);
+        res.sendStatus(400);
+        return;
     }
 });
 
