@@ -53,6 +53,7 @@ const floor_one_nodes = [
 ];
 
 const floor_one_graph = new Graph();
+const floor_one2 = await fetchChestnutNodes1();
 let floor_one_graph_populated = false;
 function populate_floor_one_graph() {
     if (!floor_one_graph_populated) {
@@ -96,9 +97,10 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
 
 export default function Map({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
-    fetchChestnutNodes1();
-    fetchChestnutEdges();
-    fetchChestnutNode('1');
+    fetchChestnutNodes1(); // all nodes from first floor
+    fetchChestnutEdges(); // all edges from first floor
+    fetchChestnutNode('1'); // node with id1 from chestnut
+
     populate_floor_one_graph();
 
     useEffect(() => {

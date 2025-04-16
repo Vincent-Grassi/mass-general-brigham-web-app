@@ -48,9 +48,9 @@ function populate_floor_one_graph() {
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
-    const path = floor_one_graph.find_path('1', '4');
-    const path2 = floor_one_graph.find_path('4', '6');
-    const path3 = floor_one_graph.find_path('6', '8');
+    const path = floor_one_graph.find_path(start_node.getID(), start_node.getID());
+    const path2 = floor_one_graph.find_path(start_node.getID(), start_node.getID());
+    const path3 = floor_one_graph.find_path(start_node.getID(), end_node.getID());
     // const path = floor_one_graph.find_path(4, end_node.getID());
     path.push(...path2, ...path3); //pushes every item into path
     const points_list: leaflet.LatLng[] = [];

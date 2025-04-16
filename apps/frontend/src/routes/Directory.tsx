@@ -84,6 +84,48 @@ const Directory = () => {
 
     const [departmentID, setDepartmentID] = useState<number>(3);
     const [parkingID, setParkingID] = useState<number>(22);
+    const [endFloor1, setEndFloor1] = useState<string>(1);
+    const [endFloor2, setEndFloor2] = useState<string>(1);
+    const [endFloor3, setEndFloor3] = useState<string>(1);
+
+    const lookup1 = [
+        { name: 'Nutrition', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Pain Management', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Physiatry', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Electromyography', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Pulmonary Function Testing', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Day Surgery Center', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Sports Medicine Center', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Surgical Specialities', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Orthopaedics', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Rehabilitation Services', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        //Floor 1
+        { name: 'Blood Draw/Phlebotomy', endfloor1: 12, endfloor2: 1, endfloor3: 1 },
+        { name: 'Pharmacy', endfloor1: 13, endfloor2: 1, endfloor3: 1 },
+        { name: 'Radiology', endfloor1: 14, endfloor2: 1, endfloor3: 1 },
+        { name: 'Cardiovascular Services', endfloor1: 5, endfloor2: 1, endfloor3: 1 },
+        { name: 'Urology', endfloor1: 5, endfloor2: 1, endfloor3: 1 },
+        { name: 'Urgent Care', endfloor1: 4, endfloor2: 1, endfloor3: 1 },
+        //Floor 4
+        { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 1, endfloor3: 8 },
+        { name: 'Community Room', endfloor1: 7, endfloor2: 1, endfloor3: 9 },
+        { name: 'Primary Care', endfloor1: 7, endfloor2: 1, endfloor3: 10 },
+        //Floor 3
+        { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Cardiac Arrhythmia', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Dermatology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Endocrinology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Gastroenterology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Kidney Medicine', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Neurology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Neurosurgery', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Ophthalmology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Optometry', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Pulmonology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Rheumatology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Vein Care', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Womens Health', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+    ];
 
     const lookup = [
         { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
@@ -104,11 +146,24 @@ const Directory = () => {
         { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
         { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
+
     const handlePath = (location: string) => {
-        const depID = lookup.find((e) => e.name === location);
-        if (depID) {
-            setDepartmentID(depID.id);
-            setParkingID(depID.parking);
+        if (selectedLocation === 'patriot') {
+            const depID = lookup1.find((e) => e.name === location);
+            if (depID) {
+                // setDepartmentID(depID.id);
+                // setParkingID(depID.parking);
+                setEndFloor1(depID.endfloor1);
+                setEndFloor2(depID.endfloor2);
+                setEndFloor3(depID.endfloor3);
+            }
+        }
+        if (selectedLocation === 'chestnut') {
+            const depID = lookup.find((e) => e.name === location);
+            if (depID) {
+                setDepartmentID(depID.id);
+                setParkingID(depID.parking);
+            }
         }
     };
 
@@ -213,10 +268,10 @@ const Directory = () => {
                                 Floor 1
                             </Button>
                             <Button variant={'ghost'} onClick={() => setFloor(2)}>
-                                Floor 2
+                                Floor 3
                             </Button>
                             <Button variant={'ghost'} onClick={() => setFloor(3)}>
-                                Floor 3
+                                Floor 4
                             </Button>
                         </div>
                     )}
@@ -235,11 +290,11 @@ const Directory = () => {
                                 />
                             ) : selectedLocation === 'patriot' ? (
                                 floor === 1 ? (
-                                    <Map1 parkingID={parkingID} departmentID={departmentID} />
+                                    <Map1 parkingID={1} departmentID={endFloor1} />
                                 ) : floor === 2 ? (
-                                    <Map2 parkingID={parkingID} departmentID={departmentID} />
+                                    <Map2 parkingID={1} departmentID={endFloor2} />
                                 ) : (
-                                    <Map3 mustStopNodes={['1', '4', '8']} />
+                                    <Map3 parkingID={1} departmentID={endFloor3} />
                                 )
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />
