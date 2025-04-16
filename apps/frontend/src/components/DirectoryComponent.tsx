@@ -48,7 +48,7 @@ const DirectoryComponent = ({ location }: { location: string }) => {
             <div className="grid grid-cols-2 gap-10">
                 {/* Export Button */}
                 <div className="flex flex-col items-center">
-                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-15 flex flex-col items-center">
+                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-12 flex flex-col items-center">
                     <img
                         src="/export-icon.png"
                         alt="Export Icon"
@@ -65,7 +65,7 @@ const DirectoryComponent = ({ location }: { location: string }) => {
 
                 {/* Import Section */}
                 <div className="flex flex-col items-center">
-                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-15 flex flex-col items-center">
+                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-12 flex flex-col items-center">
                     <img
                         src="/import-icon.png"
                         alt="Import Icon"

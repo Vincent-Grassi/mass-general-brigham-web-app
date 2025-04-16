@@ -46,7 +46,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
             <DropdownMenuTrigger className="w-70 border-5 bg-white border-gray-200 rounded-md shadow-sm focus:outline-none">
                 <div className="p-5">{label}</div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-full">
+            <DropdownMenuContent className="w-full z-50">
                 <DropdownMenuLabel>Locations</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup onValueChange={handleChange}>
