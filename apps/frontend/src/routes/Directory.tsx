@@ -16,10 +16,17 @@ import Map3 from './../components/Map3'; // Patriot 4
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
-import { Card, CardContent } from '@/components/ui/card.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -156,9 +163,9 @@ const Directory = () => {
 
     return (
         <>
-            <div className="h-screen">
-                <div className="h-screen flex flex-row p-4 gap-4">
-                    <div className="flex flex-col w-[20%]">
+            <div className="flex flex-row">
+                <Card className="rounded-none">
+                    <CardContent className="flex flex-col w-full">
                         <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
                             <Switch
                                 className="scale-150 border-[1px] border-secondary"
@@ -217,7 +224,7 @@ const Directory = () => {
                                 <CardContent className="flex justify-between items-center w-full mt-0">
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
-                                        ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
+                                            ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
                                         onClick={() => {
                                             setTravelMode('WALKING');
                                         }}
@@ -226,7 +233,7 @@ const Directory = () => {
                                     </div>
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
-                                        ${travelMode === 'BICYCLING' ? 'bg-[#033F73]' : ''}`}
+                                            ${travelMode === 'BICYCLING' ? 'bg-[#033F73]' : ''}`}
                                         onClick={() => {
                                             setTravelMode('BICYCLING');
                                         }}
@@ -235,7 +242,7 @@ const Directory = () => {
                                     </div>
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
-                                        ${travelMode === 'DRIVING' ? 'bg-[#033F73]' : ''}`}
+                                            ${travelMode === 'DRIVING' ? 'bg-[#033F73]' : ''}`}
                                         onClick={() => {
                                             setTravelMode('DRIVING');
                                         }}
@@ -244,7 +251,7 @@ const Directory = () => {
                                     </div>
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
-                                        ${travelMode === 'TRANSIT' ? 'bg-[#033F73]' : ''}`}
+                                            ${travelMode === 'TRANSIT' ? 'bg-[#033F73]' : ''}`}
                                         onClick={() => {
                                             setTravelMode('TRANSIT');
                                         }}
@@ -254,45 +261,45 @@ const Directory = () => {
                                 </CardContent>
                             </Card>
                         </div>
+                    </CardContent>
+                </Card>
+                {selectedLocation === 'patriot' && (
+                    <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
+                        <Button variant={'ghost'} onClick={() => setFloor(1)}>
+                            Floor 1
+                        </Button>
+                        <Button variant={'ghost'} onClick={() => setFloor(2)}>
+                            Floor 3
+                        </Button>
+                        <Button variant={'ghost'} onClick={() => setFloor(3)}>
+                            Floor 4
+                        </Button>
                     </div>
-                    {selectedLocation === 'patriot' && (
-                        <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
-                            <Button variant={'ghost'} onClick={() => setFloor(1)}>
-                                Floor 1
-                            </Button>
-                            <Button variant={'ghost'} onClick={() => setFloor(2)}>
-                                Floor 3
-                            </Button>
-                            <Button variant={'ghost'} onClick={() => setFloor(3)}>
-                                Floor 4
-                            </Button>
-                        </div>
-                    )}
-                    <div className="flex flex-col w-[80%] border-4 border-[#F2C063] rounded-lg">
-                        <div className="bg-[#033F73] border-b-4 border-[#F2C063] flex align-top justify-center text-white text-center items-center text-[24px]">
-                            <p>{depLabel}</p>
-                            {/* Display the value of selected*/}
-                        </div>
-                        <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                            {showGoogleMap ? (
-                                <MapDisplay
-                                    origin={startLocation}
-                                    address={destination}
-                                    useUser={false}
-                                    mode={travelMode}
-                                />
-                            ) : selectedLocation === 'patriot' ? (
-                                floor === 1 ? (
-                                    <Map1 parkingID={1} departmentID={endFloor1} />
-                                ) : floor === 2 ? (
-                                    <Map2 parkingID={22} departmentID={endFloor2} />
-                                ) : (
-                                    <Map3 parkingID={30} departmentID={endFloor3} />
-                                )
+                )}
+                <div className="h-screen flex flex-col w-full rounded-lg">
+                    <div className="bg-[#033F73] flex align-top justify-center text-white text-center items-center text-[24px]">
+                        <p>{depLabel}</p>
+                        {/* Display the value of selected*/}
+                    </div>
+                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                        {showGoogleMap ? (
+                            <MapDisplay
+                                origin={startLocation}
+                                address={destination}
+                                useUser={false}
+                                mode={travelMode}
+                            />
+                        ) : selectedLocation === 'patriot' ? (
+                            floor === 1 ? (
+                                <Map1 parkingID={1} departmentID={endFloor1} />
+                            ) : floor === 2 ? (
+                                <Map2 parkingID={22} departmentID={endFloor2} />
                             ) : (
-                                <Map parkingID={parkingID} departmentID={departmentID} />
-                            )}
-                        </div>
+                                <Map3 parkingID={30} departmentID={endFloor3} />
+                            )
+                        ) : (
+                            <Map parkingID={parkingID} departmentID={departmentID} />
+                        )}
                     </div>
                 </div>
             </div>
