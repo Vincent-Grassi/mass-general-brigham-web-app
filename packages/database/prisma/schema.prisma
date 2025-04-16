@@ -118,7 +118,7 @@ model Nodes {
   longitude Float
   floor     Int
   outside   Boolean @default(false)
-  type      String
+  type      String  @default("untyped")
   EdgesTo   Edges[] @relation("originEdges")
   EdgesFrom Edges[] @relation("destinationEdges")
 
@@ -132,7 +132,7 @@ model Edges {
   destinationID       String
   destinationBuilding String
   destinationNode     Nodes  @relation("destinationEdges", fields: [destinationID, destinationBuilding], references: [id, building])
-  edgeLength          Float
+  edgeLength          Float?
 
   @@id([originID, originBuilding, destinationID, destinationBuilding])
 }
