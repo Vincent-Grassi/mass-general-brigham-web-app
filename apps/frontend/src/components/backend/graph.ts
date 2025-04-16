@@ -60,3 +60,23 @@ export async function fetchChestnutNode(id: string) {
         console.error('Error fetching node', error);
     }
 }
+
+export async function fetchPatriotEdges() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/patriotEdges');
+        console.log('Fetched edges:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching edges:', error);
+    }
+}
+
+export async function fetchPatriotNodes() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/patriot');
+        console.log('Fetched nodes:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+}

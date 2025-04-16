@@ -127,4 +127,46 @@ router.get('/chestnutNode', async (req: Request, res: Response) => {
     }
 });
 
+router.get('/patriot', async (req: Request, res: Response) => {
+    try {
+        const nodes = await PrismaClient.nodes.findMany({
+            where: {
+                building: 'patriot',
+            },
+        });
+
+        if (nodes.length === 0) {
+            console.log('No nodes');
+            res.sendStatus(404);
+            return;
+        }
+
+        res.status(200).send(nodes);
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+        res.sendStatus(500);
+    }
+});
+
+router.get('/patriotEdges', async (req: Request, res: Response) => {
+    try {
+        const edges = await PrismaClient.edges.findMany({
+            where: {
+                originBuilding: 'patriot',
+            },
+        });
+
+        if (edges.length === 0) {
+            console.log('No edges');
+            res.sendStatus(200);
+            return;
+        }
+
+        res.status(200).send(edges);
+    } catch (error) {
+        console.error('Error fetching edges:', error);
+        res.sendStatus(500);
+    }
+});
+
 export default router;
