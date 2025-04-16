@@ -11,7 +11,6 @@ router.get('/chestnut1', async (req: Request, res: Response) => {
                 building: 'chestnut',
             },
         });
-        console.log('Nodes fetched:', nodes);
 
         if (nodes.length === 0) {
             console.log('No nodes');
@@ -34,7 +33,6 @@ router.get('/chestnut2', async (req: Request, res: Response) => {
                 building: 'chestnut',
             },
         });
-        console.log('Nodes fetched:', nodes);
 
         if (nodes.length === 0) {
             console.log('No nodes');
@@ -57,7 +55,6 @@ router.get('/chestnut3', async (req: Request, res: Response) => {
                 building: 'chestnut',
             },
         });
-        console.log('Nodes fetched:', nodes);
 
         if (nodes.length === 0) {
             console.log('No nodes');
@@ -79,7 +76,6 @@ router.get('/chestnut', async (req: Request, res: Response) => {
                 building: 'chestnut',
             },
         });
-        console.log('Nodes fetched:', nodes);
 
         if (nodes.length === 0) {
             console.log('No nodes');
@@ -101,7 +97,6 @@ router.get('/chestnutEdges', async (req: Request, res: Response) => {
                 originBuilding: 'chestnut',
             },
         });
-        console.log('edges fetched:', edges);
 
         if (edges.length === 0) {
             console.log('No edges');
@@ -122,7 +117,6 @@ router.get('/chestnutNode', async (req: Request, res: Response) => {
         const node = await PrismaClient.nodes.findUnique({
             where: { id_building: { id: id, building: 'chestnut' } },
         });
-        console.log(node);
         if (!node) {
             res.status(201).send(node);
             return;

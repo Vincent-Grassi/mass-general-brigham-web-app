@@ -9,6 +9,7 @@ import {
     fetchChestnutNode,
     fetchChestnutNodes1,
 } from '@/components/backend/graph.ts';
+import { fetchChestnutPath } from '@/components/backend/pathfinding.ts';
 
 interface MapProps {
     parkingID: number;
@@ -99,6 +100,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
     fetchChestnutNodes1();
     fetchChestnutEdges();
     fetchChestnutNode('1');
+    fetchChestnutPath(['20', '3', '15']);
     populate_floor_one_graph();
 
     useEffect(() => {
@@ -112,8 +114,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                 [42.32791996342603, -71.15113540939724],
                 [42.32490187550619, -71.14515578962148],
             ];
-
-            const overlay = leaflet
+            leaflet
                 .imageOverlay(imageUrl, latLngBounds, {
                     opacity: 1,
                     interactive: true,
@@ -152,8 +153,7 @@ export default function Map({ parkingID, departmentID }: MapProps) {
             floor_one_graph.getEdges().forEach((edge) => {
                 const nodeA = edge.getNodeA();
                 const nodeB = edge.getNodeB();
-
-                const edgeLine = leaflet
+                leaflet
                     .polyline(
                         [
                             [nodeA.getLatitude(), nodeA.getLongitude()],

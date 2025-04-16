@@ -17,6 +17,7 @@ import languageInterpreter from './routes/serviceReqTypes/language-interpreter.t
 import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
+import pathfinding from './routes/pathfinding.ts';
 
 const app: Express = express();
 const cors = require('cors');
@@ -46,6 +47,10 @@ app.get('/servicereqs', (req, res) => {
 
 app.get('/assigned', (req, res) => {
     res.send('Assigned Page');
+});
+
+app.get('/pathfinding', (req, res) => {
+    res.send('Pathfind Page');
 });
 
 // Setup generic middlewear
@@ -78,6 +83,7 @@ app.use(API_ROUTES.SANITATION, sanitation);
 app.use(API_ROUTES.SECURITY, security);
 app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
 app.use(API_ROUTES.GRAPH, graph);
+app.use(API_ROUTES.PATHFINDING, pathfinding);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
