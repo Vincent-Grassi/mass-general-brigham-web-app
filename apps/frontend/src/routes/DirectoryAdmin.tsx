@@ -35,7 +35,7 @@ const Directory = () => {
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
     return (
-        <div className="w-full h-screen bg-background border-b border-gray-300 py-6 shadow-md mt-10">
+        <div className="w-full h-full bg-background py-6 mt-8">
             <div className="flex justify-center">
                 <LocationDropdown
                     onSelect={(value) => {
@@ -43,20 +43,7 @@ const Directory = () => {
                     }}
                 />
             </div>
-            <br/>
             <div className="flex justify-center">
-        {/*<div className="grid grid-cols-2 gap-10">*/}
-        {/*    <img*/}
-        {/*        src="/import-icon.png"*/}
-        {/*        alt="Import Icon"*/}
-        {/*        className="w-full h-80 cursor-pointer"*/}
-        {/*        />*/}
-        {/*    <img*/}
-        {/*        src="/export-icon.png"*/}
-        {/*        alt="Export Icon"*/}
-        {/*        className="w-full h-80 cursor-pointer"*/}
-        {/*    />*/}
-        {/*</div>*/}
             </div>
             {selectedLocation && (
                 <div className="w-full flex justify-center mt-12">

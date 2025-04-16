@@ -88,7 +88,7 @@ const DirectoryComponent = ({ location }: { location: string }) => {
                     <input
                         type="file"
                         onChange={handleFileChange}
-                        className="block w-full max-w-md text-base bg-white text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
+                        className="w-full max-w-md text-base bg-white text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
                     />
                     <Button
                         className="cursor-pointer px-9 py-5"
