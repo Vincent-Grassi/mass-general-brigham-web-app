@@ -1,4 +1,3 @@
-// Accordion.tsx
 import React, { useState } from 'react';
 
 interface AccordionProps<T> {
@@ -11,11 +10,17 @@ interface AccordionProps<T> {
 function Accordion<T>({ title, items, renderItem, onSelect }: AccordionProps<T>) {
     const [isOpen, setIsOpen] = useState(false);
 
-    const toggleAccordion = () => setIsOpen(!isOpen);
+    const toggleAccordion = (): void => setIsOpen(!isOpen);
 
     return (
-        <div style={{ marginBottom: '20px', border: '1px solid #ccc', fontFamily: 'Arial, sans-serif', textAlign: 'left' }}>
-            {/* Accordion Header */}
+        <div
+            style={{
+                marginBottom: '20px',
+                border: '1px solid #ccc',
+                fontFamily: 'Arial, sans-serif',
+                textAlign: 'left',
+            }}
+        >
             <div
                 onClick={toggleAccordion}
                 style={{
@@ -30,14 +35,18 @@ function Accordion<T>({ title, items, renderItem, onSelect }: AccordionProps<T>)
                 <span>{title}</span>
                 <span>{isOpen ? '▲' : '▼'}</span>
             </div>
-            {/* Accordion Content */}
+
             {isOpen && (
                 <div style={{ borderTop: '1px solid #ccc' }}>
-                    {items.map((item, index) => (
+                    {items.map((item: T, index: number) => (
                         <div
                             key={index}
-                            onClick={() => onSelect && onSelect(item)}
-                            style={{ padding: '10px', borderBottom: '1px solid #eee', cursor: 'pointer' }}
+                            onClick={(): void | undefined => onSelect && onSelect(item)}
+                            style={{
+                                padding: '10px',
+                                borderBottom: '1px solid #eee',
+                                cursor: 'pointer',
+                            }}
                         >
                             {renderItem(item)}
                         </div>

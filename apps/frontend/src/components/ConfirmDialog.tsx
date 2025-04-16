@@ -7,9 +7,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-    AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -39,17 +37,12 @@ interface ConfirmDialogProps {
     selectedInterpreter: LanguageInterpreter | null;
 }
 
-export function ConfirmDialog({
-    open,
-    onConfirm,
-    onCancel,
-    selectedInterpreter,
-}: ConfirmDialogProps) {
+export function ConfirmDialog({ open, onCancel, selectedInterpreter }: ConfirmDialogProps) {
     const navigate = useNavigate();
     const [languageInterpreter, setLanguageInterpreter] = useState<LanguageInterpreter[]>([]);
 
-    useEffect(() => {
-        async function fetchLANG() {
+    useEffect((): void => {
+        async function fetchLANG(): Promise<void> {
             try {
                 const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
                 setLanguageInterpreter(res.data);
@@ -61,7 +54,10 @@ export function ConfirmDialog({
     }, []);
 
     return (
-        <AlertDialog open={open} onOpenChange={(state) => !state && onCancel()}>
+        <AlertDialog
+            open={open}
+            onOpenChange={(state: boolean): false | void => !state && onCancel()}
+        >
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Submission Confirmation</AlertDialogTitle>
@@ -80,7 +76,7 @@ export function ConfirmDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => navigate('/submitted-requests')}>
+                    <AlertDialogAction onClick={(): void => navigate('/submitted-requests')}>
                         Submit
                     </AlertDialogAction>
                 </AlertDialogFooter>

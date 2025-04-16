@@ -71,13 +71,19 @@ export default DirectoryDepartmentDetails;
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts'; // Adjust the import path as needed
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'; // Assuming you have ShadCN table components
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table'; // Assuming you have ShadCN table components
 
 interface DepartmentInfo {
     floor: string;
     telephone: string;
     address: string;
-
 }
 
 interface DirectoryDepartmentDetailsProps {
@@ -85,18 +91,22 @@ interface DirectoryDepartmentDetailsProps {
     department: string;
 }
 
-const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({ location, department }) => {
+const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
+    location,
+    department,
+}) => {
     const [data, setData] = useState<DepartmentInfo | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
     // Fetch department information when location or department changes
-    useEffect(() => {
-        const fetchDepartmentInfo = async () => {
+    useEffect((): void => {
+        const fetchDepartmentInfo = async (): Promise<void> => {
             try {
                 // Make the API request
-                const response = await axios.get(`${API_ROUTES.DIRECTORY_DETAILS}/${encodeURIComponent(location)}/${encodeURIComponent(department)}`);
-
+                const response = await axios.get(
+                    `${API_ROUTES.DIRECTORY_DETAILS}/${encodeURIComponent(location)}/${encodeURIComponent(department)}`
+                );
 
                 // Log the response data to ensure it matches your expectations
                 console.log('Fetched department info:', response.data);
@@ -132,14 +142,28 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
             <Table className="w-full max-w-screen-xl table-auto border border-gray-290 rounded-lg shadow-md">
                 <TableHeader>
                     <TableRow>
-                        <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[200px]">Floor</TableHead>
-                        <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[200px]">Telephone</TableHead>
+                        <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[200px]">
+                            Floor
+                        </TableHead>
+                        <TableHead className="px-6 py-3 text-left text-sm font-semibold text-gray-900 w-[200px]">
+                            Telephone
+                        </TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     <TableRow>
-                        <TableCell className="px-6 py-4 text-sm text-gray-700" style={{ whiteSpace: 'pre-line' }}>{data.floor}</TableCell>
-                        <TableCell className="px-6 py-4 text-sm text-gray-700" style={{ whiteSpace: 'pre-line' }}>{data.telephone}</TableCell>
+                        <TableCell
+                            className="px-6 py-4 text-sm text-gray-700"
+                            style={{ whiteSpace: 'pre-line' }}
+                        >
+                            {data.floor}
+                        </TableCell>
+                        <TableCell
+                            className="px-6 py-4 text-sm text-gray-700"
+                            style={{ whiteSpace: 'pre-line' }}
+                        >
+                            {data.telephone}
+                        </TableCell>
                     </TableRow>
                 </TableBody>
             </Table>
@@ -148,8 +172,3 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
 };
 
 export default DirectoryDepartmentDetails;
-
-
-
-
-
