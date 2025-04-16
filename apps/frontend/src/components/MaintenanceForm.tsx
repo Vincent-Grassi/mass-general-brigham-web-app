@@ -137,13 +137,14 @@ export function MaintenanceForm() {
     }
 
     return (
-        <div>
+        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
                     className="space-y-8 max-w-3xl mx-auto py-10"
                 >
                     <div className="col-span-6">
+                        <Label className="font-bold text-3xl mb-9">Maintenance Form</Label>
                         <FormField
                             control={form.control}
                             name="employeeID"
