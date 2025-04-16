@@ -4,9 +4,6 @@ import {
     useState
 } from "react"
 import {
-    toast
-} from "sonner"
-import {
     useForm
 } from "react-hook-form"
 import {
@@ -132,14 +129,8 @@ export default function MyForm() {
     function handleConfirm() {
         try {
             setSubmittedData(submittedData);
-            toast(
-                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-                    <code className="text-white">{JSON.stringify(submittedData, null, 2)}</code>
-                </pre>
-            );
         } catch (error) {
             console.error('Form submission error', error);
-            toast.error('Failed to submit the form. Please try again.');
         }
     }
     function handleCancel() {
@@ -151,11 +142,6 @@ export default function MyForm() {
         try {
             console.log(values);
             setSubmittedData(values);
-            toast(
-                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-                    <code className="text-white">{JSON.stringify(values, null, 2)}</code>
-                </pre>
-            );
 
             submitSecurityRequest({
                 serviceReq: {
@@ -174,7 +160,6 @@ export default function MyForm() {
             console.log("submit")
         } catch (error) {
             console.error('Form submission error', error);
-            toast.error('Failed to submit the form. Please try again.');
         }
     }
 
