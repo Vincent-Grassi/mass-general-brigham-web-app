@@ -22,7 +22,7 @@ async function buildGraph() {
     for (const node of nodes) {
         const newNode = new PathfindingNode(
             node.id,
-            node.latitude,
+            node.longitude,
             node.latitude,
             node.floor,
             node.building,
