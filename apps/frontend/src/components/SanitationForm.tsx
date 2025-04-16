@@ -38,6 +38,8 @@ import {
 import SanitationConfirmDialog from "@/components/SanitationConfirmDialog.tsx";
 import {submitSanitationRequest, checkEmployeeID} from "./backend/langform.ts";
 import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
+import { Label } from "@/components/ui/label";
+import ConfirmDialog from "@/components/ConfirmDialog";
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -151,13 +153,14 @@ export default function MyForm() {
     }
 
     return (
-        <div>
+        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl mx-auto py-10">
 
                     <div className="grid grid-cols-12 gap-4">
 
                         <div className="col-span-6">
+                            <Label className="font-bold text-3xl mb-9">Sanitation Form</Label>
                             <FormField
                                 control={form.control}
                                 name="employeeID"
@@ -188,10 +191,10 @@ export default function MyForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Low", "low"],
-                                            ["Medium", "medium"],
-                                            ["High", "high"],
-                                            ["Emergency", "emergency"]
+                                            ["Low", "Low"],
+                                            ["Medium", "Medium"],
+                                            ["High", "High"],
+                                            ["Emergency", "Emergency"]
                                         ].map((option, index) => (
                                             <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
                                                 <FormControl>
@@ -253,6 +256,21 @@ export default function MyForm() {
 
                     <FormField
                         control={form.control}
+                        name="requestTime"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
                         name="sanitationType"
                         render={({ field }) => (
                             <FormItem className="space-y-3">
@@ -307,21 +325,6 @@ export default function MyForm() {
 
                     <FormField
                         control={form.control}
-                        name="requestTime"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
-                                <FormControl>
-                                    <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
-                                </FormControl>
-
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
-                    <FormField
-                        control={form.control}
                         name="status"
                         render={({ field }) => (
                             <FormItem className="space-y-3">
@@ -332,10 +335,10 @@ export default function MyForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Unassigned", "unassigned"],
-                                            ["Assigned", "assigned"],
-                                            ["Working", "working"],
-                                            ["Done", "done"]
+                                            ["Unassigned", "Unassigned"],
+                                            ["Assigned", "Assigned"],
+                                            ["Working", "Working"],
+                                            ["Done", "Done"]
                                         ].map((option, index) => (
                                             <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
                                                 <FormControl>
@@ -386,11 +389,11 @@ export default function MyForm() {
                 </div>
             )}
 
-            <SanitationConfirmDialog
+            <ConfirmDialog
                 open={isDialogOpen}
                 onConfirm={handleConfirm}
                 onCancel={handleCancel}
-                data={submittedData}
+                selectedInterpreter={submittedData}
             />
         </div>
     )
