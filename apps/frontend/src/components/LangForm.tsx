@@ -1,7 +1,7 @@
 'use client';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,11 +14,11 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import ConfirmDialog from "@/components/ConfirmDialog.tsx";
-import {submitLanguageRequest, checkEmployeeID} from "./backend/langform.ts";
-import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group.tsx";
-import {LocationDepartmentSelector} from "@/components/LocationDepartmentSelector.tsx";
-import { Label } from "@/components/ui/label";
+import ConfirmDialog from '@/components/ConfirmDialog.tsx';
+import { submitLanguageRequest, checkEmployeeID } from './backend/langform.ts';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group.tsx';
+import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector.tsx';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -33,12 +33,11 @@ const formSchema = z.object({
     hospital: z.string().min(1),
 });
 
-
 export default function LangForm() {
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [currentLocation, setCurrentLocation] = useState<string>('');
-    const [currentDepartment, setCurrentDepartment] = useState<string>("");
+    const [currentDepartment, setCurrentDepartment] = useState<string>('');
     const handleDepartmentChange = (location: string, department: string) => {
         setCurrentLocation(location);
         setCurrentDepartment(department);
@@ -53,24 +52,21 @@ export default function LangForm() {
     const watchemployeeID = form.watch('employeeID');
     const [valid, setValid] = useState<boolean>(false);
 
-    useEffect(() =>{
-        const validate = async () =>{
-            if(watchemployeeID){
+    useEffect(() => {
+        const validate = async () => {
+            if (watchemployeeID) {
                 try {
-                    const result = await checkEmployeeID({employeeID:watchemployeeID})
-                    console.log("result",result)
-                    if (!result.data)
-                        setValid(false);
+                    const result = await checkEmployeeID({ employeeID: watchemployeeID });
+                    console.log('result', result);
+                    if (!result.data) setValid(false);
                     else setValid(true);
+                } catch {
+                    console.log('not found');
                 }
-                catch {
-                    console.log("not found");
-                }
-
             }
-        }
+        };
         validate();
-    },[watchemployeeID])
+    }, [watchemployeeID]);
 
     function handleConfirm() {
         try {
@@ -103,14 +99,14 @@ export default function LangForm() {
                 patient: values.patientName,
                 language: values.language,
             });
-            console.log("submit")
+            console.log('submit');
         } catch (error) {
             console.error('Form submission error', error);
         }
     }
 
     return (
-        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
+        <div className="bg-white border-[#033F76] border-4 rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
@@ -118,7 +114,9 @@ export default function LangForm() {
                 >
                     <div className="grid grid-cols-12 gap-4">
                         <div className="col-span-6">
-                            <Label className="font-bold text-3xl mb-9">Interpreter Request Form</Label>
+                            <Label className="font-bold text-3xl mb-9">
+                                Interpreter Request Form
+                            </Label>
                             <FormField
                                 control={form.control}
                                 name="employeeID"
@@ -175,7 +173,8 @@ export default function LangForm() {
                                 <div>
                                     <LocationDepartmentSelector onChange={handleDepartmentChange} />
                                     <p>
-                                        Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                        Selected Hospital: {currentLocation} Selected Department:{' '}
+                                        {currentDepartment}
                                     </p>
                                 </div>
                                 <FormMessage />
@@ -207,7 +206,9 @@ export default function LangForm() {
                         name="requestTime"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormLabel>
+                                    Schedule ahead? Enter appointment date and time.
+                                </FormLabel>
                                 <FormControl>
                                     <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
                                 </FormControl>
@@ -229,12 +230,15 @@ export default function LangForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Unassigned", "Unassigned"],
-                                            ["Assigned", "Assigned"],
-                                            ["Working", "Working"],
-                                            ["Done", "Done"]
+                                            ['Unassigned', 'Unassigned'],
+                                            ['Assigned', 'Assigned'],
+                                            ['Working', 'Working'],
+                                            ['Done', 'Done'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -263,12 +267,15 @@ export default function LangForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Low", "Low"],
-                                            ["Medium", "Medium"],
-                                            ["High", "High"],
-                                            ["Emergency", "Emergency"]
+                                            ['Low', 'Low'],
+                                            ['Medium', 'Medium'],
+                                            ['High', 'High'],
+                                            ['Emergency', 'Emergency'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -288,9 +295,7 @@ export default function LangForm() {
                         <FormField
                             control={form.control}
                             name="hospital"
-                            render={({ field }) => (
-                                <input type="hidden" {...field} />
-                            )}
+                            render={({ field }) => <input type="hidden" {...field} />}
                         />
                     </>
 
@@ -315,7 +320,6 @@ export default function LangForm() {
                     <Button type="submit">Submit</Button>
                 </form>
             </Form>
-
 
             {submittedData && (
                 <div className="mt-8 p-4 bg-slate-200">

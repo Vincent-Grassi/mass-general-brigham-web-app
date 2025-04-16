@@ -16,10 +16,10 @@ import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 
-import {submitSanitationRequest, checkEmployeeID} from "./backend/langform.ts";
-import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
-import { Label } from "@/components/ui/label";
-import ConfirmDialog from "@/components/ConfirmDialog";
+import { submitSanitationRequest, checkEmployeeID } from './backend/langform.ts';
+import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector.tsx'; // adjust the import path
+import { Label } from '@/components/ui/label';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -117,7 +117,7 @@ export default function MyForm() {
     }
 
     return (
-        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
+        <div className="bg-white rounded-xl border-[#033F76] border-4 shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}

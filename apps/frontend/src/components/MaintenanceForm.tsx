@@ -124,7 +124,7 @@ export function MaintenanceForm() {
     }
 
     return (
-        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
+        <div className="bg-white border-[#033F76] border-4 rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
