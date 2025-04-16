@@ -15,6 +15,8 @@ router.get('/', async function (req: Request, res: Response) {
             serviceReq: {
                 select: {
                     roomNum: true,
+                    hospital: true,
+                    department: true,
                     requestTime: true,
                     employeeID: true,
                     comments: true,
@@ -25,7 +27,6 @@ router.get('/', async function (req: Request, res: Response) {
                             firstName: true,
                             lastName: true,
                             department: true,
-                            // add additional fields if needed
                         },
                     },
                 },
@@ -51,10 +52,10 @@ router.post('/', async function (req: Request, res: Response) {
     // Expecting req.body to have a nested serviceReq object along with patient and language
     const { serviceReq, patient, language } = req.body;
     // Destructure fields from serviceReq
-    const { employeeID, roomNum, requestTime, status, priority, comments } = serviceReq;
+    const { employeeID, roomNum, requestTime, status, priority, department, hospital, comments } =
+        serviceReq;
 
     try {
-        // Create a new service request record with nested LanguageInterpreter info
         const createdRecord = await PrismaClient.serviceReq.create({
             data: {
                 employeeID,
@@ -62,16 +63,15 @@ router.post('/', async function (req: Request, res: Response) {
                 requestTime,
                 status,
                 priority,
+                department,
+                hospital,
                 comments,
+
                 languageInterpreter: {
-                    create: {
-                        patient,
-                        language,
-                    },
+                    create: { patient, language },
                 },
             },
         });
-
         console.log('Saved form:', createdRecord);
         res.status(200).json(createdRecord);
     } catch (err) {

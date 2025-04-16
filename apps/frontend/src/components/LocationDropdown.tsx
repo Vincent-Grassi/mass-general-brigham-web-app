@@ -17,13 +17,13 @@ type LocationOption = {
 interface LocationDropdownProps {
     onSelect: (value: string) => void; //can call other function inside here
     defaultLabel?: string;
+    className?: string;
 }
 
 const locationOptions: LocationOption[] = [
     { label: 'Chestnut Hill', value: 'chestnut' },
-    { label: 'Patriot Place', value: 'patriot' },
-    { label: 'Main Campus', value: 'main' },
-    { label: 'Faulkner', value: 'faulkner' },
+    { label: '20 Patriot Place', value: 'patriot' },
+    { label: '22 Patriot Place', value: 'patriot' },
 ];
 
 const LocationDropdown: React.FC<LocationDropdownProps> = ({
@@ -33,7 +33,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
     const [label, setLabel] = useState<string>(defaultLabel);
 
     const handleChange = (val: string) => {
-        const selected = locationOptions.find((loc) => loc.value === val);
+        const selected = locationOptions.find((loc) => loc.label === val);
         if (selected) {
             setLabel(selected.label);
             onSelect(selected.value);
@@ -42,15 +42,15 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="w-full bg-sky-50">
+            <DropdownMenuTrigger className="w-63 bg-white shadow-sm focus:outline-none">
                 <div className="p-5">{label}</div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-full">
+            <DropdownMenuContent className="w-full z-50">
                 <DropdownMenuLabel>Locations</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup onValueChange={handleChange}>
                     {locationOptions.map((loc) => (
-                        <DropdownMenuRadioItem key={loc.value} value={loc.value}>
+                        <DropdownMenuRadioItem key={loc.label} value={loc.label}>
                             {loc.label}
                         </DropdownMenuRadioItem>
                     ))}

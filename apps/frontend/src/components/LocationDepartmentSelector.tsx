@@ -1,0 +1,103 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { API_ROUTES } from 'common/src/constants';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+
+interface LocationDepartmentSelectorsProps {
+    onChange?: (location: string, department: string) => void;
+}
+
+type DirectoryRecord = {
+    id: number;
+    physicianGroup: string;
+    services: string;
+    floor: string;
+    roomNumber: string;
+    telephone: string;
+    address: string;
+    hospital: string;
+};
+
+export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelectorsProps) {
+    const [locations, setLocations] = useState<string[]>([]);
+    const [location, setLocation] = useState<string>('');
+    const [departments, setDepartments] = useState<string[]>([]);
+    const [department, setDepartment] = useState<string>('');
+
+    // Fetch locations using the locations-json route.
+    useEffect(() => {
+        axios.get<DirectoryRecord[]>(`${API_ROUTES.DIRECTORY}/locations-json`)
+            .then((res) => {
+                console.log('Fetched locations:', res.data);
+                const records = res.data;
+                const distinctLocations = Array.from(new Set(records.map(entry => entry.hospital)));
+                setLocations(distinctLocations);
+            })
+            .catch((err) => {
+                console.error('Error fetching directory records:', err);
+                setLocations([]);
+            });
+    }, []);
+
+    // Fetch departments (physicianGroup) for the selected location.
+    useEffect(() => {
+        if (location) {
+            axios.get<string[]>(`${API_ROUTES.DIRECTORY}/by-location/${location}`)
+                .then((res) => {
+                    console.log('Fetched departments for', location, ':', res.data);
+                    setDepartments(res.data);
+                    setDepartment('');
+                })
+                .catch((err) => {
+                    console.error('Error fetching departments:', err);
+                    setDepartments([]);
+                });
+        } else {
+            setDepartments([]);
+            setDepartment('');
+        }
+    }, [location]);
+
+    // Notify parent when selection changes.
+    useEffect(() => {
+        if (onChange) onChange(location, department);
+    }, [location, department, onChange]);
+
+    return (
+        <div className="space-y-4">
+            {/* Location Selector */}
+            <Select value={location} onValueChange={setLocation}>
+                <SelectTrigger className="border border-gray-300 rounded p-2">
+                    <SelectValue placeholder="Select a location" />
+                </SelectTrigger>
+                <SelectContent>
+                    {locations.map((loc, index) => (
+                        <SelectItem key={index} value={loc}>
+                            {loc.charAt(0).toUpperCase() + loc.slice(1)}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+
+            {/* Department Selector */}
+            <Select value={department} onValueChange={setDepartment} disabled={!location}>
+                <SelectTrigger className="border border-gray-300 rounded p-2">
+                    <SelectValue placeholder="Select a department" />
+                </SelectTrigger>
+                <SelectContent>
+                    {departments.map((dept, index) => (
+                        <SelectItem key={index} value={dept}>
+                            {dept}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </div>
+    );
+}

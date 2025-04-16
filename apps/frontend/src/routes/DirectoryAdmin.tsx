@@ -35,17 +35,21 @@ const Directory = () => {
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
     return (
-        <div className="relative">
-            <div className="absolute top-4 right-4 z-50">
-                <DirectoryComponent location={selectedLocation} />
-            </div>
-            <div className="bg-sky-50 p-4 flex justify-center">
+        <div className="w-full min-h-screen bg-background pt-12 pb-12">
+            <div className="flex justify-center">
                 <LocationDropdown
                     onSelect={(value) => {
                         setSelectedLocation(value);
                     }}
                 />
             </div>
+            <div className="flex justify-center">
+            </div>
+            {selectedLocation && (
+                <div className="w-full flex justify-center mt-12">
+                    <DirectoryComponent location={selectedLocation} />
+                </div>
+            )}
         </div>
     );
 };

@@ -9,7 +9,10 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import Map from './../components/Map';
+import Map from './../components/Map'; // Chestnut
+import Map1 from './../components/Map1'; // Partiot 1
+import Map2 from './../components/Map2'; // Patriot 3
+import Map3 from './../components/Map3'; // Patriot 4
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
@@ -18,19 +21,13 @@ import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
+    const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
     const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
+    const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const apiLibraries: google.maps.Library[] = [
-        'places',
-        'maps',
-        'geocoding',
-        'geometry',
-        'core',
-        'drawing',
-    ];
 
     const handleLocation = async (location: string) => {
         try {
@@ -66,6 +63,48 @@ const Directory = () => {
 
     const [departmentID, setDepartmentID] = useState<number>(3);
     const [parkingID, setParkingID] = useState<number>(22);
+    const [endFloor1, setEndFloor1] = useState<string>(1);
+    const [endFloor2, setEndFloor2] = useState<string>(22);
+    const [endFloor3, setEndFloor3] = useState<string>(1);
+
+    const lookup1 = [
+        { name: 'Nutrition', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Pain Management', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Physiatry', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Electromyography', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Pulmonary Function Testing', endfloor1: 22, endfloor2: 1, endfloor3: 30 },
+        { name: 'Day Surgery Center', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Sports Medicine Center', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Surgical Specialities', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Orthopaedics', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Rehabilitation Services', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        //Floor 1
+        { name: 'Blood Draw/Phlebotomy', endfloor1: 12, endfloor2: 22, endfloor3: 30 },
+        { name: 'Pharmacy', endfloor1: 13, endfloor2: 1, endfloor3: 22 },
+        { name: 'Radiology', endfloor1: 14, endfloor2: 1, endfloor3: 22 },
+        { name: 'Cardiovascular Services', endfloor1: 5, endfloor2: 22, endfloor3: 30 },
+        { name: 'Urology', endfloor1: 5, endfloor2: 22, endfloor3: 1 },
+        { name: 'Urgent Care', endfloor1: 4, endfloor2: 22, endfloor3: 1 },
+        //Floor 4
+        { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
+        { name: 'Community Room', endfloor1: 7, endfloor2: 22, endfloor3: 38 },
+        { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
+        //Floor 3
+        { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Cardiac Arrhythmia', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Dermatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Endocrinology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Gastroenterology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Kidney Medicine', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Neurology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Neurosurgery', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Ophthalmology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Optometry', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Pulmonology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Rheumatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Vein Care', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Womens Health', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+    ];
 
     const lookup = [
         { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
@@ -86,11 +125,24 @@ const Directory = () => {
         { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
         { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
+
     const handlePath = (location: string) => {
-        const depID = lookup.find((e) => e.name === location);
-        if (depID) {
-            setDepartmentID(depID.id);
-            setParkingID(depID.parking);
+        if (selectedLocation === 'patriot') {
+            const depID = lookup1.find((e) => e.name === location);
+            if (depID) {
+                // setDepartmentID(depID.id);
+                // setParkingID(depID.parking);
+                setEndFloor1(depID.endfloor1);
+                setEndFloor2(depID.endfloor2);
+                setEndFloor3(depID.endfloor3);
+            }
+        }
+        if (selectedLocation === 'chestnut') {
+            const depID = lookup.find((e) => e.name === location);
+            if (depID) {
+                setDepartmentID(depID.id);
+                setParkingID(depID.parking);
+            }
         }
     };
 
@@ -100,18 +152,19 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
-    useEffect(() => {}, []);
-
     return (
         <>
             <div className="h-screen">
-                <div className="h-screen flex flex-row p-4 gap-4 h-full">
+                <div className="h-screen flex flex-row p-4 gap-4">
                     <div className="flex flex-col w-[20%]">
                         <div className="pb-2">
                             <Button
                                 variant="ghost"
                                 className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
-                                onClick={() => toggleMap()}
+                                onClick={() => {
+                                    toggleMap();
+                                    setUselocation(uselocation + 1);
+                                }}
                             >
                                 <p> Switch View</p>
                             </Button>
@@ -189,6 +242,19 @@ const Directory = () => {
                             </Card>
                         </div>
                     </div>
+                    {selectedLocation === 'patriot' && (
+                        <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
+                            <Button variant={'ghost'} onClick={() => setFloor(1)}>
+                                Floor 1
+                            </Button>
+                            <Button variant={'ghost'} onClick={() => setFloor(2)}>
+                                Floor 3
+                            </Button>
+                            <Button variant={'ghost'} onClick={() => setFloor(3)}>
+                                Floor 4
+                            </Button>
+                        </div>
+                    )}
                     <div className="flex flex-col w-[80%]">
                         <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
                             <p>{depLabel}</p>
@@ -202,6 +268,14 @@ const Directory = () => {
                                     useUser={false}
                                     mode={travelMode}
                                 />
+                            ) : selectedLocation === 'patriot' ? (
+                                floor === 1 ? (
+                                    <Map1 parkingID={1} departmentID={endFloor1} />
+                                ) : floor === 2 ? (
+                                    <Map2 parkingID={22} departmentID={endFloor2} />
+                                ) : (
+                                    <Map3 parkingID={30} departmentID={endFloor3} />
+                                )
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />
                             )}

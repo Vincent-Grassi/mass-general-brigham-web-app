@@ -16,9 +16,10 @@ import security from './routes/serviceReqTypes/security.ts';
 import languageInterpreter from './routes/serviceReqTypes/language-interpreter.ts';
 import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
-import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
+import graph from './routes/graph.ts';
+import pathfinding from './routes/pathfinding.ts';
 
-const app: Express = express();
+const app: Express = express(); // Setup the backend
 const cors = require('cors');
 // Setup the backend
 app.use(
@@ -29,6 +30,14 @@ app.use(
 
 //page for just localhost3001
 app.get('/', (req, res) => {
+    res.send('Hello, world!');
+});
+//
+// app.listen(port, () => {
+//     console.log(`Server running at http://localhost:${port}`);
+// });
+
+app.get('/graph', (req, res) => {
     res.send('Hello, world!');
 });
 
@@ -42,6 +51,10 @@ app.get('/servicereqs', (req, res) => {
 
 app.get('/assigned', (req, res) => {
     res.send('Assigned Page');
+});
+
+app.get('/pathfinding', (req, res) => {
+    res.send('Pathfind Page');
 });
 
 // Setup generic middlewear
@@ -73,6 +86,8 @@ app.use(API_ROUTES.MAINTENANCE, maintenance);
 app.use(API_ROUTES.SANITATION, sanitation);
 app.use(API_ROUTES.SECURITY, security);
 app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
+app.use(API_ROUTES.GRAPH, graph);
+app.use(API_ROUTES.PATHFINDING, pathfinding);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
