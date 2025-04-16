@@ -155,7 +155,7 @@ const Directory = () => {
     return (
         <>
             <div className="h-screen">
-                <div className="h-screen flex flex-row p-4 gap-4 h-full">
+                <div className="h-screen flex flex-row p-4 gap-4">
                     <div className="flex flex-col w-[20%]">
                         <div className="pb-2">
                             <Button
