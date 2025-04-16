@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -42,7 +42,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="w-63 bg-white shadow-sm focus:outline-none">
+            <DropdownMenuTrigger className="bg-[#033F73] text-white shadow-sm border-[3px] border-[#F2C063] hover:bg-[#F2C063] hover:text-black rounded-lg">
                 <div className="p-5">{label}</div>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-full z-50">

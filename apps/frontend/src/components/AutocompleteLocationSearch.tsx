@@ -40,7 +40,6 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
     const [input, setInput] = React.useState<string>('');
     const [open, setOpen] = React.useState(false);
     const [suggestions, setSuggestions] = useState<google.maps.places.AutocompleteSuggestion[]>([]);
-    const [loaded, setLoaded] = React.useState(false);
     const [currentLocation, setCurrentLocation] = useState<GeolocationPosition>();
 
     const getLocation = () => {
@@ -80,7 +79,7 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
             <PopoverTrigger>
                 <Input
                     type="search"
-                    className="w-full"
+                    className="w-full border-[#033F73] rounded-lg border-3 "
                     placeholder="Start Location"
                     onClick={() => {
                         setOpen(true);

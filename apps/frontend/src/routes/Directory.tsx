@@ -160,7 +160,7 @@ const Directory = () => {
                         <div className="pb-2">
                             <Button
                                 variant="ghost"
-                                className="bg-sky-50 text-sm w-full text-center whitespace-break-spaces"
+                                className="bg-[#033f73] text-white border-[#F2C063] hover: border-3  hover:bg-[#F2C063] hover:text-black text-sm w-full text-center whitespace-break-spaces"
                                 onClick={() => {
                                     toggleMap();
                                     setUselocation(uselocation + 1);
@@ -173,34 +173,39 @@ const Directory = () => {
                         <AutocompleteLocationSearch setStartLocation={setStartLocation} />
 
                         <div className="p-4 flex justify-center flex-col">
-                            <LocationDropdown
-                                onSelect={(value) => {
-                                    setSelectedLocation(value);
-                                    setDepartmentLabel('');
-                                }}
-                            />
-                            <DropdownMenu>
-                                <DropdownMenuTrigger className="w-full bg-sky-700">
-                                    <div className="p-5">{depLabel}</div>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent className="w-full">
-                                    <DropdownMenuLabel>Departments</DropdownMenuLabel>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuRadioGroup
-                                        onValueChange={(val) => {
-                                            setDepartmentLabel(val);
-                                            dropDownSubmit(val);
-                                        }}
-                                    >
-                                        {departments.map((dept) => (
-                                            <DropdownMenuRadioItem key={dept} value={dept}>
-                                                {dept}
-                                            </DropdownMenuRadioItem>
-                                        ))}
-                                    </DropdownMenuRadioGroup>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
-                            <Card>
+                            <div className="pb-2 flex flex-col w-full">
+                                <LocationDropdown
+                                    onSelect={(value) => {
+                                        setSelectedLocation(value);
+                                        setDepartmentLabel('Select Department');
+                                    }}
+                                />
+                            </div>
+
+                            <div className="pb-2 flex flex-col w-full">
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger className="bg-[#033F73] shadow-sm text-white border-[3px] border-[#F2C063] hover:bg-[#F2C063] hover:text-black rounded-lg">
+                                        <div className="p-5">{depLabel}</div>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent className="w-full">
+                                        <DropdownMenuLabel>Departments</DropdownMenuLabel>
+                                        <DropdownMenuSeparator />
+                                        <DropdownMenuRadioGroup
+                                            onValueChange={(val) => {
+                                                setDepartmentLabel(val);
+                                                dropDownSubmit(val);
+                                            }}
+                                        >
+                                            {departments.map((dept) => (
+                                                <DropdownMenuRadioItem key={dept} value={dept}>
+                                                    {dept}
+                                                </DropdownMenuRadioItem>
+                                            ))}
+                                        </DropdownMenuRadioGroup>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
+                            <Card className="border-3 border-[#F2C063]">
                                 <CardContent className="flex justify-between items-center w-full mt-0">
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
@@ -255,8 +260,8 @@ const Directory = () => {
                             </Button>
                         </div>
                     )}
-                    <div className="flex flex-col w-[80%]">
-                        <div className="bg-sky-50 flex align-top justify-center text-red-600 text-center items-center text-[24px]">
+                    <div className="flex flex-col w-[80%] border-4 border-[#F2C063] rounded-lg">
+                        <div className="bg-[#033F73] border-b-4 border-[#F2C063] flex align-top justify-center text-white text-center items-center text-[24px]">
                             <p>{depLabel}</p>
                             {/* Display the value of selected*/}
                         </div>

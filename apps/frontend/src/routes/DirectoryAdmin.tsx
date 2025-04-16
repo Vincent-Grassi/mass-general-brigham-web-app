@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 
-const Directory = () => {
+const DirectoryAdmin = () => {
     const [destination, setDestination] = useState<string>('');
     const [departments, setDepartments] = useState<string[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
@@ -43,8 +43,7 @@ const Directory = () => {
                     }}
                 />
             </div>
-            <div className="flex justify-center">
-            </div>
+            <div className="flex justify-center"></div>
             {selectedLocation && (
                 <div className="w-full flex justify-center mt-12">
                     <DirectoryComponent location={selectedLocation} />
@@ -54,4 +53,4 @@ const Directory = () => {
     );
 };
 
-export default Directory;
+export default DirectoryAdmin;
