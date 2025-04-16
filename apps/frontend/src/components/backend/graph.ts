@@ -80,3 +80,30 @@ export async function fetchPatriotNodes() {
         console.error('Error fetching nodes:', error);
     }
 }
+export async function fetchPatriotNodes1() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/patriot1');
+        console.log('Fetched nodes:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+}
+export async function fetchPatriotNodes3() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/patriot3');
+        console.log('Fetched nodes:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+}
+export async function fetchPatriotNodes4() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/patriot4');
+        console.log('Fetched nodes:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+}

@@ -1,71 +1,31 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
-import { Graph } from '../../../backend/src/features/pathfindingGraph';
-import { PathfindingNode, premade_nodes } from '../../../backend/src/features/pathfindingNode.ts';
 import 'leaflet/dist/leaflet.css';
 import floor from './../../public/partriotplace-20-1-22-3.png';
+import { fetchPatriotPath } from '@/components/backend/pathfinding.ts';
+import { fetchPatriotEdges, fetchPatriotNodes1 } from '@/components/backend/graph.ts';
+
 interface MapProps {
     parkingID: number;
     departmentID: number;
 }
 
-const floor_one_nodes = [
-    { id: 1, connected: [2], coords: [42.092325263502374, -71.26643953976514] },
-    { id: 2, connected: [1, 3], coords: [42.09239391191179, -71.2663093166747] },
-    { id: 3, connected: [2, 4, 12], coords: [42.09244672031595, -71.26620166004217] },
-    { id: 4, connected: [3, 5], coords: [42.09250636596044, -71.26599259030216] },
-    { id: 5, connected: [4, 6], coords: [42.09258203533602, -71.26574232121449] },
-    { id: 6, connected: [5, 7, 8], coords: [42.09264064969599, -71.26556719877235] },
-    { id: 7, connected: [6], coords: [42.09268893011133, -71.26552467798457] },
-    { id: 8, connected: [6, 9], coords: [42.09275615563234, -71.26561973685041] },
-    { id: 9, connected: [8, 10], coords: [42.092818272839814, -71.26557400994359] },
-    { id: 10, connected: [9, 11], coords: [42.092802797066255, -71.26553479318852] },
-    { id: 11, connected: [10], coords: [42.09287932585067, -71.26548708629825] },
-    { id: 12, connected: [3, 13], coords: [42.09257579087317, -71.26620964332261] },
-    { id: 13, connected: [12, 14, 15], coords: [42.09272308389815, -71.26626765003955] },
-    { id: 14, connected: [13], coords: [42.092709747841155, -71.26633249429295] },
-    { id: 15, connected: [13, 16], coords: [42.09283056315, -71.26630153010544] },
-    { id: 16, connected: [15, 17], coords: [42.092847085392386, -71.26627274782572] },
-    { id: 17, connected: [16, 18], coords: [42.0930923939284, -71.26634985275533] },
-    { id: 18, connected: [19], coords: [42.093084930532655, -71.26637340326018] },
-    { id: 19, connected: [18, 20], coords: [42.093126227601026, -71.26639211866626] },
-    { id: 20, connected: [19, 21], coords: [42.09317091427646, -71.26640494826489] },
-    { id: 21, connected: [20], coords: [42.093139262021474, -71.26651728628097] },
-];
-
-const floor_one_graph = new Graph(floor_one_nodes.length);
-let floor_one_graph_populated = false;
-
-function populate_floor_one_graph() {
-    if (!floor_one_graph_populated) {
-        for (const node of floor_one_nodes) {
-            const newNode = new PathfindingNode(
-                node.id.toString(),
-                node.coords[0],
-                node.coords[1],
-                1,
-                'chestnut',
-                false,
-                'node'
-            );
-            floor_one_graph.add_node(newNode);
-        }
-        for (const node of floor_one_nodes) {
-            for (const connection of node.connected) {
-                floor_one_graph.add_edge(node.id.toString(), connection.toString());
-            }
-        }
-        floor_one_graph_populated = true;
-    }
+interface Node {
+    id: string;
+    latitude: number;
+    longitude: number;
+    floor: number;
+    building: string;
+    is_outside: boolean;
+    node_type?: string;
+}
+interface Edge {
+    originID: string;
+    destinationID: string;
 }
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
-function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: PathfindingNode) {
-    const path = floor_one_graph.find_path(start_node.getID(), start_node.getID());
-    const path2 = floor_one_graph.find_path(start_node.getID(), start_node.getID());
-    const path3 = floor_one_graph.find_path(start_node.getID(), end_node.getID());
-    // const path = floor_one_graph.find_path(4, end_node.getID());
-    path.push(...path2, ...path3); //pushes every item into path
+function draw_path(map: leaflet.Map, path: leaflet.LatLng[]) {
     const points_list: leaflet.LatLng[] = [];
     for (let i = 0; i < path.length; i++) {
         points_list.push(leaflet.latLng(path[i][0], path[i][1]));
@@ -75,19 +35,48 @@ function draw_path(map: leaflet.Map, start_node: PathfindingNode, end_node: Path
         .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
         .addTo(map);
 }
+function draw_nodes(map: leaflet.Map, nodes: Node[]) {
+    nodes.forEach((node) => {
+        const circle = leaflet
+            .circle(leaflet.latLng(node.latitude, node.longitude), {
+                color: 'red',
+                fillColor: '#f03',
+                fillOpacity: 0.5,
+                radius: 1,
+            })
+            .addTo(map);
+        circle.bindTooltip(node.id, { permanent: true, direction: 'top' }).openTooltip();
+    });
+}
 
-const fetchChestnutNodes = async () => {
-    try {
-        const response = await axios.get('/chestnut1nodes');
-        console.log('Fetched nodes:', response.data);
-    } catch (error) {
-        console.error('Error fetching nodes:', error);
-    }
-};
+function draw_edges(map: leaflet.Map, edges: Edge[], nodes: Node[]) {
+    const nodeMap: Record<string, Node> = {}; //dictionary
+    nodes.forEach((node) => {
+        nodeMap[node.id] = node;
+    });
+    edges.forEach((edge) => {
+        const origin = nodeMap[edge.originID];
+        const destination = nodeMap[edge.destinationID];
+
+        if (origin && destination) {
+            const polyline = leaflet.polyline(
+                [
+                    [origin.latitude, origin.longitude],
+                    [destination.latitude, destination.longitude],
+                ],
+                {
+                    color: 'red',
+                    weight: 2,
+                    opacity: 0.7,
+                }
+            );
+            polyline.addTo(map);
+        }
+    });
+}
 
 export default function Map1({ parkingID, departmentID }: MapProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
-    populate_floor_one_graph();
 
     useEffect(() => {
         if (mapRef.current) {
@@ -121,45 +110,29 @@ export default function Map1({ parkingID, departmentID }: MapProps) {
                 })
                 .addTo(map1);
 
-            floor_one_graph.getNodes().forEach((node) => {
-                const circle = leaflet
-                    .circle(leaflet.latLng([node.getLatitude(), node.getLongitude()]), {
-                        color: 'red',
-                        fillColor: '#f03',
-                        fillOpacity: 0.5,
-                        radius: 1,
-                    })
-                    .addTo(map1);
-                circle
-                    .bindTooltip(node.getID(), { permanent: true, direction: 'top' })
-                    .openTooltip();
+            async function getNodes() {
+                return await fetchPatriotNodes1();
+            }
+            getNodes().then((result) => {
+                console.log('result', result);
+                draw_nodes(map1, result);
+                async function getEdges() {
+                    return await fetchPatriotEdges();
+                }
+                getEdges().then((result1) => {
+                    console.log('result1', result1);
+                    draw_edges(map1, result1, result);
+                });
             });
 
-            floor_one_graph.getEdges().forEach((edge) => {
-                const nodeA = edge.getNodeA();
-                const nodeB = edge.getNodeB();
-
-                const edgeLine = leaflet
-                    .polyline(
-                        [
-                            [nodeA.getLatitude(), nodeA.getLongitude()],
-                            [nodeB.getLatitude(), nodeB.getLongitude()],
-                        ],
-                        {
-                            color: 'red',
-                            weight: 1,
-                            opacity: 0.5,
-                        }
-                    )
-                    .addTo(map1);
+            async function getData() {
+                return await fetchPatriotPath([parkingID.toString(), departmentID.toString()]);
+            }
+            getData().then((result) => {
+                console.log('result', result);
+                draw_path(map1, result);
             });
 
-            draw_path(
-                map1,
-                floor_one_graph.find_node_by_id(parkingID.toString()),
-                floor_one_graph.find_node_by_id(departmentID.toString())
-            );
-            // Cleanup on unmount
             return () => {
                 map1.remove();
             };

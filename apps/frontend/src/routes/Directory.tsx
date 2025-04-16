@@ -64,46 +64,46 @@ const Directory = () => {
     const [departmentID, setDepartmentID] = useState<number>(3);
     const [parkingID, setParkingID] = useState<number>(22);
     const [endFloor1, setEndFloor1] = useState<string>(1);
-    const [endFloor2, setEndFloor2] = useState<string>(1);
+    const [endFloor2, setEndFloor2] = useState<string>(22);
     const [endFloor3, setEndFloor3] = useState<string>(1);
 
     const lookup1 = [
-        { name: 'Nutrition', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Pain Management', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Physiatry', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Electromyography', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Pulmonary Function Testing', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Day Surgery Center', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Sports Medicine Center', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Surgical Specialities', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Orthopaedics', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
-        { name: 'Rehabilitation Services', endfloor1: 1, endfloor2: 1, endfloor3: 1 },
+        { name: 'Nutrition', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Pain Management', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Physiatry', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Electromyography', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Pulmonary Function Testing', endfloor1: 22, endfloor2: 1, endfloor3: 30 },
+        { name: 'Day Surgery Center', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Sports Medicine Center', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Surgical Specialities', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Orthopaedics', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
+        { name: 'Rehabilitation Services', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
         //Floor 1
-        { name: 'Blood Draw/Phlebotomy', endfloor1: 12, endfloor2: 1, endfloor3: 1 },
-        { name: 'Pharmacy', endfloor1: 13, endfloor2: 1, endfloor3: 1 },
-        { name: 'Radiology', endfloor1: 14, endfloor2: 1, endfloor3: 1 },
-        { name: 'Cardiovascular Services', endfloor1: 5, endfloor2: 1, endfloor3: 1 },
-        { name: 'Urology', endfloor1: 5, endfloor2: 1, endfloor3: 1 },
-        { name: 'Urgent Care', endfloor1: 4, endfloor2: 1, endfloor3: 1 },
+        { name: 'Blood Draw/Phlebotomy', endfloor1: 12, endfloor2: 22, endfloor3: 30 },
+        { name: 'Pharmacy', endfloor1: 13, endfloor2: 1, endfloor3: 22 },
+        { name: 'Radiology', endfloor1: 14, endfloor2: 1, endfloor3: 22 },
+        { name: 'Cardiovascular Services', endfloor1: 5, endfloor2: 22, endfloor3: 30 },
+        { name: 'Urology', endfloor1: 5, endfloor2: 22, endfloor3: 1 },
+        { name: 'Urgent Care', endfloor1: 4, endfloor2: 22, endfloor3: 1 },
         //Floor 4
-        { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 1, endfloor3: 8 },
-        { name: 'Community Room', endfloor1: 7, endfloor2: 1, endfloor3: 9 },
-        { name: 'Primary Care', endfloor1: 7, endfloor2: 1, endfloor3: 10 },
+        { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
+        { name: 'Community Room', endfloor1: 7, endfloor2: 22, endfloor3: 38 },
+        { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
         //Floor 3
-        { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Cardiac Arrhythmia', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Dermatology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Endocrinology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Gastroenterology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Kidney Medicine', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Neurology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Neurosurgery', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Ophthalmology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Optometry', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Pulmonology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Rheumatology', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Vein Care', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
-        { name: 'Womens Health', endfloor1: 7, endfloor2: 8, endfloor3: 1 },
+        { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Cardiac Arrhythmia', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Dermatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Endocrinology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Gastroenterology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Kidney Medicine', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Neurology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Neurosurgery', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Ophthalmology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Optometry', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Pulmonology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Rheumatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Vein Care', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Womens Health', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
     ];
 
     const lookup = [
@@ -272,9 +272,9 @@ const Directory = () => {
                                 floor === 1 ? (
                                     <Map1 parkingID={1} departmentID={endFloor1} />
                                 ) : floor === 2 ? (
-                                    <Map2 parkingID={1} departmentID={endFloor2} />
+                                    <Map2 parkingID={22} departmentID={endFloor2} />
                                 ) : (
-                                    <Map3 parkingID={1} departmentID={endFloor3} />
+                                    <Map3 parkingID={30} departmentID={endFloor3} />
                                 )
                             ) : (
                                 <Map parkingID={parkingID} departmentID={departmentID} />

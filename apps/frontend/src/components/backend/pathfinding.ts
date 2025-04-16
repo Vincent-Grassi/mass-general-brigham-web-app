@@ -12,3 +12,15 @@ export async function fetchChestnutPath(nodes: string[]) {
         console.error('Error fetching path', error);
     }
 }
+
+export async function fetchPatriotPath(nodes: string[]) {
+    try {
+        const response = await axios.get(API_ROUTES.PATHFINDING + '/patriotPath', {
+            params: { nodes },
+        });
+        console.log('Fetched path:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching path', error);
+    }
+}
