@@ -1,21 +1,10 @@
-"use client"
-import {
-    useEffect,
-    useState
-} from "react"
-import {
-    useForm
-} from "react-hook-form"
-import {
-    zodResolver
-} from "@hookform/resolvers/zod"
-import * as z from "zod"
-import {
-    cn
-} from "@/lib/utils"
-import {
-    Button
-} from "@/components/ui/button"
+'use client';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 import {
     Form,
     FormControl,
@@ -23,46 +12,31 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
-import {
-    Input
-} from "@/components/ui/input"
-import {
-    RadioGroup,
-    RadioGroupItem,
-} from "@/components/ui/radio-group"
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
-    SelectValue
-} from "@/components/ui/select"
-import {
-    format
-} from "date-fns"
-import {
-    Checkbox
-} from "@/components/ui/checkbox"
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger
-} from "@/components/ui/popover"
-import {
-    Calendar
-} from "@/components/ui/calendar"
-import {
-    Calendar as CalendarIcon
-} from "lucide-react"
-import {
-    Textarea
-} from "@/components/ui/textarea"
+    SelectValue,
+} from '@/components/ui/select';
+import { format } from 'date-fns';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { Calendar as CalendarIcon } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
 
-import ConfirmDialog from "@/components/ConfirmDialog.tsx";
-import {submitSecurityRequest, checkEmployeeID, submitLanguageRequest} from "./backend/langform.ts";
-import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
-import { Label } from "@/components/ui/label";
+import ConfirmDialog from '@/components/ConfirmDialog.tsx';
+import {
+    submitSecurityRequest,
+    checkEmployeeID,
+    submitLanguageRequest,
+} from './backend/langform.ts';
+import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector.tsx'; // adjust the import path
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -78,25 +52,24 @@ const formSchema = z.object({
 });
 
 export default function MyForm() {
-
-    const form = useForm < z.infer < typeof formSchema >> ({
+    const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            employeeID: "",
-            priority: "",
-            department: "",
-            asstNeeded: "",
+            employeeID: '',
+            priority: '',
+            department: '',
+            asstNeeded: '',
             needMHP: false,
-            requestTime: "",
-            status: "",
-            comments: "",
-            hospital: ""
-        }
-    })
+            requestTime: '',
+            status: '',
+            comments: '',
+            hospital: '',
+        },
+    });
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [currentLocation, setCurrentLocation] = useState<string>('');
-    const [currentDepartment, setCurrentDepartment] = useState<string>("");
+    const [currentDepartment, setCurrentDepartment] = useState<string>('');
     const handleDepartmentChange = (location: string, department: string) => {
         setCurrentLocation(location);
         setCurrentDepartment(department);
@@ -107,24 +80,21 @@ export default function MyForm() {
     const watchemployeeID = form.watch('employeeID');
     const [valid, setValid] = useState<boolean>(false);
 
-    useEffect(() =>{
-        const validate = async () =>{
-            if(watchemployeeID){
+    useEffect(() => {
+        const validate = async () => {
+            if (watchemployeeID) {
                 try {
-                    const result = await checkEmployeeID({employeeID:watchemployeeID})
-                    console.log("result",result)
-                    if (!result.data)
-                        setValid(false);
+                    const result = await checkEmployeeID({ employeeID: watchemployeeID });
+                    console.log('result', result);
+                    if (!result.data) setValid(false);
                     else setValid(true);
+                } catch {
+                    console.log('not found');
                 }
-                catch {
-                    console.log("not found");
-                }
-
             }
-        }
+        };
         validate();
-    },[watchemployeeID])
+    }, [watchemployeeID]);
 
     function handleConfirm() {
         try {
@@ -157,19 +127,20 @@ export default function MyForm() {
                 asstNeeded: values.asstNeeded,
                 needMHP: values.needMHP,
             });
-            console.log("submit")
+            console.log('submit');
         } catch (error) {
             console.error('Form submission error', error);
         }
     }
 
     return (
-        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
+        <div className="bg-white border-[#033F76] border-4 rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl mx-auto py-10">
-
+                <form
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    className="space-y-8 max-w-3xl mx-auto py-10"
+                >
                     <div className="grid grid-cols-12 gap-4">
-
                         <div className="col-span-6">
                             <Label className="text-3xl font-bold mb-9">Security Request Form</Label>
                             <FormField
@@ -187,7 +158,6 @@ export default function MyForm() {
                                 )}
                             />
                         </div>
-
                     </div>
 
                     <FormField
@@ -202,12 +172,15 @@ export default function MyForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Low", "Low"],
-                                            ["Medium", "Medium"],
-                                            ["High", "High"],
-                                            ["Emergency", "Emergency"]
+                                            ['Low', 'Low'],
+                                            ['Medium', 'Medium'],
+                                            ['High', 'High'],
+                                            ['Emergency', 'Emergency'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -227,9 +200,7 @@ export default function MyForm() {
                         <FormField
                             control={form.control}
                             name="hospital"
-                            render={({ field }) => (
-                                <input type="hidden" {...field} />
-                            )}
+                            render={({ field }) => <input type="hidden" {...field} />}
                         />
                         <FormField
                             control={form.control}
@@ -238,9 +209,12 @@ export default function MyForm() {
                                 <FormItem>
                                     <FormLabel>Directory</FormLabel>
                                     <div>
-                                        <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                        <LocationDepartmentSelector
+                                            onChange={handleDepartmentChange}
+                                        />
                                         <p>
-                                            Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                            Selected Hospital: {currentLocation} Selected
+                                            Department: {currentDepartment}
                                         </p>
                                     </div>
                                     <FormMessage />
@@ -273,7 +247,9 @@ export default function MyForm() {
                         name="requestTime"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormLabel>
+                                    Schedule ahead? Enter appointment date and time.
+                                </FormLabel>
                                 <FormControl>
                                     <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
                                 </FormControl>
@@ -295,11 +271,14 @@ export default function MyForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Minimal", "minimal"],
-                                            ["Moderate", "moderate"],
-                                            ["Extensive", "extensive"]
+                                            ['Minimal', 'minimal'],
+                                            ['Moderate', 'moderate'],
+                                            ['Extensive', 'extensive'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -325,7 +304,6 @@ export default function MyForm() {
                                     <Checkbox
                                         checked={field.value}
                                         onCheckedChange={field.onChange}
-
                                     />
                                 </FormControl>
                                 <div className="space-y-1 leading-none">
@@ -349,12 +327,15 @@ export default function MyForm() {
                                         className="flex flex-col space-y-1"
                                     >
                                         {[
-                                            ["Unassigned", "Unassigned"],
-                                            ["Assigned", "Assigned"],
-                                            ["Working", "Working"],
-                                            ["Done", "Done"]
+                                            ['Unassigned', 'Unassigned'],
+                                            ['Assigned', 'Assigned'],
+                                            ['Working', 'Working'],
+                                            ['Done', 'Done'],
                                         ].map((option, index) => (
-                                            <FormItem className="flex items-center space-x-3 space-y-0" key={index}>
+                                            <FormItem
+                                                className="flex items-center space-x-3 space-y-0"
+                                                key={index}
+                                            >
                                                 <FormControl>
                                                     <RadioGroupItem value={option[1]} />
                                                 </FormControl>
@@ -371,7 +352,6 @@ export default function MyForm() {
                         )}
                     />
 
-
                     <FormField
                         control={form.control}
                         name="comments"
@@ -379,11 +359,7 @@ export default function MyForm() {
                             <FormItem>
                                 <FormLabel>Additional Comments</FormLabel>
                                 <FormControl>
-                                    <Textarea
-                                        placeholder=""
-                                        className="resize-none"
-                                        {...field}
-                                    />
+                                    <Textarea placeholder="" className="resize-none" {...field} />
                                 </FormControl>
 
                                 <FormMessage />
@@ -394,21 +370,21 @@ export default function MyForm() {
                 </form>
             </Form>
 
-        {submittedData && (
-            <div className="mt-8 p-4 bg-slate-200">
-                <h2 className="text-xl font-bold">Submitted Data:</h2>
-                <pre className="mt-2 p-4 bg-slate-950 text-white">
-                            <code>{JSON.stringify(submittedData, null, 2)}</code>
-                        </pre>
-            </div>
-        )}
+            {submittedData && (
+                <div className="mt-8 p-4 bg-slate-200">
+                    <h2 className="text-xl font-bold">Submitted Data:</h2>
+                    <pre className="mt-2 p-4 bg-slate-950 text-white">
+                        <code>{JSON.stringify(submittedData, null, 2)}</code>
+                    </pre>
+                </div>
+            )}
 
-        <ConfirmDialog
-            open={isDialogOpen}
-            onConfirm={handleConfirm}
-            onCancel={handleCancel}
-            selectedInterpreter={submittedData}
-        />
-    </div>
-    )
+            <ConfirmDialog
+                open={isDialogOpen}
+                onConfirm={handleConfirm}
+                onCancel={handleCancel}
+                selectedInterpreter={submittedData}
+            />
+        </div>
+    );
 }
