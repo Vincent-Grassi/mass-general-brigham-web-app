@@ -3,10 +3,25 @@ import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import floor from './../../public/Chestnut.svg';
 import { fetchChestnutPath } from '@/components/backend/pathfinding.ts';
+import { fetchChestnutEdges, fetchChestnutNodes1 } from '@/components/backend/graph.ts';
 
 interface MapProps {
     parkingID: number;
     departmentID: number;
+}
+
+interface Node {
+    id: string;
+    latitude: number;
+    longitude: number;
+    floor: number;
+    building: string;
+    is_outside: boolean;
+    node_type?: string;
+}
+interface Edge {
+    originID: string;
+    destinationID: string;
 }
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
@@ -19,6 +34,45 @@ function draw_path(map: leaflet.Map, path: leaflet.LatLng[]) {
     previous_route = leaflet
         .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
         .addTo(map);
+}
+function draw_nodes(map: leaflet.Map, nodes: Node[]) {
+    nodes.forEach((node) => {
+        const circle = leaflet
+            .circle(leaflet.latLng(node.latitude, node.longitude), {
+                color: 'red',
+                fillColor: '#f03',
+                fillOpacity: 0.5,
+                radius: 1,
+            })
+            .addTo(map);
+        circle.bindTooltip(node.id, { permanent: true, direction: 'top' }).openTooltip();
+    });
+}
+
+function draw_edges(map: leaflet.Map, edges: Edge[], nodes: Node[]) {
+    const nodeMap: Record<string, Node> = {}; //dictionary
+    nodes.forEach((node) => {
+        nodeMap[node.id] = node;
+    });
+    edges.forEach((edge) => {
+        const origin = nodeMap[edge.originID];
+        const destination = nodeMap[edge.destinationID];
+
+        if (origin && destination) {
+            const polyline = leaflet.polyline(
+                [
+                    [origin.latitude, origin.longitude],
+                    [destination.latitude, destination.longitude],
+                ],
+                {
+                    color: 'red',
+                    weight: 2,
+                    opacity: 0.7,
+                }
+            );
+            polyline.addTo(map);
+        }
+    });
 }
 
 export default function Map({ parkingID, departmentID }: MapProps) {
@@ -56,6 +110,21 @@ export default function Map({ parkingID, departmentID }: MapProps) {
                         "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
                 })
                 .addTo(map);
+
+            async function getNodes() {
+                return await fetchChestnutNodes1();
+            }
+            getNodes().then((result) => {
+                console.log('result', result);
+                draw_nodes(map, result);
+                async function getEdges() {
+                    return await fetchChestnutEdges();
+                }
+                getEdges().then((result1) => {
+                    console.log('result1', result1);
+                    draw_edges(map, result1, result);
+                });
+            });
 
             async function getData() {
                 return await fetchChestnutPath([
