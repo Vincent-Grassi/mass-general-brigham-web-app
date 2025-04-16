@@ -20,6 +20,11 @@ import { Textarea } from '@/components/ui/textarea';
 import SanitationConfirmDialog from '@/components/SanitationConfirmDialog.tsx';
 import { submitSanitationRequest, checkEmployeeID } from './backend/langform.ts';
 import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector.tsx'; // adjust the import path
+import SanitationConfirmDialog from "@/components/SanitationConfirmDialog.tsx";
+import {submitSanitationRequest, checkEmployeeID} from "./backend/langform.ts";
+import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
+import { Label } from "@/components/ui/label";
+import ConfirmDialog from "@/components/ConfirmDialog";
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -129,7 +134,7 @@ export default function MyForm() {
     }
 
     return (
-        <div>
+        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
@@ -137,6 +142,7 @@ export default function MyForm() {
                 >
                     <div className="grid grid-cols-12 gap-4">
                         <div className="col-span-6">
+                            <Label className="font-bold text-3xl mb-9">Sanitation Form</Label>
                             <FormField
                                 control={form.control}
                                 name="employeeID"
@@ -366,11 +372,11 @@ export default function MyForm() {
                 </div>
             )}
 
-            <SanitationConfirmDialog
+            <ConfirmDialog
                 open={isDialogOpen}
                 onConfirm={handleConfirm}
                 onCancel={handleCancel}
-                data={submittedData}
+                selectedInterpreter={submittedData}
             />
         </div>
     );
