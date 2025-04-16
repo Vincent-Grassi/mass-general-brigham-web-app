@@ -28,14 +28,6 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const apiLibraries: google.maps.Library[] = [
-        'places',
-        'maps',
-        'geocoding',
-        'geometry',
-        'core',
-        'drawing',
-    ];
 
     const handleLocation = async (location: string) => {
         try {
@@ -56,19 +48,6 @@ const Directory = () => {
             console.error(err);
             setDepartments([]); // Reset departments on error
         }
-    };
-
-    const [currentLocation, setCurrentLocation] = useState<google.maps.LatLng>();
-
-    const getLocation = () => {
-        navigator.geolocation.getCurrentPosition((position) => {
-            setCurrentLocation(
-                new google.maps.LatLng({
-                    lat: position.coords.latitude,
-                    lng: position.coords.longitude,
-                })
-            );
-        });
     };
 
     const [showGoogleMap, setShowGoogleMap] = useState(true);
@@ -284,7 +263,7 @@ const Directory = () => {
                         <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                             {showGoogleMap ? (
                                 <MapDisplay
-                                    origin={currentLocation}
+                                    origin={startLocation}
                                     address={destination}
                                     useUser={false}
                                     mode={travelMode}
