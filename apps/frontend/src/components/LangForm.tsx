@@ -2,14 +2,12 @@
 import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import * as z from 'zod';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -17,13 +15,12 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import ConfirmDialog from "@/components/ConfirmDialog.tsx";
+import ConfirmDialog from '@/components/ConfirmDialog.tsx';
 
-import {submitServiceReq} from "./backend/langform.ts";
-import {checkEmployeeID} from "./backend/langform.ts";
+import { submitServiceReq } from './backend/langform.ts';
+import { checkEmployeeID } from './backend/langform.ts';
 
 const formSchema = z.object({
-    // employeeName: z.string().min(1).optional(),
     employeeID: z.string().min(1).optional(),
     patientName: z.string().min(1),
     language: z.string().min(1),
@@ -35,7 +32,6 @@ const formSchema = z.object({
     status: z.string().min(1),
 });
 
-
 export default function LangForm() {
     const [submittedData, setSubmittedData] = useState<z.infer<typeof formSchema> | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -43,29 +39,26 @@ export default function LangForm() {
         resolver: zodResolver(formSchema),
     });
 
-    const watchemployeeID = form.watch('employeeID');
+    const watchemployeeID: string | undefined = form.watch('employeeID');
     const [valid, setValid] = useState<boolean>(false);
 
-    useEffect(() =>{
-        const validate = async () =>{
-            if(watchemployeeID){
+    useEffect((): void => {
+        const validate = async (): Promise<void> => {
+            if (watchemployeeID) {
                 try {
-                    const result = await checkEmployeeID({employeeID:watchemployeeID})
-                    console.log("result",result)
-                    if (!result.data)
-                        setValid(false);
+                    const result = await checkEmployeeID({ employeeID: watchemployeeID });
+                    console.log('result', result);
+                    if (!result.data) setValid(false);
                     else setValid(true);
+                } catch {
+                    console.log('not found');
                 }
-                catch {
-                    console.log("not found");
-                }
-
             }
-        }
+        };
         validate();
-    },[watchemployeeID])
+    }, [watchemployeeID]);
 
-    function handleConfirm() {
+    function handleConfirm(): void {
         try {
             setSubmittedData(submittedData);
             toast(
@@ -78,11 +71,11 @@ export default function LangForm() {
             toast.error('Failed to submit the form. Please try again.');
         }
     }
-    function handleCancel() {
+    function handleCancel(): void {
         setIsDialogOpen(false); // Close the dialog without submitting
     }
 
-    function onSubmit(values: z.infer<typeof formSchema>) {
+    function onSubmit(values: z.infer<typeof formSchema>): void {
         setIsDialogOpen(true);
         try {
             console.log(values);
@@ -92,16 +85,6 @@ export default function LangForm() {
                     <code className="text-white">{JSON.stringify(values, null, 2)}</code>
                 </pre>
             );
-            // submitlangintRequest({
-            //     employeeID: values.employeeID,
-            //     patientName:values.patientName,
-            //     language: values.language,
-            //     department: values.department,
-            //     roomNum: Number(values.roomNum),
-            //     requestTime: new Date(values.requestTime ?? ''),
-            //     comment: values.comment
-            //
-            // })
 
             submitServiceReq({
                 serviceReq: {
@@ -115,7 +98,7 @@ export default function LangForm() {
                 patient: values.patientName,
                 language: values.language,
             });
-            console.log("submit")
+            console.log('submit');
         } catch (error) {
             console.error('Form submission error', error);
             toast.error('Failed to submit the form. Please try again.');
@@ -130,23 +113,6 @@ export default function LangForm() {
                     className="space-y-8 max-w-3xl mx-auto py-10"
                 >
                     <div className="grid grid-cols-12 gap-4">
-                        {/*<div className="col-span-6">*/}
-                        {/*    <FormField*/}
-                        {/*        control={form.control}*/}
-                        {/*        name="name_6330091027"*/}
-                        {/*        render={({ field }) => (*/}
-                        {/*            <FormItem>*/}
-                        {/*                <FormLabel>Employee Name</FormLabel>*/}
-                        {/*                <FormControl>*/}
-                        {/*                    <Input placeholder="" type="" {...field} />*/}
-                        {/*                </FormControl>*/}
-
-                        {/*                <FormMessage />*/}
-                        {/*            </FormItem>*/}
-                        {/*        )}*/}
-                        {/*    />*/}
-                        {/*</div>*/}
-
                         <div className="col-span-6">
                             <FormField
                                 control={form.control}
@@ -269,7 +235,9 @@ export default function LangForm() {
                         name="requestTime"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormLabel>
+                                    Schedule ahead? Enter appointment date and time.
+                                </FormLabel>
                                 <FormControl>
                                     <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
                                 </FormControl>

@@ -302,7 +302,7 @@ export default function InterpreterDataTable() {
                                         <DropdownMenuCheckboxItem
                                             key={column.id}
                                             checked={column.getIsVisible()}
-                                            onCheckedChange={(value) =>
+                                            onCheckedChange={(value: boolean): void =>
                                                 column.toggleVisibility(value)
                                             }
                                         >
@@ -330,7 +330,7 @@ export default function InterpreterDataTable() {
                                         Filters
                                     </div>
                                     <div className="space-y-3">
-                                        {uniqueStatusValues.map((value, i) => (
+                                        {uniqueStatusValues.map((value, i: number) => (
                                             <div key={value} className="flex items-center gap-2">
                                                 <Checkbox
                                                     id={`${id}-${i}`}

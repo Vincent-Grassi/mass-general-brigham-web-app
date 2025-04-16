@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 export function ServiceRequestGrid() {
     return (
         <div className="grid grid-cols-4 gap-4 max-w-[1240px] mx-auto ">
-            {items.map((item, i) => (
+            {items.map((item, i: number) => (
                 <BentoGridItem
                     key={i}
                     title={item.title}

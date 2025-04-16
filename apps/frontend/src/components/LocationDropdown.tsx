@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -29,11 +29,11 @@ const locationOptions: LocationOption[] = [
 const LocationDropdown: React.FC<LocationDropdownProps> = ({
     onSelect,
     defaultLabel = 'Pick Location',
-}) => {
+}: LocationDropdownProps) => {
     const [label, setLabel] = useState<string>(defaultLabel);
 
-    const handleChange = (val: string) => {
-        const selected = locationOptions.find((loc) => loc.value === val);
+    const handleChange = (val: string): void => {
+        const selected = locationOptions.find((loc: LocationOption): boolean => loc.value === val);
         if (selected) {
             setLabel(selected.label);
             onSelect(selected.value);
@@ -49,7 +49,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
                 <DropdownMenuLabel>Locations</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup onValueChange={handleChange}>
-                    {locationOptions.map((loc) => (
+                    {locationOptions.map((loc: LocationOption) => (
                         <DropdownMenuRadioItem key={loc.value} value={loc.value}>
                             {loc.label}
                         </DropdownMenuRadioItem>

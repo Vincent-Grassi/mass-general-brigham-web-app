@@ -1,7 +1,6 @@
-import { DirectionsRenderer, GoogleMap, LoadScript, MarkerF } from '@react-google-maps/api';
-import { getCoordinate, getPlaceID } from '@/components/backend/addressToCordinate.ts';
+import { DirectionsRenderer, GoogleMap, MarkerF } from '@react-google-maps/api';
+import { getCoordinate } from '@/components/backend/addressToCordinate.ts';
 import { useEffect, useState } from 'react';
-import TravelMode = google.maps.TravelMode;
 
 const cords2 = {
     lat: 42.2742930539835,
@@ -17,22 +16,14 @@ const origincords = {
 
 export const MapDisplay = ({ origin, address, useUser, mode }) => {
     console.log('passed in origin', origin);
-    const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number }>({
-        lat: origincords.latitude,
-        lng: origincords.longitude,
-    });
     const [destination, setDestination] = useState<{ lat: number; lng: number }>({
         lat: 0,
         lng: 0,
     });
-    const [start, setStart] = useState<{ lat: number; lng: number }>({
-        lat: 0,
-        lng: 0,
-    });
 
-    useEffect(() => {
+    useEffect((): void => {
         if (typeof address === 'undefined') return;
-        getCoordinate(address).then((result) => {
+        getCoordinate(address).then((result): void => {
             console.log('Addres result', result);
             setDestination({ lat: result.lat, lng: result.lng });
             console.log('changed destination', destination);
@@ -40,12 +31,10 @@ export const MapDisplay = ({ origin, address, useUser, mode }) => {
     }, [address]);
 
     const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
-    const [directionRenderer, setDirectionRenderer] =
-        useState<google.maps.DirectionsRenderer | null>(null);
 
     const [loaded, setLoaded] = useState(false);
 
-    useEffect(() => {
+    useEffect((): void => {
         const directionsService = new google.maps.DirectionsService();
         directionsService.route(
             {
@@ -53,7 +42,7 @@ export const MapDisplay = ({ origin, address, useUser, mode }) => {
                 destination: destination,
                 travelMode: mode,
             },
-            (result, status) => {
+            (result, status): void => {
                 setDirections(result);
                 console.log('results', result);
             }
