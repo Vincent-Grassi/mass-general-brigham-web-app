@@ -19,7 +19,7 @@ import ConfirmDialog from "@/components/ConfirmDialog.tsx";
 import {submitLanguageRequest, checkEmployeeID} from "./backend/langform.ts";
 import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group.tsx";
 import {LocationDepartmentSelector} from "@/components/LocationDepartmentSelector.tsx";
-
+import { Label } from "@/components/ui/label";
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -123,15 +123,15 @@ export default function LangForm() {
     }
 
     return (
-        <div>
+        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
                     className="space-y-8 max-w-3xl mx-auto py-10"
                 >
                     <div className="grid grid-cols-12 gap-4">
-
                         <div className="col-span-6">
+                            <Label className="font-bold text-3xl mb-9">Interpreter Request Form</Label>
                             <FormField
                                 control={form.control}
                                 name="employeeID"
@@ -174,6 +174,23 @@ export default function LangForm() {
                                     <Input placeholder="" type="text" {...field} />
                                 </FormControl>
 
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="department"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Directory</FormLabel>
+                                <div>
+                                    <LocationDepartmentSelector onChange={handleDepartmentChange} />
+                                    <p>
+                                        Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
+                                    </p>
+                                </div>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -286,22 +303,6 @@ export default function LangForm() {
                             name="hospital"
                             render={({ field }) => (
                                 <input type="hidden" {...field} />
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="department"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Directory</FormLabel>
-                                    <div>
-                                        <LocationDepartmentSelector onChange={handleDepartmentChange} />
-                                        <p>
-                                            Selected Hospital: {currentLocation} Selected Department: {currentDepartment}
-                                        </p>
-                                    </div>
-                                    <FormMessage />
-                                </FormItem>
                             )}
                         />
                     </>
