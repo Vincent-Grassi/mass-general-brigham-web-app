@@ -36,7 +36,7 @@ const LoginPage = () => {
             toast.error('Failed to locate task');
             console.log(error);
         }
-        navigate('/directory');
+        navigate('/');
     }
 
     function loginFailed() {
@@ -76,18 +76,20 @@ const LoginPage = () => {
     return (
         <>
             <div className="flex flex-col items-center bg-[#F2F2F2] pt-14 pb-5">
-                <div className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
-                     style={{
-                         backgroundImage: `linear-gradient(to left, rgba(3, 63, 115, 0.7), transparent), url('/login-background.png')`,
-                         backgroundRepeat: 'no-repeat',
-                     }}
+                <div
+                    className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
+                    style={{
+                        backgroundImage: `linear-gradient(to left, rgba(3, 63, 115, 0.7), transparent), url('/login-background.png')`,
+                        backgroundRepeat: 'no-repeat',
+                    }}
                 >
                     <div className="w-full max-w-sm bg-white bg-opacity-90 p-6 rounded-lg shadow-lg mr-15">
                         <Card>
                             <CardHeader className="text-2xl">
                                 Employee Log In
                                 <p className="text-base text-gray-500 mt-1">
-                                    Please contact your manager if you are having problems logging in.
+                                    Please contact your manager if you are having problems logging
+                                    in.
                                 </p>
                             </CardHeader>
                             <CardContent>
@@ -138,7 +140,7 @@ const LoginPage = () => {
                             </CardContent>
                         </Card>
                     </div>
-            </div>
+                </div>
             </div>
         </>
     );

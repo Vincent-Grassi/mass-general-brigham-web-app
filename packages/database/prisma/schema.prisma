@@ -114,3 +114,29 @@ model Directory {
   address        String
   hospital       String
 }
+
+model Nodes {
+  id        String
+  building  String
+  latitude  Float
+  longitude Float
+  floor     Int
+  outside   Boolean @default(false)
+  type      String  @default("untyped")
+  EdgesTo   Edges[] @relation("originEdges")
+  EdgesFrom Edges[] @relation("destinationEdges")
+
+  @@id([id, building])
+}
+
+model Edges {
+  originID            String
+  originBuilding      String
+  originNode          Nodes  @relation("originEdges", fields: [originID, originBuilding], references: [id, building])
+  destinationID       String
+  destinationBuilding String
+  destinationNode     Nodes  @relation("destinationEdges", fields: [destinationID, destinationBuilding], references: [id, building])
+  edgeLength          Float?
+
+  @@id([originID, originBuilding, destinationID, destinationBuilding])
+}
