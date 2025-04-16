@@ -43,6 +43,7 @@ const DirectoryInfo = () => {
                     <LocationDropdown
                         onSelect={(value) => {
                             setSelectedLocation(value);
+                            setSelectedDepartment('')
                         }}
                     />
                 </div>

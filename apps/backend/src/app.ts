@@ -19,7 +19,7 @@ import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
 import pathfinding from './routes/pathfinding.ts';
 
-const app: Express = express();
+const app: Express = express(); // Setup the backend
 const cors = require('cors');
 // Setup the backend
 app.use(
@@ -32,6 +32,10 @@ app.use(
 app.get('/', (req, res) => {
     res.send('Hello, world!');
 });
+//
+// app.listen(port, () => {
+//     console.log(`Server running at http://localhost:${port}`);
+// });
 
 app.get('/graph', (req, res) => {
     res.send('Hello, world!');
