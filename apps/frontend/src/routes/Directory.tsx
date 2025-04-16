@@ -18,12 +18,14 @@ import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { Card, CardContent } from '@/components/ui/card.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
     const [departments, setDepartments] = useState<string[]>([]);
-    const [depLabel, setDepartmentLabel] = useState<string>('Dep Label');
+    const [depLabel, setDepartmentLabel] = useState<string>('Please select a Location');
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
@@ -157,18 +159,20 @@ const Directory = () => {
             <div className="h-screen">
                 <div className="h-screen flex flex-row p-4 gap-4">
                     <div className="flex flex-col w-[20%]">
-                        <div className="pb-2">
-                            <Button
-                                variant="ghost"
-                                className="bg-[#033f73] text-white border-[#F2C063] hover: border-3  hover:bg-[#F2C063] hover:text-black text-sm w-full text-center whitespace-break-spaces"
-                                onClick={() => {
+                        <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
+                            <Switch
+                                className="scale-150 border-[1px] border-secondary"
+                                onCheckedChange={() => {
                                     toggleMap();
                                     setUselocation(uselocation + 1);
                                 }}
-                            >
-                                <p> Switch View</p>
-                            </Button>
+                                id="toggle-map"
+                            />
+                            <Label class="text-lg text-white" htmlFor="toggle-map">
+                                Switch to Hospital View
+                            </Label>
                         </div>
+                        <div className="py-2" />
 
                         <AutocompleteLocationSearch setStartLocation={setStartLocation} />
 
@@ -181,31 +185,35 @@ const Directory = () => {
                                     }}
                                 />
                             </div>
+                            {depLabel !== 'Please select a Location' ? ( //checking if a location has been selected before showing dept button
+                                <div className="pb-2 flex flex-col w-full">
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger className="bg-primary shadow-sm text-white border-[3px] border-accent hover:bg-accent hover:text-black rounded-lg">
+                                            <div className="p-5">{depLabel}</div>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent className="w-full">
+                                            <DropdownMenuLabel>Departments</DropdownMenuLabel>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuRadioGroup
+                                                onValueChange={(val) => {
+                                                    setDepartmentLabel(val);
+                                                    dropDownSubmit(val);
+                                                }}
+                                            >
+                                                {departments.map((dept) => (
+                                                    <DropdownMenuRadioItem key={dept} value={dept}>
+                                                        {dept}
+                                                    </DropdownMenuRadioItem>
+                                                ))}
+                                            </DropdownMenuRadioGroup>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </div>
+                            ) : (
+                                <></>
+                            )}
 
-                            <div className="pb-2 flex flex-col w-full">
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger className="bg-[#033F73] shadow-sm text-white border-[3px] border-[#F2C063] hover:bg-[#F2C063] hover:text-black rounded-lg">
-                                        <div className="p-5">{depLabel}</div>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent className="w-full">
-                                        <DropdownMenuLabel>Departments</DropdownMenuLabel>
-                                        <DropdownMenuSeparator />
-                                        <DropdownMenuRadioGroup
-                                            onValueChange={(val) => {
-                                                setDepartmentLabel(val);
-                                                dropDownSubmit(val);
-                                            }}
-                                        >
-                                            {departments.map((dept) => (
-                                                <DropdownMenuRadioItem key={dept} value={dept}>
-                                                    {dept}
-                                                </DropdownMenuRadioItem>
-                                            ))}
-                                        </DropdownMenuRadioGroup>
-                                    </DropdownMenuContent>
-                                </DropdownMenu>
-                            </div>
-                            <Card className="border-3 border-[#F2C063]">
+                            <Card className="border-3 border-accent">
                                 <CardContent className="flex justify-between items-center w-full mt-0">
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition

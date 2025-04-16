@@ -79,7 +79,7 @@ const AutocompleteLocationSearch: React.FC<Props> = ({ setStartLocation }) => {
             <PopoverTrigger>
                 <Input
                     type="search"
-                    className="w-full border-[#033F73] rounded-lg border-3 "
+                    className=" py-2 w-full border-[#033F73] rounded-lg border-3 "
                     placeholder="Start Location"
                     onClick={() => {
                         setOpen(true);
