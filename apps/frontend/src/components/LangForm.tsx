@@ -1,5 +1,4 @@
 'use client';
-import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {useEffect, useState} from 'react';
@@ -76,14 +75,8 @@ export default function LangForm() {
     function handleConfirm() {
         try {
             setSubmittedData(submittedData);
-            toast(
-                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-                    <code className="text-white">{JSON.stringify(submittedData, null, 2)}</code>
-                </pre>
-            );
         } catch (error) {
             console.error('Form submission error', error);
-            toast.error('Failed to submit the form. Please try again.');
         }
     }
     function handleCancel() {
@@ -95,11 +88,6 @@ export default function LangForm() {
         try {
             console.log(values);
             setSubmittedData(values);
-            toast(
-                <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-                    <code className="text-white">{JSON.stringify(values, null, 2)}</code>
-                </pre>
-            );
 
             submitLanguageRequest({
                 serviceReq: {
@@ -118,7 +106,6 @@ export default function LangForm() {
             console.log("submit")
         } catch (error) {
             console.error('Form submission error', error);
-            toast.error('Failed to submit the form. Please try again.');
         }
     }
 
