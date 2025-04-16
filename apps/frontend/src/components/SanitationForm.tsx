@@ -17,10 +17,6 @@ import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 
-import SanitationConfirmDialog from '@/components/SanitationConfirmDialog.tsx';
-import { submitSanitationRequest, checkEmployeeID } from './backend/langform.ts';
-import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector.tsx'; // adjust the import path
-import SanitationConfirmDialog from "@/components/SanitationConfirmDialog.tsx";
 import {submitSanitationRequest, checkEmployeeID} from "./backend/langform.ts";
 import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
 import { Label } from "@/components/ui/label";

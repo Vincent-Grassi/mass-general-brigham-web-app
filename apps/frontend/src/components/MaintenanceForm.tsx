@@ -177,10 +177,6 @@ export function MaintenanceForm() {
                                                 <LocationDepartmentSelector
                                                     onChange={handleDepartmentChange}
                                                 />
-                                                <p>
-                                                    Selected Hospital: {currentLocation} Selected
-                                                    Department: {currentDepartment}
-                                                </p>
                                             </div>
                                             <FormMessage />
                                         </FormItem>
