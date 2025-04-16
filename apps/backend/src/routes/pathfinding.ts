@@ -16,15 +16,15 @@ async function buildGraph(building: string) {
 
     const edges = await PrismaClient.edges.findMany({
         where: {
-            originBuilding: 'chestnut',
+            originBuilding: building,
         },
     });
 
     for (const node of nodes) {
         const newNode = new PathfindingNode(
             node.id,
-            node.longitude,
             node.latitude,
+            node.longitude,
             node.floor,
             node.building,
             node.outside,
@@ -38,7 +38,6 @@ async function buildGraph(building: string) {
                 patriotGraph.add_node(newNode);
                 break;
         }
-        chestnutGraph.add_node(newNode);
         for (const edge of edges) {
             if (edge.originID == node.id || edge.destinationID == node.id) {
                 switch (building) {
@@ -56,8 +55,10 @@ async function buildGraph(building: string) {
 
 buildGraph('chestnut').catch(console.error);
 buildGraph('patriot').catch(console.error);
+console.log(chestnutGraph);
 
 router.get('/chestnutPath', async (req: Request, res: Response) => {
+    console.log(chestnutGraph);
     try {
         const points = req.query.nodes as string[];
         console.log(points);
