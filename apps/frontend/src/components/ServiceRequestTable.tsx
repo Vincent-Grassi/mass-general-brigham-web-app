@@ -234,12 +234,12 @@ export default function InterpreterDataTable() {
         return statusColumn.getFacetedUniqueValues();
     }, [table.getColumn('status')?.getFacetedUniqueValues()]);
 
-    const selectedStatuses = useMemo(() => {
+    const selectedStatuses: string[] = useMemo((): string[] => {
         const filterValue = table.getColumn('status')?.getFilterValue() as string[];
         return filterValue ?? [];
     }, [table.getColumn('status')?.getFilterValue()]);
 
-    const handleStatusChange = (checked: boolean, value: string) => {
+    const handleStatusChange = (checked: boolean, value: string): void => {
         const filterValue = table.getColumn('status')?.getFilterValue() as string[];
         const newFilterValue = filterValue ? [...filterValue] : [];
 
@@ -257,11 +257,13 @@ export default function InterpreterDataTable() {
             ?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
-    const handleDeleteRows = () => {
-        const selectedRowIds = Object.keys(rowSelection);
+    const handleDeleteRows = (): void => {
+        const selectedRowIds: string[] = Object.keys(rowSelection);
         if (selectedRowIds.length > 0) {
             // Filter out the selected rows
-            const updatedData = data.filter((item) => !selectedRowIds.includes(item.id));
+            const updatedData: InterpreterRow[] = data.filter(
+                (item: InterpreterRow): boolean => !selectedRowIds.includes(item.id)
+            );
             setData(updatedData); // Update the data state with the remaining rows
             setRowSelection({}); // Clear row selection after deletion
             setShowDeleteConfirm(false); // Close the confirmation dialog
@@ -279,7 +281,7 @@ export default function InterpreterDataTable() {
                             value={
                                 (table.getColumn('employeeName')?.getFilterValue() as string) ?? ''
                             }
-                            onChange={(event) =>
+                            onChange={(event): void | undefined =>
                                 table.getColumn('employeeName')?.setFilterValue(event.target.value)
                             }
                             className="max-w-sm"
@@ -295,7 +297,7 @@ export default function InterpreterDataTable() {
                                 {/* Dynamically render columns for selection */}
                                 {table
                                     .getAllColumns()
-                                    .filter((column) => column.getCanHide())
+                                    .filter((column): boolean => column.getCanHide())
                                     .map((column) => (
                                         <DropdownMenuCheckboxItem
                                             key={column.id}
