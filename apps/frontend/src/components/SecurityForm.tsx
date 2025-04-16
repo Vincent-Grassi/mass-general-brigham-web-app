@@ -65,6 +65,7 @@ import {
 import ConfirmDialog from "@/components/ConfirmDialog.tsx";
 import {submitSecurityRequest, checkEmployeeID, submitLanguageRequest} from "./backend/langform.ts";
 import { LocationDepartmentSelector } from "@/components/LocationDepartmentSelector.tsx"; // adjust the import path
+import { Label } from "@/components/ui/label";
 
 const formSchema = z.object({
     employeeID: z.string().min(1).optional(),
@@ -178,13 +179,14 @@ export default function MyForm() {
     }
 
     return (
-        <div>
+        <div className="bg-white rounded-xl shadow-xl p-8 pt-6 max-w-4xl mx-auto mt-8">
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl mx-auto py-10">
 
                     <div className="grid grid-cols-12 gap-4">
 
                         <div className="col-span-6">
+                            <Label className="text-3xl font-bold mb-9">Security Request Form</Label>
                             <FormField
                                 control={form.control}
                                 name="employeeID"
@@ -283,6 +285,21 @@ export default function MyForm() {
 
                     <FormField
                         control={form.control}
+                        name="requestTime"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
+                                </FormControl>
+
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
                         name="asstNeeded"
                         render={({ field }) => (
                             <FormItem className="space-y-3">
@@ -331,21 +348,6 @@ export default function MyForm() {
 
                                     <FormMessage />
                                 </div>
-                            </FormItem>
-                        )}
-                    />
-
-                    <FormField
-                        control={form.control}
-                        name="requestTime"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Schedule ahead? Enter appointment date and time.</FormLabel>
-                                <FormControl>
-                                    <Input placeholder="3/3/2025, 3:00 PM" type="text" {...field} />
-                                </FormControl>
-
-                                <FormMessage />
                             </FormItem>
                         )}
                     />

@@ -156,13 +156,13 @@ export const columns: ColumnDef<InterpreterRow>[] = [
             const status = String(row.getValue("priority"));
             const bgClass =
                 status === "Low"
-                    ? "bg-blue-500 text-white"
+                    ? "bg-green-500 text-white"
                     : status === "Emergency"
-                        ? "bg-red-400 text-white"
+                        ? "bg-red-500 text-white"
                         : status === "Medium"
-                            ? "bg-green-500 text-white"
+                            ? "bg-amber-400 text-white"
                             : status === "High"
-                                ? "bg-amber-400 text-black"
+                                ? "bg-orange-500 text-white"
                                 : "bg-neutral-500 text-white";
             return (
                 <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
@@ -195,13 +195,13 @@ export const columns: ColumnDef<InterpreterRow>[] = [
             const status = String(row.getValue("status"));
             const bgClass =
                 status === "Assigned"
-                    ? "bg-blue-500 text-white"
+                    ? "bg-blue-400 text-white"
                     : status === "Unassigned"
-                        ? "bg-red-400 text-white"
+                        ? "bg-blue-300 text-white"
                         : status === "Done"
-                            ? "bg-green-500 text-white"
+                            ? "bg-blue-900 text-white"
                             : status === "Working"
-                                ? "bg-amber-400 text-black"
+                                ? "bg-blue-600 text-white"
                                 : "bg-neutral-500 text-white";
             return (
                 <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
@@ -367,7 +367,7 @@ export default function InterpreterDataTable() {
                         />
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="flex items-center">
+                                <Button variant="outline" className="bg-[#033F73] flex items-center">
                                     <Columns3 className="ml-2" />View
                                 </Button>
                             </DropdownMenuTrigger>
@@ -388,7 +388,7 @@ export default function InterpreterDataTable() {
                         </DropdownMenu>
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button variant="outline">
+                                <Button variant="outline" className="bg-[#033F73] flex items-center">
                                     <Filter
                                         className="ml-2"
                                     />
@@ -429,7 +429,7 @@ export default function InterpreterDataTable() {
                         {Object.keys(rowSelection).length > 0 && (
                             <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="ml-auto">
+                                    <Button variant="outline" className="bg-[#033F73] flex items-center">
                                         <Trash size={16} className="mr-2 opacity-60" />
                                         Delete
                                         <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
@@ -456,7 +456,7 @@ export default function InterpreterDataTable() {
                         )}
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="ml-auto">
+                                <Button variant="outline" className="bg-[#033F73] flex items-center">
                                     <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
                                     Create Request
                                 </Button>
@@ -482,11 +482,11 @@ export default function InterpreterDataTable() {
                     </div>
                 </div>
 
-                <div className="rounded-md border">
-                    <Table>
+                <div className="rounded-md border-4 border-solid border-[#033F73]">
+                    <Table className="bg-white">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow key={headerGroup.id}>
+                                <TableRow className="border-b-4 border-[#033F73]" key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
                                         <TableHead
                                             key={header.id}
@@ -542,7 +542,7 @@ export default function InterpreterDataTable() {
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow
+                                    <TableRow className=""
                                         key={row.id}
                                         data-state={row.getIsSelected() && "selected"}
                                     >
@@ -584,7 +584,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.firstPage()}
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to first page"
@@ -597,7 +597,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.previousPage()}
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to previous page"
@@ -610,7 +610,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.nextPage()}
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to next page"
@@ -623,7 +623,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.lastPage()}
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to last page"
