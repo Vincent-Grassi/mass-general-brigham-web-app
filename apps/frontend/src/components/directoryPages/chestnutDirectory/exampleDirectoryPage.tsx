@@ -46,10 +46,14 @@ const DefaultDirectoryPage: React.FC<DirectoryDepartmentDetailsProps> = ({
 
     if (!data) return <div className="text-center p-4 text-gray-500">No data available</div>;
 
+    const capitalizeLocation = (location: string) => {
+        return location.charAt(0).toUpperCase() + location.slice(1);
+    }
+
     return (
         <div className="justify-center">
             <DirectoryPageHeader
-                location={location}
+                location={capitalizeLocation(location)}
                 department={department}
                 address={data.address}
                 phoneNumber={data.telephone}
