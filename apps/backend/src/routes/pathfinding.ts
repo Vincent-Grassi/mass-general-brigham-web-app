@@ -162,7 +162,8 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
         for (let i = 1; i < points.length; i++) {
             path.push(...chestnutGraph.find_path(points[i], points[i + 1]));
         }
-        res.send(path);
+        const direction = pathToDirections(path, 'forward');
+        res.send({ path: path, direction: direction });
     } catch (error) {
         console.error('Error fetching finding path:', error);
         res.sendStatus(500);
@@ -178,7 +179,8 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
         for (let i = 1; i < points.length; i++) {
             path.push(...patriotGraph.find_path(points[i], points[i + 1]));
         }
-        res.send(path);
+        const direction = pathToDirections(path, 'forward');
+        res.send({ path: path, direction: direction });
     } catch (error) {
         console.error('Error fetching finding path:', error);
         res.sendStatus(500);
