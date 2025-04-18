@@ -24,14 +24,14 @@ const NavBar = () => {
                         <img
                             src="/logo.png"
                             alt="Hosital Logo"
-                            className="h-auto w-auto cursor-pointer"/>
+                            className="h-20 w-auto cursor-pointer"/>
                     </Link>
                 </div>
                 <div>
-                    <NavigationMenu className="ml-25">
+                    <NavigationMenu className="ml-5">
                         <NavigationMenuList>
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger className="cursor-pointer text-base"
+                                <NavigationMenuTrigger className="cursor-pointer text-base text-white"
                                                        onClick={() => navigate('/directory-info')}>Plan a Visit</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink>Chestnut Hill</NavigationMenuLink>
