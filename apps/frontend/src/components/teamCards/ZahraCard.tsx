@@ -11,7 +11,7 @@ import {
 
 export function ZahraCard() {
     return (
-        <Card className="w-[350px]">
+        <Card className="w-[270px]">
             <CardHeader className="flex items-center">
                 <img src="/Chestnut.svg" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">

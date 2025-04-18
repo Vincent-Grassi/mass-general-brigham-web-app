@@ -9,21 +9,27 @@ import { NathanielCard} from "@/components/teamCards/NathanielCard.tsx";
 import { ZahraCard } from "@/components/teamCards/ZahraCard.tsx";
 import { VincentCard } from "@/components/teamCards/VincentCard.tsx";
 import { JacobCard} from "@/components/teamCards/JacobCard.tsx";
+import {MarqueeDemo} from "@/components/Marquees.tsx";
 
 const AboutUs = () => {
     return (
         <div className="p-10">
-            <h1>About Us</h1>
-            <ClaireCard />
-            <AngelaCard />
-            <KaitoCard />
-            <AditriCard />
-            <DominicCard />
-            <CraigCard />
-            <NathanielCard />
-            <ZahraCard />
-            <VincentCard />
-            <JacobCard />
+            <h1 className="text-3xl font-bold mb-8 text-center">About Us</h1>
+            <div className="flex flex-wrap justify-center gap-6">
+                <ClaireCard />
+                <AngelaCard />
+                <KaitoCard />
+                <AditriCard />
+                <DominicCard />
+                <CraigCard />
+                <NathanielCard />
+                <ZahraCard />
+                <VincentCard />
+                <JacobCard />
+            </div>
+            <div className="mt-12">
+                <MarqueeDemo />
+            </div>
         </div>
     );
 };
