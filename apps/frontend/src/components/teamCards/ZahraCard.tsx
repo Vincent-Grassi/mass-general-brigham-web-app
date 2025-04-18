@@ -13,7 +13,7 @@ export function ZahraCard() {
     return (
         <Card className="w-[270px]">
             <CardHeader className="flex items-center">
-                <img src="/Chestnut.svg" alt="Profile Picture" className="w-16 h-16 rounded-full" />
+                <img src="/zahraPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">
                 <CardTitle>Zahra Karim</CardTitle>
                 <CardDescription>Project Manager</CardDescription>

@@ -13,7 +13,7 @@ export function AditriCard() {
     return (
         <Card className="w-[270px]">
             <CardHeader className="flex items-center">
-                <img src="/Chestnut.svg" alt="Profile Picture" className="w-16 h-16 rounded-full" />
+                <img src="/aditriPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">
                 <CardTitle>Aditri Thakur</CardTitle>
                 <CardDescription>Assistant Software Engineer</CardDescription>

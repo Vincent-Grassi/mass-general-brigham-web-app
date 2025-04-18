@@ -13,7 +13,7 @@ export function DominicCard() {
     return (
         <Card className="w-[270px]">
             <CardHeader className="flex items-center">
-                <img src="/Chestnut.svg" alt="Profile Picture" className="w-16 h-16 rounded-full" />
+                <img src="/dominicPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">
                 <CardTitle>Dominic DiPofi</CardTitle>
                 <CardDescription>Documentation Analyst</CardDescription>

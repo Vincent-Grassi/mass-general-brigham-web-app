@@ -13,7 +13,7 @@ export function ClaireCard() {
     return (
         <Card className="w-[270px]">
             <CardHeader className="flex items-center">
-                <img src="/Chestnut.svg" alt="Profile Picture" className="w-16 h-16 rounded-full" />
+                <img src="/clairePic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">
                 <CardTitle>Claire Desrosiers</CardTitle>
                 <CardDescription>Product Owner and Front-end Engineer</CardDescription>

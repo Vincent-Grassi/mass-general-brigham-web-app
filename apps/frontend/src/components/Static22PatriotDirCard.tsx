@@ -14,7 +14,7 @@ export function Static22PatriotDirCard() {
     return (
         <Card className="w-[320px] shadow-md rounded-2xl overflow-hidden flex flex-col">
             <img
-                src="/Chestnut.svg"
+                src="/22PatriotPlacePic.jpg"
                 alt="22 Patriot"
                 className="w-full h-36 object-cover"
             />

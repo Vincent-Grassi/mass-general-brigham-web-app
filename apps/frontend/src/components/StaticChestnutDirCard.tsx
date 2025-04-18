@@ -14,7 +14,7 @@ export function StaticChestnutDirCard() {
     return (
         <Card className="w-[320px] shadow-md rounded-2xl overflow-hidden flex flex-col">
             <img
-                src="/Chestnut.svg"
+                src="/chestnuthillPic.jpg"
                 alt="Chestnut Hill"
                 className="w-full h-36 object-cover"
             />
