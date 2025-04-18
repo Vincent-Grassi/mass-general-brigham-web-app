@@ -11,7 +11,7 @@ import {
 
 export function KaitoCard() {
     return (
-        <Card className="w-[270px]">
+        <Card className="w-[270px] transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
             <CardHeader className="flex items-center">
                 <img src="/kaitoPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">

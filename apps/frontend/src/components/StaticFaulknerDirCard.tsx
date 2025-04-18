@@ -12,8 +12,8 @@ import { Button } from "@/components/ui/button";
 
 export function StaticFaulknerDirCard() {
     return (
-        <Card className="w-[320px] shadow-md rounded-2xl overflow-hidden flex flex-col">
-            <img
+        <Card className="w-[320px] shadow-md rounded-2xl overflow-hidden flex flex-col transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
+        <img
                 src="/faulknerPic.jpg"
                 alt="Faulkner Hospital"
                 className="w-full h-36 object-cover"

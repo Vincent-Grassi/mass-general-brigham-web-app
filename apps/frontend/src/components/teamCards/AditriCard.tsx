@@ -11,8 +11,8 @@ import {
 
 export function AditriCard() {
     return (
-        <Card className="w-[270px]">
-            <CardHeader className="flex items-center">
+        <Card className="w-[270px] transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
+        <CardHeader className="flex items-center">
                 <img src="/aditriPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
                 <div className="ml-4">
                 <CardTitle>Aditri Thakur</CardTitle>
