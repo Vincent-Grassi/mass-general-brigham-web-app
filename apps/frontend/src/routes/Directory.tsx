@@ -19,15 +19,13 @@ import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area.tsx';
+import {
+    ResizablePanelGroup,
+    ResizableHandle,
+    ResizablePanel,
+} from '@/components/ui/resizable.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -264,25 +262,6 @@ const Directory = () => {
                                     </div>
                                 </CardContent>
                             </Card>
-                            <Card className="border-3 border-accent">
-                                <CardContent className="flex flex-col w-full justify-between items-center w-full mt-0">
-                                    <h2>Directions:</h2>
-                                    <ScrollArea className="h-[200px] w-[200px]">
-                                        <div id="directionsPanel"></div>
-                                        {/*<p>*/}
-                                        {/*    {steps.map((step, idx) => (*/}
-                                        {/*        <div*/}
-                                        {/*            key={idx}*/}
-                                        {/*            className="flex items-start space-x-2"*/}
-                                        {/*        >*/}
-                                        {/*            {step.instructions}*/}
-                                        {/*            <br />*/}
-                                        {/*        </div>*/}
-                                        {/*    ))}*/}
-                                        {/*</p>*/}
-                                    </ScrollArea>
-                                </CardContent>
-                            </Card>
                         </div>
                     </CardContent>
                 </Card>
@@ -304,8 +283,8 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                        {showGoogleMap ? (
+                    {showGoogleMap ? (
+                        <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                             <MapDisplay
                                 origin={startLocation}
                                 address={destination}
@@ -314,18 +293,37 @@ const Directory = () => {
                                 setSteps={setSteps}
                                 panel={panel}
                             />
-                        ) : selectedLocation === 'patriot' ? (
-                            floor === 1 ? (
-                                <Map1 parkingID={1} departmentID={endFloor1} />
-                            ) : floor === 2 ? (
-                                <Map2 parkingID={22} departmentID={endFloor2} />
-                            ) : (
-                                <Map3 parkingID={30} departmentID={endFloor3} />
-                            )
+                            <Card className="absolute top-165 right-3 border-3 border-accent">
+                                <CardContent className="flex flex-col justify-between items-center w-full t-0 p-0">
+                                    <h2 className="text-lg">Directions:</h2>
+                                    <ScrollArea className="h-[200px] w-[600px]">
+                                        <div id="directionsPanel" className=""></div>
+                                        {/*<p>*/}
+                                        {/*    {steps.map((step, idx) => (*/}
+                                        {/*        <div*/}
+                                        {/*            key={idx}*/}
+                                        {/*            className="flex items-start space-x-2"*/}
+                                        {/*        >*/}
+                                        {/*            {step.instructions}*/}
+                                        {/*            <br />*/}
+                                        {/*        </div>*/}
+                                        {/*    ))}*/}
+                                        {/*</p>*/}
+                                    </ScrollArea>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    ) : selectedLocation === 'patriot' ? (
+                        floor === 1 ? (
+                            <Map1 parkingID={1} departmentID={endFloor1} />
+                        ) : floor === 2 ? (
+                            <Map2 parkingID={22} departmentID={endFloor2} />
                         ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID} />
-                        )}
-                    </div>
+                            <Map3 parkingID={30} departmentID={endFloor3} />
+                        )
+                    ) : (
+                        <Map parkingID={parkingID} departmentID={departmentID} />
+                    )}
                 </div>
             </div>
         </>
