@@ -12,7 +12,7 @@ import { z } from 'zod';
 import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
 
 
-
+// Common schema using shared values from service request to populate the form
 export const commonSchema = z.object({
     employeeID:   z.string().min(1).optional(),
     priority:     z.string(),
@@ -24,6 +24,8 @@ export const commonSchema = z.object({
     hospital:     z.string().min(1),
 });
 
+// Assigned default values to the form values to prevent errors on submission
+export type CommonFormValues = z.infer<typeof commonSchema>;
 export const commonDefaults: Partial<CommonFormValues> = {
     employeeID:  '',
     priority:    '',
@@ -35,13 +37,12 @@ export const commonDefaults: Partial<CommonFormValues> = {
     hospital:    '',
 };
 
-export type CommonFormValues = z.infer<typeof commonSchema>;
-
-
-
-
+// Creates the different FieldConfigs based on the type of form field, name, and label
 export const CommonFields: FieldConfig<ServiceReq>[] = [
+    // Employee ID's Field
     { type: 'input',    name: 'employeeID',  label: 'Employee ID' },
+
+    // Priority Field
     {
         type: 'radio',
         name: 'priority',
@@ -53,6 +54,8 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
             ['Emergency', 'Emergency'],
         ],
     },
+
+    // Department Field
     {
         type: 'custom',
         name: 'department',
@@ -77,6 +80,8 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
             />
         ),
     },
+
+    // Hospital Field
     {
         type: 'custom',
         name: 'hospital',
@@ -88,7 +93,11 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
             />
         ),
     },
+
+    // Room Number Field
     { type: 'input',    name: 'roomNum',      label: 'Room Number' },
+
+    // Request Time Field
     {
         type: 'custom',
         name: 'requestTime',
@@ -111,7 +120,7 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
         ),
     },
 
-    // { type: 'input',    name: 'requestTime',  label: 'Request Time' },
+    // Status Field
     {
         type: 'radio',
         name: 'status',

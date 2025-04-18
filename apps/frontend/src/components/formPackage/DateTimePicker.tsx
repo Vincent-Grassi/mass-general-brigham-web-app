@@ -67,15 +67,19 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
         <>
             <Popover>
                 <PopoverTrigger asChild>
-                        <Button variant={"outline"} className={cn("w-full pl-3 text-left font-normal")}>
-                            {requestTime ? (
-                                format(requestTime, "MM/dd/yyyy hh:mm aa")
-                            ) : (
-                                                <span>MM/DD/YYYY hh:mm aa</span>
-                            )}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
+                    <Button
+                        variant="ghost"
+                        className={cn("w-full pl-3 text-left font-normal border")}
+                    >
+                        {requestTime ? (
+                            format(requestTime, "MM/dd/yyyy hh:mm aa")
+                        ) : (
+                            <span>MM/DD/YYYY hh:mm aa</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                    </Button>
                 </PopoverTrigger>
+
                 <PopoverContent className="w-auto p-0">
                     <div className="sm:flex">
                         <Calendar
@@ -84,7 +88,9 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
                             onSelect={handleDateSelect}
                             initialFocus
                         />
+
                         <div className="flex flex-col sm:flex-row sm:h-[300px] divide-y sm:divide-y-0 sm:divide-x">
+                            {/* Hours */}
                             <ScrollArea className="w-64 sm:w-auto">
                                 <div className="flex sm:flex-col p-2">
                                     {Array.from({ length: 12 }, (_, i) => i + 1)
@@ -108,61 +114,58 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
                                             </Button>
                                         ))}
                                 </div>
-                                    <ScrollBar orientation="horizontal" className="sm:hidden"/>
-                                        </ScrollArea>
-                                            <ScrollArea className="w-64 sm:w-auto">
-                                                <div className="flex sm:flex-col p-2">
-                                                    {Array.from({ length: 12 }, (_, i) => i * 5).map(
-                                                        (minute) => (
-                                                            <Button
-                                                                key={minute}
-                                                                size="icon"
-                                                                variant={
-                                                                    requestTime &&
-                                                                    requestTime.getMinutes() === minute
-                                                                        ? "default"
-                                                                        : "ghost"
-                                                                }
-                                                                className="sm:w-full shrink-0 aspect-square"
-                                                                onClick={() =>
-                                                                    handleTimeChange("minute", minute.toString())
-                                                                }
-                                                            >
-                                                                {minute.toString().padStart(2, "0")}
-                                                            </Button>
-                                                        )
-                                                    )}
-                                                </div>
-                                                <ScrollBar orientation="horizontal" className="sm:hidden"/>
-                                            </ScrollArea>
+                                <ScrollBar orientation="horizontal" className="sm:hidden" />
+                            </ScrollArea>
 
-                                            <ScrollArea className="">
-                                                <div className="flex sm:flex-col p-2">
-                                                    {["AM", "PM"].map((ampm) => (
-                                                        <Button
-                                                            key={ampm}
-                                                            size="icon"
-                                                            variant={
-                                                                requestTime &&
-                                                                ((ampm === "AM" &&
-                                                                        requestTime.getHours() < 12) ||
-                                                                    (ampm === "PM" &&
-                                                                        requestTime.getHours() >= 12))
-                                                                    ? "default"
-                                                                    : "ghost"
-                                                            }
-                                                            className="sm:w-full shrink-0 aspect-square"
-                                                            onClick={() => handleTimeChange("ampm", ampm)}
-                                                        >
-                                                            {ampm}
-                                                        </Button>
-                                                    ))}
-                                                </div>
-                                            </ScrollArea>
+                            <ScrollArea className="w-64 sm:w-auto">
+                                <div className="flex sm:flex-col p-2">
+                                    {Array.from({ length: 12 }, (_, i) => i * 5).map((minute) => (
+                                        <Button
+                                            key={minute}
+                                            size="icon"
+                                            variant={
+                                                requestTime &&
+                                                requestTime.getMinutes() === minute
+                                                    ? "default"
+                                                    : "ghost"
+                                            }
+                                            className="sm:w-full shrink-0 aspect-square"
+                                            onClick={() =>
+                                                handleTimeChange("minute", minute.toString())
+                                            }
+                                        >
+                                            {minute.toString().padStart(2, "0")}
+                                        </Button>
+                                    ))}
+                                </div>
+                                <ScrollBar orientation="horizontal" className="sm:hidden" />
+                            </ScrollArea>
+
+                            <ScrollArea>
+                                <div className="flex sm:flex-col p-2">
+                                    {["AM", "PM"].map((ampm) => (
+                                        <Button
+                                            key={ampm}
+                                            size="icon"
+                                            variant={
+                                                requestTime &&
+                                                ((ampm === "AM" && requestTime.getHours() < 12) ||
+                                                    (ampm === "PM" && requestTime.getHours() >= 12))
+                                                    ? "default"
+                                                    : "ghost"
+                                            }
+                                            className="sm:w-full shrink-0 aspect-square"
+                                            onClick={() => handleTimeChange("ampm", ampm)}
+                                        >
+                                            {ampm}
+                                        </Button>
+                                    ))}
+                                </div>
+                            </ScrollArea>
                         </div>
                     </div>
                 </PopoverContent>
             </Popover>
-            </>
+        </>
     );
 }

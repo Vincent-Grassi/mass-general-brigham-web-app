@@ -25,7 +25,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import {CommonFields} from "@/components/formPackage/CommonForm.tsx";
 
-
+// FieldConfig holds the different type of form data: field type, name, html element
 export type FieldConfig<T extends FieldValues> =
 |    { type: 'input'; name: Path<T>; label: string; inputProps?: React.InputHTMLAttributes<HTMLInputElement>}
 |    { type: 'textarea'; name: Path<T>; label: string; textAreaProps?: React.InputHTMLAttributes<HTMLTextAreaElement>}
@@ -33,6 +33,8 @@ export type FieldConfig<T extends FieldValues> =
 |    { type: 'checkbox'; name:Path<T>; label: string }
 |    { type: 'custom'; name: Path<T>; render: (form: UseFormReturn<T>) => React.ReactNode};
 
+
+// FormBuilderProps holds the data about the form's schema, the default values, specific fields being created, useStates for the Confirm Dialog function
 export interface FormBuilderProps<T extends FieldValues> {
     schema: ZodSchema<T>;
     defaultValues: DefaultValues<T>;
@@ -46,27 +48,30 @@ export interface FormBuilderProps<T extends FieldValues> {
     }) => React.ReactNode;
 }
 
+/**
+ * Creates forms based on a specific data and information on how to display the form fields to input the data
+ * @param schema is the structure of data entries the form is filling
+ * @param defaultValues are blank values given to the schema fields to prevent errors
+ * @param specificFields instructions on specific FieldConfigs to be made that very from form to from
+ * @param onSubmit react event handler passed through so it can be accessed by individual forms
+ * @param renderConfirmDialog is used to set the useStates of the confirm dialog
+ * @constructor FormBuilderProps<T> that creates a form
+ */
+export function FormBuilder<T extends FieldValues>({schema, defaultValues, specificFields, onSubmit, renderConfirmDialog} : FormBuilderProps<T>) {
 
-
-
-export function FormBuilder<T extends FieldValues>({
-                                                       schema,
-                                                       defaultValues,
-                                                       specificFields,
-                                                       onSubmit,
-                                                       renderConfirmDialog,
-                                                   }
-                                                   : FormBuilderProps<T>) {
+    // Stores form data in useForm
     const form = useForm<T>({resolver: zodResolver(schema), defaultValues,});
 
-
+    //Creates an array of FieldConfigs with CommonFields populating first and the specific
     const combinedFields = React.useMemo(
         () => ([...CommonFields as FieldConfig<T>[], ...specificFields]), [specificFields]
     );
 
+    // UseStates for Confirmation box
     const [dialogue, setDialogue] = React.useState<T | null>(null);
     const [open, setOpen]   = React.useState(false);
 
+    // Handles submitting the form
     const handleSubmit = (values: T) => {
         if (renderConfirmDialog) {
             setDialogue(values);
@@ -76,6 +81,7 @@ export function FormBuilder<T extends FieldValues>({
         }
     };
 
+    // Handles confirm button in confirmation box
     const handleConfirm = () => {
         if (dialogue !== null) {
             onSubmit(dialogue);
@@ -84,11 +90,13 @@ export function FormBuilder<T extends FieldValues>({
         }
     };
 
+    // handles cancel button in confirmation box
     const handleCancel = () => {
         setDialogue(null);
         setOpen(false);
     };
 
+    // Return form elements, uses case statements and FieldConfig type to create specific elements
     return (
         <>
             <Form {...form}>
