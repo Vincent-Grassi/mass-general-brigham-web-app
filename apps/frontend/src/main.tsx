@@ -18,6 +18,7 @@ import SecurityFormPage from './routes/SecurityFormPage.tsx';
 import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
+import AboutUs from './routes/AboutUs.tsx';
 
 
 import {GoogleMapsProvider} from './components/GoogleMapsProvider.tsx'
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
             { path: 'login', element: <LoginPage /> },
             { path: 'service-request-table', element: <ServiceRequestTable /> },
             { path: 'maintenance-form', element: <MaintenanceFormPage /> },
+            { path: 'about-us', element: <AboutUs /> },
         ],
     },
 ]);
