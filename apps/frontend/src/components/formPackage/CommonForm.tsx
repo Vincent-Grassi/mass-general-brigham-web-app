@@ -9,6 +9,7 @@ import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelec
 import {FieldConfig} from "@/components/formPackage/FormBuilder.tsx";
 import {ServiceReq} from "./FormInterfaces";
 import { z } from 'zod';
+import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
 
 
 
@@ -17,7 +18,7 @@ export const commonSchema = z.object({
     priority:     z.string(),
     department:   z.string(),
     roomNum:      z.string(),
-    requestTime:  z.string().min(1),
+    requestTime:  z.date(),
     status:       z.string(),
     comments:     z.string().optional(),
     hospital:     z.string().min(1),
@@ -28,13 +29,15 @@ export const commonDefaults: Partial<CommonFormValues> = {
     priority:    '',
     department:  '',
     roomNum:     '',
-    requestTime: '',
+    requestTime: new Date(),
     status:      '',
     comments:    '',
     hospital:    '',
 };
 
 export type CommonFormValues = z.infer<typeof commonSchema>;
+
+
 
 
 export const CommonFields: FieldConfig<ServiceReq>[] = [
@@ -53,6 +56,7 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
     {
         type: 'custom',
         name: 'department',
+
         render: (form) => (
             <FormField
                 control={form.control}
@@ -85,7 +89,29 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
         ),
     },
     { type: 'input',    name: 'roomNum',      label: 'Room Number' },
-    { type: 'input',    name: 'requestTime',  label: 'Request Time' },
+    {
+        type: 'custom',
+        name: 'requestTime',
+        render: (form) => (
+            <FormField
+                control={form.control}
+                name="requestTime"
+                render={({field}) => (
+                    <FormItem>
+                        <FormLabel>Request Time</FormLabel>
+                        <FormControl>
+                            <DateTimePicker
+                                value={field.value}
+                                onChange={field.onChange}
+                            />
+                        </FormControl>
+                    </FormItem>
+                )}
+            />
+        ),
+    },
+
+    // { type: 'input',    name: 'requestTime',  label: 'Request Time' },
     {
         type: 'radio',
         name: 'status',
