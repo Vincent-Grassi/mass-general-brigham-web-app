@@ -131,22 +131,21 @@ function getRelativeDirection(current: string, before: string): string {
 
 function pathToDirections(paths: number[][], initialDirection: string) {
     const directions: [string, number, string][] = [];
-    for (let i = 0; i < paths.length - 1; i++) {
+    directions.push([
+        initialDirection,
+        ConvertToDistance(paths[0][0], paths[0][1], paths[1][0], paths[1][1]),
+        getDirection(paths[0][0] - paths[1][0], paths[0][1] - paths[1][1]),
+    ]);
+    for (let i = 1; i < paths.length - 1; i++) {
         const changeLat = paths[i][0] - paths[i + 1][0];
         const changeLng = paths[i][1] - paths[i + 1][1];
         let facing = getDirection(changeLat, changeLng);
-        if (i == 0) {
-            directions.push([
-                initialDirection,
-                ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1]),
-                facing,
-            ]);
-        } else
-            directions.push([
-                getRelativeDirection(facing, directions[i - 1][2]),
-                ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1]),
-                facing,
-            ]);
+
+        directions.push([
+            getRelativeDirection(facing, directions[i - 1][2]),
+            ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1]),
+            facing,
+        ]);
     }
 
     return directions;
@@ -160,6 +159,7 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
         const path = chestnutGraph.find_path(points[0], points[1]);
         console.log(path);
         for (let i = 1; i < points.length; i++) {
+            path.pop();
             path.push(...chestnutGraph.find_path(points[i], points[i + 1]));
         }
         const direction = pathToDirections(path, 'forward');
@@ -177,6 +177,7 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
         const path = patriotGraph.find_path(points[0], points[1]);
         console.log(path);
         for (let i = 1; i < points.length; i++) {
+            path.pop();
             path.push(...patriotGraph.find_path(points[i], points[i + 1]));
         }
         const direction = pathToDirections(path, 'forward');
