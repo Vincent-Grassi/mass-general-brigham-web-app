@@ -56,7 +56,7 @@ export function HomePageCarousel() {
     const carouselItems1 = ['Welcome to', 'Seek ', 'Find your way to'];
     const carouselItems2 = ['Brigham and', 'Help From', 'Brigham and'];
     const carouselItems3 = ['Womens Hospital', 'Our Staff', 'Womens Hospital'];
-    const carouselButton = ['Login', 'Request', 'Navigate'];
+    const carouselButton = ['Login', 'Request', 'Start Navigating'];
     const carouselImages = ['/hospitalfront.jpeg', '/homepage-service.jpg', '/homepage-map.jpg'];
     const autoplay = React.useRef(Autoplay({ delay: 6000, stopOnInteraction: false }));
     // If we ever want to bring up the blue highlight bar
