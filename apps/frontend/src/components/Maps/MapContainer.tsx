@@ -71,7 +71,7 @@ function draw_nodes(map: leaflet.Map, nodes: Node[]) {
                 node.latitude = lat;
                 node.longitude = lng;
                 if (tooltip) {
-                    tooltip.setContent(`${lat}, ${lng}`);
+                    tooltip.setContent(node.id + ' ' + `${lat}, ${lng}`);
                     tooltip.setLatLng(e.latlng);
                 }
             }
