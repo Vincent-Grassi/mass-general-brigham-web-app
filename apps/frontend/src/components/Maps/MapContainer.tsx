@@ -24,7 +24,9 @@ interface MapContainerProps {
     center: [number, number];
     fetchNodes: () => Promise<Node[]>;
     fetchEdges?: () => Promise<Edge[]>;
-    fetchPath?: (args: string[]) => Promise<[number, number][]>;
+    fetchPath?: (
+        args: string[]
+    ) => Promise<{ path: [number, number][]; direction: [string, number][] }>;
     pathParams?: string[];
 }
 
@@ -150,13 +152,15 @@ export default function MapContainer({
             }
 
             if (mapType === 'path' && fetchPath) {
-                fetchPath(pathParams ?? []).then((path) => {
-                    draw_path(map, path);
+                fetchPath(pathParams ?? []).then((value) => {
+                    draw_path(map, value.path);
                 });
             }
         });
 
-        return () => map.remove();
+        return () => {
+            map.remove();
+        };
     }, [mapType, overlayImage, bounds, center, fetchNodes, fetchEdges, fetchPath, pathParams]);
 
     return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;

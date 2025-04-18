@@ -19,14 +19,7 @@ import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -175,7 +168,7 @@ const Directory = () => {
                                 }}
                                 id="toggle-map"
                             />
-                            <Label class="text-lg text-white" htmlFor="toggle-map">
+                            <Label className="text-lg text-white" htmlFor="toggle-map">
                                 Switch to Hospital View
                             </Label>
                         </div>
