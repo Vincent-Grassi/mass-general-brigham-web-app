@@ -17,7 +17,7 @@ const NavBar = () => {
     const navigate = useNavigate();
 
     return (
-        <nav className="bg-primary p-3.5 border-b-10 border-accent">
+        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
             <div className="flex items-center justify-between w-full">
                 <div className="flex items-center justify-between">
                     <Link to="/">
