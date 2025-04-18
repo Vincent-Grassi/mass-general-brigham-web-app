@@ -9,24 +9,17 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import Map from './../components/Map'; // Chestnut
-import Map1 from './../components/Map1'; // Partiot 1
-import Map2 from './../components/Map2'; // Patriot 3
-import Map3 from './../components/Map3'; // Patriot 4
+import ChestnutMap1 from '../components/Maps/ChestnutMap1.tsx'; // Chestnut
+import PatriotMap1 from '../components/Maps/PatriotMap1.tsx'; // Partiot 1
+import PatriotMap3 from '../components/Maps/PatriotMap3.tsx'; // Patriot 3
+import PatriotMap4 from '../components/Maps/PatriotMap4.tsx'; // Patriot 4
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -175,7 +168,7 @@ const Directory = () => {
                                 }}
                                 id="toggle-map"
                             />
-                            <Label class="text-lg text-white" htmlFor="toggle-map">
+                            <Label className="text-lg text-white" htmlFor="toggle-map">
                                 Switch to Hospital View
                             </Label>
                         </div>
@@ -291,14 +284,26 @@ const Directory = () => {
                             />
                         ) : selectedLocation === 'patriot' ? (
                             floor === 1 ? (
-                                <Map1 parkingID={1} departmentID={endFloor1} />
+                                <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
                             ) : floor === 2 ? (
-                                <Map2 parkingID={22} departmentID={endFloor2} />
+                                <PatriotMap3
+                                    parkingID={22}
+                                    departmentID={endFloor2}
+                                    type={'path'}
+                                />
                             ) : (
-                                <Map3 parkingID={30} departmentID={endFloor3} />
+                                <PatriotMap4
+                                    parkingID={30}
+                                    departmentID={endFloor3}
+                                    type={'path'}
+                                />
                             )
                         ) : (
-                            <Map parkingID={parkingID} departmentID={departmentID} />
+                            <ChestnutMap1
+                                parkingID={parkingID}
+                                departmentID={departmentID}
+                                type={'path'}
+                            />
                         )}
                     </div>
                 </div>
