@@ -1,0 +1,27 @@
+import * as React from "react"
+
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+
+export function DominicCard() {
+    return (
+        <Card className="w-[350px]">
+            <CardHeader className="flex items-center">
+                <img src="/Chestnut.svg" alt="Profile Picture" className="w-16 h-16 rounded-full" />
+                <div className="ml-4">
+                <CardTitle>Dominic DiPofi</CardTitle>
+                <CardDescription>Documentation Analyst</CardDescription>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p> Hi</p>
+            </CardContent>
+        </Card>
+    )
+}
