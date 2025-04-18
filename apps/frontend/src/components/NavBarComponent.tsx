@@ -24,7 +24,7 @@ const NavBar = () => {
                         <img
                             src="/logo.png"
                             alt="Hosital Logo"
-                            className="h-20 w-auto cursor-pointer"/>
+                            className="h-auto w-auto cursor-pointer"/>
                     </Link>
                 </div>
                 <div>
@@ -56,8 +56,6 @@ const NavBar = () => {
                                     <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/maintenance-form')}>Maintenance</NavigationMenuLink>
                                     <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/security-form')}>Security</NavigationMenuLink>
                                     <NavigationMenuLink className="cursor-pointer" onClick={() => navigate('/sanitation-form')}>Sanitation</NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/service-request-table')}>Submitted
-                                        Service Requests</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 
