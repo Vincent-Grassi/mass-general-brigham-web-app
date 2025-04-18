@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import SanitationForm from '../components/SanitationForm.tsx';
+import SanitationRequestPage from "@/components/formPackage/SanitationForm.tsx";
 
 const SanitationFormPage = () => {
     return (
         <div className="p-10">
             {/*<h1 className="font-bold text-3xl pb-4">Sanitation Request Form</h1>*/}
             {/*<h4>Nathaniel Powers and Craig Salois</h4>*/}
-            <SanitationForm></SanitationForm>
+            <SanitationRequestPage></SanitationRequestPage>
             <Link to="/">
                 <Button className="inline-flex items-center text-md font-bold border-1 border-black bg-white text-black">← Go Back
                 </Button>
