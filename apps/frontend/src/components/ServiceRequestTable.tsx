@@ -352,7 +352,7 @@ export default function InterpreterDataTable() {
     };
 
     return (
-        <div className="w-full flex justify-center">
+        <div className="w-full flex justify-center mt-8">
             <div className="w-full max-w-6xl">
                 <div className="flex items-center justify-between py-4">
                     {/* filter and status */}
@@ -425,10 +425,13 @@ export default function InterpreterDataTable() {
                     </div>
                     {/* create request and delete button aligned to table on right */}
                     <div className="flex justify-end items-center gap-4">
-                        {Object.keys(rowSelection).length > 0 && (
-                            <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+                        <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="bg-primary flex items-center">
+                                    <Button
+                                        variant="outline"
+                                        className="bg-primary flex items-center"
+                                        disabled={Object.keys(rowSelection).length === 0}
+                                    >
                                         <Trash size={16} className="mr-2 opacity-60" />
                                         Delete
                                         <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
@@ -436,6 +439,7 @@ export default function InterpreterDataTable() {
                                     </span>
                                     </Button>
                                 </AlertDialogTrigger>
+
                                 <AlertDialogContent>
                                     <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
                                         <div className="flex size-9 items-center justify-center rounded-full border border-border">
@@ -452,7 +456,7 @@ export default function InterpreterDataTable() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                        )}
+
                         <DropdownMenu>
                             <DropdownMenuTrigger>
                                 <Button variant="outline" className="bg-primary flex items-center">
