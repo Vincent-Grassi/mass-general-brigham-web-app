@@ -39,6 +39,7 @@ function draw_path(map: leaflet.Map, path: [number, number][]) {
 }
 
 function draw_nodes(map: leaflet.Map, nodes: Node[]) {
+    let isDragging = false;
     nodes.forEach((node) => {
         const circle = leaflet
             .circle([node.latitude, node.longitude], {
@@ -48,7 +49,25 @@ function draw_nodes(map: leaflet.Map, nodes: Node[]) {
                 radius: 1,
             })
             .addTo(map);
-        circle.bindTooltip(node.id, { permanent: true, direction: 'top' }).openTooltip();
+        // circle.bindTooltip(node.id, { permanent: true, direction: 'top' }).openTooltip();
+        circle.bindTooltip(node.latitude.toString() + ' ' + node.longitude.toString());
+        circle.on('mousedown', (e) => {
+            isDragging = true;
+            map.dragging.disable();
+            circle.bindTooltip('hi').addTo(map);
+        });
+        circle.on('mousemove', (e) => {
+            if (isDragging) {
+                circle.setLatLng(e.latlng);
+            }
+        });
+        circle.on('mouseup', () => {
+            isDragging = false;
+            map.dragging.disable();
+            // circle.bindTooltip('hi');
+            map.dragging.enable();
+            circle.bindTooltip('bye').addTo(map);
+        });
     });
 }
 
@@ -66,7 +85,7 @@ function draw_edges(map: leaflet.Map, edges: Edge[], nodes: Node[]) {
                         [origin.latitude, origin.longitude],
                         [dest.latitude, dest.longitude],
                     ],
-                    { color: 'red', weight: 2, opacity: 0.7 }
+                    { color: 'red', weight: 2, opacity: 0.7, dashArray: [5, 9], dashOffset: '0' }
                 )
                 .addTo(map);
         }
