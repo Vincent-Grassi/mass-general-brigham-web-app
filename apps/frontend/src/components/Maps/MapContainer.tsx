@@ -50,15 +50,28 @@ function draw_nodes(map: leaflet.Map, nodes: Node[]) {
             })
             .addTo(map);
         // circle.bindTooltip(node.id, { permanent: true, direction: 'top' }).openTooltip();
-        circle.bindTooltip(node.latitude.toString() + ' ' + node.longitude.toString());
+        // circle.bindTooltip(node.latitude.toString() + ' ' + node.longitude.toString());
+        const tooltip = circle
+            .bindTooltip(`${node.latitude}, ${node.longitude}`, {
+                // permanent: true,
+                direction: 'top',
+            })
+            .getTooltip();
         circle.on('mousedown', (e) => {
             isDragging = true;
             map.dragging.disable();
-            circle.bindTooltip('hi').addTo(map);
+            // circle.bindTooltip('hi').addTo(map);
         });
         circle.on('mousemove', (e) => {
             if (isDragging) {
+                const { lat, lng } = e.latlng;
                 circle.setLatLng(e.latlng);
+                node.latitude = lat;
+                node.longitude = lng;
+                if (tooltip) {
+                    tooltip.setContent(`${lat}, ${lng}`);
+                    tooltip.setLatLng(e.latlng);
+                }
             }
         });
         circle.on('mouseup', () => {
@@ -66,7 +79,8 @@ function draw_nodes(map: leaflet.Map, nodes: Node[]) {
             map.dragging.disable();
             // circle.bindTooltip('hi');
             map.dragging.enable();
-            circle.bindTooltip('bye').addTo(map);
+            // circle.bindTooltip('bye').addTo(map);
+            console.log(nodes);
         });
     });
 }
