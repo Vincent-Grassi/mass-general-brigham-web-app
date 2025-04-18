@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -27,6 +27,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -37,6 +38,9 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
+    const [steps, setSteps] = useState<google.maps.DirectionsStep[]>([]);
+
+    const panel = useRef<HTMLElement>(null);
 
     const handleLocation = async (location: string) => {
         try {
@@ -260,6 +264,25 @@ const Directory = () => {
                                     </div>
                                 </CardContent>
                             </Card>
+                            <Card className="border-3 border-accent">
+                                <CardContent className="flex flex-col w-full justify-between items-center w-full mt-0">
+                                    <h2>Directions:</h2>
+                                    <ScrollArea className="h-[200px] w-[200px]">
+                                        <div id="directionsPanel"></div>
+                                        {/*<p>*/}
+                                        {/*    {steps.map((step, idx) => (*/}
+                                        {/*        <div*/}
+                                        {/*            key={idx}*/}
+                                        {/*            className="flex items-start space-x-2"*/}
+                                        {/*        >*/}
+                                        {/*            {step.instructions}*/}
+                                        {/*            <br />*/}
+                                        {/*        </div>*/}
+                                        {/*    ))}*/}
+                                        {/*</p>*/}
+                                    </ScrollArea>
+                                </CardContent>
+                            </Card>
                         </div>
                     </CardContent>
                 </Card>
@@ -288,6 +311,8 @@ const Directory = () => {
                                 address={destination}
                                 useUser={false}
                                 mode={travelMode}
+                                setSteps={setSteps}
+                                panel={panel}
                             />
                         ) : selectedLocation === 'patriot' ? (
                             floor === 1 ? (
