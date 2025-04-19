@@ -14,14 +14,17 @@ export default function ChestnutMap1({
     departmentID: number;
     type: string;
 }) {
-    // const { nodes, edges, setNodes, setEdges } = useMapData();
-    // if nodes or edges doesn't exist, use api call to get
-    // useEffect(() => {
-    //     if (nodes.length === 0 || edges.length === 0) {
-    //         fetchChestnutNodes1().then(setNodes);
-    //         fetchChestnutEdges().then(setEdges);
-    //     }
-    // }, []);
+    let initialNodes;
+    fetchChestnutNodes1().then((nodes) => {
+        initialNodes = nodes;
+        console.log('initialNodes', initialNodes);
+    });
+    let initialEdges;
+    fetchChestnutNodes1().then((edges) => {
+        initialEdges = edges;
+        console.log('initialEdges', initialEdges);
+    });
+
     return (
         <MapContainer
             mapType={type as 'path' | 'graph'}
