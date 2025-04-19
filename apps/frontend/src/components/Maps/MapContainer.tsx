@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -31,7 +31,6 @@ interface MapContainerProps {
 }
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
-
 function draw_path(map: leaflet.Map, path: [number, number][]) {
     const points_list = path.map((p) => leaflet.latLng(p[0], p[1]));
     previous_route.remove();
@@ -40,7 +39,8 @@ function draw_path(map: leaflet.Map, path: [number, number][]) {
         .addTo(map);
 }
 
-function draw_nodes(map: leaflet.Map, nodes: Node[]) {
+// if node moves, redraw edges on call back
+function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
     let isDragging = false;
     nodes.forEach((node) => {
         const circle = leaflet
@@ -74,6 +74,7 @@ function draw_nodes(map: leaflet.Map, nodes: Node[]) {
                     tooltip.setContent(node.id + ' ' + `${lat}, ${lng}`);
                     tooltip.setLatLng(e.latlng);
                 }
+                if (onNodeMove) onNodeMove(); // when nodes, coordinates are updated, also update polylines
             }
         });
         circle.on('mouseup', () => {
@@ -90,12 +91,13 @@ function draw_nodes(map: leaflet.Map, nodes: Node[]) {
 function draw_edges(map: leaflet.Map, edges: Edge[], nodes: Node[]) {
     const nodeMap: Record<string, Node> = {};
     nodes.forEach((n) => (nodeMap[n.id] = n));
+    const polylines: { edge: Edge; polyline: leaflet.Polyline }[] = [];
 
     edges.forEach((edge) => {
         const origin = nodeMap[edge.originID];
         const dest = nodeMap[edge.destinationID];
         if (origin && dest) {
-            leaflet
+            const polyline = leaflet
                 .polyline(
                     [
                         [origin.latitude, origin.longitude],
@@ -104,8 +106,10 @@ function draw_edges(map: leaflet.Map, edges: Edge[], nodes: Node[]) {
                     { color: 'red', weight: 2, opacity: 0.7, dashArray: [5, 9], dashOffset: '0' }
                 )
                 .addTo(map);
+            polylines.push({ edge, polyline });
         }
     });
+    return polylines;
 }
 
 export default function MapContainer({
@@ -118,6 +122,8 @@ export default function MapContainer({
     fetchPath,
     pathParams = [],
 }: MapContainerProps) {
+    const [nodes, setNodes] = useState<Node[]>([]);
+    const [edges, setEdges] = useState<Edge[]>([]);
     const mapRef = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
         if (!mapRef.current) return;
@@ -143,11 +149,32 @@ export default function MapContainer({
             console.log('Clicked location:', [e.latlng.lat, e.latlng.lng]);
         });
 
+        let edgePolylines: { edge: Edge; polyline: leaflet.Polyline }[] = [];
+
         fetchNodes().then((nodes) => {
             if (mapType === 'graph' && fetchEdges) {
-                draw_nodes(map, nodes);
                 fetchEdges().then((edges) => {
-                    draw_edges(map, edges, nodes);
+                    edgePolylines = draw_edges(map, edges, nodes);
+                    const nodeMap: Record<string, Node> = {};
+                    nodes.forEach((node) => {
+                        nodeMap[node.id] = node;
+                    });
+
+                    draw_nodes(map, nodes, () => {
+                        // this function is given to draw Nodes
+                        edgePolylines.forEach(({ edge, polyline }) => {
+                            // all the inital lines that were drawn
+                            const origin = nodes.find((n) => n.id === edge.originID); // get the node associated with origin id
+                            const dest = nodes.find((n) => n.id === edge.destinationID); // get the node associated with destination id
+                            if (origin && dest) {
+                                polyline.setLatLngs([
+                                    // re-draw that edge line for new coordinates
+                                    [origin.latitude, origin.longitude],
+                                    [dest.latitude, dest.longitude],
+                                ]);
+                            }
+                        });
+                    });
                 });
             }
 
@@ -161,7 +188,7 @@ export default function MapContainer({
         return () => {
             map.remove();
         };
-    }, [mapType, overlayImage, bounds, center, fetchNodes, fetchEdges, fetchPath, pathParams]);
+    }, [nodes, edges]);
 
     return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
 }
