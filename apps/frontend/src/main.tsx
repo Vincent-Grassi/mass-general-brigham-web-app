@@ -19,7 +19,6 @@ import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import MapEditor from './routes/MapEditor.tsx';
 import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
-import { MapDataProvider } from './components/Maps/MapDataContext.tsx';
 import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
 import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
 
@@ -57,8 +56,6 @@ const router = createBrowserRouter([
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
         <Toaster richColors position="top-right" visibleToasts={20} />
-        <MapDataProvider>
-            <RouterProvider router={router} />
-        </MapDataProvider>
+        <RouterProvider router={router} />
     </React.StrictMode>
 );
