@@ -44,8 +44,14 @@ export default function ChestnutMap1({
             building: 'Chestnut',
             is_outside: false,
         };
+        const newEdge = {
+            originID: '100',
+            destinationID: '5',
+        };
         const newNodes = [...nodes, newNode];
+        const newEdges = [...edges, newEdge];
         setNodes(newNodes);
+        setEdges(newEdges);
     };
 
     const isReady = nodes !== null && edges !== null;

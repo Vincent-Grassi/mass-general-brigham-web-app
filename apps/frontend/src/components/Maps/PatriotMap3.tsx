@@ -161,7 +161,7 @@ export default function Map2({ parkingID, departmentID }: MapProps) {
             }
             getData().then((result) => {
                 console.log('result', result);
-                draw_path(map2, result);
+                draw_path(map2, result.path);
             });
 
             return () => {

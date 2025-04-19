@@ -57,6 +57,7 @@ interface Edge {
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 function draw_path(map: leaflet.Map, path: leaflet.LatLng[]) {
+    console.log('drawing path');
     const points_list: leaflet.LatLng[] = [];
     for (let i = 0; i < path.length; i++) {
         points_list.push(leaflet.latLng(path[i][0], path[i][1]));
@@ -161,7 +162,7 @@ export default function Map3({ parkingID, departmentID }: MapProps) {
             }
             getData().then((result) => {
                 console.log('result', result);
-                draw_path(map3, result);
+                draw_path(map3, result.path);
             });
 
             return () => {
