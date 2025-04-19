@@ -302,7 +302,7 @@ const Directory = () => {
                             <ChestnutMap1
                                 parkingID={parkingID}
                                 departmentID={departmentID}
-                                type={'graph'}
+                                type={'path'}
                             />
                         )}
                     </div>

@@ -4,6 +4,9 @@ import Chestnut from '../../../public/Chestnut.svg';
 import { fetchChestnutNodes1, fetchChestnutEdges } from '@/components/backend/graph';
 import { fetchChestnutPath } from '@/components/backend/pathfinding';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent } from '@/components/ui/card';
+
 interface Node {
     id: string;
     latitude: number;
@@ -29,35 +32,72 @@ export default function ChestnutMap1({
 }) {
     const [nodes, setNodes] = useState<Node[] | null>(null);
     const [edges, setEdges] = useState<Edge[] | null>(null);
+    const [newNodeID, setNewNodeID] = useState<string>('');
+    const [newEdgeIDs, setNewEdgeIDs] = useState<string>('');
 
     useEffect(() => {
         fetchChestnutNodes1().then(setNodes);
         fetchChestnutEdges().then(setEdges);
     }, []);
 
+    // for checking what should be sent to the database
+    useEffect(() => {
+        console.log('UpdatedNodes', nodes);
+        console.log('UpdatedEdges', edges);
+    }, [nodes, edges]);
+
     const addNode = () => {
         const newNode = {
-            id: '100',
+            id: newNodeID,
             latitude: 42.326,
             longitude: -71.149,
             floor: 1,
             building: 'Chestnut',
             is_outside: false,
         };
-        const newEdge = {
-            originID: '100',
-            destinationID: '5',
-        };
         const newNodes = [...nodes, newNode];
-        const newEdges = [...edges, newEdge];
         setNodes(newNodes);
-        setEdges(newEdges);
+
+        const newEdgeIdsArray = newEdgeIDs
+            .split(',')
+            .map((s) => s.trim())
+            .filter((s) => s !== '');
+
+        console.log('ids', newEdgeIdsArray);
+        const addedEdges = [];
+        newEdgeIdsArray.forEach((id) => {
+            console.log('id', id);
+            const newEdge = {
+                originID: newNodeID,
+                destinationID: id,
+            };
+            addedEdges.push(newEdge);
+        });
+        const newEdges = [...edges, addedEdges];
+        setEdges([...edges, ...addedEdges]);
+
+        // console.log('UpdatedNodes', nodes);
+        // console.log('UpdatedEdges', edges);
     };
 
     const isReady = nodes !== null && edges !== null;
     return isReady ? (
         <>
-            <Button onClick={addNode}>Add Node</Button>
+            <Card>
+                <CardContent>
+                    <Input
+                        id="NodeID"
+                        placeholder="Enter Node ID"
+                        onChange={(e) => setNewNodeID(e.target.value)}
+                    />
+                    <Input
+                        id="EdgeIDs"
+                        placeholder="Enter Edge IDs"
+                        onChange={(e) => setNewEdgeIDs(e.target.value)}
+                    />
+                    <Button onClick={addNode}>Add Node</Button>
+                </CardContent>
+            </Card>
             <MapContainer
                 mapType={type as 'path' | 'graph'}
                 overlayImage={Chestnut as string}

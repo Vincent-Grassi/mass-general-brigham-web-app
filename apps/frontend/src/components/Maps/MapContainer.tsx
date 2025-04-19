@@ -83,7 +83,7 @@ function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
             // circle.bindTooltip('hi');
             map.dragging.enable();
             // circle.bindTooltip('bye').addTo(map);
-            console.log(nodes);
+            // console.log(nodes);
         });
     });
 }
@@ -144,7 +144,8 @@ export default function MapContainer({
             .addTo(map);
 
         map.on('click', (e) => {
-            console.log('Clicked location:', [e.latlng.lat, e.latlng.lng]);
+            console.log('Internal nodes', nodes);
+            console.log('Internal edges', edges);
         });
 
         let edgePolylines: { edge: Edge; polyline: leaflet.Polyline }[] = [];
