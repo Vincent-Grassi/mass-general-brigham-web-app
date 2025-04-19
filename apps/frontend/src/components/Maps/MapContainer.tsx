@@ -143,10 +143,10 @@ export default function MapContainer({
             })
             .addTo(map);
 
-        map.on('click', (e) => {
-            console.log('Internal nodes', nodes);
-            console.log('Internal edges', edges);
-        });
+        // map.on('click', (e) => {
+        //     console.log('Internal nodes', nodes);
+        //     console.log('Internal edges', edges);
+        // });
 
         let edgePolylines: { edge: Edge; polyline: leaflet.Polyline }[] = [];
 
@@ -175,7 +175,9 @@ export default function MapContainer({
         }
 
         if (mapType === 'path' && fetchPath) {
+            console.log('path map');
             fetchPath(pathParams ?? []).then((value) => {
+                console.log('gonna call draw path');
                 draw_path(map, value.path);
             });
         }
