@@ -63,10 +63,12 @@ RUN apk add --no-cache gettext
 
 # Copy nginx configuration
 COPY docker/nginx.conf.template /etc/nginx/http.d/template
+#COPY nginx.conf.template /etc/nginx/http.d/template
 
 # Copy start script
 COPY docker/start.sh /app/start.sh
+#COPY start.sh /app/start.sh
 RUN chmod +x /app/start.sh
 
 # Start the application
-CMD ["/app/docker/start.sh"]
+CMD ["/app/start.sh"]
