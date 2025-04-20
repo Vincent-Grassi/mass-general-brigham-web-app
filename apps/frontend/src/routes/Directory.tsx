@@ -20,6 +20,7 @@ import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent } from '@/components/ui/card';
+import Directions from '@/components/Directions.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -213,7 +214,7 @@ const Directory = () => {
                                 <></>
                             )}
 
-                            <Card className="border-3 border-accent">
+                            <Card className="border-3 border-accent pb-2">
                                 <CardContent className="flex justify-between items-center w-full mt-0">
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
@@ -253,9 +254,41 @@ const Directory = () => {
                                     </div>
                                 </CardContent>
                             </Card>
+                            <div className="pt-4">
+                                {showGoogleMap ? (
+                                    <></>
+                                ) : selectedLocation === 'patriot' ? (
+                                    floor === 1 ? (
+                                        <Directions
+                                            startID={'1'}
+                                            endID={endFloor1}
+                                            building={'patriot'}
+                                        />
+                                    ) : floor === 2 ? (
+                                        <Directions
+                                            startID={'22'}
+                                            endID={endFloor2}
+                                            building={'patriot'}
+                                        />
+                                    ) : (
+                                        <Directions
+                                            startID={'30'}
+                                            endID={endFloor3}
+                                            building={'patriot'}
+                                        />
+                                    )
+                                ) : (
+                                    <Directions
+                                        startID={parkingID.toString()}
+                                        endID={departmentID.toString()}
+                                        building={'chestnut'}
+                                    />
+                                )}
+                            </div>
                         </div>
                     </CardContent>
                 </Card>
+
                 {selectedLocation === 'patriot' && (
                     <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
                         <Button variant={'ghost'} onClick={() => setFloor(1)}>
