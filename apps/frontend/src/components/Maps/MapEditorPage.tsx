@@ -122,7 +122,6 @@ export default function MapEditorPage({
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
                     <Button onClick={addNode}>Add Node</Button>
-                    <Button onClick={save}>Save</Button>
                 </CardContent>
                 <CardContent>
                     <Input
@@ -133,6 +132,7 @@ export default function MapEditorPage({
                     />
                     <Button onClick={deleteNode}>Delete Node</Button>
                 </CardContent>
+                <Button onClick={save}>Save</Button>
             </Card>
             <MapEditorContainer
                 overlayImage={overlayImage}

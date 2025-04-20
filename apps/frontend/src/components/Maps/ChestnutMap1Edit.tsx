@@ -2,7 +2,7 @@ import Chestnut from '../../../public/Chestnut.svg';
 import { fetchChestnutNodes1, fetchChestnutEdges } from '@/components/backend/graph';
 import MapEditorPage from './MapEditorPage';
 
-export default function ChestnutMap() {
+export default function ChestnutMap1Edit() {
     return (
         <MapEditorPage
             fetchNodes={fetchChestnutNodes1}
