@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import MapContainer from '/src/components/Maps/MapContainer.tsx';
-import Patriot1 from './../../../public/Partiot-20-1-22-3.png';
+import MapEditorContainer from '/src/components/Maps/MapEditorContainer.tsx';
+import Patriot1 from './../../../public/partriotplace-20-1-22-3.png';
 import { fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 import { fetchPatriotEdges, fetchPatriotNodes1 } from '@/components/backend/graph.ts';
 import { Button } from '@/components/ui/button';
@@ -94,7 +94,7 @@ export default function ChestnutMap1Edit({
                     <Button onClick={save}>Save</Button>
                 </CardContent>
             </Card>
-            <MapContainer
+            <MapEditorContainer
                 mapType={type as 'path' | 'graph'}
                 overlayImage={Patriot1 as string}
                 bounds={[

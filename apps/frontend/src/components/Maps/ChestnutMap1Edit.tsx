@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import MapContainer from '/src/components/Maps/MapContainer.tsx';
+import MapEditorContainer from '/src/components/Maps/MapEditorContainer.tsx';
 import Chestnut from '../../../public/Chestnut.svg';
 import { fetchChestnutNodes1, fetchChestnutEdges } from '@/components/backend/graph';
 import { fetchChestnutPath } from '@/components/backend/pathfinding';
@@ -94,7 +94,7 @@ export default function ChestnutMap1Edit({
                     <Button onClick={save}>Save</Button>
                 </CardContent>
             </Card>
-            <MapContainer
+            <MapEditorContainer
                 mapType={type as 'path' | 'graph'}
                 overlayImage={Chestnut as string}
                 bounds={[
