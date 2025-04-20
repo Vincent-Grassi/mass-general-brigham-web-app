@@ -1,7 +1,16 @@
 import { fetchChestnutPath, fetchPatriotPath } from '@/components/backend/pathfinding.ts';
-import { Card, CardContent, CardHeader } from '@/components/ui/card.tsx';
+import { Card, CardContent } from '@/components/ui/card.tsx';
 import { Button } from '@/components/ui/button.tsx';
 import { useEffect, useState } from 'react';
+import { IconVolume } from '@tabler/icons-react';
+
+function textToSpeech(text: string) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'en-US';
+    speech.voice = speechSynthesis.getVoices()[4];
+    window.speechSynthesis.speak(speech);
+    console.log(speechSynthesis.getVoices());
+}
 
 export function Directions({
     startID,
@@ -60,6 +69,17 @@ export function Directions({
                     >
                         Next
                     </Button>
+                </div>
+                <div className="flex flex-row items-center justify-end pt-2">
+                    <div
+                        className={`rounded-full p-3  border-[#F2C063] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                      `}
+                        onClick={() => {
+                            textToSpeech(direction[step][0] + direction[step][1] + 'meters');
+                        }}
+                    >
+                        <IconVolume className="h-5 w-5 text-[#F2C063]"></IconVolume>
+                    </div>
                 </div>
             </CardContent>
         </Card>
