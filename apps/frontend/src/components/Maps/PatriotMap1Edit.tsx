@@ -51,16 +51,23 @@ export default function ChestnutMap1Edit({}: {
         setdeleteNodeID('');
     };
     const addNode = () => {
-        const newNode = {
-            id: newNodeID,
-            latitude: 42.09272,
-            longitude: -71.26613,
-            floor: 1,
-            building: 'Chestnut',
-            is_outside: false,
-        };
-        const newNodes = [...nodes, newNode];
-        setNodes(newNodes);
+        if (newNodeID.trim() === '') {
+            alert('Node ID is empty.');
+            return;
+        }
+        const nodeExists = nodes!.some((node) => node.id === newNodeID);
+        if (!nodeExists) {
+            const newNode = {
+                id: newNodeID,
+                latitude: 42.09272,
+                longitude: -71.26613,
+                floor: 1,
+                building: 'Chestnut',
+                is_outside: false,
+            };
+            const newNodes = [...nodes, newNode];
+            setNodes(newNodes);
+        }
 
         const newEdgeIdsArray = newEdgeIDs
             .split(',')
@@ -90,11 +97,13 @@ export default function ChestnutMap1Edit({}: {
                     <Input
                         id="NodeID"
                         placeholder="Enter Node ID"
+                        value={newNodeID}
                         onChange={(e) => setNewNodeID(e.target.value)}
                     />
                     <Input
                         id="EdgeIDs"
                         placeholder="Enter Edge IDs"
+                        value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
                     <Button onClick={addNode}>Add Node</Button>
@@ -104,6 +113,7 @@ export default function ChestnutMap1Edit({}: {
                     <Input
                         id="DeleteID"
                         placeholder="Enter Node ID to Delete"
+                        value={deleteNodeID}
                         onChange={(e) => setdeleteNodeID(e.target.value)}
                     />
                     <Button onClick={deleteNode}>Delete Node</Button>
