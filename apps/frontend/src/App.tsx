@@ -18,7 +18,6 @@ function App() {
             <NavBar />
             <Outlet />
             <PageFooter />
-
         </>
     );
 }
