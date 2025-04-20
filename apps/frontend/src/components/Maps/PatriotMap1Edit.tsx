@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import MapEditorContainer from '/src/components/Maps/MapEditorContainer.tsx';
 import Patriot1 from './../../../public/partriotplace-20-1-22-3.png';
-import { fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 import { fetchPatriotEdges, fetchPatriotNodes1 } from '@/components/backend/graph.ts';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,11 +20,7 @@ interface Edge {
     originID: string;
     destinationID: string;
 }
-export default function ChestnutMap1Edit({
-    parkingID,
-    departmentID,
-    type,
-}: {
+export default function ChestnutMap1Edit({}: {
     parkingID: number;
     departmentID: number;
     type: string;
@@ -34,6 +29,7 @@ export default function ChestnutMap1Edit({
     const [edges, setEdges] = useState<Edge[] | null>(null);
     const [newNodeID, setNewNodeID] = useState<string>('');
     const [newEdgeIDs, setNewEdgeIDs] = useState<string>('');
+    const [deleteNodeID, setdeleteNodeID] = useState<string>('');
 
     useEffect(() => {
         fetchPatriotNodes1().then(setNodes);
@@ -44,7 +40,16 @@ export default function ChestnutMap1Edit({
         console.log('Saved Nodes', nodes);
         console.log('Saved Edges', edges);
     };
+    const deleteNode = () => {
+        const updatedNodes = nodes.filter((node) => node.id !== deleteNodeID);
+        const updatedEdges = edges.filter(
+            (edge) => edge.originID !== deleteNodeID && edge.destinationID !== deleteNodeID
+        );
 
+        setNodes(updatedNodes);
+        setEdges(updatedEdges);
+        setdeleteNodeID('');
+    };
     const addNode = () => {
         const newNode = {
             id: newNodeID,
@@ -73,6 +78,8 @@ export default function ChestnutMap1Edit({
             addedEdges.push(newEdge);
         });
         setEdges([...edges, ...addedEdges]);
+        setNewEdgeIDs('');
+        setNewNodeID('');
     };
 
     const isReady = nodes !== null && edges !== null;
@@ -93,9 +100,16 @@ export default function ChestnutMap1Edit({
                     <Button onClick={addNode}>Add Node</Button>
                     <Button onClick={save}>Save</Button>
                 </CardContent>
+                <CardContent>
+                    <Input
+                        id="DeleteID"
+                        placeholder="Enter Node ID to Delete"
+                        onChange={(e) => setdeleteNodeID(e.target.value)}
+                    />
+                    <Button onClick={deleteNode}>Delete Node</Button>
+                </CardContent>
             </Card>
             <MapEditorContainer
-                mapType={type as 'path' | 'graph'}
                 overlayImage={Patriot1 as string}
                 bounds={[
                     [42.09396963349228, -71.26767853445804],
@@ -104,8 +118,6 @@ export default function ChestnutMap1Edit({
                 center={[42.09272, -71.26613]}
                 nodes={nodes!}
                 edges={edges!}
-                fetchPath={fetchPatriotPath}
-                pathParams={['20', parkingID.toString(), '3', departmentID.toString()]}
             />
         </>
     ) : (

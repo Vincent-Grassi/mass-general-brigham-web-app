@@ -21,11 +21,7 @@ interface Edge {
     originID: string;
     destinationID: string;
 }
-export default function ChestnutMap1Edit({
-    parkingID,
-    departmentID,
-    type,
-}: {
+export default function ChestnutMap1Edit({}: {
     parkingID: number;
     departmentID: number;
     type: string;
@@ -34,6 +30,7 @@ export default function ChestnutMap1Edit({
     const [edges, setEdges] = useState<Edge[] | null>(null);
     const [newNodeID, setNewNodeID] = useState<string>('');
     const [newEdgeIDs, setNewEdgeIDs] = useState<string>('');
+    const [deleteNodeID, setdeleteNodeID] = useState<string>('');
 
     useEffect(() => {
         fetchChestnutNodes1().then(setNodes);
@@ -44,12 +41,25 @@ export default function ChestnutMap1Edit({
         console.log('Saved Nodes', nodes);
         console.log('Saved Edges', edges);
     };
+    const deleteNode = () => {
+        const updatedNodes = nodes!.filter((node) => node.id !== deleteNodeID);
+        const updatedEdges = edges!.filter(
+            (edge) => edge.originID !== deleteNodeID && edge.destinationID !== deleteNodeID
+        );
 
+        setNodes(updatedNodes);
+        setEdges(updatedEdges);
+        setdeleteNodeID('');
+    };
     const addNode = () => {
+        if (newNodeID.trim() === '') {
+            alert('Node ID is empty.');
+            return;
+        }
         const newNode = {
             id: newNodeID,
-            latitude: 42.326,
-            longitude: -71.149,
+            latitude: 42.32578125688653,
+            longitude: -71.14968776471345,
             floor: 1,
             building: 'Chestnut',
             is_outside: false,
@@ -73,6 +83,8 @@ export default function ChestnutMap1Edit({
             addedEdges.push(newEdge);
         });
         setEdges([...edges, ...addedEdges]);
+        setNewEdgeIDs('');
+        setNewNodeID('');
     };
 
     const isReady = nodes !== null && edges !== null;
@@ -83,19 +95,29 @@ export default function ChestnutMap1Edit({
                     <Input
                         id="NodeID"
                         placeholder="Enter Node ID"
+                        value={newNodeID}
                         onChange={(e) => setNewNodeID(e.target.value)}
                     />
                     <Input
                         id="EdgeIDs"
                         placeholder="Enter Edge IDs"
+                        value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
                     <Button onClick={addNode}>Add Node</Button>
                     <Button onClick={save}>Save</Button>
                 </CardContent>
+                <CardContent>
+                    <Input
+                        id="DeleteID"
+                        placeholder="Enter Node ID to Delete"
+                        value={deleteNodeID}
+                        onChange={(e) => setdeleteNodeID(e.target.value)}
+                    />
+                    <Button onClick={deleteNode}>Delete Node</Button>
+                </CardContent>
             </Card>
             <MapEditorContainer
-                mapType={type as 'path' | 'graph'}
                 overlayImage={Chestnut as string}
                 bounds={[
                     [42.32791996342603, -71.15113540939724],
@@ -104,8 +126,6 @@ export default function ChestnutMap1Edit({
                 center={[42.32578125688653, -71.14968776471345]}
                 nodes={nodes!}
                 edges={edges!}
-                fetchPath={fetchChestnutPath}
-                pathParams={['20', parkingID.toString(), '3', departmentID.toString()]}
             />
         </>
     ) : (

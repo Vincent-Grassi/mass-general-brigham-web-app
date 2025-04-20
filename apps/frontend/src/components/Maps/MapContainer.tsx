@@ -2,27 +2,10 @@ import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-interface Node {
-    id: string;
-    latitude: number;
-    longitude: number;
-    floor: number;
-    building: string;
-    is_outside: boolean;
-    node_type?: string;
-}
-
-interface Edge {
-    originID: string;
-    destinationID: string;
-}
-
 interface MapContainerProps {
     overlayImage: string;
     bounds: [[number, number], [number, number]];
     center: [number, number];
-    fetchNodes: () => Promise<Node[]>;
-    fetchEdges?: () => Promise<Edge[]>;
     fetchPath?: (
         args: string[]
     ) => Promise<{ path: [number, number][]; direction: [string, number][] }>;
@@ -43,8 +26,6 @@ export default function MapContainer({
     overlayImage,
     bounds,
     center,
-    fetchNodes,
-    fetchEdges,
     fetchPath,
     pathParams = [],
 }: MapContainerProps) {
@@ -82,7 +63,7 @@ export default function MapContainer({
         return () => {
             map.remove();
         };
-    }, [overlayImage, bounds, center, fetchNodes, fetchEdges, fetchPath, pathParams]);
+    }, [overlayImage, bounds, center, fetchPath, pathParams]);
 
     return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
 }

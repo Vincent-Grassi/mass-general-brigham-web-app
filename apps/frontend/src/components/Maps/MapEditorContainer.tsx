@@ -18,25 +18,11 @@ interface Edge {
 }
 
 interface MapContainerProps {
-    mapType: 'path' | 'graph';
     overlayImage: string;
     bounds: [[number, number], [number, number]];
     center: [number, number];
     nodes: Node[];
     edges: Edge[];
-    fetchPath?: (
-        args: string[]
-    ) => Promise<{ path: [number, number][]; direction: [string, number][] }>;
-    pathParams?: string[];
-}
-
-let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
-function draw_path(map: leaflet.Map, path: [number, number][]) {
-    const points_list = path.map((p) => leaflet.latLng(p[0], p[1]));
-    previous_route.remove();
-    previous_route = leaflet
-        .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
-        .addTo(map);
 }
 
 // if node moves, redraw edges on call back
@@ -113,14 +99,11 @@ function draw_edges(map: leaflet.Map, edges: Edge[], nodes: Node[]) {
 }
 
 export default function MapEditorContainer({
-    mapType,
     overlayImage,
     bounds,
     center,
     nodes,
     edges,
-    fetchPath,
-    pathParams = [],
 }: MapContainerProps) {
     const mapRef = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
@@ -143,44 +126,29 @@ export default function MapEditorContainer({
             })
             .addTo(map);
 
-        // map.on('click', (e) => {
-        //     console.log('Internal nodes', nodes);
-        //     console.log('Internal edges', edges);
-        // });
-
         let edgePolylines: { edge: Edge; polyline: leaflet.Polyline }[] = [];
 
-        if (mapType === 'graph') {
-            edgePolylines = draw_edges(map, edges, nodes);
-            const nodeMap: Record<string, Node> = {};
-            nodes.forEach((node) => {
-                nodeMap[node.id] = node;
-            });
+        edgePolylines = draw_edges(map, edges, nodes);
+        const nodeMap: Record<string, Node> = {};
+        nodes.forEach((node) => {
+            nodeMap[node.id] = node;
+        });
 
-            draw_nodes(map, nodes, () => {
-                // this function is given to draw Nodes
-                edgePolylines.forEach(({ edge, polyline }) => {
-                    // all the inital lines that were drawn
-                    const origin = nodes.find((n) => n.id === edge.originID); // get the node associated with origin id
-                    const dest = nodes.find((n) => n.id === edge.destinationID); // get the node associated with destination id
-                    if (origin && dest) {
-                        polyline.setLatLngs([
-                            // re-draw that edge line for new coordinates
-                            [origin.latitude, origin.longitude],
-                            [dest.latitude, dest.longitude],
-                        ]);
-                    }
-                });
+        draw_nodes(map, nodes, () => {
+            // this function is given to draw Nodes
+            edgePolylines.forEach(({ edge, polyline }) => {
+                // all the inital lines that were drawn
+                const origin = nodes.find((n) => n.id === edge.originID); // get the node associated with origin id
+                const dest = nodes.find((n) => n.id === edge.destinationID); // get the node associated with destination id
+                if (origin && dest) {
+                    polyline.setLatLngs([
+                        // re-draw that edge line for new coordinates
+                        [origin.latitude, origin.longitude],
+                        [dest.latitude, dest.longitude],
+                    ]);
+                }
             });
-        }
-
-        if (mapType === 'path' && fetchPath) {
-            console.log('path map');
-            fetchPath(pathParams ?? []).then((value) => {
-                console.log('gonna call draw path');
-                draw_path(map, value.path);
-            });
-        }
+        });
 
         return () => {
             map.remove();
