@@ -5,11 +5,16 @@ import { fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 export default function PatriotMap4({
     parkingID,
     departmentID,
+    algorithm,
 }: {
     parkingID: number;
     departmentID: number;
     type: string;
 }) {
+    let fetchPath;
+    if (algorithm === 'dijkstra') {
+        fetchPath = fetchPatriotPath;
+    }
     return (
         <MapContainer
             overlayImage={Patriot4 as string}
@@ -18,7 +23,7 @@ export default function PatriotMap4({
                 [42.09151655785644, -71.26522545882219],
             ]}
             center={[42.09272, -71.26613]}
-            fetchPath={fetchPatriotPath}
+            fetchPath={fetchPath}
             pathParams={[parkingID.toString(), departmentID.toString()]}
         />
     );

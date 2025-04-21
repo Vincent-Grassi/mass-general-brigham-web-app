@@ -284,14 +284,31 @@ const Directory = () => {
                             />
                         ) : selectedLocation === 'patriot' ? (
                             floor === 1 ? (
-                                <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
+                                <PatriotMap1
+                                    parkingID={1}
+                                    departmentID={endFloor1}
+                                    type={'path'}
+                                    algorithm={'dijkstra'}
+                                />
                             ) : floor === 2 ? (
-                                <PatriotMap3 parkingID={22} departmentID={endFloor2} />
+                                <PatriotMap3
+                                    parkingID={22}
+                                    departmentID={endFloor2}
+                                    algorithm={'dijkstra'}
+                                />
                             ) : (
-                                <PatriotMap4 parkingID={30} departmentID={endFloor3} />
+                                <PatriotMap4
+                                    parkingID={30}
+                                    departmentID={endFloor3}
+                                    algorithm={'dijkstra'}
+                                />
                             )
                         ) : (
-                            <ChestnutMap1 parkingID={parkingID} departmentID={departmentID} />
+                            <ChestnutMap1
+                                parkingID={parkingID}
+                                departmentID={departmentID}
+                                algorithm={'dijkstra'}
+                            />
                         )}
                     </div>
                 </div>

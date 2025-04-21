@@ -6606,6 +6606,7 @@ __metadata:
     framer-motion: "npm:^12.6.5"
     input-otp: "npm:^1.4.2"
     leaflet: "npm:^1.9.4"
+    leaflet-ant-path: "npm:^1.3.0"
     leaflet-imageoverlay-rotated: "npm:^0.2.1"
     leaflet-routing-machine: "npm:^3.2.12"
     leaflet.gridlayer.googlemutant: "npm:^0.15.0"
@@ -7416,6 +7417,13 @@ __metadata:
   version: 3.0.3
   resolution: "kleur@npm:3.0.3"
   checksum: 10c0/cd3a0b8878e7d6d3799e54340efe3591ca787d9f95f109f28129bdd2915e37807bf8918bb295ab86afb8c82196beec5a1adcaf29042ce3f2bd932b038fe3aa4b
+  languageName: node
+  linkType: hard
+
+"leaflet-ant-path@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "leaflet-ant-path@npm:1.3.0"
+  checksum: 10c0/4f77a629ed5cfe1d56e1ba816880e72236c67e065528ad14a9bec22ced97bdd1a4ce34035ae9678d850cce6f44513671373b05adc51189cf17fa867049a2a9fd
   languageName: node
   linkType: hard
 
