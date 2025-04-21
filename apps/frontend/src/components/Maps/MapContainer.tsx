@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path.js';
 
 interface MapContainerProps {
     overlayImage: string;
@@ -17,9 +18,13 @@ let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 function draw_path(map: leaflet.Map, path: [number, number][]) {
     const points_list = path.map((p) => leaflet.latLng(p[0], p[1]));
     previous_route.remove();
-    previous_route = leaflet
-        .polyline(points_list, { color: 'blue', fillColor: 'blue', weight: 6 })
-        .addTo(map);
+    previous_route = antPath(points_list, {
+        delay: 2000, //speed
+        dashArray: [10, 20],
+        weight: 6,
+        color: 'blue',
+        pulseColor: 'white',
+    }).addTo(map);
 }
 
 export default function MapContainer({
