@@ -107,7 +107,7 @@ export default function MapEditorPage({
 
     return isReady ? (
         <>
-            <Card>
+            <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg">
                 <CardContent>
                     <Input
                         id="NodeID"

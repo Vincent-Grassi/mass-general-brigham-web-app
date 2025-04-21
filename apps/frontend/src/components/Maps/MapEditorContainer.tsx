@@ -155,5 +155,5 @@ export default function MapEditorContainer({
         };
     }, [nodes, edges]);
 
-    return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
+    return <div ref={mapRef} className="z-0" style={{ height: '100%', width: '100%' }} />;
 }

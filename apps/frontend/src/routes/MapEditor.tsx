@@ -35,16 +35,10 @@ const MapEditor = () => {
                 {/* Patriot */}
                 {selectedLocation === 'patriot' && (
                     <>
-                        <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
-                            <Button variant="ghost" onClick={() => setFloor(1)}>
-                                Floor 1
-                            </Button>
-                            <Button variant="ghost" onClick={() => setFloor(3)}>
-                                Floor 3
-                            </Button>
-                            <Button variant="ghost" onClick={() => setFloor(4)}>
-                                Floor 4
-                            </Button>
+                        <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setFloor(1)}>Floor 1</Button>
+                            <Button onClick={() => setFloor(3)}>Floor 3</Button>
+                            <Button onClick={() => setFloor(4)}>Floor 4</Button>
                         </div>
                         <div className="w-full h-full">
                             {floor === 1 && (
