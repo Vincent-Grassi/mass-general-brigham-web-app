@@ -2,7 +2,6 @@ import * as React from "react"
 
 import {
     Card,
-    CardContent,
     CardDescription,
     CardFooter,
     CardHeader,
@@ -20,17 +19,17 @@ export function StaticFaulknerDirCard() {
             />
             <div className="p-4 flex flex-col flex-1">
                 <CardHeader className="p-0">
-                    <CardTitle className="text-lg">Faulkner Hospital</CardTitle>
-                    <CardDescription>Visit us at Faulkner Hospital</CardDescription>
+                    <CardTitle className="text-lg">Brigham and Women's Faulkner Hospital</CardTitle>
+                    <CardDescription>
+                        1153 Centre Street <br/>
+                        Jamaica Plain, MA 02130 <br/>
+                        619-983-7000
+                    </CardDescription>
                 </CardHeader>
-
-                <CardContent className="p-0 pt-2 text-sm text-muted-foreground flex-grow">
-                    [Insert desc]
-                </CardContent>
 
                 <CardFooter className="p-0 pt-4 mt-auto">
                     <Button asChild>
-                        <a href="/chestnut-hill">Learn More</a>
+                        <a href="/directory-info">Learn More</a>
                     </Button>
                 </CardFooter>
             </div>
