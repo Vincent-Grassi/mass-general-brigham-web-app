@@ -1,16 +1,25 @@
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-interface NodeInput {
-    id: number;
-    building: string;
+interface Node {
+    id: string;
     latitude: number;
     longitude: number;
     floor: number;
-    outside: boolean;
-    type: string;
+    building: string;
+    is_outside: boolean;
+    node_type?: string;
 }
 
-export async function updateNodes(nodes: NodeInput[]) {
-    await axios.post(API_ROUTES.GRAPH + '/patriot4', nodes);
+interface Edge {
+    originID: string;
+    originBuilding: string;
+    destinationID: string;
+    destinationBuilding: string;
+}
+
+export async function updateNodes(nodes: Node[]) {
+    console.log('response is abt to log');
+    const response = await axios.post(API_ROUTES.MAPEDITOR + '/nodes', nodes);
+    console.log(response);
 }

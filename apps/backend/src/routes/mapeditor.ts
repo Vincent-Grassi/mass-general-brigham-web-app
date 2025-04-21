@@ -1,5 +1,6 @@
 import express, { Router, Request, Response } from 'express';
 import PrismaClient from '../bin/prisma-client';
+import prismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
@@ -8,19 +9,68 @@ router.use((req: Request, res: Response, next: Function) => {
     next();
 });
 
-interface NodeInput {
-    id: number;
-    building: string;
+interface Node {
+    id: string;
     latitude: number;
     longitude: number;
     floor: number;
-    outside: boolean;
-    type: string;
+    building: string;
+    is_outside: boolean;
+    node_type?: string;
 }
 
-router.post('/', async function (req: Request<{}, {}, NodeInput[]>, res: Response) {
+interface Edge {
+    originID: string;
+    originBuilding: string;
+    destinationID: string;
+    destinationBuilding: string;
+}
+router.post('/edges', async function (req: Request, res: Response) {
+    {
+        const edges = req.body;
+        await prismaClient.edges.deleteMany({
+            where: {
+                originBuilding: edges[0].originBuilding,
+            },
+        });
+        await Promise.all(
+            edges.map((edge) =>
+                PrismaClient.edges.upsert({
+                    where: {
+                        originID_originBuilding_destinationID_destinationBuilding: {
+                            originID: edge.originID,
+                            originBuilding: edge.originBuilding,
+                            destinationID: edge.destinationID,
+                            destinationBuilding: edge.destinationBuilding,
+                        },
+                    },
+                    update: {
+                        originID: edge.originID,
+                        originBuilding: edge.originBuilding,
+                        destinationID: edge.destinationID,
+                        destinationBuilding: edge.destinationBuilding,
+                    },
+                    create: {
+                        originID: edge.originID,
+                        originBuilding: edge.originBuilding,
+                        destinationID: edge.destinationID,
+                        destinationBuilding: edge.destinationBuilding,
+                    },
+                })
+            )
+        );
+        res.sendStatus(200);
+    }
+});
+router.post('/nodes', async function (req: Request, res: Response) {
     {
         const nodes = req.body;
+        await prismaClient.nodes.deleteMany({
+            where: {
+                building: nodes[0].building,
+            },
+        });
+        console.log('mapeditror req', req.body);
         await Promise.all(
             nodes.map((node) =>
                 PrismaClient.nodes.upsert({
@@ -34,8 +84,8 @@ router.post('/', async function (req: Request<{}, {}, NodeInput[]>, res: Respons
                         latitude: node.latitude,
                         longitude: node.longitude,
                         floor: node.floor,
-                        outside: node.outside,
-                        type: node.type,
+                        outside: node.is_outside,
+                        type: node.node_type,
                     },
                     create: {
                         id: node.id,
@@ -43,8 +93,8 @@ router.post('/', async function (req: Request<{}, {}, NodeInput[]>, res: Respons
                         latitude: node.latitude,
                         longitude: node.longitude,
                         floor: node.floor,
-                        outside: node.outside,
-                        type: node.type,
+                        outside: node.is_outside,
+                        type: node.node_type,
                     },
                 })
             )
@@ -53,3 +103,5 @@ router.post('/', async function (req: Request<{}, {}, NodeInput[]>, res: Respons
         res.sendStatus(200);
     }
 });
+
+export default router;

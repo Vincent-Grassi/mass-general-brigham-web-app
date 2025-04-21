@@ -3,6 +3,7 @@ import MapEditorContainer from '/src/components/Maps/MapEditorContainer.tsx';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
+import { updateNodes } from '@/components/backend/mapeditor.ts';
 
 interface Node {
     id: string;
@@ -54,6 +55,7 @@ export default function MapEditorPage({
     const save = () => {
         console.log('Saved Nodes', nodes);
         console.log('Saved Edges', edges);
+        updateNodes(nodes!);
     };
 
     const deleteNode = () => {

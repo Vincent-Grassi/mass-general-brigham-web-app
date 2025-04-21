@@ -58,6 +58,10 @@ app.get('/pathfinding', (req, res) => {
     res.send('Pathfind Page');
 });
 
+app.get('/mapeditor', (req, res) => {
+    res.send('Mapeditor Page');
+});
+
 // Setup generic middlewear
 app.use(
     logger('dev', {
@@ -89,6 +93,7 @@ app.use(API_ROUTES.SECURITY, security);
 app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
 app.use(API_ROUTES.GRAPH, graph);
 app.use(API_ROUTES.PATHFINDING, pathfinding);
+app.use(API_ROUTES.MAPEDITOR, mapeditor);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
