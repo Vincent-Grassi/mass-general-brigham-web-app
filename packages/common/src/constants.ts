@@ -17,4 +17,5 @@ export const API_ROUTES = {
     LANGUAGE_INTERPRETER: '/api/language-interpreter',
     GRAPH: '/api/graph',
     PATHFINDING: '/api/pathfinding',
+    MAPEDITOR: '/api/mapeditor',
 };
