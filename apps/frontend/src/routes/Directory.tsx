@@ -9,10 +9,10 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import Map from './../components/Map'; // Chestnut
-import Map1 from './../components/Map1'; // Partiot 1
-import Map2 from './../components/Map2'; // Patriot 3
-import Map3 from './../components/Map3'; // Patriot 4
+import ChestnutMap1 from '../components/Maps/ChestnutMap1.tsx'; // Chestnut
+import PatriotMap1 from '../components/Maps/PatriotMap1.tsx'; // Partiot 1
+import PatriotMap3 from '../components/Maps/PatriotMap3.tsx'; // Patriot 3
+import PatriotMap4 from '../components/Maps/PatriotMap4.tsx'; // Patriot 4
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
@@ -26,6 +26,7 @@ import {
     ResizableHandle,
     ResizablePanel,
 } from '@/components/ui/resizable.tsx';
+import Directions from '@/components/Directions.tsx';
 
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
@@ -177,7 +178,7 @@ const Directory = () => {
                                 }}
                                 id="toggle-map"
                             />
-                            <Label class="text-lg text-white" htmlFor="toggle-map">
+                            <Label className="text-lg text-white" htmlFor="toggle-map">
                                 Switch to Hospital View
                             </Label>
                         </div>
@@ -222,7 +223,7 @@ const Directory = () => {
                                 <></>
                             )}
 
-                            <Card className="border-3 border-accent">
+                            <Card className="border-3 border-accent pb-2">
                                 <CardContent className="flex justify-between items-center w-full mt-0">
                                     <div
                                         className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
@@ -262,9 +263,41 @@ const Directory = () => {
                                     </div>
                                 </CardContent>
                             </Card>
+                            <div className="pt-4">
+                                {showGoogleMap ? (
+                                    <></>
+                                ) : selectedLocation === 'patriot' ? (
+                                    floor === 1 ? (
+                                        <Directions
+                                            startID={'1'}
+                                            endID={endFloor1}
+                                            building={'patriot'}
+                                        />
+                                    ) : floor === 2 ? (
+                                        <Directions
+                                            startID={'22'}
+                                            endID={endFloor2}
+                                            building={'patriot'}
+                                        />
+                                    ) : (
+                                        <Directions
+                                            startID={'30'}
+                                            endID={endFloor3}
+                                            building={'patriot'}
+                                        />
+                                    )
+                                ) : (
+                                    <Directions
+                                        startID={parkingID.toString()}
+                                        endID={departmentID.toString()}
+                                        building={'chestnut'}
+                                    />
+                                )}
+                            </div>
                         </div>
                     </CardContent>
                 </Card>
+
                 {selectedLocation === 'patriot' && (
                     <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
                         <Button variant={'ghost'} onClick={() => setFloor(1)}>
@@ -313,17 +346,30 @@ const Directory = () => {
                                 </CardContent>
                             </Card>
                         </div>
-                    ) : selectedLocation === 'patriot' ? (
-                        floor === 1 ? (
-                            <Map1 parkingID={1} departmentID={endFloor1} />
-                        ) : floor === 2 ? (
-                            <Map2 parkingID={22} departmentID={endFloor2} />
+                        ) : selectedLocation === 'patriot' ? (
+                            floor === 1 ? (
+                                <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
+                            ) : floor === 2 ? (
+                                <PatriotMap3
+                                    parkingID={22}
+                                    departmentID={endFloor2}
+                                    type={'path'}
+                                />
+                            ) : (
+                                <PatriotMap4
+                                    parkingID={30}
+                                    departmentID={endFloor3}
+                                    type={'path'}
+                                />
+                            )
                         ) : (
-                            <Map3 parkingID={30} departmentID={endFloor3} />
-                        )
-                    ) : (
-                        <Map parkingID={parkingID} departmentID={departmentID} />
-                    )}
+                            <ChestnutMap1
+                                parkingID={parkingID}
+                                departmentID={departmentID}
+                                type={'path'}
+                            />
+                        )}
+                    </div>
                 </div>
             </div>
         </>
