@@ -18,6 +18,7 @@ import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
 import pathfinding from './routes/pathfinding.ts';
+import mapeditor from './routes/mapEditor.ts';
 
 const app: Express = express(); // Setup the backend
 const cors = require('cors');
@@ -57,6 +58,10 @@ app.get('/pathfinding', (req, res) => {
     res.send('Pathfind Page');
 });
 
+app.get('/mapeditor', (req, res) => {
+    res.send('Mapeditor Page');
+});
+
 // Setup generic middlewear
 app.use(
     logger('dev', {
@@ -88,6 +93,7 @@ app.use(API_ROUTES.SECURITY, security);
 app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
 app.use(API_ROUTES.GRAPH, graph);
 app.use(API_ROUTES.PATHFINDING, pathfinding);
+app.use(API_ROUTES.MAPEDITOR, mapeditor);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 

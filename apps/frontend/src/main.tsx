@@ -17,11 +17,10 @@ import LangFormPage from './routes/LangFormPage.tsx';
 import SecurityFormPage from './routes/SecurityFormPage.tsx';
 import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
-import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
-
-
-import {GoogleMapsProvider} from './components/GoogleMapsProvider.tsx'
-import MaintenanceFormPage from "@/routes/MaintenanceFormPage.tsx";
+import MapEditor from './routes/MapEditor.tsx';
+import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
+import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
+import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
 
 const router = createBrowserRouter([
     {
@@ -29,19 +28,27 @@ const router = createBrowserRouter([
         element: <App />,
         children: [
             { path: '', element: <ExamplePage /> },
-            { path: 'directory', element: <GoogleMapsProvider><Directory /></GoogleMapsProvider> },
+            {
+                path: 'directory',
+                element: (
+                    <GoogleMapsProvider>
+                        <Directory />
+                    </GoogleMapsProvider>
+                ),
+            },
             { path: 'directory-info', element: <DirectoryInfo /> },
             { path: 'directory-admin', element: <DirectoryAdmin /> },
             { path: 'login', element: <LoginPage /> },
             { path: 'lang-form', element: <LangFormPage /> },
             { path: 'security-form', element: <SecurityFormPage /> },
-            {path: 'sanitation-form', element: <SanitationFormPage /> },
+            { path: 'sanitation-form', element: <SanitationFormPage /> },
             { path: 'assigned', element: <AssignedPage /> },
             { path: 'employee', element: <EmployeePage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
             { path: 'service-request-table', element: <ServiceRequestTable /> },
             { path: 'maintenance-form', element: <MaintenanceFormPage /> },
+            { path: 'map-editor', element: <MapEditor /> },
         ],
     },
 ]);
@@ -52,4 +59,3 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
         <RouterProvider router={router} />
     </React.StrictMode>
 );
-
