@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -19,7 +19,13 @@ import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area.tsx';
+import {
+    ResizablePanelGroup,
+    ResizableHandle,
+    ResizablePanel,
+} from '@/components/ui/resizable.tsx';
 import Directions from '@/components/Directions.tsx';
 
 const Directory = () => {
@@ -31,6 +37,9 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
+    const [steps, setSteps] = useState<google.maps.DirectionsStep[]>([]);
+
+    const panel = useRef<HTMLElement>(null);
 
     const handleLocation = async (location: string) => {
         try {
@@ -256,7 +265,18 @@ const Directory = () => {
                             </Card>
                             <div className="pt-4">
                                 {showGoogleMap ? (
-                                    <></>
+                                    <Card className="border-3 border-accent bg-primary">
+                                        <CardContent className="flex flex-col w-[280px] t-0 p-0">
+                                            <h2 className="text-lg text-card align-left px-6">
+                                                Directions
+                                            </h2>
+                                            <br />
+                                            <span className="block w-full h-[3px] bg-accent align-center"></span>
+                                            <ScrollArea className="h-[230px] w-full bg-card">
+                                                <div id="directionsPanel" className=""></div>
+                                            </ScrollArea>
+                                        </CardContent>
+                                    </Card>
                                 ) : selectedLocation === 'patriot' ? (
                                     floor === 1 ? (
                                         <Directions
@@ -307,38 +327,32 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
-                        {showGoogleMap ? (
+                    {showGoogleMap ? (
+                        <div className="flex-grow bg-sky-50 flex items-center justify-center ">
                             <MapDisplay
                                 origin={startLocation}
                                 address={destination}
                                 useUser={false}
                                 mode={travelMode}
+                                setSteps={setSteps}
+                                panel={panel}
                             />
-                        ) : selectedLocation === 'patriot' ? (
-                            floor === 1 ? (
-                                <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
-                            ) : floor === 2 ? (
-                                <PatriotMap3
-                                    parkingID={22}
-                                    departmentID={endFloor2}
-                                    type={'path'}
-                                />
-                            ) : (
-                                <PatriotMap4
-                                    parkingID={30}
-                                    departmentID={endFloor3}
-                                    type={'path'}
-                                />
-                            )
+                        </div>
+                    ) : selectedLocation === 'patriot' ? (
+                        floor === 1 ? (
+                            <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
+                        ) : floor === 2 ? (
+                            <PatriotMap3 parkingID={22} departmentID={endFloor2} type={'path'} />
                         ) : (
-                            <ChestnutMap1
-                                parkingID={parkingID}
-                                departmentID={departmentID}
-                                type={'path'}
-                            />
-                        )}
-                    </div>
+                            <PatriotMap4 parkingID={30} departmentID={endFloor3} type={'path'} />
+                        )
+                    ) : (
+                        <ChestnutMap1
+                            parkingID={parkingID}
+                            departmentID={departmentID}
+                            type={'path'}
+                        />
+                    )}
                 </div>
             </div>
         </>
