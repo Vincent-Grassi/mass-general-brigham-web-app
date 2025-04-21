@@ -19,6 +19,8 @@ import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
 import AboutUs from './routes/AboutUs.tsx';
+import ChestnutHill from './routes/ChestnutHill';
+import Patriot from './routes/Patriot.tsx';
 
 
 import {GoogleMapsProvider} from './components/GoogleMapsProvider.tsx'
@@ -44,6 +46,8 @@ const router = createBrowserRouter([
             { path: 'service-request-table', element: <ServiceRequestTable /> },
             { path: 'maintenance-form', element: <MaintenanceFormPage /> },
             { path: 'about-us', element: <AboutUs /> },
+            { path: 'chestnut-hill', element: <ChestnutHill /> },
+            { path: 'patriot', element: <Patriot /> },
         ],
     },
 ]);

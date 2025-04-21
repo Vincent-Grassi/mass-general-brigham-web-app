@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage';
 import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
-const DirectoryInfo = () => {
-    const location = 'Chestnut'; // Hardcoded
+const ChestnutHill = () => {
+    const location = 'chestnut'; // Hardcoded
 
     const [departments, setDepartments] = useState<string[]>([]);
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
@@ -77,4 +77,4 @@ const DirectoryInfo = () => {
     );
 };
 
-export default DirectoryInfo;
+export default ChestnutHill;

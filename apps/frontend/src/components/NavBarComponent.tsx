@@ -34,8 +34,8 @@ const NavBar = () => {
                                 <NavigationMenuTrigger className="cursor-pointer"
                                                        onClick={() => navigate('/directory')}>Plan a Visit</NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink>Chestnut Hill</NavigationMenuLink>
-                                    <NavigationMenuLink>Patriot Place</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/chestnut-hill')}>Chestnut Hill</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/patriot')}>Patriot Place</NavigationMenuLink>
                                     <NavigationMenuLink>Main Campus</NavigationMenuLink>
                                     <NavigationMenuLink>Faulkner</NavigationMenuLink>
                                 </NavigationMenuContent>
