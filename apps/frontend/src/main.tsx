@@ -19,7 +19,6 @@ import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import MapEditor from './routes/MapEditor.tsx';
 import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
-
 import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
 import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
 

@@ -274,7 +274,7 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    <div className="flex-grow bg-sky-50 flex items-center justify-center ">
+                    <div className="flex-grow flex items-center justify-center ">
                         {showGoogleMap ? (
                             <MapDisplay
                                 origin={startLocation}
@@ -286,24 +286,12 @@ const Directory = () => {
                             floor === 1 ? (
                                 <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
                             ) : floor === 2 ? (
-                                <PatriotMap3
-                                    parkingID={22}
-                                    departmentID={endFloor2}
-                                    type={'path'}
-                                />
+                                <PatriotMap3 parkingID={22} departmentID={endFloor2} />
                             ) : (
-                                <PatriotMap4
-                                    parkingID={30}
-                                    departmentID={endFloor3}
-                                    type={'path'}
-                                />
+                                <PatriotMap4 parkingID={30} departmentID={endFloor3} />
                             )
                         ) : (
-                            <ChestnutMap1
-                                parkingID={parkingID}
-                                departmentID={departmentID}
-                                type={'path'}
-                            />
+                            <ChestnutMap1 parkingID={parkingID} departmentID={departmentID} />
                         )}
                     </div>
                 </div>

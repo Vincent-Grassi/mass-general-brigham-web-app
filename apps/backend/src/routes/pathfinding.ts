@@ -117,13 +117,13 @@ function getRelativeDirection(current: string, before: string): string {
     const diff = (currentIndex - lastIndex + directions.length) % directions.length;
     switch (true) {
         case diff === 0:
-            return 'forward';
+            return 'Move forward';
         case diff <= 3:
-            return `right ${45 * diff}degrees`;
+            return `Turn right ${45 * diff}degrees and walk`;
         case diff === 4:
-            return 'behind';
+            return 'Turn behind and walk';
         case diff >= 5:
-            return `left ${45 * (directions.length - diff)} degrees`;
+            return `Turn left ${45 * (directions.length - diff)} degrees and walk`;
         default:
             return 'unknown';
     }
@@ -131,25 +131,51 @@ function getRelativeDirection(current: string, before: string): string {
 
 function pathToDirections(paths: number[][], initialDirection: string) {
     const directions: [string, number, string][] = [];
-    for (let i = 0; i < paths.length - 1; i++) {
+    directions.push([
+        initialDirection,
+        Math.round(ConvertToDistance(paths[0][0], paths[0][1], paths[1][0], paths[1][1])),
+        getDirection(paths[0][0] - paths[1][0], paths[0][1] - paths[1][1]),
+    ]);
+    for (let i = 1; i < paths.length - 1; i++) {
         const changeLat = paths[i][0] - paths[i + 1][0];
         const changeLng = paths[i][1] - paths[i + 1][1];
+        if (changeLat == 0 && changeLng == 0) {
+            directions.push(['Use the elevator', 0, directions[i - 1][2]]);
+            continue;
+        }
+
         let facing = getDirection(changeLat, changeLng);
-        if (i == 0) {
-            directions.push([
-                initialDirection,
-                ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1]),
-                facing,
-            ]);
-        } else
-            directions.push([
-                getRelativeDirection(facing, directions[i - 1][2]),
-                ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1]),
-                facing,
-            ]);
+
+        directions.push([
+            getRelativeDirection(facing, directions[i - 1][2]),
+            Math.round(
+                ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1])
+            ),
+            facing,
+        ]);
     }
 
     return directions;
+}
+
+async function check_stair_elevator(point: string, building: string) {
+    const node = await PrismaClient.nodes.findUnique({
+        where: {
+            id_building: {
+                id: point,
+                building: building,
+            },
+        },
+    });
+    if (!node) {
+        return false;
+    }
+    if (node.type == 'elevator' || node.type == 'stairs') {
+        console.log('elevator', node);
+        return true;
+    } else {
+        return false;
+    }
 }
 
 router.get('/chestnutPath', async (req: Request, res: Response) => {
@@ -160,6 +186,11 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
         const path = chestnutGraph.find_path(points[0], points[1]);
         console.log(path);
         for (let i = 1; i < points.length; i++) {
+            if (await check_stair_elevator(points[i], 'chestnut')) {
+                console.log('did not pop', points[i]);
+            } else {
+                path.pop();
+            }
             path.push(...chestnutGraph.find_path(points[i], points[i + 1]));
         }
         const direction = pathToDirections(path, 'forward');
@@ -177,6 +208,10 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
         const path = patriotGraph.find_path(points[0], points[1]);
         console.log(path);
         for (let i = 1; i < points.length; i++) {
+            if (await check_stair_elevator(points[i], 'patriot')) {
+                console.log('did not pop', points[i]);
+            } else {
+            }
             path.push(...patriotGraph.find_path(points[i], points[i + 1]));
         }
         const direction = pathToDirections(path, 'forward');
