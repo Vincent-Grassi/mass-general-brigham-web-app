@@ -11,10 +11,17 @@ import { VincentCard } from "@/components/teamCards/VincentCard.tsx";
 import { JacobCard} from "@/components/teamCards/JacobCard.tsx";
 import {MarqueeDemo} from "@/components/Marquees.tsx";
 
+
 const AboutUs = () => {
     return (
         <div className="p-10">
-            <h1 className="text-3xl font-bold mb-8 text-center">About Us</h1>
+            <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-12">
+                <img
+                    src="/aboutUsHeader.png"
+                    alt="Team Banner"
+                    className="w-full h-125 object-cover"
+                />
+            </div>
             <div className="flex flex-wrap justify-center gap-6">
                 <ClaireCard />
                 <AngelaCard />
