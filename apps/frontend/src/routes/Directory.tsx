@@ -265,7 +265,18 @@ const Directory = () => {
                             </Card>
                             <div className="pt-4">
                                 {showGoogleMap ? (
-                                    <></>
+                                    <Card className="border-3 border-accent bg-primary">
+                                        <CardContent className="flex flex-col w-[280px] t-0 p-0">
+                                            <h2 className="text-lg text-card align-left px-6">
+                                                Directions
+                                            </h2>
+                                            <br />
+                                            <span className="block w-full h-[3px] bg-accent align-center"></span>
+                                            <ScrollArea className="h-[230px] w-full bg-card">
+                                                <div id="directionsPanel" className=""></div>
+                                            </ScrollArea>
+                                        </CardContent>
+                                    </Card>
                                 ) : selectedLocation === 'patriot' ? (
                                     floor === 1 ? (
                                         <Directions
@@ -326,50 +337,22 @@ const Directory = () => {
                                 setSteps={setSteps}
                                 panel={panel}
                             />
-                            <Card className="absolute top-165 right-3 border-3 border-accent">
-                                <CardContent className="flex flex-col justify-between items-center w-full t-0 p-0">
-                                    <h2 className="text-lg">Directions:</h2>
-                                    <ScrollArea className="h-[200px] w-[600px]">
-                                        <div id="directionsPanel" className=""></div>
-                                        {/*<p>*/}
-                                        {/*    {steps.map((step, idx) => (*/}
-                                        {/*        <div*/}
-                                        {/*            key={idx}*/}
-                                        {/*            className="flex items-start space-x-2"*/}
-                                        {/*        >*/}
-                                        {/*            {step.instructions}*/}
-                                        {/*            <br />*/}
-                                        {/*        </div>*/}
-                                        {/*    ))}*/}
-                                        {/*</p>*/}
-                                    </ScrollArea>
-                                </CardContent>
-                            </Card>
                         </div>
-                        ) : selectedLocation === 'patriot' ? (
-                            floor === 1 ? (
-                                <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
-                            ) : floor === 2 ? (
-                                <PatriotMap3
-                                    parkingID={22}
-                                    departmentID={endFloor2}
-                                    type={'path'}
-                                />
-                            ) : (
-                                <PatriotMap4
-                                    parkingID={30}
-                                    departmentID={endFloor3}
-                                    type={'path'}
-                                />
-                            )
+                    ) : selectedLocation === 'patriot' ? (
+                        floor === 1 ? (
+                            <PatriotMap1 parkingID={1} departmentID={endFloor1} type={'path'} />
+                        ) : floor === 2 ? (
+                            <PatriotMap3 parkingID={22} departmentID={endFloor2} type={'path'} />
                         ) : (
-                            <ChestnutMap1
-                                parkingID={parkingID}
-                                departmentID={departmentID}
-                                type={'path'}
-                            />
-                        )}
-                    </div>
+                            <PatriotMap4 parkingID={30} departmentID={endFloor3} type={'path'} />
+                        )
+                    ) : (
+                        <ChestnutMap1
+                            parkingID={parkingID}
+                            departmentID={departmentID}
+                            type={'path'}
+                        />
+                    )}
                 </div>
             </div>
         </>
