@@ -122,3 +122,5 @@ export async function fetchLanguageInterpreter(): Promise<LanguageInterpreter[]>
     const res = await axios.get('http://localhost:3001' + API_ROUTES.LANGUAGE_INTERPRETER);
     return res.data;
 }
+
+

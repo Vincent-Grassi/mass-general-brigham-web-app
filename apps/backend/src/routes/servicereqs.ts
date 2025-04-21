@@ -67,4 +67,39 @@ router.delete('/:id', async (req: Request, res: Response) => {
     }
 });
 
+router.put('/:id', async (req: Request, res: Response) => {
+    try {
+        const requestID = parseInt(req.params.id, 10);
+        const { status, priority, department, hospital, roomNum } = req.body;
+        const parsedRoomNum = parseInt(roomNum, 10);
+
+        console.log('Incoming request body:', req.body);
+
+        //snedin g to backend with updated data
+        const updatedRecord = await PrismaClient.serviceReq.update({
+            // where is for whcihc record to update
+            where: {
+                id: requestID,
+            },
+            // new data to update
+            data: {
+                roomNum: parsedRoomNum,
+                status,
+                priority,
+            },
+        });
+
+        res.status(200).json({
+            message: 'Record updated successfully',
+            data: updatedRecord,
+        });
+    } catch (error: any) {
+        console.error('Error saving edited record:', error);
+        res.status(400).json({
+            message: 'Failed to update the record. Please try again.',
+            error: error.message,
+        });
+    }
+});
+
 export default router;

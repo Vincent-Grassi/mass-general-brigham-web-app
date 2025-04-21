@@ -6,8 +6,8 @@ import {
     AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogFooter,
+    AlertDialogContent, AlertDialogDescription,
+    AlertDialogFooter, AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -45,7 +45,7 @@ import {
     getFilteredRowModel,
     getPaginationRowModel,
     getSortedRowModel,
-    useReactTable,
+    useReactTable, Row,
 } from "@tanstack/react-table";
 import {
     ChevronDown,
@@ -58,6 +58,7 @@ import {
     Filter,
     Plus,
     Trash,
+    Pencil
 } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
 import {
@@ -69,6 +70,7 @@ import {
 } from "@/components/backend/serviceReqsTypes"
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
+import {toast} from "sonner";
 
 export type InterpreterRow = {
     key: string;
@@ -216,6 +218,9 @@ export const columns: ColumnDef<InterpreterRow>[] = [
 ]
 
 export default function InterpreterDataTable() {
+    const [showEditDialog, setShowEditDialog] = useState(false);
+    const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null);
+
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
     const [filter, setFilter] = useState<string>("")
@@ -285,6 +290,25 @@ export default function InterpreterDataTable() {
         },
     })
 
+    const [showPopup, setShowPopup] = useState(false); // To control popup visibility
+    const [popupData, setPopupData] = useState<InterpreterRow | null>(null); // The data to display in the popup
+    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+
+    const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
+        const rect = (e.target as HTMLElement).getBoundingClientRect();
+        setPopupPosition({
+            top: rect.top - 100,
+            left: rect.left + rect.width + 10,
+        });
+        setPopupData(row);
+        setShowPopup(true);
+    };
+
+    // Close the popup
+    const handleClosePopup = () => {
+        setShowPopup(false);
+    };
+
 
     // Get unique status values
     const uniqueStatusValues = useMemo(() => {
@@ -297,7 +321,6 @@ export default function InterpreterDataTable() {
         return values.sort();
     }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
-    // Get counts for each status
     const statusCounts = useMemo(() => {
         const statusColumn = table.getColumn("status");
         if (!statusColumn) return new Map();
@@ -324,6 +347,61 @@ export default function InterpreterDataTable() {
 
         table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
+
+    const handleEditClick = (row: Row<InterpreterRow>) => {
+        setEditingRow(row.original);
+        setShowEditDialog(true);
+    };
+
+    const handleSaveEdit = async () => {
+        const selectedID = Object.keys(rowSelection);
+        const selectedDBID = selectedID
+            .map(ID => {
+                const row = data.find(item => item.id === ID);
+                return row ? row.key : null;
+            })
+            .filter(Boolean);
+
+        if (editingRow) {
+            try {
+                //
+                await Promise.all(
+                    selectedDBID.map(async (DBID) => {
+                        try {
+                            // sending edits to the backend
+                            const response = await axios.put(`http://localhost:3001/api/servicereqs/${DBID}`, {
+                                roomNum: editingRow.roomNumber,
+                                status: editingRow.status,
+                                priority: editingRow.priority,
+                            });
+
+                            if (response.status === 200) {
+                                // this would also do local changes
+                                const updatedData = data.map((item) =>
+                                    item.id === editingRow.id ? editingRow : item
+                                );
+                                setData(updatedData);
+                                setShowEditDialog(false);
+                                toast.success("Record updated successfully!");
+                            }
+                        } catch (error) {
+                            console.error('Error updating record:', error);
+                            toast.error('Failed to update the record. Please try again.');
+                        }
+                    })
+                );
+            } catch (error) {
+                console.error('Error saving edits:', error);
+                toast.error('Failed to save the edits. Please try again.');
+            }
+        }
+    };
+
+
+
+
+
+
 
     const handleDeleteRows = async () => {
         const selectedID = Object.keys(rowSelection);
@@ -486,7 +564,7 @@ export default function InterpreterDataTable() {
                     <Table className="bg-white">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow className="border-b-4 border-[#033F73]" key={headerGroup.id}>
+                                <TableRow className="border-b-4 border-[#033F73] relative group" key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
                                         <TableHead
                                             key={header.id}
@@ -536,15 +614,18 @@ export default function InterpreterDataTable() {
                                             )}
                                         </TableHead>
                                     ))}
+
                                 </TableRow>
                             ))}
                         </TableHeader>
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow className=""
+                                    <TableRow className="relative group"
                                         key={row.id}
                                         data-state={row.getIsSelected() && "selected"}
+                                              onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
+                                              onMouseLeave={handleClosePopup} // Hide popup on mouse leave
                                     >
                                         {row.getVisibleCells().map((cell) => (
                                             <TableCell key={cell.id}>
@@ -553,7 +634,15 @@ export default function InterpreterDataTable() {
                                                     cell.getContext()
                                                 )}
                                             </TableCell>
+
                                         ))}
+
+                                        <TableCell className="absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                            <Button variant="outline" className="flex items-center" onClick={() => handleEditClick(row)}>
+                                                <Pencil className="opacity-100" size={16} strokeWidth={2} />
+                                            </Button>
+                                        </TableCell>
+
                                     </TableRow>
                                 ))
                             ) : (
@@ -565,7 +654,105 @@ export default function InterpreterDataTable() {
                             )}
                         </TableBody>
                     </Table>
+
                 </div>
+
+                {showPopup && popupData && (
+                    <div
+                        className="absolute"
+                        style={{
+                            top: `${popupPosition.top}px`,
+                            left: `${popupPosition.left}px`,
+                        }}
+                        onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                    >
+                        <div className="bg-white p-4 shadow-lg rounded-md">
+                            <p>Employee: {popupData.employeeName}</p>
+                            <p>Room: {popupData.roomNumber}</p>
+                            <p>Department: {popupData.department}</p>
+                            <p>Time: {popupData.requestTime}</p>
+                            <p>Status: {popupData.status}</p>
+                            // starts to display information specific to form
+                            {popupData.languageInterpreter && (
+                                <div>
+                                    <h4>Request: Language Interpreter</h4>
+                                    <p>Patient: {popupData.languageInterpreter.patient}</p>
+                                    <p>Language: {popupData.languageInterpreter.language}</p>
+                                </div>
+                            )}
+
+                            {popupData.security && (
+                                <div>
+                                    <h4>Request: Security</h4>
+                                    <p>Assistance Needed: {popupData.security.asstNeeded}</p>
+                                    <p>Need MHP: {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                                </div>
+                            )}
+
+                            {popupData.sanitation && (
+                                <div>
+                                    <h4>Request: Sanitation</h4>
+                                    <p>Sanitation Type: {popupData.sanitation.sanitationType}</p>
+                                    <p>Description: {popupData.sanitation.description}</p>
+                                </div>
+                            )}
+
+                            {popupData.maintenance && (
+                                <div>
+                                    <h4>Request: Maintenance</h4>
+                                    <p>Reason: {popupData.maintenance.reason}</p>
+                                    <p>Category: {popupData.maintenance.category}</p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+
+                <AlertDialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+                    <AlertDialogContent>
+                        <div className="flex flex-col gap-4">
+                            <h3 className="font-semibold">Edit Row</h3>
+                            {editingRow && (
+                                <>
+                                    <div>
+                                        <Label>Employee Name</Label>
+                                        <Input
+                                            value={editingRow.employeeName}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, employeeName: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Room Number</Label>
+                                        <Input
+                                            value={editingRow.roomNumber}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, roomNumber: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Status</Label>
+                                        <Input
+                                            value={editingRow.status}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, status: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Priority</Label>
+                                        <Input
+                                            value={editingRow.priority}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, priority: e.target.value }))}
+                                        />
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel onClick={() => setShowEditDialog(false)}>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleSaveEdit}>Save</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+
 
 
 
