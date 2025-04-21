@@ -99,7 +99,7 @@ export function HomePageCarousel() {
                                         </h3>
                                         <div className="pt-8">
                                             <Button
-                                                className="bg-[#F2C063] text-black hover:bg-[#F2C063]"
+                                                className="bg-accent text-black hover:accent"
                                                 size="lg"
                                                 onClick={() => handleClick(index)}
                                             >
@@ -113,8 +113,8 @@ export function HomePageCarousel() {
                         </CarouselItem>
                     ))}
                 </CarouselContent>
-                <CarouselPrevious className="absolute top-1/2 left-4 z-50 -translate-y-1/2 bg-white/50 hover:bg-white" />
-                <CarouselNext className="absolute top-1/2 right-4 z-50 -translate-y-1/2 bg-white/50 hover:bg-white" />
+                <CarouselPrevious className="absolute top-1/2 left-4 z-50 -translate-y-1/2 bg-white/50 hover:bg-accent" />
+                <CarouselNext className="absolute top-1/2 right-4 z-50 -translate-y-1/2 bg-white/50 hover:bg-accent" />
             </Carousel>
         </div>
     );
