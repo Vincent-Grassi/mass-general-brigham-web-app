@@ -14,6 +14,7 @@ echo "POSTGRES_URL: ${POSTGRES_URL}"
 
 # Push schema to DB
 yarn workspace database push
+yarn workspace database push
 
 # Build the frontend
 #echo "Building frontend..."
