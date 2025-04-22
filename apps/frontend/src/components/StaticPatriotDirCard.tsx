@@ -9,19 +9,19 @@ import {
 } from "@/components/ui/card"
 import { Button } from "@/components/ui/button";
 
-export function Static20PatriotDirCard() {
+export function StaticPatriotDirCard() {
     return (
-        <Card className="w-[320px] shadow-md rounded-2xl overflow-hidden flex flex-col transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
+        <Card className="group w-[375px] hover:w-[450px] transition-all duration-300 shadow-md rounded-2xl overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1">
         <img
-                src="/20PatriotPlacePic.jpg"
-                alt="20 Patriot Place"
+                src="/2022PatriotPlacePic.jpg"
+                alt="20 and 22 Patriot Place"
                 className="w-full h-36 object-cover"
             />
             <div className="p-4 flex flex-col flex-1">
                 <CardHeader className="p-0">
                     <CardTitle className="text-lg">Mass General Brigham Healthcare Center</CardTitle>
                     <CardDescription>
-                        20 Patriot Place <br/>
+                        20 & 22 Patriot Place <br/>
                         Foxborough, MA 03025 <br/>
                         866-378-9164
                     </CardDescription>
@@ -29,7 +29,7 @@ export function Static20PatriotDirCard() {
 
                 <CardFooter className="p-0 pt-4 mt-auto">
                     <Button asChild>
-                        <a href="/directory-info">Learn More</a>
+                        <a href="/patriot">Learn More</a>
                     </Button>
                 </CardFooter>
             </div>

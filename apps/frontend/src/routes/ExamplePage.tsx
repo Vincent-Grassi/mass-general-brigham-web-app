@@ -2,8 +2,7 @@ import React from 'react';
 import { HomePageCarousel } from '@/components/WholeScreenCarousel.tsx';
 import { StaticChestnutDirCard} from "@/components/StaticChestnutDirCard.tsx";
 import { StaticFaulknerDirCard} from "@/components/StaticFaulknerDirCard.tsx";
-import { Static22PatriotDirCard} from "@/components/Static22PatriotDirCard.tsx";
-import { Static20PatriotDirCard} from "@/components/Static20PatriotDirCard.tsx";
+import { StaticPatriotDirCard} from "@/components/StaticPatriotDirCard.tsx";
 
 const ExamplePage = () => {
     return (
@@ -12,15 +11,14 @@ const ExamplePage = () => {
             <br />
             <div className="flex justify-center">
                 <h1 className="font-bold text-3xl pb-4 text-center">
-                    Navigate to one of our locations
+                    Learn more about our locations
                 </h1>
             </div>
             <div className="container mx-auto px-4 py-8">
                 <div className="flex flex-wrap justify-center gap-6">
                     <StaticChestnutDirCard />
                     <StaticFaulknerDirCard />
-                    <Static22PatriotDirCard />
-                    <Static20PatriotDirCard />
+                    <StaticPatriotDirCard />
                 </div>
             </div>
         </div>

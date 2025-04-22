@@ -36,8 +36,7 @@ const NavBar = () => {
                                 <NavigationMenuContent>
                                     <NavigationMenuLink onClick={() => navigate('/chestnut-hill')}>Chestnut Hill</NavigationMenuLink>
                                     <NavigationMenuLink onClick={() => navigate('/patriot')}>Patriot Place</NavigationMenuLink>
-                                    <NavigationMenuLink>Main Campus</NavigationMenuLink>
-                                    <NavigationMenuLink>Faulkner</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/faulkner')}>Faulkner</NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 

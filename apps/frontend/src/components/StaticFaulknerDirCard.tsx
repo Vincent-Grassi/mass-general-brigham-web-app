@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 
 export function StaticFaulknerDirCard() {
     return (
-        <Card className="w-[320px] shadow-md rounded-2xl overflow-hidden flex flex-col transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
-        <img
+        <Card className="group w-[375px] hover:w-[450px] transition-all duration-300 shadow-md rounded-2xl overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1">
+            <img
                 src="/faulknerPic.jpg"
                 alt="Faulkner Hospital"
                 className="w-full h-36 object-cover"
@@ -21,8 +21,8 @@ export function StaticFaulknerDirCard() {
                 <CardHeader className="p-0">
                     <CardTitle className="text-lg">Brigham and Women's Faulkner Hospital</CardTitle>
                     <CardDescription>
-                        1153 Centre Street <br/>
-                        Jamaica Plain, MA 02130 <br/>
+                        1153 Centre Street <br />
+                        Jamaica Plain, MA 02130 <br />
                         619-983-7000
                     </CardDescription>
                 </CardHeader>
@@ -34,5 +34,6 @@ export function StaticFaulknerDirCard() {
                 </CardFooter>
             </div>
         </Card>
+
     )
 }
