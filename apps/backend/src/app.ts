@@ -18,7 +18,7 @@ import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
 import pathfinding from './routes/pathfinding.ts';
-import mapeditor from './routes/mapEditor.ts';
+import mapeditor from './routes/mapeditor.ts';
 
 const app: Express = express(); // Setup the backend
 const cors = require('cors');
