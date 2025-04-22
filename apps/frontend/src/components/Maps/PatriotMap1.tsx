@@ -1,5 +1,6 @@
 import MapContainer from './MapContainer';
-import Patriot1 from '../../../public/partriotplace-20-1-22-3.png';
+// import Patriot1 from '../../../public/partriotplace-20-1-22-3.png';
+import Patriot1 from '../../../public/patriotfloor1andparkinglot.svg';
 import { fetchPatriotPath } from '@/components/backend/pathfinding';
 
 export default function PatriotMap1({
@@ -19,10 +20,10 @@ export default function PatriotMap1({
         <MapContainer
             overlayImage={Patriot1 as string}
             bounds={[
-                [42.09396963349228, -71.26767853445804],
-                [42.09151655785644, -71.26522545882219],
+                [42.09818602785422, -71.2737322848327],
+                [42.08127965977266, -71.25198487858879],
             ]}
-            center={[42.09272, -71.26613]}
+            center={[42.09247005726179, -71.26654094033039]}
             fetchPath={fetchPath}
             pathParams={[parkingID.toString(), departmentID.toString()]}
         />

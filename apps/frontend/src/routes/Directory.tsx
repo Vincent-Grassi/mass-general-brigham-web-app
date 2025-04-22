@@ -13,6 +13,7 @@ import ChestnutMap1 from '../components/Maps/ChestnutMap1.tsx'; // Chestnut
 import PatriotMap1 from '../components/Maps/PatriotMap1.tsx'; // Partiot 1
 import PatriotMap3 from '../components/Maps/PatriotMap3.tsx'; // Patriot 3
 import PatriotMap4 from '../components/Maps/PatriotMap4.tsx'; // Patriot 4
+import FaulknerMap1 from '../components/Maps/FaulknerMap1.tsx'; // Faulkner
 import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
@@ -257,16 +258,10 @@ const Directory = () => {
                     </CardContent>
                 </Card>
                 {selectedLocation === 'patriot' && (
-                    <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
-                        <Button variant={'ghost'} onClick={() => setFloor(1)}>
-                            Floor 1
-                        </Button>
-                        <Button variant={'ghost'} onClick={() => setFloor(2)}>
-                            Floor 3
-                        </Button>
-                        <Button variant={'ghost'} onClick={() => setFloor(3)}>
-                            Floor 4
-                        </Button>
+                    <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                        <Button onClick={() => setFloor(1)}>Floor 1</Button>
+                        <Button onClick={() => setFloor(3)}>Floor 3</Button>
+                        <Button onClick={() => setFloor(4)}>Floor 4</Button>
                     </div>
                 )}
                 <div className="h-screen flex flex-col w-full rounded-lg">
@@ -274,7 +269,7 @@ const Directory = () => {
                         <p>{depLabel}</p>
                         {/* Display the value of selected*/}
                     </div>
-                    <div className="flex-grow flex items-center justify-center ">
+                    <div className="flex-grow flex items-center justify-center">
                         {showGoogleMap ? (
                             <MapDisplay
                                 origin={startLocation}
@@ -282,32 +277,38 @@ const Directory = () => {
                                 useUser={false}
                                 mode={travelMode}
                             />
-                        ) : selectedLocation === 'patriot' ? (
-                            floor === 1 ? (
-                                <PatriotMap1
-                                    parkingID={1}
-                                    departmentID={endFloor1}
-                                    type={'path'}
-                                    algorithm={'dijkstra'}
-                                />
-                            ) : floor === 2 ? (
-                                <PatriotMap3
-                                    parkingID={22}
-                                    departmentID={endFloor2}
-                                    algorithm={'dijkstra'}
-                                />
-                            ) : (
-                                <PatriotMap4
-                                    parkingID={30}
-                                    departmentID={endFloor3}
-                                    algorithm={'dijkstra'}
-                                />
-                            )
+                        ) : selectedLocation === 'faulkner' ? (
+                            <FaulknerMap1
+                                parkingID={1}
+                                departmentID={endFloor1}
+                                type="path"
+                                algorithm="dijkstra"
+                            />
+                        ) : selectedLocation === 'patriot' && floor === 1 ? (
+                            <PatriotMap1
+                                parkingID={1}
+                                departmentID={endFloor1}
+                                type="path"
+                                algorithm="dijkstra"
+                            />
+                        ) : selectedLocation === 'patriot' && floor === 3 ? (
+                            <PatriotMap3
+                                parkingID={22}
+                                departmentID={endFloor2}
+                                algorithm="dijkstra"
+                            />
+                        ) : selectedLocation === 'patriot' && floor === 4 ? (
+                            <PatriotMap4
+                                parkingID={30}
+                                departmentID={endFloor3}
+                                algorithm="dijkstra"
+                            />
                         ) : (
+                            // default
                             <ChestnutMap1
                                 parkingID={parkingID}
                                 departmentID={departmentID}
-                                algorithm={'dijkstra'}
+                                algorithm="dijkstra"
                             />
                         )}
                     </div>
