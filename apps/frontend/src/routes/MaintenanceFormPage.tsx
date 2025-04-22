@@ -6,7 +6,7 @@ import MaintenanceRequestPage from "@/components/formPackage/MaintenanceForm.tsx
 
 const MaintenanceFormPage = () => {
     return (
-        <div className="p-10">
+            <div className="relative z-10 p-10">
             {/*<h1 className="font-bold text-3xl pb-4">Maintenance Form</h1>*/}
             {/*<h4>Zahra Karim and Dominic DiPofi</h4>*/}
             <MaintenanceRequestPage></MaintenanceRequestPage>
@@ -14,7 +14,7 @@ const MaintenanceFormPage = () => {
                 <Button className="inline-flex items-center text-md font-bold border-1 border-black bg-white text-black">← Go Back
                 </Button>
             </Link>
-        </div>
+            </div>
     );
 };
 

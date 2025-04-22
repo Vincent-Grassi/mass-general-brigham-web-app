@@ -82,7 +82,8 @@ export default function SanitationRequestPage() {
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
             <div className="flex items-center space-x-4">
 
-                <h1 className="text-2xl font-bold">Sanitation Request</h1>
+
+                <h1 className="text-2xl font-bold pt-3">Sanitation Request</h1>
             </div>
 
             <FormBuilder<SanitationFormValues>

@@ -137,8 +137,9 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
 //combined priority and status to be next to each other in a row side by side, so there isn't much white space
 {
     type: 'custom',
-    name: 'priority-and-status',
-    render: (form) => (
+    name: 'priority',
+    render: (form
+    ) => (
         <div className="grid grid-cols-2 gap-6">
             {/*Priority Field*/}
             <FormField

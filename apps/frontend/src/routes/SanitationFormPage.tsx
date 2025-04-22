@@ -5,7 +5,7 @@ import SanitationRequestPage from "@/components/formPackage/SanitationForm.tsx";
 
 const SanitationFormPage = () => {
     return (
-        <div className="p-10">
+        <div className="relative z-10 p-10">
             {/*<h1 className="font-bold text-3xl pb-4">Sanitation Request Form</h1>*/}
             {/*<h4>Nathaniel Powers and Craig Salois</h4>*/}
             <SanitationRequestPage></SanitationRequestPage>
