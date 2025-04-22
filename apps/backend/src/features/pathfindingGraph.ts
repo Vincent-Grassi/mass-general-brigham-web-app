@@ -4,7 +4,7 @@ import { IPathfindingStrategy } from './IPathfindingStrategy.ts';
 import { NoPathfindingStrategy } from './pathfinding_strategies/noPathfindingStrategy.ts';
 import { DijkstraPathfindingStrategy } from './pathfinding_strategies/dijkstraPathfindingStrategy.ts';
 import { bfsPathfindingStrategy } from './pathfinding_strategies/bfsPathfindingStrategy.ts';
-import { dfsPathfindingStrategy } from './pathfinding_strategies/dfsPathfinding Strategy.ts';
+import { dfsPathfindingStrategy } from './pathfinding_strategies/dfsPathfindingStrategy.ts';
 
 export class Graph {
     private readonly m_edges: PathfindingEdge[];
