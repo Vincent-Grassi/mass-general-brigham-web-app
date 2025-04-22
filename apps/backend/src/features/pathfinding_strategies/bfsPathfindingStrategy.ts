@@ -10,17 +10,56 @@ export class bfsPathfindingStrategy implements IPathfindingStrategy {
         edges: PathfindingEdge[]
     ): PathfindingNode[] {
         const end_node: PathfindingNode = nodes.get(end_node_id)!;
-
-        const distances: Map<string, number> = new Map();
+        const start_node: PathfindingNode = nodes.get(start_node_id)!;
         const visited: Map<string, boolean> = new Map();
         const predecessors: Map<string, string> = new Map();
-        nodes.forEach((_node, id) => {
-            distances.set(id, Number.MAX_VALUE);
-            visited.set(id, false);
-            predecessors.set(id, premade_nodes.not_found.getID());
-        });
+        const queue: PathfindingNode[] = [start_node];
 
-        distances.set(start_node_id, 0);
-        //throw new Error('Method not implemented.');
+        if (start_node_id === end_node_id) {
+            return [start_node];
+        }
+
+        visited.set(start_node_id, true);
+        predecessors.set(start_node_id, premade_nodes.not_found.getID());
+        while (queue.length > 0) {
+            const current_node = queue.shift()!;
+            const current_node_id = current_node.getID();
+
+            if (end_node_id === current_node_id) {
+                break;
+            }
+
+            for (const edge of edges) {
+                let neighbor: PathfindingNode | undefined = undefined;
+                let neighbor_id: string | undefined = undefined;
+
+                if (edge.getNodeA() === current_node) {
+                    neighbor = edge.getNodeB();
+                    neighbor_id = neighbor.getID();
+                } else if (edge.getNodeB() === current_node) {
+                    neighbor = edge.getNodeA();
+                    neighbor_id = neighbor.getID();
+                }
+
+                if (neighbor && neighbor_id && !visited.get(neighbor_id)) {
+                    visited.set(neighbor_id, true);
+                    predecessors.set(neighbor_id, current_node_id);
+                    queue.push(neighbor);
+                }
+            }
+        }
+        const path: PathfindingNode[] = [];
+        let current_id: string | undefined = end_node_id;
+        while (current_id && current_id !== premade_nodes.not_found.getID()) {
+            const node = nodes.get(current_id);
+            if (node) {
+                path.unshift(node);
+                current_id = predecessors.get(current_id);
+            } else {
+                break;
+            }
+        }
+
+        return path;
     }
 }
