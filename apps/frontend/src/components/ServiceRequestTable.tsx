@@ -70,6 +70,7 @@ import {
 } from "@/components/backend/serviceReqsTypes"
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
+
 export type InterpreterRow = {
     key: string;
     id: string
@@ -216,6 +217,7 @@ export default function InterpreterDataTable() {
 
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
+    const [filter, setFilter] = useState<string>("")
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: 10,
@@ -314,6 +316,7 @@ export default function InterpreterDataTable() {
         return values.sort();
     }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
+    // Get counts for each status
     const statusCounts = useMemo(() => {
         const statusColumn = table.getColumn("status");
         if (!statusColumn) return new Map();
@@ -417,7 +420,7 @@ export default function InterpreterDataTable() {
     };
 
     return (
-        <div className="w-full flex justify-center">
+        <div className="w-full flex justify-center mt-8">
             <div className="w-full max-w-6xl">
                 <div className="flex items-center justify-between py-4">
                     {/* filter and status */}
@@ -488,13 +491,15 @@ export default function InterpreterDataTable() {
                             </PopoverContent>
                         </Popover>
                     </div>
-
                     {/* create request and delete button aligned to table on right */}
-                    <div className="ml-auto">
-                        {Object.keys(rowSelection).length > 0 && (
-                            <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+                    <div className="flex justify-end items-center gap-4">
+                        <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                    <Button
+                                        variant="outline"
+                                        className="bg-primary flex items-center"
+                                        disabled={Object.keys(rowSelection).length === 0}
+                                    >
                                         <Trash size={16} className="mr-2 opacity-60" />
                                         Delete
                                         <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
@@ -502,6 +507,7 @@ export default function InterpreterDataTable() {
                                     </span>
                                     </Button>
                                 </AlertDialogTrigger>
+
                                 <AlertDialogContent>
                                     <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
                                         <div className="flex size-9 items-center justify-center rounded-full border border-border">
@@ -518,10 +524,10 @@ export default function InterpreterDataTable() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                        )}
+
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
                                     Create Request
                                 </Button>
@@ -547,11 +553,11 @@ export default function InterpreterDataTable() {
                     </div>
                 </div>
 
-                <div className="rounded-md border-4 border-solid border-[#033F73]">
+                <div className="rounded-md border-4 border-solid border-primary">
                     <Table className="bg-white">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow className="border-b-4 border-[#033F73] relative group" key={headerGroup.id}>
+                                <TableRow className="border-b-4 border-primary" key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
                                         <TableHead
                                             key={header.id}
@@ -601,18 +607,15 @@ export default function InterpreterDataTable() {
                                             )}
                                         </TableHead>
                                     ))}
-
                                 </TableRow>
                             ))}
                         </TableHeader>
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow className="relative group"
+                                    <TableRow className=""
                                         key={row.id}
                                         data-state={row.getIsSelected() && "selected"}
-                                              onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
-                                              onMouseLeave={handleClosePopup} // Hide popup on mouse leave
                                     >
                                         {row.getVisibleCells().map((cell) => (
                                             <TableCell key={cell.id}>
@@ -621,15 +624,7 @@ export default function InterpreterDataTable() {
                                                     cell.getContext()
                                                 )}
                                             </TableCell>
-
                                         ))}
-
-                                        <TableCell className="absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                                            <Button variant="outline" className="flex items-center" onClick={() => handleEditClick(row)}>
-                                                <Pencil className="opacity-100" size={16} strokeWidth={2} />
-                                            </Button>
-                                        </TableCell>
-
                                     </TableRow>
                                 ))
                             ) : (
@@ -641,105 +636,7 @@ export default function InterpreterDataTable() {
                             )}
                         </TableBody>
                     </Table>
-
                 </div>
-
-                {showPopup && popupData && (
-                    <div
-                        className="absolute"
-                        style={{
-                            top: `${popupPosition.top}px`,
-                            left: `${popupPosition.left}px`,
-                        }}
-                        onMouseLeave={handleClosePopup} // Hide popup on mouse leave
-                    >
-                        <div className="bg-white p-4 shadow-lg rounded-md">
-                            <p>Employee: {popupData.employeeName}</p>
-                            <p>Room: {popupData.roomNumber}</p>
-                            <p>Department: {popupData.department}</p>
-                            <p>Time: {popupData.requestTime}</p>
-                            <p>Status: {popupData.status}</p>
-                            // starts to display information specific to form
-                            {popupData.languageInterpreter && (
-                                <div>
-                                    <h4>Request: Language Interpreter</h4>
-                                    <p>Patient: {popupData.languageInterpreter.patient}</p>
-                                    <p>Language: {popupData.languageInterpreter.language}</p>
-                                </div>
-                            )}
-
-                            {popupData.security && (
-                                <div>
-                                    <h4>Request: Security</h4>
-                                    <p>Assistance Needed: {popupData.security.asstNeeded}</p>
-                                    <p>Need MHP: {popupData.security.needMHP ? 'Yes' : 'No'}</p>
-                                </div>
-                            )}
-
-                            {popupData.sanitation && (
-                                <div>
-                                    <h4>Request: Sanitation</h4>
-                                    <p>Sanitation Type: {popupData.sanitation.sanitationType}</p>
-                                    <p>Description: {popupData.sanitation.description}</p>
-                                </div>
-                            )}
-
-                            {popupData.maintenance && (
-                                <div>
-                                    <h4>Request: Maintenance</h4>
-                                    <p>Reason: {popupData.maintenance.reason}</p>
-                                    <p>Category: {popupData.maintenance.category}</p>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                )}
-
-
-                <AlertDialog open={showEditDialog} onOpenChange={setShowEditDialog}>
-                    <AlertDialogContent>
-                        <div className="flex flex-col gap-4">
-                            <h3 className="font-semibold">Edit Row</h3>
-                            {editingRow && (
-                                <>
-                                    <div>
-                                        <Label>Employee Name</Label>
-                                        <Input
-                                            value={editingRow.employeeName}
-                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, employeeName: e.target.value }))}
-                                        />
-                                    </div>
-                                    <div>
-                                        <Label>Room Number</Label>
-                                        <Input
-                                            value={editingRow.roomNumber}
-                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, roomNumber: e.target.value }))}
-                                        />
-                                    </div>
-                                    <div>
-                                        <Label>Status</Label>
-                                        <Input
-                                            value={editingRow.status}
-                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, status: e.target.value }))}
-                                        />
-                                    </div>
-                                    <div>
-                                        <Label>Priority</Label>
-                                        <Input
-                                            value={editingRow.priority}
-                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, priority: e.target.value }))}
-                                        />
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                        <AlertDialogFooter>
-                            <AlertDialogCancel onClick={() => setShowEditDialog(false)}>Cancel</AlertDialogCancel>
-                            <AlertDialogAction onClick={handleSaveEdit}>Save</AlertDialogAction>
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
-                </AlertDialog>
-
 
 
 
