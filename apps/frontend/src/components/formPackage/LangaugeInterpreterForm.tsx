@@ -68,7 +68,7 @@ export default function LanguageInterpreterRequestPage() {
 
     return (
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold mb-6">Language Interpreter Request</h1>
+            <h1 className="text-2xl font-bold">Language Interpreter Request</h1>
             <FormBuilder<LanguageInterpreterFormValues>
                 schema={languageInterpreterSchema}
                 defaultValues={languageInterpreterDefaults}

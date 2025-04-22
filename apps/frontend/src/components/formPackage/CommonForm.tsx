@@ -53,7 +53,7 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
                 name="department"
                 render={({ field }) => (
                     <FormItem>
-                        <FormLabel>Directory</FormLabel>
+                        <FormLabel className="pb-1">Directory</FormLabel>
                         <FormControl>
                             <LocationDepartmentSelector
                                 onChange={(hosp, dept) => {
@@ -151,7 +151,7 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
                             <RadioGroup
                                 onValueChange={field.onChange}
                                 value={field.value}
-                                className="flex flex-col space-y-1">
+                                className="flex flex-col">
                                 {['Low', 'Medium', 'High', 'Emergency'].map((val) => (
                                     <FormItem key={val} className="flex items-center space-x-3 space-y-0">
                                         <FormControl>
@@ -176,7 +176,7 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
                             <RadioGroup
                                 onValueChange={field.onChange}
                                 value={field.value}
-                                className="flex flex-col space-y-1">
+                                className="flex flex-col">
                                 {['Unassigned', 'Assigned', 'Working', 'Done'].map((val) => (
                                     <FormItem key={val} className="flex items-center space-x-3 space-y-0">
                                         <FormControl>

@@ -140,7 +140,10 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
                                                         <RadioGroup
                                                             onValueChange={field.onChange}
                                                             value={field.value}
-                                                            className="flex flex-col space-y-1">
+                                                            className={
+                                                                f.name === 'category'
+                                                                    ? 'grid grid-cols-2 gap-x-6 gap-y-2'
+                                                                    : 'flex flex-col space-y-1'}>
                                                             {f.options.map(([label, val]) => (
                                                                 <FormItem
                                                                     key={val}
