@@ -11,10 +11,13 @@ import LoginPage from './routes/LoginPage.tsx';
 import DirectoryPage from './routes/DirectoryPage.tsx';
 import NavBar from './components/NavBarComponent.tsx';
 import PageFooter from "@/components/PageFooter.tsx";
+import NotificationComponent from "@/components/NotificationComponent.tsx";
+
 
 function App() {
     return (
         <>
+            <NotificationComponent />
             <NavBar />
             <Outlet />
             <PageFooter />
