@@ -1,4 +1,4 @@
-import { expect, test, describe } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { Graph } from '../src/features/pathfindingGraph.ts';
 import { PathfindingNode } from '../src/features/pathfindingNode.ts';
 
@@ -26,7 +26,16 @@ describe('Small Graph Pathfinding', () => {
     testGraph.add_edge('Node 4', 'Node 5');
     /****************************************************/
 
-    test('Path from 0 to 3', () => {
+    test('Path from 0 to 3 with no PathfindingStrategy', () => {
+        testGraph.setPathfindingStrategy('none');
+
+        const expected_answer: number[][] = [];
+
+        expect(testGraph.find_path('Node 0', 'Node 3')).toStrictEqual(expected_answer);
+    });
+
+    test('Path from 0 to 3 with Dijkstra', () => {
+        testGraph.setPathfindingStrategy('dijkstra');
         const node_0 = testGraph.find_node_by_id('Node 0');
         const node_2 = testGraph.find_node_by_id('Node 2');
         const node_3 = testGraph.find_node_by_id('Node 3');
