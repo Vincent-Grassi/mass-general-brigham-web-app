@@ -70,6 +70,7 @@ import {
 } from "@/components/backend/serviceReqsTypes"
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 export type InterpreterRow = {
     key: string;
     id: string
@@ -213,7 +214,6 @@ export const columns: ColumnDef<InterpreterRow>[] = [
 export default function InterpreterDataTable() {
     const [showEditDialog, setShowEditDialog] = useState(false);
     const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null);
-
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
     const [pagination, setPagination] = useState<PaginationState>({
@@ -224,12 +224,7 @@ export default function InterpreterDataTable() {
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = useState({})
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-    const [sorting, setSorting] = useState<SortingState>([
-        {
-            id: "name",
-            desc: false,
-        },
-    ]);
+    const [sorting, setSorting] = useState<SortingState>([]);
 
     useEffect(() => {
         async function load() {
@@ -289,15 +284,23 @@ export default function InterpreterDataTable() {
 
     const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
         const rect = (e.target as HTMLElement).getBoundingClientRect();
+        const screenWidth = window.innerWidth;
+
+        // where tje end of right edge of cell is
+        const rightEdge = rect.right;
+
+        // positioning popup, and then seeing if its too close to edge of screen (hardcoded thresholds)
+        const leftPosition = rightEdge + 10;
+        const isCloseToRight = rightEdge + 300 > screenWidth;
         setPopupPosition({
             top: rect.top - 100,
-            left: rect.left + rect.width + 10,
+            left: isCloseToRight ? rect.left - 500 : leftPosition,
         });
         setPopupData(row);
         setShowPopup(true);
     };
 
-    // Close the popup
+    // closing popup
     const handleClosePopup = () => {
         setShowPopup(false);
     };
@@ -352,7 +355,6 @@ export default function InterpreterDataTable() {
      * Function that handles editing a row from frontend to database
      */
     const handleSaveEdit = async (): Promise<void> => {
-
         if (!editingRow) {
             console.error("Nothing to edit.");
             return;
@@ -660,48 +662,116 @@ export default function InterpreterDataTable() {
                         style={{
                             top: `${popupPosition.top}px`,
                             left: `${popupPosition.left}px`,
+                            zIndex: 1000,
                         }}
-                        onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                        onMouseLeave={handleClosePopup}
                     >
-                        <div className="bg-white p-4 shadow-lg rounded-md">
-                            <p>Employee: {popupData.employeeName}</p>
-                            <p>Room: {popupData.roomNumber}</p>
-                            <p>Department: {popupData.department}</p>
-                            <p>Time: {popupData.requestTime}</p>
-                            <p>Status: {popupData.status}</p>
-                            // starts to display information specific to form
-                            {popupData.languageInterpreter && (
-                                <div>
-                                    <h4>Request: Language Interpreter</h4>
-                                    <p>Patient: {popupData.languageInterpreter.patient}</p>
-                                    <p>Language: {popupData.languageInterpreter.language}</p>
-                                </div>
-                            )}
+                        <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
+                            <CardHeader className="text-center">
+                                <CardTitle className="text-2xl font-semibold">Request Information</CardTitle>
+                            </CardHeader>
+                            <hr className="border-t-2 border-primary my-2" />
 
-                            {popupData.security && (
-                                <div>
-                                    <h4>Request: Security</h4>
-                                    <p>Assistance Needed: {popupData.security.asstNeeded}</p>
-                                    <p>Need MHP: {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                            {/* Shared Fields Section */}
+                            <CardContent className="space-y-4">
+                                <div className="space-y-2">
+                                    <p className="font-medium text-lg">
+                                        <span>Employee:</span> {popupData.employeeName}
+                                    </p>
+                                    <p className="font-medium text-lg">
+                                        <span>Room:</span> {popupData.roomNumber}
+                                    </p>
+                                    <p className="font-medium text-lg">
+                                        <span>Department:</span> {popupData.department}
+                                    </p>
+                                    <p className="font-medium text-lg">
+                                        <span>Time:</span> {popupData.requestTime}
+                                    </p>
                                 </div>
-                            )}
 
-                            {popupData.sanitation && (
-                                <div>
-                                    <h4>Request: Sanitation</h4>
-                                    <p>Sanitation Type: {popupData.sanitation.sanitationType}</p>
-                                    <p>Description: {popupData.sanitation.description}</p>
-                                </div>
-                            )}
+                                <hr className="border-t-2 border-primary my-2" />
 
-                            {popupData.maintenance && (
-                                <div>
-                                    <h4>Request: Maintenance</h4>
-                                    <p>Reason: {popupData.maintenance.reason}</p>
-                                    <p>Category: {popupData.maintenance.category}</p>
+                                {/* Form Fields Based on Request Type */}
+                                <div className="space-y-4">
+                                    {popupData.languageInterpreter && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Language Interpreter</h4>
+                                            <p><span className="font-medium">Patient:</span> {popupData.languageInterpreter.patient}</p>
+                                            <p><span className="font-medium">Language:</span> {popupData.languageInterpreter.language}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.security && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Security</h4>
+                                            <p><span className="font-medium">Assistance Needed:</span> {popupData.security.asstNeeded}</p>
+                                            <p><span className="font-medium">Need MHP:</span> {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.sanitation && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Sanitation</h4>
+                                            <p><span className="font-medium">Sanitation Type:</span> {popupData.sanitation.sanitationType}</p>
+                                            <p><span className="font-medium">Description:</span> {popupData.sanitation.description}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.maintenance && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Maintenance</h4>
+                                            <p><span className="font-medium">Reason:</span> {popupData.maintenance.reason}</p>
+                                            <p><span className="font-medium">Category:</span> {popupData.maintenance.category}</p>
+                                        </div>
+                                    )}
                                 </div>
-                            )}
-                        </div>
+
+                                <hr className="border-t-2 border-primary my-2" />
+
+                                {/* Status and Priority Section */}
+                                <div className="space-y-4">
+                                    <p className="font-medium text-lg">
+                                        <span>Status:  </span>
+                                        <Badge
+                                            className={cn(
+                                                popupData.status === 'Assigned'
+                                                    ? 'bg-blue-400 text-white'
+                                                    : popupData.status === 'Unassigned'
+                                                        ? 'bg-blue-300 text-white'
+                                                        : popupData.status === 'Done'
+                                                            ? 'bg-blue-900 text-white'
+                                                            : popupData.status === 'Working'
+                                                                ? 'bg-blue-600 text-white'
+                                                                : 'bg-neutral-500 text-white',
+                                                'px-3 py-1 rounded-md'
+                                            )}
+                                        >
+                                            {popupData.status}
+                                        </Badge>
+                                    </p>
+
+                                    <p className="font-medium text-lg">
+                                        <span>Priority:  </span>
+                                        <Badge
+                                            className={cn(
+                                                popupData.priority === 'Low'
+                                                    ? 'bg-green-500 text-white'
+                                                    : popupData.priority === 'Medium'
+                                                        ? 'bg-amber-400 text-white'
+                                                        : popupData.priority === 'High'
+                                                            ? 'bg-orange-500 text-white'
+                                                            : popupData.priority === 'Emergency'
+                                                                ? 'bg-red-500 text-white'
+                                                                : 'bg-neutral-500 text-white',
+                                                'px-3 py-1 rounded-md'
+                                            )}
+                                        >
+                                            {popupData.priority}
+                                        </Badge>
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
                     </div>
                 )}
 
@@ -855,7 +925,11 @@ export default function InterpreterDataTable() {
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to first page"
                                         >
-                                            <ChevronFirst size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronFirst
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                     {/* previous page button */}
@@ -868,7 +942,11 @@ export default function InterpreterDataTable() {
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to previous page"
                                         >
-                                            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronLeft
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                     {/* next page button */}
@@ -881,7 +959,11 @@ export default function InterpreterDataTable() {
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to next page"
                                         >
-                                            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronRight
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                     {/* last page button */}
@@ -894,7 +976,11 @@ export default function InterpreterDataTable() {
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to last page"
                                         >
-                                            <ChevronLast size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronLast
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                 </PaginationContent>
@@ -904,7 +990,7 @@ export default function InterpreterDataTable() {
                 </div>
             </div>
         </div>
-    )
+    );
 
 
 }
