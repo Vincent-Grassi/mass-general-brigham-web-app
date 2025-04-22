@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -10,10 +11,11 @@ import { Button } from "@/components/ui/button";
 
 export default function NotificationComponent() {
     const [isOpen, setIsOpen] = useState(false);
+    const location = useLocation();
 
     useEffect(() => {
         setIsOpen(true);
-    }, []);
+    }, [location]);
 
     // for when we press i understand
     const handleClose = () => {
