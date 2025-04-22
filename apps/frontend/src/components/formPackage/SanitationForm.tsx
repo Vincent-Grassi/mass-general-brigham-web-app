@@ -80,7 +80,14 @@ export default function SanitationRequestPage() {
 
     return (
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold mb-6">Sanitation Request</h1>
+            <div className="flex items-center space-x-4">
+                {/*<img*/}
+                {/*    src="/BWH-logo.png"*/}
+                {/*    alt="BWH logo"*/}
+                {/*    className="w-20 h-auto"/>*/}
+                <h1 className="text-2xl font-bold">Sanitation Request</h1>
+            </div>
+
             <FormBuilder<SanitationFormValues>
                 schema={sanitationSchema}
                 defaultValues={sanitationDefaults}

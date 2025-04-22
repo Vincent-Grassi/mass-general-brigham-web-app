@@ -135,7 +135,7 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
                                         case 'radio':
                                             return (
                                                 <FormItem>
-                                                    <FormLabel>{f.label}</FormLabel>
+                                                    <FormLabel className="pb-1">{f.label}</FormLabel>
                                                     <FormControl>
                                                         <RadioGroup
                                                             onValueChange={field.onChange}
@@ -194,6 +194,3 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
     );
 
 }
-
-
-
