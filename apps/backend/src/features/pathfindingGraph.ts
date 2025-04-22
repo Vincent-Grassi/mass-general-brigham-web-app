@@ -3,6 +3,8 @@ import { PathfindingEdge } from './pathfindingEdge';
 import { IPathfindingStrategy } from './IPathfindingStrategy.ts';
 import { NoPathfindingStrategy } from './pathfinding_strategies/noPathfindingStrategy.ts';
 import { DijkstraPathfindingStrategy } from './pathfinding_strategies/dijkstraPathfindingStrategy.ts';
+import { bfsPathfindingStrategy } from './pathfinding_strategies/bfsPathfindingStrategy.ts';
+import { dfsPathfindingStrategy } from './pathfinding_strategies/dfsPathfinding Strategy.ts';
 
 export class Graph {
     private readonly m_edges: PathfindingEdge[];
@@ -70,7 +72,9 @@ export class Graph {
         return path_positions;
     }
 
-    public setPathfindingStrategy(new_strategy: 'dijkstra' | 'none' | IPathfindingStrategy): void {
+    public setPathfindingStrategy(
+        new_strategy: 'dijkstra' | 'bfs' | 'dfs' | 'none' | IPathfindingStrategy
+    ): void {
         if (typeof new_strategy == 'string') {
             switch (new_strategy) {
                 case 'none':
@@ -78,6 +82,12 @@ export class Graph {
                     break;
                 case 'dijkstra':
                     this.m_i_pathfinding_strategy = new DijkstraPathfindingStrategy();
+                    break;
+                case 'bfs':
+                    this.m_i_pathfinding_strategy = new bfsPathfindingStrategy();
+                    break;
+                case 'dfs':
+                    this.m_i_pathfinding_strategy = new dfsPathfindingStrategy();
                     break;
                 default:
                     this.m_i_pathfinding_strategy = new NoPathfindingStrategy();
