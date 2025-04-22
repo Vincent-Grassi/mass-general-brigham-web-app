@@ -10,8 +10,8 @@ const ExamplePage = () => {
             <HomePageCarousel />
             <br />
             <div className="flex justify-center">
-                <h1 className="font-bold text-3xl pb-4 text-center">
-                    Learn more about our locations
+                <h1 className="font-bold text-[#122140] text-3xl pt-2 pb-2 text-center">
+                    Learn More About Our Locations
                 </h1>
             </div>
             <div className="container mx-auto px-4 py-8">
