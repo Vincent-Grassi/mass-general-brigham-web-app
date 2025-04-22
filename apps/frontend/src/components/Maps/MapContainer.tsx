@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path.js';
+import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path';
+import { useMapContext, usePathContext } from '@/components/contexts/context.ts';
+import isEqual from 'lodash.isequal';
 
 interface MapContainerProps {
     overlayImage: string;
@@ -9,7 +11,7 @@ interface MapContainerProps {
     center: [number, number];
     fetchPath?: (
         args: string[]
-    ) => Promise<{ path: [number, number][]; direction: [string, number][] }>;
+    ) => Promise<{ path: [number, number][]; direction: [string, number, string][] }>;
     pathParams?: string[];
 }
 
@@ -26,6 +28,7 @@ function draw_path(map: leaflet.Map, path: [number, number][]) {
         pulseColor: 'white',
     }).addTo(map);
 }
+let previous_params = [''];
 
 export default function MapContainer({
     overlayImage,
@@ -34,11 +37,24 @@ export default function MapContainer({
     fetchPath,
     pathParams = [],
 }: MapContainerProps) {
+    const path = usePathContext();
+    const mapcont = useMapContext();
     const mapRef = useRef<HTMLDivElement | null>(null);
+    let map;
+
     useEffect(() => {
         if (!mapRef.current) return;
+        console.log(mapcont.map);
 
-        const map = leaflet.map(mapRef.current).setView(center, 19);
+        map = leaflet.map(mapRef.current).setView(center, 19);
+        console.log('changed');
+        if (!mapcont.map || previous_params == pathParams) {
+            console.log('hi', pathParams, previous_params);
+            previous_params = pathParams;
+            mapcont.setMap(map!);
+            console.log('map stored', mapcont.map);
+            console.log('map changed', map);
+        }
 
         leaflet
             .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -61,14 +77,23 @@ export default function MapContainer({
 
         if (fetchPath) {
             fetchPath(pathParams ?? []).then((value) => {
-                draw_path(map, value.path);
+                console.log(!isEqual(path.currentPath?.path, value.path));
+                if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
+                draw_path(map!, path.currentPath!.path);
             });
         }
 
         return () => {
-            map.remove();
+            map!.remove();
         };
     }, [overlayImage, bounds, center, fetchPath, pathParams]);
+
+    // useEffect(() => {
+    //     console.log('changed');
+    //     previous_params = pathParams;
+    //     mapcont.setMap(map!);
+    //     console.log('map stored', mapcont.map);
+    // }, [map]);
 
     return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
 }

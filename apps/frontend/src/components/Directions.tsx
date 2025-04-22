@@ -1,8 +1,11 @@
 import { fetchChestnutPath, fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 import { Card, CardContent } from '@/components/ui/card.tsx';
 import { Button } from '@/components/ui/button.tsx';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { IconVolume } from '@tabler/icons-react';
+import { PathContext, useMapContext, usePathContext } from '@/components/contexts/context.ts';
+import leaflet from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 function textToSpeech(text: string) {
     const speech = new SpeechSynthesisUtterance(text);
@@ -24,21 +27,35 @@ export function Directions({
 }) {
     const [step, setStep] = useState(0);
     const [direction, setDirection] = useState<[string, number, string][]>([]);
+    const path = usePathContext();
+    const map = useMapContext();
 
     useEffect(() => {
-        async function setupDirection(startID: string, endID: string, building: string) {
-            if (building == 'patriot') {
-                const data = await fetchPatriotPath([startID, endID]);
-                setDirection(data.direction);
-            }
-            if (building == 'chestnut') {
-                const data = await fetchChestnutPath([startID, endID]);
-                setDirection(data.direction);
-            }
+        if (path.currentPath) {
+            setDirection(path.currentPath.direction);
+            setStep(0);
         }
-        setupDirection(startID, endID, building);
-        setStep(0);
-    }, [startID, endID, building]);
+    }, [path.currentPath]);
+
+    function mapPoint(lat: number, lng: number) {
+        console.log('Map object:', map.map);
+        console.log('LatLng:', lat, lng);
+        console.log('Circle created:', leaflet.circle([lat, lng], { radius: 1 }));
+        console.log('🧭 Context map _leaflet_id:', (map.map as any)?._leaflet_id);
+        const circle = leaflet
+            .circle([lat, lng], {
+                color: 'red',
+                fillColor: '#f03',
+                fillOpacity: 0.5,
+                radius: 1,
+            })
+            .addTo(map.map!);
+        console.log('circle:', circle);
+    }
+
+    if (!path.currentPath) {
+        return;
+    }
 
     if (direction.length === 0) {
         return;
@@ -66,7 +83,13 @@ export function Directions({
                     <Button
                         disabled={step + 1 >= direction.length}
                         className="bg-accent disabled:bg-gray  disabled:cursor-not-allowed"
-                        onClick={() => setStep(step + 1)}
+                        onClick={() => {
+                            setStep(step + 1);
+                            mapPoint(
+                                path.currentPath!.path[step][0],
+                                path.currentPath!.path[step][1]
+                            );
+                        }}
                     >
                         Next
                     </Button>
