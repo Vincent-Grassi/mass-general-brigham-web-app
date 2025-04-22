@@ -43,13 +43,23 @@ const DirectoryComponent = ({ location }: { location: string }) => {
             <div className="grid grid-cols-2 gap-10">
                 {/* Export Button */}
                 <div className="flex flex-col items-center">
-                    <div className="bg-white rounded-xl shadow-md border-4 border-[#033F73] p-12 flex flex-col items-center">
+                    <div className="bg-white rounded-xl shadow-md border-4 border-primary p-12 flex flex-col items-center">
                         <img
                             src="/export-icon.png"
                             alt="Export Icon"
-                            className="w-auto h-60 border-secondary"
+                            className={`w-auto h-60 border-secondary ${
+                                !location ? 'opacity-50 grayscale' : ''
+                            }`}
                         />
-                        <Button className="cursor-pointer mt-8 px-9 py-5" onClick={handleExport}>
+                        <Button
+                            // className="cursor-pointer mt-8 px-9 py-5" onClick={handleExport}>
+                            // Export Directory
+                            onClick={handleExport}
+                            disabled={!location}
+                            className={`mt-8 px-9 py-5 ${
+                                !location ? 'opacity-50 cursor-not-allowed' : ''
+                            }`}
+                        >
                             Export Directory
                         </Button>
                     </div>
@@ -57,17 +67,24 @@ const DirectoryComponent = ({ location }: { location: string }) => {
 
                 {/* Import Section */}
                 <div className="flex flex-col items-center">
-                    <div className="bg-white rounded-xl shadow-md border-4 border-[#033F73] p-12 flex flex-col items-center">
+                    <div className="bg-white rounded-xl shadow-md border-4 border-primary p-12 flex flex-col items-center">
                         <img
                             src="/import-icon.png"
                             alt="Import Icon"
-                            className="w-auto h-60 border-secondary"
+                            className={`w-auto h-60 border-secondary ${
+                                !location ? 'opacity-50 grayscale' : ''
+                            }`}
                         />
                         <Button
-                            className="cursor-pointer mt-8 px-9 py-5"
                             onClick={() => setShowFileInput(true)}
+                            disabled={!location}
+                            className={`mt-8 px-9 py-5 ${!location ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
                             Import Directory
+                            {/*//     className="cursor-pointer mt-8 px-9 py-5"*/}
+                            {/*//     onClick={() => setShowFileInput(true)}*/}
+                            {/*// >*/}
+                            {/*//     Import Directory*/}
                         </Button>
                     </div>
                 </div>
