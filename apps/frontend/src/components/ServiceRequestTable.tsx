@@ -66,7 +66,7 @@ import {
     Security,
     Sanitation,
     Maintenance
-} from "@/components/backend/serviceReqsTypes"
+} from "@/components/formPackage/FormInterfaces.ts"
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
 

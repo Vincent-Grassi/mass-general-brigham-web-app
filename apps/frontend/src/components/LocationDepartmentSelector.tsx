@@ -32,7 +32,7 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
 
     // Fetch locations using the locations-json route.
     useEffect(() => {
-        axios.get<DirectoryRecord[]>(`${API_ROUTES.DIRECTORY}/locations-json`)
+        axios.get<DirectoryRecord[]>(`http://localhost:3001${API_ROUTES.DIRECTORY}/locations-json`)
             .then((res) => {
                 console.log('Fetched locations:', res.data);
                 const records = res.data;
@@ -48,7 +48,7 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
     // Fetch departments (physicianGroup) for the selected location.
     useEffect(() => {
         if (location) {
-            axios.get<string[]>(`${API_ROUTES.DIRECTORY}/by-location/${location}`)
+            axios.get<string[]>(`http://localhost:3001${API_ROUTES.DIRECTORY}/by-location/${location}`)
                 .then((res) => {
                     console.log('Fetched departments for', location, ':', res.data);
                     setDepartments(res.data);
