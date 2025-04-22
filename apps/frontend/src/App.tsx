@@ -1,5 +1,5 @@
 import React from 'react';
-import {  Outlet } from 'react-router-dom';
+import {  Outlet, useNavigate } from 'react-router-dom';
 // import ExamplePage from './routes/ExamplePage.tsx';
 // import AssignedPage from './routes/AssignedPage.tsx';
 // import EmployeePage from './routes/EmployeePage.tsx';
@@ -11,13 +11,32 @@ import {  Outlet } from 'react-router-dom';
 // //import DirectoryPage from './routes/DirectoryPage.tsx';
 import NavBar from './components/NavBarComponent.tsx';
 import PageFooter from "@/components/PageFooter.tsx";
+import { Auth0Provider } from "@auth0/auth0-react";
 
 function App() {
+
+    const navigate = useNavigate();
+
     return (
         <>
-            <NavBar />
-            <Outlet />
-            <PageFooter />
+            <Auth0Provider
+                useRefreshTokens
+                cacheLocation="localstorage"
+                domain="dev-v7f72xspedgptxsi.us.auth0.com"
+                clientId="QpZtSivVQS6lwjkJ46UGgaAe1p7pXNPN"
+                onRedirectCallback={(appState)=>{
+                    navigate(appState?.returnTo || window.location.pathname);
+                }}
+                authorizationParams={{
+                    redirectUri: window.location.origin,
+                    audience: "/api",
+                    scope:"openid profile email offline_access"
+                }}
+            >
+                <NavBar />
+                <Outlet />
+                <PageFooter />
+            </Auth0Provider>
 
         </>
     );

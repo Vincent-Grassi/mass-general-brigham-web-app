@@ -12,6 +12,7 @@ import {
     NavigationMenuTrigger,
     NavigationMenuViewport,
 } from "@/components/ui/navigation-menu"
+import AuthButtons from "@/components/auth-nav-component.tsx";
 
 const NavBar = () => {
     const navigate = useNavigate();
@@ -27,6 +28,7 @@ const NavBar = () => {
                             className="h-18 w-auto cursor-pointer"/>
                     </Link>
                 </div>
+                <AuthButtons/>
                 <div>
                     <NavigationMenu className="ml-25">
                         <NavigationMenuList>
@@ -86,6 +88,7 @@ const NavBar = () => {
 
                 <Button className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
                         onClick={() => navigate('/login')}>Login</Button>
+
             </div>
         </nav>
     )
