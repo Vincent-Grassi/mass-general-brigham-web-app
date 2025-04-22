@@ -9,16 +9,18 @@ echo "BACKEND_PORT: $BACKEND_PORT"
 echo "BACKEND_URL: $BACKEND_URL"
 echo "NODE_ENV: $NODE_ENV"
 
-export POSTGRES_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?schema=public
-echo "POSTGRES_URL: ${POSTGRES_URL}"
+# POSTGRES_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?schema=public
+#echo "POSTGRES_URL: ${POSTGRES_URL}"
+
+echo "POSTGRES_URL: $POSTGRES_URL"
 
 # Wait for Postgres to be ready
-echo "Waiting for PostgreSQL to be ready..."
-until pg_isready -h "$POSTGRES_HOST" -p "$POSTGRES_PORT" -U "$POSTGRES_USER" > /dev/null 2>&1; do
-  echo "PostgreSQL is unavailable - sleeping"
-  sleep 2
-done
-echo "PostgreSQL is up - continuing"
+#echo "Waiting for PostgreSQL to be ready..."
+#until pg_isready -h "$POSTGRES_HOST" -p "$POSTGRES_PORT" -U "$POSTGRES_USER" > /dev/null 2>&1; do
+#  echo "PostgreSQL is unavailable - sleeping"
+#  sleep 2
+#done
+#echo "PostgreSQL is up - continuing"
 
 # Push schema to DB
 yarn workspace database push
