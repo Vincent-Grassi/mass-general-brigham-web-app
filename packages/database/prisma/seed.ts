@@ -1837,9 +1837,9 @@ async function main() {
                 destinationBuilding: 'patriot',
             },
             {
-                originID: '7',
+                originID: '6',
                 originBuilding: 'patriot',
-                destinationID: '10',
+                destinationID: '7',
                 destinationBuilding: 'patriot',
             },
             {
@@ -2185,10 +2185,44 @@ async function main() {
                 floor: 1,
                 type: 'entrance',
             },
+            {
+                id: '2',
+                building: 'faulkner',
+                longitude: -71.12791851163,
+                latitude: 42.30209665933296,
+                floor: 1,
+                type: 'entrance',
+            },
+            {
+                id: '3',
+                building: 'faulkner',
+                longitude: -71.12790879097,
+                latitude: 42.30198463972239,
+                floor: 1,
+                type: 'entrance',
+            },
         ],
         skipDuplicates: true,
     });
 
+    // Faulkner Edges
+    await prismaClient.edges.createMany({
+        data: [
+            {
+                originID: '1',
+                originBuilding: 'faulkner',
+                destinationID: '2',
+                destinationBuilding: 'faulkner',
+            },
+            {
+                originID: '2',
+                originBuilding: 'faulkner',
+                destinationID: '3',
+                destinationBuilding: 'faulkner',
+            },
+        ],
+        skipDuplicates: true,
+    });
     console.log('seed done');
 }
 
