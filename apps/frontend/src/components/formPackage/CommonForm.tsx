@@ -10,7 +10,7 @@ import {FieldConfig} from "@/components/formPackage/FormBuilder.tsx";
 import {ServiceReq} from "./FormInterfaces";
 import { z } from 'zod';
 import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
-
+import {EmployeeIDField} from "@/components/formPackage/EmployeeID.tsx";
 
 // Common schema using shared values from service request to populate the form
 export const commonSchema = z.object({
@@ -40,7 +40,7 @@ export const commonDefaults: Partial<CommonFormValues> = {
 // Creates the different FieldConfigs based on the type of form field, name, and label
 export const CommonFields: FieldConfig<ServiceReq>[] = [
     // Employee ID's Field
-    { type: 'input',    name: 'employeeID',  label: 'Employee ID' },
+    { type: 'custom',   name: 'employeeID',  render: () => <EmployeeIDField />,},
 
     // Priority Field
     {

@@ -19,7 +19,7 @@ import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
 import pathfinding from './routes/pathfinding.ts';
 import mapeditor from './routes/mapeditor.ts';
-import * as process from "node:process";
+import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
 
 const app: Express = express(); // Setup the backend
@@ -64,7 +64,6 @@ app.get('/mapeditor', (req, res) => {
     res.send('Mapeditor Page');
 });
 
-
 // Setup generic middlewear
 app.use(
     logger('dev', {
@@ -108,18 +107,18 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     next(createError(404));
 });
 
-app.use("/healthcheck",function(req,res): void{
+app.use('/healthcheck', function (req, res): void {
     res.sendStatus(200);
-})
+});
 
-if(!process.env["VITETEST"]){
+if (!process.env['VITETEST']) {
     app.use(
         auth({
-            audience: "/api",
-            issuerBaseURL: "https://dev-v7f72xspedgptxsi.us.auth0.com/",
-            tokenSigningAlg: "RS256",
+            audience: '/api',
+            issuerBaseURL: 'https://dev-v7f72xspedgptxsi.us.auth0.com/',
+            tokenSigningAlg: 'RS256',
         })
-    )
+    );
 }
 
 /**
