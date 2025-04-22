@@ -1,4 +1,6 @@
 import React from 'react';
+import { useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate} from 'react-router-dom';
@@ -12,9 +14,24 @@ import {
     NavigationMenuTrigger,
     NavigationMenuViewport,
 } from "@/components/ui/navigation-menu"
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const NavBar = () => {
     const navigate = useNavigate();
+
+const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+
+useEffect(() => {
+    const loggedIn = localStorage.getItem("isAdminLoggedIn") === "true";
+    setIsAdminLoggedIn(loggedIn);
+}, []);
 
     return (
         <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
@@ -80,8 +97,44 @@ const NavBar = () => {
                            className="w-full outline-none bg-transparent text-[#122140] text-sm"/>
                 </div>
 
-                <Button className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
-                        onClick={() => navigate('/login')}>Login</Button>
+                {isAdminLoggedIn ? (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost"
+                                    className="text-white bg-secondary px-3 py-2 flex flex-col justify-center items-center gap-[4px] h-10 w-10"
+                                    aria-label="Settings Menu"
+                            >
+                                <div className="w-6 h-[2px] bg-white rounded" />
+                                <div className="w-6 h-[2px] bg-white rounded" />
+                                <div className="w-6 h-[2px] bg-white rounded" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Settings</DropdownMenuLabel>
+                            <DropdownMenuItem onClick={() => navigate('/directory-admin')}>Directory</DropdownMenuItem>
+                            <DropdownMenuItem>Preferences</DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => {
+                                localStorage.setItem("isAdminLoggedIn", "false");
+                                setIsAdminLoggedIn(false);
+                                navigate('/');
+                            }}>Logout</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                ) : (
+                    <Button className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                            onClick={() => navigate('/login')}>Login
+                    </Button>
+
+                    // <Button className="bg-secondary text-white border-white rounded-full px-5 py-2"
+                    //         onClick={() => {
+                    //             localStorage.setItem("isAdminLoggedIn", "true");
+                    //             setIsAdminLoggedIn(true);
+                    //             navigate('/');
+                    //         }}>Login
+                    //         </Button>
+                )
+                }
             </div>
         </nav>
     )
