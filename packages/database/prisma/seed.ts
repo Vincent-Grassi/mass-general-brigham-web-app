@@ -2173,6 +2173,21 @@ async function main() {
         skipDuplicates: true,
     });
 
+    // Faulkner 1st floor Nodes
+    await prismaClient.nodes.createMany({
+        data: [
+            {
+                id: '1',
+                building: 'faulkner',
+                longitude: -71.1285514,
+                latitude: 42.301336,
+                floor: 1,
+                type: 'entrance',
+            },
+        ],
+        skipDuplicates: true,
+    });
+
     console.log('seed done');
 }
 
