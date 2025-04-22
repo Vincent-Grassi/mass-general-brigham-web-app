@@ -70,6 +70,7 @@ import {
 } from "@/components/backend/serviceReqsTypes"
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 export type InterpreterRow = {
     key: string;
     id: string
@@ -224,12 +225,7 @@ export default function InterpreterDataTable() {
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = useState({})
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-    const [sorting, setSorting] = useState<SortingState>([
-        {
-            id: "name",
-            desc: false,
-        },
-    ]);
+    const [sorting, setSorting] = useState<SortingState>([]);
 
     useEffect(() => {
         async function load() {
@@ -645,54 +641,148 @@ export default function InterpreterDataTable() {
 
                 </div>
 
+
                 {showPopup && popupData && (
+
+                    // <div
+                    //     className="absolute"
+                    //     style={{
+                    //         top: `${popupPosition.top}px`,
+                    //         left: `${popupPosition.left}px`,
+                    //     }}
+                    //     onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                    // >
+                    //     <div className="bg-white p-4 shadow-lg rounded-md">
+                    //         <p>Employee: {popupData.employeeName}</p>
+                    //         <p>Room: {popupData.roomNumber}</p>
+                    //         <p>Department: {popupData.department}</p>
+                    //         <p>Time: {popupData.requestTime}</p>
+                    //         <p>Status: {popupData.status}</p>
+                    //         {popupData.languageInterpreter && (
+                    //             <div>
+                    //                 <h4>Request: Language Interpreter</h4>
+                    //                 <p>Patient: {popupData.languageInterpreter.patient}</p>
+                    //                 <p>Language: {popupData.languageInterpreter.language}</p>
+                    //             </div>
+                    //         )}
+                    //
+                    //         {popupData.security && (
+                    //             <div>
+                    //                 <h4>Request: Security</h4>
+                    //                 <p>Assistance Needed: {popupData.security.asstNeeded}</p>
+                    //                 <p>Need MHP: {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                    //             </div>
+                    //         )}
+                    //
+                    //         {popupData.sanitation && (
+                    //             <div>
+                    //                 <h4>Request: Sanitation</h4>
+                    //                 <p>Sanitation Type: {popupData.sanitation.sanitationType}</p>
+                    //                 <p>Description: {popupData.sanitation.description}</p>
+                    //             </div>
+                    //         )}
+                    //
+                    //         {popupData.maintenance && (
+                    //             <div>
+                    //                 <h4>Request: Maintenance</h4>
+                    //                 <p>Reason: {popupData.maintenance.reason}</p>
+                    //                 <p>Category: {popupData.maintenance.category}</p>
+                    //             </div>
+                    //         )}
+                    //     </div>
+                    // </div>
                     <div
-                        className="absolute"
-                        style={{
-                            top: `${popupPosition.top}px`,
-                            left: `${popupPosition.left}px`,
-                        }}
-                        onMouseLeave={handleClosePopup} // Hide popup on mouse leave
-                    >
-                        <div className="bg-white p-4 shadow-lg rounded-md">
+                            className="absolute"
+                            style={{
+                                top: `${popupPosition.top}px`,
+                                left: `${popupPosition.left}px`,
+                            }}
+                            onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                        >
+
+                    <Card className={cn("w-[380px]")}>
+                        <CardHeader className="text-center">
+                            <CardTitle className="text-1xl">Request Information</CardTitle>
+                        </CardHeader>
+                        <hr className="bg-primary"/>
+                        <CardContent className="grid gap-4">
                             <p>Employee: {popupData.employeeName}</p>
-                            <p>Room: {popupData.roomNumber}</p>
-                            <p>Department: {popupData.department}</p>
-                            <p>Time: {popupData.requestTime}</p>
-                            <p>Status: {popupData.status}</p>
-                            // starts to display information specific to form
-                            {popupData.languageInterpreter && (
-                                <div>
-                                    <h4>Request: Language Interpreter</h4>
-                                    <p>Patient: {popupData.languageInterpreter.patient}</p>
-                                    <p>Language: {popupData.languageInterpreter.language}</p>
-                                </div>
-                            )}
+                                     <p>Room: {popupData.roomNumber}</p>
+                                     <p>Department: {popupData.department}</p>
+                                     <p>Time: {popupData.requestTime}</p>
+                                        <p>
+                                            Status:{' '}
+                                            <Badge
+                                                className={cn(
+                                                    popupData.status === 'Assigned'
+                                                        ? 'bg-blue-400 text-whitee'
+                                                        : popupData.status === 'Unassigned'
+                                                            ? 'bg-blue-300 text-white'
+                                                            : popupData.status === 'Done'
+                                                                ? 'bg-blue-900 text-white'
+                                                                : popupData.status === 'Working'
+                                                                    ? 'bg-blue-600 text-white'
+                                                                    : 'bg-neutral-500 text-white',
+                                                    'px-2 py-1 rounded'
+                                                )}
+                                            >
+                                                {popupData.status}
+                                            </Badge>
+                                        </p>
+                                    <p>
+                                        Priority:{' '}
+                                        <Badge
+                                            className={cn(
+                                                popupData.priority === 'Low'
+                                                    ? 'bg-green-500 text-white'
+                                                    : popupData.priority === 'Medium'
+                                                        ? 'bg-amber-400 text-white'
+                                                        : popupData.priority === 'High'
+                                                            ? 'bg-orange-500 text-white'
+                                                            : popupData.priority === 'Emergency'
+                                                                ? 'bg-red-500 text-white'
+                                                                : 'bg-neutral-500 text-white',
+                                                'px-2 py-1 rounded'
+                                            )}
+                                        >
+                                            {popupData.priority}
+                                        </Badge>
+                                    </p>
 
-                            {popupData.security && (
-                                <div>
-                                    <h4>Request: Security</h4>
-                                    <p>Assistance Needed: {popupData.security.asstNeeded}</p>
-                                    <p>Need MHP: {popupData.security.needMHP ? 'Yes' : 'No'}</p>
-                                </div>
-                            )}
+                                     {popupData.languageInterpreter && (
+                                        <div>
+                                            <h4>Request: Language Interpreter</h4>
+                                            <p>Patient: {popupData.languageInterpreter.patient}</p>
+                                            <p>Language: {popupData.languageInterpreter.language}</p>
+                                        </div>
+                                    )}
 
-                            {popupData.sanitation && (
-                                <div>
-                                    <h4>Request: Sanitation</h4>
-                                    <p>Sanitation Type: {popupData.sanitation.sanitationType}</p>
-                                    <p>Description: {popupData.sanitation.description}</p>
-                                </div>
-                            )}
+                                    {popupData.security && (
+                                        <div>
+                                            <h4>Request: Security</h4>
+                                            <p>Assistance Needed: {popupData.security.asstNeeded}</p>
+                                            <p>Need MHP: {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                                        </div>
+                                    )}
 
-                            {popupData.maintenance && (
-                                <div>
-                                    <h4>Request: Maintenance</h4>
-                                    <p>Reason: {popupData.maintenance.reason}</p>
-                                    <p>Category: {popupData.maintenance.category}</p>
-                                </div>
-                            )}
-                        </div>
+                                    {popupData.sanitation && (
+                                        <div>
+                                            <h4>Request: Sanitation</h4>
+                                            <p>Sanitation Type: {popupData.sanitation.sanitationType}</p>
+                                            <p>Description: {popupData.sanitation.description}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.maintenance && (
+                                        <div>
+                                            <h4>Request: Maintenance</h4>
+                                            <p>Reason: {popupData.maintenance.reason}</p>
+                                            <p>Category: {popupData.maintenance.category}</p>
+                                        </div>
+                                    )}
+                        </CardContent>
+
+                    </Card>
                     </div>
                 )}
 
