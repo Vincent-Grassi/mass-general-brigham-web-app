@@ -358,7 +358,7 @@ export default function InterpreterDataTable() {
             return;
         }
 
-        const { roomNumber, status, priority } = editingRow;
+        const { roomNumber, status, priority, comments, maintenance, sanitation, languageInterpreter, security} = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map(r => r.original.key);
 
@@ -369,6 +369,11 @@ export default function InterpreterDataTable() {
                         roomNum:  roomNumber,
                         status:   status,
                         priority: priority,
+                        comments: comments,
+                        languageInterpreter: languageInterpreter,
+                        maintenance: maintenance,
+                        sanitation: sanitation,
+                        security: security,
                     })
                 )
             );
@@ -380,6 +385,10 @@ export default function InterpreterDataTable() {
                             roomNumber,
                             status,
                             priority,
+                            languageInterpreter,
+                            maintenance,
+                            sanitation,
+                            security,
                         }
                         : item
                 )
@@ -731,6 +740,88 @@ export default function InterpreterDataTable() {
                                             onChange={(e) => setEditingRow((prev) => ({ ...prev!, priority: e.target.value }))}
                                         />
                                     </div>
+                                    <div>
+                                        <Label>Comments</Label>
+                                        <Input
+                                            value={editingRow.comments}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, comments: e.target.value }))}
+                                        />
+                                    </div>
+                                    {editingRow.languageInterpreter && (
+                                        <>
+                                            <div>
+                                                <Label>Language</Label>
+                                                <Input
+                                                    value={editingRow.languageInterpreter?.language}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, language: e.target.value,},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Patient</Label>
+                                                <Input
+                                                    value={editingRow.languageInterpreter?.patient}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, patient: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {editingRow.maintenance && (
+                                        <>
+                                            <div>
+                                                <Label>Category</Label>
+                                                <Input
+                                                    value={editingRow.maintenance?.category}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, category: e.target.value,},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Reason</Label>
+                                                <Input
+                                                    value={editingRow.maintenance?.reason}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, reason: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {editingRow.security && (
+                                        <>
+                                            <div>
+                                                <Label>Need More Help</Label>
+                                                <Input
+                                                    value={editingRow.security?.needMHP ? 'Yes' : 'No'}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, needMHP: e.target.value === 'Yes',},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Level of Assistance</Label>
+                                                <Input
+                                                    value={editingRow.security?.asstNeeded}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, asstNeeded: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {editingRow.sanitation && (
+                                        <>
+                                            <div>
+                                                <Label>Sanitation Type</Label>
+                                                <Input
+                                                    value={editingRow.sanitation?.sanitationType}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, sanitationType: e.target.value,},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Description</Label>
+                                                <Input
+                                                    value={editingRow.sanitation?.description}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, description: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
                                 </>
                             )}
                         </div>

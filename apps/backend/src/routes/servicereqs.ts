@@ -70,23 +70,55 @@ router.delete('/:id', async (req: Request, res: Response) => {
 router.put('/:id', async (req: Request, res: Response) => {
     try {
         const requestID = parseInt(req.params.id, 10);
-        const { status, priority, department, hospital, roomNum } = req.body;
-        const parsedRoomNum = parseInt(roomNum, 10);
+        const { status, priority, department, hospital, roomNum, languageInterpreter, maintenance, security, sanitation, comments } = req.body;
+        const data: any = {
+            roomNum: parseInt(roomNum, 10),
+            status,
+            priority,
+            comments,
+        }
 
-        console.log('Incoming request body:', req.body);
+        if(languageInterpreter){
+            data.languageInterpreter = {
+                update: {
+                    language: languageInterpreter.language,
+                    patient: languageInterpreter.patient,
+                }
+            }
+        }
 
-        //snedin g to backend with updated data
+        if(sanitation){
+            data.sanitation = {
+                update: {
+                    sanitationType: sanitation.sanitationType,
+                    description: sanitation.description,
+                }
+            }
+        }
+
+        if(maintenance){
+            data.maintenance = {
+                update: {
+                    category: maintenance.category,
+                    reason: maintenance.reason,
+                }
+            }
+        }
+
+        if(security){
+            data.security = {
+                update: {
+                    needMHP: security.needMHP,
+                    asstNeeded: security.asstNeeded,
+                }
+            }
+        }
+
         const updatedRecord = await PrismaClient.serviceReq.update({
-            // where is for whcihc record to update
             where: {
                 id: requestID,
             },
-            // new data to update
-            data: {
-                roomNum: parsedRoomNum,
-                status,
-                priority,
-            },
+            data,
         });
 
         res.status(200).json({
