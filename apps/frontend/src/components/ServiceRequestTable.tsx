@@ -6,8 +6,8 @@ import {
     AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent, AlertDialogDescription,
-    AlertDialogFooter, AlertDialogTitle,
+    AlertDialogContent,
+    AlertDialogFooter,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -70,8 +70,6 @@ import {
 } from "@/components/backend/serviceReqsTypes"
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
-import {toast} from "sonner";
-
 export type InterpreterRow = {
     key: string;
     id: string
@@ -82,17 +80,12 @@ export type InterpreterRow = {
     requestTime: string
     status: string
     priority: string
+    comments?: string
     languageInterpreter?: LanguageInterpreter
     security?: Security
     sanitation?: Sanitation
     maintenance?: Maintenance
 }
-
-const multiColumnFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue) => {
-    const searchableRowContent = `${row.original.employeeName} `.toLowerCase();
-    const searchTerm = (filterValue ?? "").toLowerCase();
-    return searchableRowContent.includes(searchTerm);
-};
 
 const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
     if (!filterValue?.length) return true;
@@ -223,7 +216,6 @@ export default function InterpreterDataTable() {
 
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
-    const [filter, setFilter] = useState<string>("")
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: 10,
@@ -249,6 +241,7 @@ export default function InterpreterDataTable() {
                     employeeName: item.employee?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
                     department: item.department,
+                    comments: item.comments,
                     requestTime: new Date(item.requestTime).toLocaleString(),
                     status: item.status,
                     priority: item.priority,
@@ -351,75 +344,69 @@ export default function InterpreterDataTable() {
     const handleEditClick = (row: Row<InterpreterRow>) => {
         setEditingRow(row.original);
         setShowEditDialog(true);
+        row.toggleSelected(true);
     };
 
-    const handleSaveEdit = async () => {
-        const selectedID = Object.keys(rowSelection);
-        const selectedDBID = selectedID
-            .map(ID => {
-                const row = data.find(item => item.id === ID);
-                return row ? row.key : null;
-            })
-            .filter(Boolean);
 
-        if (editingRow) {
-            try {
-                //
-                await Promise.all(
-                    selectedDBID.map(async (DBID) => {
-                        try {
-                            // sending edits to the backend
-                            const response = await axios.put(`http://localhost:3001/api/servicereqs/${DBID}`, {
-                                roomNum: editingRow.roomNumber,
-                                status: editingRow.status,
-                                priority: editingRow.priority,
-                            });
+    /**
+     * Function that handles editing a row from frontend to database
+     */
+    const handleSaveEdit = async (): Promise<void> => {
 
-                            if (response.status === 200) {
-                                // this would also do local changes
-                                const updatedData = data.map((item) =>
-                                    item.id === editingRow.id ? editingRow : item
-                                );
-                                setData(updatedData);
-                                setShowEditDialog(false);
-                                toast.success("Record updated successfully!");
-                            }
-                        } catch (error) {
-                            console.error('Error updating record:', error);
-                            toast.error('Failed to update the record. Please try again.');
-                        }
+        if (!editingRow) {
+            console.error("Nothing to edit.");
+            return;
+        }
+
+        const { roomNumber, status, priority } = editingRow;
+        const selectedRows = table.getSelectedRowModel().flatRows;
+        const selectedDBIDs = selectedRows.map(r => r.original.key);
+
+        try {
+            await Promise.all(
+                selectedDBIDs.map(DBID =>
+                    axios.put(`http://localhost:3001/api/servicereqs/${DBID}`, {
+                        roomNum:  roomNumber,
+                        status:   status,
+                        priority: priority,
                     })
-                );
-            } catch (error) {
-                console.error('Error saving edits:', error);
-                toast.error('Failed to save the edits. Please try again.');
-            }
+                )
+            );
+            setData(prev =>
+                prev.map(item =>
+                    selectedDBIDs.includes(item.key)
+                        ? {
+                            ...item,
+                            roomNumber,
+                            status,
+                            priority,
+                        }
+                        : item
+                )
+            );
+            setRowSelection({});
+            setShowEditDialog(false);
+        } catch (error) {
+            console.error("Error updating record(s):", error);
         }
     };
 
 
-
-
-
-
-
+    /**
+     * Function that handles deleting row(s) from frontend to database
+     */
     const handleDeleteRows = async () => {
-        const selectedID = Object.keys(rowSelection);
-        const selectedDBID = selectedID
-            .map(ID => {
-                const row = data.find(item => item.id === ID);
-                return row ? row.key : null;
-            })
-            .filter(Boolean);
+        const selectedRows = table.getSelectedRowModel().flatRows;
+        const selectedDBIDs = selectedRows.map(r => r.original.key);
 
-        if (selectedDBID.length > 0) {
+        if (selectedDBIDs.length > 0) {
             try {
                 await Promise.all(
-                    selectedDBID.map(DBID =>
+                    selectedDBIDs.map(DBID =>
                         axios.delete(`http://localhost:3001/api/servicereqs/${DBID}`)
                     )
                 );
-                const updatedData = data.filter(item => !selectedDBID.includes(item.key));
+                const updatedData = data.filter(item => !selectedDBIDs.includes(item.key));
                 setData(updatedData);
                 setRowSelection({});
                 setShowDeleteConfirm(false);
