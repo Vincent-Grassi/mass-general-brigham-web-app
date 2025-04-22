@@ -70,6 +70,6 @@ export class DijkstraPathfindingStrategy implements IPathfindingStrategy {
             }
         }
 
-        return path;
+        return path.reverse();
     }
 }

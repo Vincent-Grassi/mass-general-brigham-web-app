@@ -67,7 +67,7 @@ export class Graph {
         for (let i = 0; i < path_nodes.length; i++) {
             path_positions.push([path_nodes[i].getLatitude(), path_nodes[i].getLongitude()]);
         }
-        return path_positions.reverse();
+        return path_positions;
     }
 
     public setPathfindingStrategy(new_strategy: 'dijkstra' | 'none' | IPathfindingStrategy): void {
