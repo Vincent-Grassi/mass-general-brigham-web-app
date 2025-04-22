@@ -68,7 +68,6 @@ import {
     Sanitation,
     Maintenance
 } from "@/components/backend/serviceReqsTypes"
-import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 export type InterpreterRow = {
