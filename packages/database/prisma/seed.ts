@@ -341,6 +341,7 @@ async function main() {
         data: [{ id: 2001, patient: 'Jane Smith', language: 'Spanish' }],
         skipDuplicates: true,
     });
+
     await prismaClient.directory.createMany({
         data: [
             {
@@ -2179,8 +2180,8 @@ async function main() {
             {
                 id: '1',
                 building: 'faulkner',
-                longitude: -71.1285514,
-                latitude: 42.301336,
+                longitude: -71.128317,
+                latitude: 42.301468,
                 floor: 1,
                 type: 'entrance',
             },

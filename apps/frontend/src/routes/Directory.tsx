@@ -90,7 +90,7 @@ const Directory = () => {
         { name: 'Urgent Care', endfloor1: 4, endfloor2: 22, endfloor3: 1 },
         //Floor 4
         { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
-        { name: 'Community Room', endfloor1: 7, endfloor2: 22, endfloor3: 38 },
+        { name: 'Community Room', endfloor1: 10, endfloor2: 22, endfloor3: 38 },
         { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
         //Floor 3
         { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },

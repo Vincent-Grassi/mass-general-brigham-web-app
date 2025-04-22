@@ -1,5 +1,6 @@
 import MapContainer from '/src/components/Maps/MapContainer.tsx';
-import Chestnut from '../../../public/partriotplace-20-1-22-3.png';
+// import Chestnut from '../../../public/partriotplace-20-1-22-3.png';
+import Faulkner from '../../../public/faulknermapfromwong.svg';
 import { fetchChestnutPath } from '@/components/backend/pathfinding';
 
 export default function FaulknerMap1({
@@ -17,12 +18,12 @@ export default function FaulknerMap1({
     }
     return (
         <MapContainer
-            overlayImage={Chestnut as string}
+            overlayImage={Faulkner as string}
             bounds={[
-                [42.32791996342603, -71.15113540939724],
-                [42.32490187550619, -71.14515578962148],
+                [42.30299711631394, -71.13076884802399],
+                [42.299807963761516, -71.12509254160525],
             ]}
-            center={[42.32578125688653, -71.14968776471345]}
+            center={[42.301468, -71.128317]}
             fetchPath={fetchPath}
             pathParams={['20', parkingID.toString(), '3', departmentID.toString()]}
         />
