@@ -17,7 +17,6 @@ import NotificationComponent from "@/components/NotificationComponent.tsx";
 function App() {
     return (
         <>
-            <NotificationComponent />
             <NavBar />
             <Outlet />
             <PageFooter />
