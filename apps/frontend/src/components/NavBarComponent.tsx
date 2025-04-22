@@ -126,13 +126,6 @@ useEffect(() => {
                             onClick={() => navigate('/login')}>Login
                     </Button>
 
-                    // <Button className="bg-secondary text-white border-white rounded-full px-5 py-2"
-                    //         onClick={() => {
-                    //             localStorage.setItem("isAdminLoggedIn", "true");
-                    //             setIsAdminLoggedIn(true);
-                    //             navigate('/');
-                    //         }}>Login
-                    //         </Button>
                 )
                 }
             </div>
