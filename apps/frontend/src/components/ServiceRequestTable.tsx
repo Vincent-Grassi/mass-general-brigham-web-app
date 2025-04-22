@@ -432,7 +432,7 @@ export default function InterpreterDataTable() {
                         />
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Columns3 className="ml-2" />View
                                 </Button>
                             </DropdownMenuTrigger>
@@ -453,7 +453,7 @@ export default function InterpreterDataTable() {
                         </DropdownMenu>
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Filter
                                         className="ml-2"
                                     />
@@ -490,11 +490,11 @@ export default function InterpreterDataTable() {
                     </div>
 
                     {/* create request and delete button aligned to table on right */}
-                    <div className="ml-auto">
+                    <div className="flex justify-end items-center gap-4">
                         {Object.keys(rowSelection).length > 0 && (
                             <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                    <Button variant="outline" className="bg-primary flex items-center">
                                         <Trash size={16} className="mr-2 opacity-60" />
                                         Delete
                                         <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
@@ -521,7 +521,7 @@ export default function InterpreterDataTable() {
                         )}
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
                                     Create Request
                                 </Button>
@@ -547,11 +547,11 @@ export default function InterpreterDataTable() {
                     </div>
                 </div>
 
-                <div className="rounded-md border-4 border-solid border-[#033F73]">
+                <div className="rounded-md border-4 border-solid border-primary">
                     <Table className="bg-white">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow className="border-b-4 border-[#033F73] relative group" key={headerGroup.id}>
+                                <TableRow className="border-b-4 border-primary" key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
                                         <TableHead
                                             key={header.id}
@@ -624,9 +624,10 @@ export default function InterpreterDataTable() {
 
                                         ))}
 
-                                        <TableCell className="absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                                            <Button variant="outline" className="flex items-center" onClick={() => handleEditClick(row)}>
-                                                <Pencil className="opacity-100" size={16} strokeWidth={2} />
+                                        <TableCell className="relative p-0 w-12">
+                                            <Button variant="outline"
+                                                className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200" onClick={() => handleEditClick(row)}>
+                                                <Pencil size={16} strokeWidth={1} />
                                             </Button>
                                         </TableCell>
 
@@ -758,7 +759,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.firstPage()}
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to first page"
@@ -771,7 +772,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.previousPage()}
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to previous page"
@@ -784,7 +785,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.nextPage()}
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to next page"
@@ -797,7 +798,7 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.lastPage()}
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to last page"
