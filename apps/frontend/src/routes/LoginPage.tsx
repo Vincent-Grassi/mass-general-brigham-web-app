@@ -50,6 +50,8 @@ const LoginPage = () => {
         localStorage.setItem('isAdminLoggedIn', 'true');
         alert('Logged In as Administrator');
         window.location.href = '/';
+        alert('Logged In as Administrator.');
+        navigate('/directory');
     }
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {

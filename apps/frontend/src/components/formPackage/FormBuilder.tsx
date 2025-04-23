@@ -65,7 +65,7 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
     // Creates an array of FieldConfigs with CommonFields populating first and the specific fields and then comments
     const combinedFields = React.useMemo(() => {
         const commons = CommonFields.slice()
-        const [comments] = commons.splice(7, 6) // Removes comments which is the eigth element in Common form
+        const [comments] = commons.splice(6, 5) // Removes comments which is the eigth element in Common form
         return [
             ...commons,
             ...specificFields,
