@@ -3145,12 +3145,12 @@ async function main() {
                 destinationID: '1',
                 destinationBuilding: 'faulkner',
             },
-            // {
-            //     originID: '22',
-            //     originBuilding: 'faulkner',
-            //     destinationID: '28',
-            //     destinationBuilding: 'faulkner',
-            // },
+            {
+                originID: '22',
+                originBuilding: 'faulkner',
+                destinationID: '28',
+                destinationBuilding: 'faulkner',
+            },
             {
                 originID: '28',
                 originBuilding: 'faulkner',
