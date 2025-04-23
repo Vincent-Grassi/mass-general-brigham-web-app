@@ -18,6 +18,10 @@ export class dfsPathfindingStrategy implements IPathfindingStrategy {
         //store the adjacent nodes to for node in the graph
         const adjacents = new Map<string, PathfindingNode[]>();
 
+        nodes.forEach((_node, id) => {
+            adjacents.set(id, []);
+        });
+
         //fill all the adjacent nodes using the edges
         for (const edge of edges) {
             const node_a = edge.getNodeA().getID();
