@@ -68,11 +68,9 @@ const DirectoryAdmin = () => {
                 />
             </div>
             <div className="flex justify-center"></div>
-            {selectedLocation && (
-                <div className="w-full flex justify-center mt-12">
-                    <DirectoryComponent location={selectedLocation} />
-                </div>
-            )}
+            <div className="w-full flex justify-center mt-12">
+                <DirectoryComponent location={selectedLocation} />
+            </div>
         </div>
     );
 };
