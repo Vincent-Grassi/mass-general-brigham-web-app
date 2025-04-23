@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { IconVolume } from '@tabler/icons-react';
 import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
 
+//This makes sure voices are all loaded in, dont comment out
+speechSynthesis.getVoices();
+
 function textToSpeech(text: string) {
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = 'en-US';
