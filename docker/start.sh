@@ -10,7 +10,7 @@ echo "BACKEND_URL: $BACKEND_URL"
 echo "NODE_ENV: $NODE_ENV"
 
 
-export POSTGRES_URL=postgresql://postgres:6kkno98jZplMb4OgMv1i@softeng-db.chc0kyqg0czv.us-east-2.rds.amazonaws.com:5432/postgres?schema=public
+export POSTGRES_URL=postgresql://postgres:postgres@localhost:5432/postgres?schema=public
 echo "POSTGRES_URL: ${POSTGRES_URL}"
 
 #echo "POSTGRES_URL: $POSTGRES_URL"
