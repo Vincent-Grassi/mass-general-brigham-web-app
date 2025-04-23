@@ -36,13 +36,29 @@ export function useMapContext() {
 
 type PointContextType = {
     point: [number, number] | null;
-    setPoint: (point: point | null) => void;
+    setPoint: (point: [number, number] | null) => void;
 };
 
 export const PointContext = createContext<PointContextType | null>(null);
 
 export function usePointContext() {
     const context = useContext(PointContext);
+    if (!context) {
+        console.log('point is undefined');
+        throw new Error('point is undefined');
+    }
+    return context;
+}
+
+type AlgoContextType = {
+    algo: string;
+    setAlgo: (algo: string) => void;
+};
+
+export const AlgoContext = createContext<AlgoContextType | null>(null);
+
+export function useAlgoContext() {
+    const context = useContext(AlgoContext);
     if (!context) {
         console.log('point is undefined');
         throw new Error('point is undefined');
