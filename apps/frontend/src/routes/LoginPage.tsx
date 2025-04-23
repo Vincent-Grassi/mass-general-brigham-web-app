@@ -47,7 +47,10 @@ const LoginPage = () => {
 
     function adminLogin(username: string) {
         localStorage.setItem('username', username);
+        localStorage.setItem('isAdminLoggedIn', 'true');
         alert('Logged In as Administrator');
+        window.location.href = '/';
+        alert('Logged In as Administrator.');
         navigate('/directory');
     }
 
