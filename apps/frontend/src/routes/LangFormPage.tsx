@@ -5,13 +5,15 @@ import LanguageInterpreterRequestPage from "@/components/formPackage/LangaugeInt
 
 const LangFormPage = () => {
     return (
+        <div className="p-10 bg-gradient-to-t from-secondary via-white to-secondary">
         <div className="p-10">
             {/*<h1 className="font-bold text-3xl pb-4">Interpreter Request Form</h1>*/}
             <LanguageInterpreterRequestPage></LanguageInterpreterRequestPage>
             <Link to="/">
-                <Button className="inline-flex items-center text-md font-bold border-1 border-black bg-white text-black">← Go Back
+                <Button className="inline-flex items-center border-1 border-black bg-white text-black">← Go Back
                 </Button>
             </Link>
+        </div>
         </div>
     );
 };

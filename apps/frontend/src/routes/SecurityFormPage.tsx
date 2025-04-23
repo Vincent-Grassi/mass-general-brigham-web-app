@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 
 const SecurityFormPage = () => {
     return (
+        <div className="p-10 bg-gradient-to-t from-secondary via-white to-secondary">
         <div className="p-10">
             {/*<h1 className="font-bold text-3xl pb-4">Security Request Form</h1>*/}
             {/*<h4>Claire Desrosiers and Vincent Grassi</h4>*/}
@@ -13,6 +14,7 @@ const SecurityFormPage = () => {
                 <Button className="inline-flex items-center text-md font-bold border-1 border-black bg-white text-black">← Go Back
                 </Button>
             </Link>
+        </div>
         </div>
     );
 };
