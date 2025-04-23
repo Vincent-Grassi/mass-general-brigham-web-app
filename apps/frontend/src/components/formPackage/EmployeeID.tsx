@@ -3,7 +3,7 @@ import { useAuth0 } from '@auth0/auth0-react';
 import { useFormContext } from 'react-hook-form';
 import { FormField, FormItem, FormLabel, FormControl } from '@/components/ui/form';
 import { useEffect } from 'react';
-
+import { Input } from '@/components/ui/input';
 export function EmployeeIDField() {
     const { user} = useAuth0();
     const { setValue, control } = useFormContext();
@@ -20,7 +20,7 @@ export function EmployeeIDField() {
                        <FormItem>
                            <FormLabel>Employee Email</FormLabel>
                            <FormControl>
-                               <input {...field} autoComplete="employeeID" />
+                               <Input {...field} autoComplete="employeeID" />
                            </FormControl>
                        </FormItem>
                    )}

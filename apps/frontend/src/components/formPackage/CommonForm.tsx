@@ -11,7 +11,6 @@ import {ServiceReq} from "./FormInterfaces";
 import { z } from 'zod';
 import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {EmployeeIDField} from "@/components/formPackage/EmployeeID.tsx";
 
 // Common schema using shared values from service request to populate the form
@@ -171,5 +170,3 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
     },
     { type: 'textarea',    name: 'comments',      label: 'Comments' }
 ];
-
-
