@@ -9,22 +9,22 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import ChestnutMap1 from '../components/Maps/ChestnutMap1.tsx'; // Chestnut
-import PatriotMap1 from '../components/Maps/PatriotMap1.tsx'; // Partiot 1
-import PatriotMap3 from '../components/Maps/PatriotMap3.tsx'; // Patriot 3
-import PatriotMap4 from '../components/Maps/PatriotMap4.tsx'; // Patriot 4
-import FaulknerMap1 from '../components/Maps/FaulknerMap1.tsx'; // Faulkner
-import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
-import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
-import LocationDropdown from '@/components/LocationDropdown.tsx';
+import ChestnutMap1 from '@/components/Maps/ChestnutMap1'; // Chestnut
+import PatriotMap1 from '@/components/Maps/PatriotMap1'; // Partiot 1
+import PatriotMap3 from '@/components/Maps/PatriotMap3'; // Patriot 3
+import PatriotMap4 from '@/components/Maps/PatriotMap4'; // Patriot 4
+import FaulknerMap1 from '@/components/Maps/FaulknerMap1'; // Faulkner
+import { MapDisplay } from '@/components/GoogleMapsDisplay';
+import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch';
+import LocationDropdown from '@/components/LocationDropdown';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area.tsx';
-import Directions from '@/components/Directions.tsx';
-import { PathContext, PointContext } from '@/components/contexts/context.ts';
-import { path } from '@/components/contexts/context.type.ts';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import Directions from '@/components/Directions';
+import { PathContext, PointContext } from '@/components/contexts/context';
+import { path } from '@/components/contexts/context.type';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -34,9 +34,6 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const [steps, setSteps] = useState<google.maps.DirectionsStep[]>([]);
-
-    const panel = useRef<HTMLElement>(null);
 
     const handleLocation = async (location: string) => {
         try {
