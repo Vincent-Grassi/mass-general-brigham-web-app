@@ -107,3 +107,21 @@ export async function fetchPatriotNodes4() {
         console.error('Error fetching nodes:', error);
     }
 }
+export async function fetchFaulknerEdges() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/faulknerEdges');
+        console.log('Fetched edges:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching edges:', error);
+    }
+}
+export async function fetchFaulknerNodes1() {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/faulkner1');
+        console.log('Fetched nodes:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching nodes:', error);
+    }
+}

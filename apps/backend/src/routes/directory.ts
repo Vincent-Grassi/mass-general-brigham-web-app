@@ -270,7 +270,7 @@ router.get('/by-location-all/:location', async (req: Request, res: Response) => 
             },
             distinct: ['physicianGroup'], // ensure no duplicates
         });
-        console.log('all', all);
+        // console.log('all', all);
         res.json(all);
     } catch (error) {
         console.error('Failed to fetch departments:', error);

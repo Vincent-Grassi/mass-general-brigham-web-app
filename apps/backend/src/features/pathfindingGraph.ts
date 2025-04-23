@@ -1,13 +1,20 @@
 import { PathfindingNode, premade_nodes } from './pathfindingNode';
 import { PathfindingEdge } from './pathfindingEdge';
+import { IPathfindingStrategy } from './IPathfindingStrategy.ts';
+import { NoPathfindingStrategy } from './pathfinding_strategies/noPathfindingStrategy.ts';
+import { DijkstraPathfindingStrategy } from './pathfinding_strategies/dijkstraPathfindingStrategy.ts';
+import { bfsPathfindingStrategy } from './pathfinding_strategies/bfsPathfindingStrategy.ts';
+import { dfsPathfindingStrategy } from './pathfinding_strategies/dfsPathfindingStrategy.ts';
 
 export class Graph {
     private readonly m_edges: PathfindingEdge[];
     private readonly m_nodes: Map<string, PathfindingNode>;
+    private m_i_pathfinding_strategy: IPathfindingStrategy;
 
     constructor() {
         this.m_edges = [];
         this.m_nodes = new Map<string, PathfindingNode>();
+        this.m_i_pathfinding_strategy = new NoPathfindingStrategy();
     }
 
     /**
@@ -19,22 +26,6 @@ export class Graph {
 
     public getEdges(): PathfindingEdge[] {
         return this.m_edges;
-    }
-
-    private get_edge_between_if_exists(
-        node_a: PathfindingNode,
-        node_b: PathfindingNode
-    ): PathfindingEdge | null {
-        const matching_edges: PathfindingEdge[] = this.getEdges().filter((edge) => {
-            return (
-                edge.getNodeA().getID() === node_a.getID() &&
-                edge.getNodeB().getID() === node_b.getID()
-            );
-        });
-        if (matching_edges.length > 0) {
-            return matching_edges[0];
-        }
-        return null;
     }
 
     /**
@@ -61,52 +52,6 @@ export class Graph {
         this.m_nodes.set(new_node.getID(), new_node);
     }
 
-    private dijkstra(start_node_id: string, end_node_id: string) {
-        const end_node: PathfindingNode = this.find_node_by_id(end_node_id);
-
-        const distances: Map<string, number> = new Map();
-        const visited: Map<string, boolean> = new Map();
-        const predecessors: Map<string, string> = new Map();
-        this.getNodes().forEach((_node, id) => {
-            distances.set(id, Number.MAX_VALUE);
-            visited.set(id, false);
-            predecessors.set(id, premade_nodes.not_found.getID());
-        });
-
-        distances.set(start_node_id, 0);
-
-        for (let _: number = 0; _ < this.getNodes().size; _++) {
-            let min_distance: number = Number.MAX_VALUE;
-            let node_a: PathfindingNode = premade_nodes.not_found;
-
-            this.getNodes().forEach((neighbor_node, id) => {
-                if (!visited.get(id) && distances.get(id)! < min_distance) {
-                    min_distance = distances.get(id)!;
-                    node_a = neighbor_node;
-                }
-            });
-
-            if (node_a === premade_nodes.not_found || node_a === end_node) {
-                break;
-            }
-
-            visited.set(node_a.getID(), true);
-
-            this.getNodes().forEach((node_b, _id) => {
-                const edge_a_b = this.get_edge_between_if_exists(node_a, node_b);
-                if (edge_a_b && !visited.get(node_b.getID())) {
-                    const alt: number = distances.get(node_a.getID())! + edge_a_b.getLength();
-                    if (alt < distances.get(node_b.getID())!) {
-                        distances.set(node_b.getID(), alt);
-                        predecessors.set(node_b.getID(), node_a.getID());
-                    }
-                }
-            });
-        }
-
-        return this.get_path(predecessors, start_node_id, end_node_id);
-    }
-
     /**
      * Uses Dijkstra's Algorithm to determine the shortest path between the start and end nodes.
      * @param start_node_id The ID of the starting node
@@ -114,30 +59,40 @@ export class Graph {
      * @return A two-dimensional array of coordinates, representing the location of each node along the path from start to end.
      */
     public find_path(start_node_id: string, end_node_id: string) {
-        const path_nodes = this.dijkstra(start_node_id, end_node_id);
+        const path_nodes = this.m_i_pathfinding_strategy.generate_path(
+            start_node_id,
+            end_node_id,
+            this.m_nodes,
+            this.m_edges
+        );
         const path_positions: number[][] = [];
         for (let i = 0; i < path_nodes.length; i++) {
             path_positions.push([path_nodes[i].getLatitude(), path_nodes[i].getLongitude()]);
         }
-        return path_positions.reverse();
+        return path_positions;
     }
 
-    private get_path(
-        predecessors: Map<string, string>,
-        start_node_id: string,
-        end_node_id: string
-    ) {
-        const path: PathfindingNode[] = [];
-        let current: string = end_node_id;
-        while (current) {
-            path.push(this.m_nodes.get(current)!);
-            current = predecessors.get(current)!;
-            if (current === start_node_id) {
-                path.push(this.m_nodes.get(start_node_id)!);
-                break;
+    public setPathfindingStrategy(new_strategy: string | IPathfindingStrategy): void {
+        if (typeof new_strategy == 'string') {
+            switch (new_strategy) {
+                case 'none':
+                    this.m_i_pathfinding_strategy = new NoPathfindingStrategy();
+                    break;
+                case 'Dijkstra':
+                    this.m_i_pathfinding_strategy = new DijkstraPathfindingStrategy();
+                    break;
+                case 'BFS':
+                    this.m_i_pathfinding_strategy = new bfsPathfindingStrategy();
+                    break;
+                case 'DFS':
+                    this.m_i_pathfinding_strategy = new dfsPathfindingStrategy();
+                    break;
+                default:
+                    this.m_i_pathfinding_strategy = new NoPathfindingStrategy();
+                    console.log(`${new_strategy} is not a valid PathfindingStrategy.`);
             }
+        } else if (typeof new_strategy == 'object') {
+            this.m_i_pathfinding_strategy = new_strategy;
         }
-
-        return path;
     }
 }
