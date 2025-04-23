@@ -15,7 +15,7 @@ const origincords = {
     longitude: -71.14954331684208,
 };
 
-export const MapDisplay = ({ origin, address, useUser, mode }) => {
+export const MapDisplay = ({ origin, address, useUser, mode, setSteps, panel }) => {
     console.log('passed in origin', origin);
     const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number }>({
         lat: origincords.latitude,
@@ -55,7 +55,9 @@ export const MapDisplay = ({ origin, address, useUser, mode }) => {
             },
             (result, status) => {
                 setDirections(result);
+                setSteps(result.routes[0].legs[0].steps);
                 console.log('results', result);
+                console.log('direction legs', result.routes[0].legs[0].steps);
             }
         );
     }, [loaded, useUser, destination, origin, mode]);
@@ -69,7 +71,7 @@ export const MapDisplay = ({ origin, address, useUser, mode }) => {
             >
                 {/*<MarkerF position={cords}></MarkerF>*/}
                 {/*<MarkerF position={currentLocation} />*/}
-                {directions && <DirectionsRenderer directions={directions} />}
+                {directions && <DirectionsRenderer panel={panel} directions={directions} />}
             </GoogleMap>
         );
     }
@@ -86,7 +88,12 @@ export const MapDisplay = ({ origin, address, useUser, mode }) => {
             {/*<MarkerF position={cords}></MarkerF>*/}
             <MarkerF position={origin} />
             <MarkerF position={destination} />
-            {directions && <DirectionsRenderer directions={directions} />}
+            {directions && (
+                <DirectionsRenderer
+                    panel={document.getElementById('directionsPanel')}
+                    directions={directions}
+                />
+            )}
         </GoogleMap>
     );
 };

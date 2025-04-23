@@ -155,6 +155,8 @@ function pathToDirections(paths: number[][], initialDirection: string) {
         ]);
     }
 
+    directions.push(['destination', 0, '']);
+
     return directions;
 }
 
