@@ -362,6 +362,7 @@ const Directory = () => {
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
+                                    // 22 for sky bridge, 27 for 20 ele
                                     parkingID={22}
                                     departmentID={endFloor2}
                                     algorithm="dijkstra"
