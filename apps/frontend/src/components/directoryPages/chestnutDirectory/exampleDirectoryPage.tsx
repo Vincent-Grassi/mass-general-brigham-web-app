@@ -55,11 +55,11 @@ const DefaultDirectoryPage: React.FC<DirectoryDepartmentDetailsProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="flex flex-col items-center">
                     <img
-                        src="/doctor.jpg"
+                        src="/genericDoctor.jpg"
                         alt="Example doctor"
                         className="rounded-md object-cover w-full h-auto max-w-xs"
                     />
-                    <p className="text-sm text-center mt-2">This is an example Doctor</p>
+                    <p className="text-sm text-center mt-2">Meet with our experienced doctors</p>
                 </div>
 
                 <div className="md:col-span-2 space-y-4 text-base leading-relaxed">
@@ -90,8 +90,8 @@ const DefaultDirectoryPage: React.FC<DirectoryDepartmentDetailsProps> = ({
 
                 <div className="flex flex-col items-center">
                     <img
-                        src="/Prof-Wong.jpg"
-                        alt="Professor Wong"
+                        src="/genericHospital.jpg"
+                        alt="Generic Hospital Hallway"
                         className="rounded-md object-cover w-full h-auto max-w-xs"
                     />
                     <p className="text-sm text-center mt-2">Professor Wong, our professor</p>
