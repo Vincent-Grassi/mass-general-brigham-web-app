@@ -28,6 +28,7 @@ interface MapContainerProps {
 // if node moves, redraw edges on call back
 function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
     let isDragging = false;
+
     nodes.forEach((node) => {
         const circle = leaflet
             .circle([node.latitude, node.longitude], {
@@ -37,39 +38,60 @@ function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
                 radius: 1,
             })
             .addTo(map);
-        // circle.bindTooltip(node.id, { permanent: true, direction: 'top' }).openTooltip();
-        // circle.bindTooltip(node.latitude.toString() + ' ' + node.longitude.toString());
+
+        // tooltip info based on lat and lng
+        const generateTooltipContent = (lat: number, lng: number) => {
+            return `
+                <strong>ID:</strong> ${node.id}<br>
+                <strong>Latitude:</strong> ${lat.toFixed(6)}<br>
+                <strong>Longitude:</strong> ${lng.toFixed(6)}<br>
+                <strong>Floor:</strong> ${node.floor}<br>
+                <strong>Building:</strong> ${node.building}<br>
+                <strong>Outside:</strong> ${node.outside}<br>
+                <strong>Type:</strong> ${node.type}
+            `;
+        };
+
         const tooltip = circle
-            .bindTooltip(`${node.latitude}, ${node.longitude}`, {
-                // permanent: true,
+            .bindTooltip(generateTooltipContent(node.latitude, node.longitude), {
                 direction: 'top',
+                sticky: true,
+                opacity: 0.9,
+                className: 'custom-tooltip', // optional, for custom CSS
             })
             .getTooltip();
+
+        circle.on('mouseover', () => {
+            if (!isDragging && tooltip) {
+                tooltip.setContent(generateTooltipContent(node.latitude, node.longitude));
+            }
+        });
+
         circle.on('mousedown', (e) => {
             isDragging = true;
             map.dragging.disable();
-            // circle.bindTooltip('hi').addTo(map);
         });
+
         circle.on('mousemove', (e) => {
             if (isDragging) {
                 const { lat, lng } = e.latlng;
                 circle.setLatLng(e.latlng);
                 node.latitude = lat;
                 node.longitude = lng;
+
                 if (tooltip) {
-                    tooltip.setContent(node.id + ' ' + `${lat}, ${lng}`);
+                    tooltip.setContent(generateTooltipContent(lat, lng));
                     tooltip.setLatLng(e.latlng);
                 }
-                if (onNodeMove) onNodeMove(); // when nodes, coordinates are updated, also update polylines
+
+                // when nodes, coordinates are updated, also update polylines
+                if (onNodeMove) onNodeMove();
             }
         });
+
         circle.on('mouseup', () => {
             isDragging = false;
-            map.dragging.disable();
-            // circle.bindTooltip('hi');
             map.dragging.enable();
-            // circle.bindTooltip('bye').addTo(map);
-            // console.log(nodes);
         });
     });
 }
@@ -155,5 +177,5 @@ export default function MapEditorContainer({
         };
     }, [nodes, edges]);
 
-    return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
+    return <div ref={mapRef} className="z-0" style={{ height: '100%', width: '100%' }} />;
 }

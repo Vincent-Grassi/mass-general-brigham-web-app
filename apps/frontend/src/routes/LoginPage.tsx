@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
 import { toast } from 'sonner';
+import NotificationComponent from "@/components/NotificationComponent.tsx";
 //admin username and password
 const adminUsername: string = 'admin';
 const adminPassword: string = 'admin';
@@ -46,8 +47,9 @@ const LoginPage = () => {
 
     function adminLogin(username: string) {
         localStorage.setItem('username', username);
+        localStorage.setItem('isAdminLoggedIn', 'true');
         alert('Logged In as Administrator');
-        navigate('/directory');
+        window.location.href = '/';
     }
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -75,6 +77,7 @@ const LoginPage = () => {
 
     return (
         <>
+            <NotificationComponent />
             <div className="flex flex-col items-center bg-[#F2F2F2] pt-14 pb-5">
                 <div
                     className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
