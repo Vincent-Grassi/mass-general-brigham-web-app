@@ -24,7 +24,7 @@ const locationOptions: LocationOption[] = [
     { label: 'Chestnut Hill', value: 'chestnut' },
     { label: '20 Patriot Place', value: 'patriot' },
     { label: '22 Patriot Place', value: 'patriot' },
-    { label: 'Faulkner', value: 'faulkner' },
+    { label: 'Faulkner', value: 'Faulkner' },
 ];
 
 const LocationDropdown: React.FC<LocationDropdownProps> = ({
