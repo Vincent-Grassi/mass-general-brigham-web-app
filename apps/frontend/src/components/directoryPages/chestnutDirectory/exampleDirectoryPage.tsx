@@ -94,7 +94,7 @@ const DefaultDirectoryPage: React.FC<DirectoryDepartmentDetailsProps> = ({
                         alt="Generic Hospital Hallway"
                         className="rounded-md object-cover w-full h-auto max-w-xs"
                     />
-                    <p className="text-sm text-center mt-2">Professor Wong, our professor</p>
+                    <p className="text-sm text-center mt-2">Vist us at the hospital</p>
                 </div>
             </div>
         </div>
