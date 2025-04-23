@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path';
-import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
+import { useAlgoContext, usePathContext, usePointContext } from '@/components/contexts/context.ts';
 import isEqual from 'lodash.isequal';
 
 interface MapContainerProps {
@@ -10,7 +10,8 @@ interface MapContainerProps {
     bounds: [[number, number], [number, number]];
     center: [number, number];
     fetchPath?: (
-        args: string[]
+        nodes: string[],
+        algo: string
     ) => Promise<{ path: [number, number][]; direction: [string, number, string][] }>;
     pathParams?: string[];
 }
@@ -38,6 +39,7 @@ export default function MapContainer({
 }: MapContainerProps) {
     const path = usePathContext();
     const point = usePointContext();
+    const algoCont = useAlgoContext();
     const mapRef = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
         if (!mapRef.current) return;
@@ -64,7 +66,7 @@ export default function MapContainer({
         });
 
         if (fetchPath) {
-            fetchPath(pathParams ?? []).then((value) => {
+            fetchPath(pathParams ?? [], algoCont.algo).then((value) => {
                 console.log(!isEqual(path.currentPath?.path, value.path));
                 if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
                 draw_path(map!, path.currentPath!.path);

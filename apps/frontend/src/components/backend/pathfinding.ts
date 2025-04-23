@@ -25,10 +25,10 @@ export async function fetchPatriotPath(nodes: string[], algo: string) {
     }
 }
 
-export async function fetchFaulknerPath(nodes: string[]) {
+export async function fetchFaulknerPath(nodes: string[], algo: string) {
     try {
         const response = await axios.get(API_ROUTES.PATHFINDING + '/faulknerPath', {
-            params: { nodes },
+            params: { nodes, algo },
         });
         console.log('Fetched path:', response.data);
         return response.data;

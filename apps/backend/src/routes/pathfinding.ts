@@ -208,8 +208,9 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
 
     console.log(chestnutGraph);
     try {
-        chestnutGraph.setPathfindingStrategy(req.query.algo);
         const points = req.query.nodes as string[];
+        const algo = req.query.algo as string;
+        chestnutGraph.setPathfindingStrategy(algo);
         console.log(points);
         const path = chestnutGraph.find_path(points[0], points[1]);
         console.log(path);
@@ -235,8 +236,9 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
     buildGraph('patriot').catch(console.error);
 
     try {
-        patriotGraph.setPathfindingStrategy(req.query.algo);
         const points = req.query.nodes as string[];
+        const algo = req.query.algo as string;
+        patriotGraph.setPathfindingStrategy(algo);
         console.log(points);
         const path = patriotGraph.find_path(points[0], points[1]);
         console.log(path);
@@ -261,6 +263,8 @@ router.get('/faulknerPath', async (req: Request, res: Response) => {
 
     try {
         const points = req.query.nodes as string[];
+        const algo = req.query.algo as string;
+        faulknerGraph.setPathfindingStrategy(algo);
         console.log('FAULK POINTs', points);
         let path = faulknerGraph.find_path(points[0], points[1]);
         console.log('FAULK PATH', path);

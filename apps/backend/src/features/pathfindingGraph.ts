@@ -72,9 +72,7 @@ export class Graph {
         return path_positions;
     }
 
-    public setPathfindingStrategy(
-        new_strategy: 'Dijkstra' | 'BFS' | 'DFS' | 'none' | IPathfindingStrategy
-    ): void {
+    public setPathfindingStrategy(new_strategy: string | IPathfindingStrategy): void {
         if (typeof new_strategy == 'string') {
             switch (new_strategy) {
                 case 'none':
