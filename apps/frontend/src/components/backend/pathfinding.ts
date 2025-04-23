@@ -24,3 +24,15 @@ export async function fetchPatriotPath(nodes: string[]) {
         console.error('Error fetching path', error);
     }
 }
+
+export async function fetchFaulknerPath(nodes: string[]) {
+    try {
+        const response = await axios.get(API_ROUTES.PATHFINDING + '/faulknerPath', {
+            params: { nodes },
+        });
+        console.log('Fetched path:', response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching path', error);
+    }
+}

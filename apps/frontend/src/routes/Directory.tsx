@@ -9,21 +9,22 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import ChestnutMap1 from '../components/Maps/ChestnutMap1.tsx'; // Chestnut
-import PatriotMap1 from '../components/Maps/PatriotMap1.tsx'; // Partiot 1
-import PatriotMap3 from '../components/Maps/PatriotMap3.tsx'; // Patriot 3
-import PatriotMap4 from '../components/Maps/PatriotMap4.tsx'; // Patriot 4
-import { MapDisplay } from '@/components/GoogleMapsDisplay.tsx';
-import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch.tsx';
-import LocationDropdown from '@/components/LocationDropdown.tsx';
+import ChestnutMap1 from '@/components/Maps/ChestnutMap1'; // Chestnut
+import PatriotMap1 from '@/components/Maps/PatriotMap1'; // Partiot 1
+import PatriotMap3 from '@/components/Maps/PatriotMap3'; // Patriot 3
+import PatriotMap4 from '@/components/Maps/PatriotMap4'; // Patriot 4
+import FaulknerMap1 from '@/components/Maps/FaulknerMap1'; // Faulkner
+import { MapDisplay } from '@/components/GoogleMapsDisplay';
+import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch';
+import LocationDropdown from '@/components/LocationDropdown';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area.tsx';
-import Directions from '@/components/Directions.tsx';
-import { PathContext, PointContext } from '@/components/contexts/context.ts';
-import { path } from '@/components/contexts/context.type.ts';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import Directions from '@/components/Directions';
+import { PathContext, PointContext } from '@/components/contexts/context';
+import { path } from '@/components/contexts/context.type';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -33,9 +34,6 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const [steps, setSteps] = useState<google.maps.DirectionsStep[]>([]);
-
-    const panel = useRef<HTMLElement>(null);
 
     const handleLocation = async (location: string) => {
         try {
@@ -74,6 +72,32 @@ const Directory = () => {
     const [endFloor1, setEndFloor1] = useState<string>(1);
     const [endFloor2, setEndFloor2] = useState<string>(22);
     const [endFloor3, setEndFloor3] = useState<string>(1);
+    const [departmentFID, setDepartmentFID] = useState<number>(1);
+    const [parkingFID, setParkingFID] = useState<number>(29);
+
+    const lookup3 = [
+        { name: 'Admitting/Registration', id: 3, parking: 29 },
+        { name: 'Atrium Café', id: 1, parking: 29 },
+        { name: 'Audiology', id: 7, parking: 29 },
+        { name: 'Blood Drawing Lab', id: 7, parking: 29 },
+        { name: 'Cardiac Rehab', id: 7, parking: 29 },
+        { name: 'Emergency Department', id: 9, parking: 29 },
+        { name: 'Emergency Entrance', id: 10, parking: 29 },
+        { name: 'GI Endoscopy', id: 16, parking: 29 },
+        { name: 'Information', id: 3, parking: 29 },
+        { name: 'MRI/CT', id: 5, parking: 29 },
+        { name: 'Patient Finances', id: 3, parking: 29 },
+        { name: 'Pre-Admittance Screening', id: 14, parking: 29 },
+        { name: 'Pulmonary Lab', id: 14, parking: 29 },
+        { name: 'Radiology', id: 6, parking: 29 },
+        { name: 'Special Testing', id: 7, parking: 29 },
+        { name: 'Taiclet Family Center', id: 17, parking: 29 },
+        { name: 'Valet Parking', id: 12, parking: 29 },
+        { name: 'Vascular Lab', id: 19, parking: 29 },
+        { name: 'Dialysis Clinic', id: 27, parking: 29 },
+        { name: 'Common Health Marketing Philanthropy', id: 34, parking: 29 },
+        { name: 'Radiology Admin', id: 32, parking: 29 },
+    ];
 
     const lookup1 = [
         { name: 'Nutrition', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
@@ -95,7 +119,7 @@ const Directory = () => {
         { name: 'Urgent Care', endfloor1: 4, endfloor2: 22, endfloor3: 1 },
         //Floor 4
         { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
-        { name: 'Community Room', endfloor1: 7, endfloor2: 22, endfloor3: 38 },
+        { name: 'Community Room', endfloor1: 10, endfloor2: 22, endfloor3: 38 },
         { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
         //Floor 3
         { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
@@ -125,7 +149,7 @@ const Directory = () => {
         { name: 'Endoscopy Center', id: 3, parking: 22 },
         { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
         { name: 'Laboratory', id: 12, parking: 22 },
-        { name: 'Multi-Speciality Clinic', id: 4, parking: 25 },
+        { name: 'Multi-Speciality Clinic', id: 4, parking: 22 },
         { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
         { name: 'Patient Financial Services', id: 3, parking: 22 },
         { name: 'Pharmacy', id: 3, parking: 22 },
@@ -150,6 +174,14 @@ const Directory = () => {
             if (depID) {
                 setDepartmentID(depID.id);
                 setParkingID(depID.parking);
+            }
+        }
+        if (selectedLocation === 'faulkner') {
+            const depID = lookup3.find((e) => e.name === location);
+            console.log('HIIII IM IN FAULKNER', depID);
+            if (depID) {
+                setDepartmentFID(depID.id);
+                setParkingFID(depID.parking);
             }
         }
     };
@@ -297,16 +329,10 @@ const Directory = () => {
                     </Card>
 
                     {selectedLocation === 'patriot' && (
-                        <div className="flex flex-col gap-2 bg-white/80 p-2 shadow-md">
-                            <Button variant={'ghost'} onClick={() => setFloor(1)}>
-                                Floor 1
-                            </Button>
-                            <Button variant={'ghost'} onClick={() => setFloor(2)}>
-                                Floor 3
-                            </Button>
-                            <Button variant={'ghost'} onClick={() => setFloor(3)}>
-                                Floor 4
-                            </Button>
+                        <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setFloor(1)}>Floor 1</Button>
+                            <Button onClick={() => setFloor(3)}>Floor 3</Button>
+                            <Button onClick={() => setFloor(4)}>Floor 4</Button>
                         </div>
                     )}
                     <div className="h-screen flex flex-col w-full rounded-lg">
@@ -321,35 +347,37 @@ const Directory = () => {
                                     address={destination}
                                     useUser={false}
                                     mode={travelMode}
-                                    setSteps={setSteps}
-                                    panel={panel}
                                 />
-                            ) : selectedLocation === 'patriot' ? (
-                                floor === 1 ? (
-                                    <PatriotMap1
-                                        parkingID={1}
-                                        departmentID={endFloor1}
-                                        type={'path'}
-                                        algorithm={'dijkstra'}
-                                    />
-                                ) : floor === 2 ? (
-                                    <PatriotMap3
-                                        parkingID={22}
-                                        departmentID={endFloor2}
-                                        algorithm={'dijkstra'}
-                                    />
-                                ) : (
-                                    <PatriotMap4
-                                        parkingID={30}
-                                        departmentID={endFloor3}
-                                        algorithm={'dijkstra'}
-                                    />
-                                )
+                            ) : selectedLocation === 'faulkner' ? (
+                                <FaulknerMap1
+                                    parkingID={parkingFID}
+                                    departmentID={departmentFID}
+                                    // algorithm="dijkstra"
+                                />
+                            ) : selectedLocation === 'patriot' && floor === 1 ? (
+                                <PatriotMap1
+                                    parkingID={1}
+                                    departmentID={endFloor1}
+                                    algorithm="dijkstra"
+                                />
+                            ) : selectedLocation === 'patriot' && floor === 3 ? (
+                                <PatriotMap3
+                                    parkingID={22}
+                                    departmentID={endFloor2}
+                                    algorithm="dijkstra"
+                                />
+                            ) : selectedLocation === 'patriot' && floor === 4 ? (
+                                <PatriotMap4
+                                    parkingID={30}
+                                    departmentID={endFloor3}
+                                    algorithm="dijkstra"
+                                />
                             ) : (
+                                // default
                                 <ChestnutMap1
                                     parkingID={parkingID}
                                     departmentID={departmentID}
-                                    algorithm={'dijkstra'}
+                                    algorithm="dijkstra"
                                 />
                             )}
                         </div>

@@ -6,6 +6,7 @@ const router: Router = express.Router();
 
 const chestnutGraph = new Graph();
 const patriotGraph = new Graph();
+const faulknerGraph = new Graph();
 
 async function buildGraph(building: string) {
     const nodes = await PrismaClient.nodes.findMany({
@@ -37,24 +38,46 @@ async function buildGraph(building: string) {
             case 'patriot':
                 patriotGraph.add_node(newNode);
                 break;
+            case 'faulkner':
+                faulknerGraph.add_node(newNode);
+                break;
         }
-        for (const edge of edges) {
-            if (edge.originID == node.id || edge.destinationID == node.id) {
-                switch (building) {
-                    case 'chestnut':
-                        chestnutGraph.add_edge(edge.originID, edge.destinationID);
-                        break;
-                    case 'patriot':
-                        patriotGraph.add_edge(edge.originID, edge.destinationID);
-                        break;
-                }
+        // for (const edge of edges) {
+        //     if (edge.originID == node.id || edge.destinationID == node.id) {
+        //         switch (building) {
+        //             case 'chestnut':
+        //                 chestnutGraph.add_edge(edge.originID, edge.destinationID);
+        //                 break;
+        //             case 'patriot':
+        //                 patriotGraph.add_edge(edge.originID, edge.destinationID);
+        //                 break;
+        //             case 'faulkner':
+        //                 faulknerGraph.add_edge(edge.originID, edge.destinationID);
+        //                 break;
+        //         }
+        //     }
+        // }
+    }
+    for (const edge of edges) {
+        if (edge.originBuilding == building) {
+            switch (building) {
+                case 'chestnut':
+                    chestnutGraph.add_edge(edge.originID, edge.destinationID);
+
+                    break;
+                case 'patriot':
+                    patriotGraph.add_edge(edge.originID, edge.destinationID);
+                    break;
+                case 'faulkner':
+                    faulknerGraph.add_edge(edge.originID, edge.destinationID);
+                    faulknerGraph.add_edge(edge.destinationID, edge.originID);
+                    break;
             }
         }
     }
 }
 
-buildGraph('chestnut').catch(console.error);
-buildGraph('patriot').catch(console.error);
+buildGraph('faulkner').catch(console.error);
 
 function ConvertToDistance(
     latOrigin: number,
@@ -181,19 +204,46 @@ async function check_stair_elevator(point: string, building: string) {
 }
 
 router.get('/chestnutPath', async (req: Request, res: Response) => {
+    buildGraph('chestnut').catch(console.error);
+
     console.log(chestnutGraph);
     try {
         const points = req.query.nodes as string[];
         console.log(points);
         const path = chestnutGraph.find_path(points[0], points[1]);
         console.log(path);
-        for (let i = 1; i < points.length; i++) {
+        for (let i = 1; i < points.length - 1; i++) {
             if (await check_stair_elevator(points[i], 'chestnut')) {
                 console.log('did not pop', points[i]);
             } else {
-                path.pop();
+                // path.pop();
             }
             path.push(...chestnutGraph.find_path(points[i], points[i + 1]));
+        }
+        const direction = pathToDirections(path, 'forward');
+        console.log(path);
+
+        res.send({ path: path, direction: direction });
+    } catch (error) {
+        console.error('Error fetching finding path:', error);
+        res.sendStatus(500);
+    }
+});
+
+router.get('/patriotPath', async (req: Request, res: Response) => {
+    buildGraph('patriot').catch(console.error);
+
+    try {
+        const points = req.query.nodes as string[];
+        console.log(points);
+        const path = patriotGraph.find_path(points[0], points[1]);
+        console.log(path);
+        for (let i = 1; i < points.length - 1; i++) {
+            if (await check_stair_elevator(points[i], 'patriot')) {
+                console.log('did not pop', points[i]);
+            } else {
+            }
+            path.push(...patriotGraph.find_path(points[i], points[i + 1]));
         }
         const direction = pathToDirections(path, 'forward');
         res.send({ path: path, direction: direction });
@@ -203,18 +253,25 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
     }
 });
 
-router.get('/patriotPath', async (req: Request, res: Response) => {
+router.get('/faulknerPath', async (req: Request, res: Response) => {
+    console.log('Faulkner nodes:', faulknerGraph.getNodes());
+    console.log('Faulkner edges:', faulknerGraph.getEdges());
+
     try {
         const points = req.query.nodes as string[];
-        console.log(points);
-        const path = patriotGraph.find_path(points[0], points[1]);
-        console.log(path);
-        for (let i = 1; i < points.length; i++) {
-            if (await check_stair_elevator(points[i], 'patriot')) {
+        console.log('FAULK POINTs', points);
+        let path = faulknerGraph.find_path(points[0], points[1]);
+        console.log('FAULK PATH', path);
+        console.log('FAULK POINT LEN', points.length);
+        for (let i = 1; i < points.length - 1; i++) {
+            console.log('I:', i);
+            if (await check_stair_elevator(points[i], 'faulkner')) {
                 console.log('did not pop', points[i]);
             } else {
             }
-            path.push(...patriotGraph.find_path(points[i], points[i + 1]));
+            path = [...path, ...faulknerGraph.find_path(points[i], points[i + 1])];
+            console.log('added', faulknerGraph.find_path(points[i], points[i + 1]));
+            console.log(path);
         }
         const direction = pathToDirections(path, 'forward');
         res.send({ path: path, direction: direction });

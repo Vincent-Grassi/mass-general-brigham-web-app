@@ -5,6 +5,7 @@ import PatriotMap3Edit from '@/components/Maps/PatriotMap3Edit.tsx';
 import PatriotMap4Edit from '@/components/Maps/PatriotMap4Edit.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { Button } from '@/components/ui/button.tsx';
+import FaulknerMap1Edit from '@/components/Maps/FaulknerMap1Edit.tsx';
 
 const MapEditor = () => {
     const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
@@ -24,12 +25,12 @@ const MapEditor = () => {
                 {/* Chestnut */}
                 {selectedLocation === 'chestnut' && (
                     <div className="w-full h-full">
-                        <ChestnutMap1Edit
-                            parkingID={3}
-                            departmentID={22}
-                            type="graph"
-                            className="w-full h-full"
-                        />
+                        <ChestnutMap1Edit />
+                    </div>
+                )}
+                {selectedLocation === 'faulkner' && (
+                    <div className="w-full h-full">
+                        <FaulknerMap1Edit />
                     </div>
                 )}
                 {/* Patriot */}
@@ -41,30 +42,9 @@ const MapEditor = () => {
                             <Button onClick={() => setFloor(4)}>Floor 4</Button>
                         </div>
                         <div className="w-full h-full">
-                            {floor === 1 && (
-                                <PatriotMap1Edit
-                                    parkingID={3}
-                                    departmentID={22}
-                                    type="graph"
-                                    className="w-full h-full"
-                                />
-                            )}
-                            {floor === 3 && (
-                                <PatriotMap3Edit
-                                    parkingID={3}
-                                    departmentID={22}
-                                    type="graph"
-                                    className="w-full h-full"
-                                />
-                            )}
-                            {floor === 4 && (
-                                <PatriotMap4Edit
-                                    parkingID={3}
-                                    departmentID={22}
-                                    type="graph"
-                                    className="w-full h-full"
-                                />
-                            )}
+                            {floor === 1 && <PatriotMap1Edit />}
+                            {floor === 3 && <PatriotMap3Edit />}
+                            {floor === 4 && <PatriotMap4Edit />}
                         </div>
                     </>
                 )}
