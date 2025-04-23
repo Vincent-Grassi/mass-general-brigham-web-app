@@ -1,19 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import DirectoryComponent from '@/components/DirectoryComponent.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
+import { useAuth0 } from '@auth0/auth0-react';
+
 
 const DirectoryAdmin = () => {
     const [destination, setDestination] = useState<string>('');
     const [departments, setDepartments] = useState<string[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
+    const { getAccessTokenSilently, isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
+
 
     const handleLocation = async (location: string) => {
         try {
+
+            if(!isAuthenticated) return;
+
+            const token = await getAccessTokenSilently();
+
             const response = await fetch(
-                `/api/directory/by-location/${encodeURIComponent(location)}`
+                `/api/directory/by-location/${encodeURIComponent(location)}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                }
             );
             const fullresponse = await fetch(
-                `/api/directory/by-location-all/${encodeURIComponent(location)}`
+                `/api/directory/by-location-all/${encodeURIComponent(location)}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                }
             );
             if (!response.ok) throw new Error('Failed to fetch departments');
             const full = await fullresponse.json();
@@ -27,6 +46,11 @@ const DirectoryAdmin = () => {
             setDepartments([]); // Reset departments on error
         }
     };
+    useEffect(() => {
+        if (!isLoading && !isAuthenticated) {
+            loginWithRedirect();
+        }
+    }, [isLoading, isAuthenticated, loginWithRedirect]);
 
     useEffect(() => {
         if (selectedLocation) {

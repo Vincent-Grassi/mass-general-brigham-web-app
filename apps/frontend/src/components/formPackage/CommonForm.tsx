@@ -11,6 +11,8 @@ import {ServiceReq} from "./FormInterfaces";
 import { z } from 'zod';
 import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {EmployeeIDField} from "@/components/formPackage/EmployeeID.tsx";
 
 // Common schema using shared values from service request to populate the form
 export const commonSchema = z.object({
@@ -40,7 +42,7 @@ export const commonDefaults: Partial<CommonFormValues> = {
 // Creates the different FieldConfigs based on the type of form field, name, and label
 export const CommonFields: FieldConfig<ServiceReq>[] = [
     // Employee ID's Field
-    { type: 'input',    name: 'employeeID',  label: 'Employee ID' },
+    { type: 'custom',   name: 'employeeID',  render: () => <EmployeeIDField />,},
 
     // Department Field
     {
@@ -107,91 +109,67 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
         ),
     },
 
-//     // Priority Field
-//     {
-//         type: 'radio',
-//         name: 'priority',
-//         label: 'Priority',
-//         options: [
-//             ['Low', 'Low'],
-//             ['Medium', 'Medium'],
-//             ['High', 'High'],
-//             ['Emergency', 'Emergency'],
-//         ],
-//     },
-//
-//     // Status Field
-//     {
-//         type: 'radio',
-//         name: 'status',
-//         label: 'Status',
-//         options: [
-//             ['Unassigned', 'Unassigned'],
-//             ['Assigned',   'Assigned'],
-//             ['Working',    'Working'],
-//             ['Done',       'Done'],
-//         ],
-//     },
-// ];
-
 //combined priority and status to be next to each other in a row side by side, so there isn't much white space
-{
-    type: 'custom',
-    name: 'priority',
-    render: (form
-    ) => (
-        <div className="grid grid-cols-2 gap-6">
-            {/*Priority Field*/}
-            <FormField
-                control={form.control}
-                name={"priority"}
-                render={({ field }) => (
-                    <FormItem>
-                        <FormLabel className="pb-1">Priority</FormLabel>
-                        <FormControl>
-                            <RadioGroup
-                                onValueChange={field.onChange}
-                                value={field.value}
-                                className="flex flex-col">
-                                {['Low', 'Medium', 'High', 'Emergency'].map((val) => (
-                                    <FormItem key={val} className="flex items-center space-x-3 space-y-0">
-                                        <FormControl>
-                                            <RadioGroupItem value={val} />
-                                        </FormControl>
-                                        <FormLabel className="font-normal">{val}</FormLabel>
-                                    </FormItem>
-                                ))}
-                            </RadioGroup>
-                        </FormControl>
-                    </FormItem>
-                )}
-            />
-            {/*Status Field*/}
-            <FormField
-                control={form.control}
-                name={"status"}
-                render={({ field }) => (
-                    <FormItem>
-                        <FormLabel className="pb-1">Status</FormLabel>
-                        <FormControl>
-                            <RadioGroup
-                                onValueChange={field.onChange}
-                                value={field.value}
-                                className="flex flex-col">
-                                {['Unassigned', 'Assigned', 'Working', 'Done'].map((val) => (
-                                    <FormItem key={val} className="flex items-center space-x-3 space-y-0">
-                                        <FormControl>
-                                            <RadioGroupItem value={val} />
-                                        </FormControl>
-                                        <FormLabel className="font-normal">{val}</FormLabel>
-                                    </FormItem>
-                                ))}
-                            </RadioGroup>
-                        </FormControl>
-                    </FormItem>
-                )}
-            />
-        </div>
-    )
-}
+    {
+        type: 'custom',
+        name: 'priority',
+        render: (form
+        ) => (
+            <div className="grid grid-cols-2 gap-6">
+                {/*Priority Field*/}
+                <FormField
+                    control={form.control}
+                    name={"priority"}
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="pb-1">Priority</FormLabel>
+                            <FormControl>
+                                <RadioGroup
+                                    onValueChange={field.onChange}
+                                    value={field.value}
+                                    className="flex flex-col">
+                                    {['Low', 'Medium', 'High', 'Emergency'].map((val) => (
+                                        <FormItem key={val} className="flex items-center space-x-3 space-y-0">
+                                            <FormControl>
+                                                <RadioGroupItem value={val} />
+                                            </FormControl>
+                                            <FormLabel className="font-normal">{val}</FormLabel>
+                                        </FormItem>
+                                    ))}
+                                </RadioGroup>
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+                {/*Status Field*/}
+                <FormField
+                    control={form.control}
+                    name={"status"}
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="pb-1">Status</FormLabel>
+                            <FormControl>
+                                <RadioGroup
+                                    onValueChange={field.onChange}
+                                    value={field.value}
+                                    className="flex flex-col">
+                                    {['Unassigned', 'Assigned', 'Working', 'Done'].map((val) => (
+                                        <FormItem key={val} className="flex items-center space-x-3 space-y-0">
+                                            <FormControl>
+                                                <RadioGroupItem value={val} />
+                                            </FormControl>
+                                            <FormLabel className="font-normal">{val}</FormLabel>
+                                        </FormItem>
+                                    ))}
+                                </RadioGroup>
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+            </div>
+        )
+    },
+    { type: 'textarea',    name: 'comments',      label: 'Comments' }
 ];
+
+

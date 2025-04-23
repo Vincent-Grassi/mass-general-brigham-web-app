@@ -12,7 +12,7 @@
         "docker:run": "yarn build && serve ./build -s -p $PORT"
     },
     "dependencies": {
-        "@auth0/auth0-react": "^2.1.1",
+        "@auth0/auth0-react": "^2.3.0",
         "@hookform/resolvers": "^5.0.1",
         "@radix-ui/react-accordion": "^1.2.3",
         "@radix-ui/react-alert-dialog": "^1.1.6",
