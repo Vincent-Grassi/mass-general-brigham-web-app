@@ -15,7 +15,7 @@ export default function PatriotMap3Edit() {
                 [42.08127965977266, -71.25198487858879],
             ]}
             floor={3}
-            building="Patriot"
+            building="patriot"
         />
     );
 }

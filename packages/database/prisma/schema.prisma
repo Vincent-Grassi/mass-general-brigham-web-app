@@ -57,7 +57,7 @@ model ServiceReq {
 
 model AudioVisualRequest {
   id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id],onDelete: Cascade)
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade)
   type       String
 }
 
@@ -132,10 +132,10 @@ model Nodes {
 model Edges {
   originID            String
   originBuilding      String
-  originNode          Nodes  @relation("originEdges", fields: [originID, originBuilding], references: [id, building])
+  originNode          Nodes  @relation("originEdges", fields: [originID, originBuilding], references: [id, building], onDelete: Cascade)
   destinationID       String
   destinationBuilding String
-  destinationNode     Nodes  @relation("destinationEdges", fields: [destinationID, destinationBuilding], references: [id, building])
+  destinationNode     Nodes  @relation("destinationEdges", fields: [destinationID, destinationBuilding], references: [id, building], onDelete: Cascade)
   edgeLength          Float?
 
   @@id([originID, originBuilding, destinationID, destinationBuilding])

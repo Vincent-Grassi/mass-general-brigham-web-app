@@ -78,6 +78,7 @@ router.post('/nodes', async function (req: Request, res: Response) {
         await PrismaClient.nodes.deleteMany({
             where: {
                 building: nodes[0].building,
+                floor: nodes[0].floor,
             },
         });
         console.log('mapeditror req', req.body);

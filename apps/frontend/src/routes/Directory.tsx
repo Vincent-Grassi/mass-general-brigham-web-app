@@ -69,6 +69,32 @@ const Directory = () => {
     const [endFloor1, setEndFloor1] = useState<string>(1);
     const [endFloor2, setEndFloor2] = useState<string>(22);
     const [endFloor3, setEndFloor3] = useState<string>(1);
+    const [departmentFID, setDepartmentFID] = useState<number>(1);
+    const [parkingFID, setParkingFID] = useState<number>(29);
+
+    const lookup3 = [
+        { name: 'Admitting/Registration', id: 3, parking: 29 },
+        { name: 'Atrium Café', id: 1, parking: 29 },
+        { name: 'Audiology', id: 7, parking: 29 },
+        { name: 'Blood Drawing Lab', id: 7, parking: 29 },
+        { name: 'Cardiac Rehab', id: 7, parking: 29 },
+        { name: 'Emergency Department', id: 9, parking: 29 },
+        { name: 'Emergency Entrance', id: 10, parking: 29 },
+        { name: 'GI Endoscopy', id: 16, parking: 29 },
+        { name: 'Information', id: 3, parking: 29 },
+        { name: 'MRI/CT', id: 5, parking: 29 },
+        { name: 'Patient Finances', id: 3, parking: 29 },
+        { name: 'Pre-Admittance Screening', id: 14, parking: 29 },
+        { name: 'Pulmonary Lab', id: 14, parking: 29 },
+        { name: 'Radiology', id: 6, parking: 29 },
+        { name: 'Special Testing', id: 7, parking: 29 },
+        { name: 'Taiclet Family Center', id: 17, parking: 29 },
+        { name: 'Valet Parking', id: 12, parking: 29 },
+        { name: 'Vascular Lab', id: 19, parking: 29 },
+        { name: 'Dialysis Clinic', id: 27, parking: 29 },
+        { name: 'Common Health Marketing Philanthropy', id: 34, parking: 29 },
+        { name: 'Radiology Admin', id: 32, parking: 29 },
+    ];
 
     const lookup1 = [
         { name: 'Nutrition', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
@@ -120,7 +146,7 @@ const Directory = () => {
         { name: 'Endoscopy Center', id: 3, parking: 22 },
         { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
         { name: 'Laboratory', id: 12, parking: 22 },
-        { name: 'Multi-Speciality Clinic', id: 4, parking: 25 },
+        { name: 'Multi-Speciality Clinic', id: 4, parking: 22 },
         { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
         { name: 'Patient Financial Services', id: 3, parking: 22 },
         { name: 'Pharmacy', id: 3, parking: 22 },
@@ -145,6 +171,14 @@ const Directory = () => {
             if (depID) {
                 setDepartmentID(depID.id);
                 setParkingID(depID.parking);
+            }
+        }
+        if (selectedLocation === 'faulkner') {
+            const depID = lookup3.find((e) => e.name === location);
+            console.log('HIIII IM IN FAULKNER', depID);
+            if (depID) {
+                setDepartmentFID(depID.id);
+                setParkingFID(depID.parking);
             }
         }
     };
@@ -279,16 +313,14 @@ const Directory = () => {
                             />
                         ) : selectedLocation === 'faulkner' ? (
                             <FaulknerMap1
-                                parkingID={1}
-                                departmentID={endFloor1}
-                                type="path"
-                                algorithm="dijkstra"
+                                parkingID={parkingFID}
+                                departmentID={departmentFID}
+                                // algorithm="dijkstra"
                             />
                         ) : selectedLocation === 'patriot' && floor === 1 ? (
                             <PatriotMap1
                                 parkingID={1}
                                 departmentID={endFloor1}
-                                type="path"
                                 algorithm="dijkstra"
                             />
                         ) : selectedLocation === 'patriot' && floor === 3 ? (

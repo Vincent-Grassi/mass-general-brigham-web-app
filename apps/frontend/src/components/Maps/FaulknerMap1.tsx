@@ -1,8 +1,11 @@
 import MapContainer from '/src/components/Maps/MapContainer.tsx';
 // import Chestnut from '../../../public/partriotplace-20-1-22-3.png';
 import Faulkner from '../../../public/faulknermapfromwong.svg';
-import { fetchChestnutPath } from '@/components/backend/pathfinding';
-
+import { fetchFaulknerPath } from '@/components/backend/pathfinding';
+import { useEffect, useRef } from 'react';
+import leaflet from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { fetchFaulknerEdges, fetchFaulknerNodes1 } from '@/components/backend/graph.ts';
 export default function FaulknerMap1({
     parkingID,
     departmentID,
@@ -12,10 +15,10 @@ export default function FaulknerMap1({
     departmentID: number;
     algorithm: string;
 }) {
-    let fetchPath;
-    if (algorithm === 'dijkstra') {
-        fetchPath = fetchChestnutPath;
-    }
+    // let fetchPath;
+    // if (algorithm === 'dijkstra') {
+    const fetchPath = fetchFaulknerPath;
+    // }
     return (
         <MapContainer
             overlayImage={Faulkner as string}
@@ -25,7 +28,7 @@ export default function FaulknerMap1({
             ]}
             center={[42.301468, -71.128317]}
             fetchPath={fetchPath}
-            pathParams={['20', parkingID.toString(), '3', departmentID.toString()]}
+            pathParams={['24', parkingID.toString(), departmentID.toString()]}
         />
     );
 }
