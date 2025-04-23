@@ -772,6 +772,8 @@ export default function InterpreterDataTable() {
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
         </ProtectedRoutes>
     )
 
