@@ -85,7 +85,10 @@ export function ConfirmDialog({
                 )}
 
                 {isMaintenance(selectedInterpreter) && (
-                    <div>{`Reason: ${selectedInterpreter.reason}`}</div>
+                    <>
+                        <div>{`Reason: ${selectedInterpreter.reason}`}</div>
+                        <div>{`Category: ${selectedInterpreter.category}`}</div>
+                    </>
                 )}
             </div>
         );

@@ -456,7 +456,7 @@ export default function InterpreterDataTable() {
                                             checked={column.getIsVisible()}
                                             onCheckedChange={(value) => column.toggleVisibility(!!value)}
                                         >
-                                            {column.id}
+                                            {column.columnDef.header as string}
                                         </DropdownMenuCheckboxItem>
                                     ))}
                             </DropdownMenuContent>
@@ -519,7 +519,7 @@ export default function InterpreterDataTable() {
                                         </div>
                                         <div className="flex flex-col gap-2">
                                             <h3 className="font-semibold">Are you sure you want to delete {Object.keys(rowSelection).length} rows?</h3>
-                                            <p>This action cannot be undone. This will permanently delete the selected rows. (lol, it just deleting locally for now, just delete and reload :))</p>
+                                            <p>This action cannot be undone. This will permanently delete the selected rows.</p>
                                         </div>
                                     </div>
                                     <AlertDialogFooter>
