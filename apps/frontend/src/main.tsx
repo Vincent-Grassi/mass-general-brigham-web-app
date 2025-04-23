@@ -13,15 +13,20 @@ import Directory from './routes/Directory.tsx';
 import DirectoryInfo from './routes/DirectoryInfo.tsx';
 import DirectoryAdmin from './routes/DirectoryAdmin.tsx';
 import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
-import ServiceReqsPage from './routes/ServiceReqsPage.tsx';
-import FormPage from './routes/FormPage.tsx';
+import LangFormPage from './routes/LangFormPage.tsx';
+import SecurityFormPage from './routes/SecurityFormPage.tsx';
+import SanitationFormPage from './routes/SanitationFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
-import ServiceRequestTable from "@/components/ServiceRequestTable.tsx";
-import MaintenanceForm from "@/components/MaintenanceForm.tsx";
-import SecurityForm from "@/components/SecurityForm.tsx";
-import SanitationForm from "@/components/SanitationForm.tsx";
+import MapEditor from './routes/MapEditor.tsx';
+import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
+import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
+import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
+import ProtectedRoute from "@/components/ProtectedRoutes.tsx";
+import AboutUs from './routes/AboutUs.tsx';
+import ChestnutHill from './routes/ChestnutHill';
+import Patriot from './routes/Patriot.tsx';
+import Faulkner from './routes/Faulkner';
 
-import {GoogleMapsProvider} from './components/GoogleMapsProvider.tsx'
 
 const router = createBrowserRouter([
     {
@@ -29,22 +34,33 @@ const router = createBrowserRouter([
         element: <App />,
         children: [
             { path: '', element: <ExamplePage /> },
-            { path: 'directory', element: <GoogleMapsProvider><Directory /></GoogleMapsProvider> },
+            {
+                path: 'directory',
+                element: (
+                    <GoogleMapsProvider>
+                        <Directory />
+                    </GoogleMapsProvider>
+                ),
+            },
             { path: 'directory-info', element: <DirectoryInfo /> },
             { path: 'directory-admin', element: <DirectoryAdmin /> },
             { path: 'login', element: <LoginPage /> },
-            { path: 'form', element: <FormPage /> },
+            { path: 'lang-form', element: <LangFormPage /> },
+            { path: 'security-form', element: <SecurityFormPage /> },
+            { path: 'sanitation-form', element: <SanitationFormPage /> },
             { path: 'assigned', element: <AssignedPage /> },
             { path: 'employee', element: <EmployeePage /> },
-            { path: 'submitted-requests', element: <ServiceReqsPage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
             { path: 'login', element: <LoginPage /> },
             { path: 'service-request-table', element: <ServiceRequestTable /> },
-            { path: 'maintenance-form', element: <MaintenanceForm /> },
-            { path: 'security-form', element: <SecurityForm/> },
-            { path: 'sanitation-form', element: <SanitationForm /> }
+            { path: 'maintenance-form', element: <MaintenanceFormPage /> },
+            { path: 'map-editor', element: <MapEditor /> },
+            { path: 'about-us', element: <AboutUs /> },
+            { path: 'chestnut-hill', element: <ChestnutHill /> },
+            { path: 'patriot', element: <Patriot /> },
+            { path: 'faulkner', element: <Faulkner /> },
         ],
-    }
+    },
 ]);
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
@@ -53,4 +69,3 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
         <RouterProvider router={router} />
     </React.StrictMode>
 );
-

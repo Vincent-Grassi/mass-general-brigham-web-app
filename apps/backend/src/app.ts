@@ -16,9 +16,13 @@ import security from './routes/serviceReqTypes/security.ts';
 import languageInterpreter from './routes/serviceReqTypes/language-interpreter.ts';
 import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
-import patientTransport from './routes/serviceReqTypes/patient-transport.ts';
+import graph from './routes/graph.ts';
+import pathfinding from './routes/pathfinding.ts';
+import mapeditor from './routes/mapeditor.ts';
+import * as process from 'node:process';
+import { auth } from 'express-oauth2-jwt-bearer';
 
-const app: Express = express();
+const app: Express = express(); // Setup the backend
 const cors = require('cors');
 // Setup the backend
 app.use(
@@ -29,6 +33,14 @@ app.use(
 
 //page for just localhost3001
 app.get('/', (req, res) => {
+    res.send('Hello, world!');
+});
+//
+// app.listen(port, () => {
+//     console.log(`Server running at http://localhost:${port}`);
+// });
+
+app.get('/graph', (req, res) => {
     res.send('Hello, world!');
 });
 
@@ -42,6 +54,14 @@ app.get('/servicereqs', (req, res) => {
 
 app.get('/assigned', (req, res) => {
     res.send('Assigned Page');
+});
+
+app.get('/pathfinding', (req, res) => {
+    res.send('Pathfind Page');
+});
+
+app.get('/mapeditor', (req, res) => {
+    res.send('Mapeditor Page');
 });
 
 // Setup generic middlewear
@@ -73,6 +93,9 @@ app.use(API_ROUTES.MAINTENANCE, maintenance);
 app.use(API_ROUTES.SANITATION, sanitation);
 app.use(API_ROUTES.SECURITY, security);
 app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
+app.use(API_ROUTES.GRAPH, graph);
+app.use(API_ROUTES.PATHFINDING, pathfinding);
+app.use(API_ROUTES.MAPEDITOR, mapeditor);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
@@ -83,6 +106,20 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     // Have the next (generic error handler) process a 404 error
     next(createError(404));
 });
+
+app.use('/healthcheck', function (req, res): void {
+    res.sendStatus(200);
+});
+
+if (!process.env['VITETEST']) {
+    app.use(
+        auth({
+            audience: '/api',
+            issuerBaseURL: 'https://dev-v7f72xspedgptxsi.us.auth0.com/',
+            tokenSigningAlg: 'RS256',
+        })
+    );
+}
 
 /**
  * Generic error handler

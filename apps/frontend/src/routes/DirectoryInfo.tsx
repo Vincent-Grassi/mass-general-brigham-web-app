@@ -43,6 +43,7 @@ const DirectoryInfo = () => {
                     <LocationDropdown
                         onSelect={(value) => {
                             setSelectedLocation(value);
+                            setSelectedDepartment('');
                         }}
                     />
                 </div>
@@ -84,7 +85,7 @@ const DirectoryInfo = () => {
                         </div>
                     )}
                     {!selectedDepartment && (
-                        <div className="relative rounded-lg w-full min-h-[1000px] bg-background  border">
+                        <div className="relative rounded-lg w-full min-h-[800px] bg-background  border">
                             <FlickeringGrid
                                 className="z-0 absolute inset-0 size-full"
                                 squareSize={10}

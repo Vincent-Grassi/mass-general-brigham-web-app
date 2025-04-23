@@ -19,24 +19,26 @@ model Score {
 }
 
 model Employee {
-  id             String           @id @default(uuid())
-  firstName      String
-  lastName       String
-  department     String
-  language       String
+  id         String @id @default(uuid())
+  firstName  String
+  lastName   String
+  department String
+  language   String
 
   ServiceReq ServiceReq[]
 }
 
 model ServiceReq {
   id          Int       @id @default(autoincrement())
+  department  String
   roomNum     Int
   requestTime DateTime
   employeeID  String?
   employee    Employee? @relation(fields: [employeeID], references: [id])
-  comments    String
+  comments    String?
   status      String
   priority    String
+  hospital    String
 
   audioVisualRequest AudioVisualRequest?
 
@@ -54,61 +56,88 @@ model ServiceReq {
 }
 
 model AudioVisualRequest {
-  id         Int         @id
-  serviceReq ServiceReq  @relation(fields: [id], references: [id])
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id],onDelete: Cascade, onUpdate: Cascade)
   type       String
 }
 
 model PatientTransport {
-  id          Int        @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  patient     String
-  building    String
-  vehicle     String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  patient    String
+  building   String
+  vehicle    String
 }
 
 model MedicalEquipmentDelivery {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  equipment String
-  quantity Int
-  roomNum     Int
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  equipment  String
+  quantity   Int
+  roomNum    Int
 }
 
 model Maintenance {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  category  String
+  reason     String
 }
 
 model Sanitation {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  id             Int        @id
+  serviceReq     ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  sanitationType String
+  description    String
 }
 
 model Security {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  reason String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  needMHP    Boolean
+  asstNeeded String
 }
 
 model LanguageInterpreter {
-  id Int @id
-  serviceReq  ServiceReq @relation(fields: [id], references: [id])
-  patient String
-  language String
+  id         Int        @id
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  patient    String
+  language   String
 }
 
-
-model Directory{
-  id Int @id @default(autoincrement())
+model Directory {
+  id             Int    @id @default(autoincrement())
   physicianGroup String
-  services String
-  floor String
-  roomNumber String
-  telephone String
-  address String
-  hospital String
+  services       String
+  floor          String
+  roomNumber     String
+  telephone      String
+  address        String
+  hospital       String
+}
 
+model Nodes {
+  id        String
+  building  String
+  latitude  Float
+  longitude Float
+  floor     Int
+  outside   Boolean @default(false)
+  type      String  @default("untyped")
+  EdgesTo   Edges[] @relation("originEdges")
+  EdgesFrom Edges[] @relation("destinationEdges")
+
+  @@id([id, building])
+}
+
+model Edges {
+  originID            String
+  originBuilding      String
+  originNode          Nodes  @relation("originEdges", fields: [originID, originBuilding], references: [id, building], onDelete: Cascade)
+  destinationID       String
+  destinationBuilding String
+  destinationNode     Nodes  @relation("destinationEdges", fields: [destinationID, destinationBuilding], references: [id, building], onDelete: Cascade)
+  edgeLength          Float?
+
+  @@id([originID, originBuilding, destinationID, destinationBuilding])
 }

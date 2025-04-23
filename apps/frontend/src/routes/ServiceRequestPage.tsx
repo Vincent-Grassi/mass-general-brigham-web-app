@@ -1,9 +1,12 @@
 import React from 'react';
 import { ServiceRequestGrid } from '@/components/ServiceRequestKanban.tsx';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import ProtectedRoute from '@/components/ProtectedRoutes.tsx'
 
 const ServiceRequestPage = () => {
     return (
+
+    <ProtectedRoute>
         <div className="p-10">
             <Card className="border-4 border-[#033F73]">
                 <CardHeader>
@@ -16,6 +19,7 @@ const ServiceRequestPage = () => {
                 </CardContent>
             </Card>
         </div>
+    </ProtectedRoute>
     );
 };
 

@@ -1,7 +1,7 @@
-'use client';
+"use client";
 import { Link } from 'react-router-dom';
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -9,20 +9,21 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
     Table,
     TableBody,
@@ -30,11 +31,12 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from '@/components/ui/table';
+} from "@/components/ui/table";
 import {
     ColumnDef,
     ColumnFiltersState,
     FilterFn,
+    PaginationState,
     SortingState,
     VisibilityState,
     flexRender,
@@ -43,22 +45,49 @@ import {
     getFilteredRowModel,
     getPaginationRowModel,
     getSortedRowModel,
-    useReactTable,
-} from '@tanstack/react-table';
-import { ChevronDown, ChevronUp, Columns3, Filter, Plus, Trash } from 'lucide-react';
-import { useEffect, useId, useMemo, useState } from 'react';
-import { fetchServiceReq, LanguageInterpreter } from '@/components/backend/serviceReqsTypes';
+    useReactTable, Row,
+} from "@tanstack/react-table";
+import {
+    ChevronDown,
+    ChevronFirst,
+    ChevronLast,
+    ChevronLeft,
+    ChevronRight,
+    ChevronUp,
+    Columns3,
+    Filter,
+    Plus,
+    Trash,
+    Pencil
+} from "lucide-react";
+import { useEffect, useId, useMemo, useState } from "react";
+import {
+    fetchServiceReq,
+    LanguageInterpreter,
+    Security,
+    Sanitation,
+    Maintenance
+} from "@/components/formPackage/FormInterfaces.ts"
+import axios from "axios";
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import ProtectedRoute from './ProtectedRoutes.tsx'
 
 export type InterpreterRow = {
-    id: string;
-    employeeName: string;
-    roomNumber: string;
-    language?: string;
-    requestTime: string;
-    status: string;
-    priority: string;
-    languageInterpreter?: LanguageInterpreter;
-};
+    key: string;
+    id: string
+    employeeName: string
+    roomNumber: string
+    department: string
+    hospital: string
+    requestTime: string
+    status: string
+    priority: string
+    comments?: string
+    languageInterpreter?: LanguageInterpreter
+    security?: Security
+    sanitation?: Sanitation
+    maintenance?: Maintenance
+}
 
 const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
     if (!filterValue?.length) return true;
@@ -68,132 +97,164 @@ const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: st
 
 export const columns: ColumnDef<InterpreterRow>[] = [
     {
-        id: 'select',
+        id: "select",
         header: ({ table }) => (
+
             <Checkbox
                 checked={
                     table.getIsAllPageRowsSelected() ||
-                    (table.getIsSomePageRowsSelected() && 'indeterminate')
+                    (table.getIsSomePageRowsSelected() && "indeterminate")
                 }
                 onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
+                className="translate-y-[2px]"
+
             />
         ),
         cell: ({ row }) => (
             <Checkbox
+
                 checked={row.getIsSelected()}
                 onCheckedChange={(value) => row.toggleSelected(!!value)}
                 aria-label="Select row"
+                className="translate-y-[2px]"
             />
+
         ),
+        size: 10,
         enableSorting: false,
         enableHiding: false,
     },
 
     {
-        accessorKey: 'requestType',
-        header: 'Request Type',
+        accessorKey: "requestType",
+        header: "Request Type",
         cell: ({ row }) => {
-            // Directly access the original languageInterpreter property
-            const languageInterpreter = row.original.languageInterpreter;
-            return languageInterpreter != null ? (
-                <span>Language Interpreter</span>
-            ) : (
-                <span className="italic text-muted-foreground">Unknown</span>
+            const { languageInterpreter, security, sanitation, maintenance} = row.original;
+
+            if (languageInterpreter != null) {
+                return <span>Language Interpreter</span>;
+            } else if (security != null) {
+                return <span>Security</span>;
+            } else if (maintenance != null) {
+                return <span>Maintenance</span>;
+            } else if (sanitation != null) {
+                return <span>Sanitation</span>;
+            }
+            else {
+                return <span className="italic text-muted-foreground">Unknown</span>;
+            }
+        }
+    },
+    {
+        accessorKey: "priority",
+        header: "Priority",
+        cell: ({ row }) => {
+            const status = String(row.getValue("priority"));
+            const bgClass =
+                status === "Low"
+                    ? "bg-green-500 text-white"
+                    : status === "Emergency"
+                        ? "bg-red-500 text-white"
+                        : status === "Medium"
+                            ? "bg-amber-400 text-white"
+                            : status === "High"
+                                ? "bg-orange-500 text-white"
+                                : "bg-neutral-500 text-white";
+            return (
+                <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
+                    {status}
+                </Badge>
             );
         },
+
     },
     {
-        accessorKey: 'priority',
-        header: 'Priority',
-        cell: ({ row }) => {
-            const status = String(row.getValue('priority'));
-            const bgClass =
-                status === 'Low'
-                    ? 'bg-blue-500 text-white'
-                    : status === 'Emergency'
-                      ? 'bg-red-400 text-white'
-                      : status === 'Medium'
-                        ? 'bg-green-500 text-white'
-                        : status === 'High'
-                          ? 'bg-amber-400 text-black'
-                          : 'bg-neutral-500 text-white';
-            return <Badge className={cn(bgClass, 'px-2 py-1 rounded')}>{status}</Badge>;
-        },
+        accessorKey: "employeeName",
+        header: "Employee",
+        cell: ({ row }) => row.getValue("employeeName"),
     },
     {
-        accessorKey: 'employeeName',
-        header: 'Employee',
-        cell: ({ row }) => row.getValue('employeeName'),
+        accessorKey: "roomNumber",
+        header: "Location",
+        cell: ({ row }) => row.getValue("roomNumber"),
     },
     {
-        accessorKey: 'roomNumber',
-        header: 'Location',
-        cell: ({ row }) => row.getValue('roomNumber'),
-    },
-    {
-        accessorKey: 'requestTime',
-        header: 'Request Time',
-        cell: ({ row }) => row.getValue('requestTime'),
+        accessorKey: "requestTime",
+        header: "Request Time",
+        cell: ({ row }) => row.getValue("requestTime"),
     },
 
     {
-        header: 'Status',
-        accessorKey: 'status',
+        header: "Status",
+        accessorKey: "status",
         cell: ({ row }) => {
-            const status = String(row.getValue('status'));
+            const status = String(row.getValue("status"));
             const bgClass =
-                status === 'Assigned'
-                    ? 'bg-blue-500 text-white'
-                    : status === 'Unassigned'
-                      ? 'bg-red-400 text-white'
-                      : status === 'Done'
-                        ? 'bg-green-500 text-white'
-                        : status === 'Working'
-                          ? 'bg-amber-400 text-black'
-                          : 'bg-neutral-500 text-white';
-            return <Badge className={cn(bgClass, 'px-2 py-1 rounded')}>{status}</Badge>;
+                status === "Assigned"
+                    ? "bg-blue-400 text-white"
+                    : status === "Unassigned"
+                        ? "bg-blue-300 text-white"
+                        : status === "Done"
+                            ? "bg-blue-900 text-white"
+                            : status === "Working"
+                                ? "bg-blue-600 text-white"
+                                : "bg-neutral-500 text-white";
+            return (
+                <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
+                    {status}
+                </Badge>
+            );
         },
         size: 100,
         filterFn: statusFilterFn,
     },
-];
+
+]
 
 export default function InterpreterDataTable() {
+    const [showEditDialog, setShowEditDialog] = useState(false);
+    const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null);
     const id = useId();
-    const [data, setData] = useState<InterpreterRow[]>([]);
-    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-    const [rowSelection, setRowSelection] = useState({});
+    const [data, setData] = useState<InterpreterRow[]>([])
+    const [pagination, setPagination] = useState<PaginationState>({
+        pageIndex: 0,
+        pageSize: 10,
+    });
+    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+    const [rowSelection, setRowSelection] = useState({})
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-    const [sorting, setSorting] = useState<SortingState>([
-        {
-            id: 'name',
-            desc: false,
-        },
-    ]);
+    const [sorting, setSorting] = useState<SortingState>([]);
 
     useEffect(() => {
         async function load() {
             try {
-                const rawData = await fetchServiceReq();
+                const rawData = await fetchServiceReq()
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
                     id: String(index),
-                    employeeName: item.employee?.firstName || 'Unknown',
+                    key: String(item.id),
+                    employeeName: item.employee?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
-                    language: item.languageInterpreter?.language,
+                    department: item.department,
+                    comments: item.comments,
                     requestTime: new Date(item.requestTime).toLocaleString(),
                     status: item.status,
                     priority: item.priority,
+                    hospital: item.hospital,
                     languageInterpreter: item.languageInterpreter,
-                }));
-                setData(formatted);
+                    security: item.security,
+                    sanitation: item.sanitation,
+                    maintenance: item.maintenance
+
+                }))
+                setData(formatted)
             } catch (err) {
-                console.error('Error fetching data:', err);
+                console.error("Error fetching data:", err)
             }
         }
-        load();
-    }, []);
+        load()
+    }, [])
 
     const table = useReactTable({
         data,
@@ -202,6 +263,7 @@ export default function InterpreterDataTable() {
         onColumnFiltersChange: setColumnFilters,
         getCoreRowModel: getCoreRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
+        onPaginationChange: setPagination,
         getSortedRowModel: getSortedRowModel(),
         enableSortingRemoval: false,
         getFilteredRowModel: getFilteredRowModel(),
@@ -213,34 +275,62 @@ export default function InterpreterDataTable() {
             columnFilters,
             columnVisibility,
             rowSelection,
+            pagination,
         },
-    });
+    })
+
+    const [showPopup, setShowPopup] = useState(false); // To control popup visibility
+    const [popupData, setPopupData] = useState<InterpreterRow | null>(null); // The data to display in the popup
+    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+
+    const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
+        const rect = (e.target as HTMLElement).getBoundingClientRect();
+        const screenWidth = window.innerWidth;
+
+        // where tje end of right edge of cell is
+        const rightEdge = rect.right;
+
+        // positioning popup, and then seeing if its too close to edge of screen (hardcoded thresholds)
+        const leftPosition = rightEdge + 10;
+        const isCloseToRight = rightEdge + 300 > screenWidth;
+        setPopupPosition({
+            top: rect.top - 100,
+            left: isCloseToRight ? rect.left - 500 : leftPosition,
+        });
+        setPopupData(row);
+        setShowPopup(true);
+    };
+
+    // closing popup
+    const handleClosePopup = () => {
+        setShowPopup(false);
+    };
+
 
     // Get unique status values
     const uniqueStatusValues = useMemo(() => {
-        const statusColumn = table.getColumn('status');
+        const statusColumn = table.getColumn("status");
 
         if (!statusColumn) return [];
 
         const values = Array.from(statusColumn.getFacetedUniqueValues().keys());
 
         return values.sort();
-    }, [table.getColumn('status')?.getFacetedUniqueValues()]);
+    }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
-    // Get counts for each status
     const statusCounts = useMemo(() => {
-        const statusColumn = table.getColumn('status');
+        const statusColumn = table.getColumn("status");
         if (!statusColumn) return new Map();
         return statusColumn.getFacetedUniqueValues();
-    }, [table.getColumn('status')?.getFacetedUniqueValues()]);
+    }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
-    const selectedStatuses: string[] = useMemo((): string[] => {
-        const filterValue = table.getColumn('status')?.getFilterValue() as string[];
+    const selectedStatuses = useMemo(() => {
+        const filterValue = table.getColumn("status")?.getFilterValue() as string[];
         return filterValue ?? [];
-    }, [table.getColumn('status')?.getFilterValue()]);
+    }, [table.getColumn("status")?.getFilterValue()]);
 
-    const handleStatusChange = (checked: boolean, value: string): void => {
-        const filterValue = table.getColumn('status')?.getFilterValue() as string[];
+    const handleStatusChange = (checked: boolean, value: string) => {
+        const filterValue = table.getColumn("status")?.getFilterValue() as string[];
         const newFilterValue = filterValue ? [...filterValue] : [];
 
         if (checked) {
@@ -252,330 +342,658 @@ export default function InterpreterDataTable() {
             }
         }
 
-        table
-            .getColumn('status')
-            ?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
+        table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
-    const handleDeleteRows = (): void => {
-        const selectedRowIds: string[] = Object.keys(rowSelection);
-        if (selectedRowIds.length > 0) {
-            // Filter out the selected rows
-            const updatedData: InterpreterRow[] = data.filter(
-                (item: InterpreterRow): boolean => !selectedRowIds.includes(item.id)
+    const handleEditClick = (row: Row<InterpreterRow>) => {
+        setEditingRow(row.original);
+        setShowEditDialog(true);
+        row.toggleSelected(true);
+    };
+
+
+    /**
+     * Function that handles editing a row from frontend to database
+     */
+    const handleSaveEdit = async (): Promise<void> => {
+        if (!editingRow) {
+            console.error("Nothing to edit.");
+            return;
+        }
+
+        const { roomNumber, status, priority, comments, maintenance, sanitation, languageInterpreter, security} = editingRow;
+        const selectedRows = table.getSelectedRowModel().flatRows;
+        const selectedDBIDs = selectedRows.map(r => r.original.key);
+
+        try {
+            await Promise.all(
+                selectedDBIDs.map(DBID =>
+                    axios.put(`http://localhost:3001/api/servicereqs/${DBID}`, {
+                        roomNum:  roomNumber,
+                        status:   status,
+                        priority: priority,
+                        comments: comments,
+                        languageInterpreter: languageInterpreter,
+                        maintenance: maintenance,
+                        sanitation: sanitation,
+                        security: security,
+                    })
+                )
             );
-            setData(updatedData); // Update the data state with the remaining rows
-            setRowSelection({}); // Clear row selection after deletion
-            setShowDeleteConfirm(false); // Close the confirmation dialog
+            setData(prev =>
+                prev.map(item =>
+                    selectedDBIDs.includes(item.key)
+                        ? {
+                            ...item,
+                            roomNumber,
+                            status,
+                            priority,
+                            languageInterpreter,
+                            maintenance,
+                            sanitation,
+                            security,
+                        }
+                        : item
+                )
+            );
+            setRowSelection({});
+            setShowEditDialog(false);
+        } catch (error) {
+            console.error("Error updating record(s):", error);
+        }
+    };
+
+
+    /**
+     * Function that handles deleting row(s) from frontend to database
+     */
+    const handleDeleteRows = async () => {
+        const selectedRows = table.getSelectedRowModel().flatRows;
+        const selectedDBIDs = selectedRows.map(r => r.original.key);
+
+        if (selectedDBIDs.length > 0) {
+            try {
+                await Promise.all(
+                    selectedDBIDs.map(DBID =>
+                        axios.delete(`http://localhost:3001/api/servicereqs/${DBID}`)
+                    )
+                );
+                const updatedData = data.filter(item => !selectedDBIDs.includes(item.key));
+                setData(updatedData);
+                setRowSelection({});
+                setShowDeleteConfirm(false);
+            } catch (error) {
+                console.error("Error deleting rows:", error);
+            }
         }
     };
 
     return (
-        <div className="w-full flex justify-center">
-            <div className="w-full max-w-6xl">
-                <div className="flex items-center justify-between py-4">
-                    {/* Filter and Status section */}
-                    <div className="flex items-center space-x-3">
-                        <Input
-                            placeholder="Filter by employee..."
-                            value={
-                                (table.getColumn('employeeName')?.getFilterValue() as string) ?? ''
-                            }
-                            onChange={(event): void | undefined =>
-                                table.getColumn('employeeName')?.setFilterValue(event.target.value)
-                            }
-                            className="max-w-sm"
-                        />
-                        <DropdownMenu>
-                            <DropdownMenuTrigger>
-                                <Button variant="outline" className="flex items-center">
-                                    <Columns3 className="ml-2" />
-                                    View
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                {/* Dynamically render columns for selection */}
-                                {table
-                                    .getAllColumns()
-                                    .filter((column): boolean => column.getCanHide())
-                                    .map((column) => (
-                                        <DropdownMenuCheckboxItem
-                                            key={column.id}
-                                            checked={column.getIsVisible()}
-                                            onCheckedChange={(value: boolean): void =>
-                                                column.toggleVisibility(value)
-                                            }
-                                        >
-                                            {column.id}
-                                        </DropdownMenuCheckboxItem>
-                                    ))}
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                        {/* Filter by status */}
-                        <Popover>
-                            <PopoverTrigger asChild>
-                                <Button variant="outline">
-                                    <Filter className="ml-2" />
-                                    Status
-                                    {selectedStatuses.length > 0 && (
-                                        <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
-                                            {selectedStatuses.length}
-                                        </span>
-                                    )}
-                                </Button>
-                            </PopoverTrigger>
-                            <PopoverContent className="min-w-36 p-3" align="start">
-                                <div className="space-y-3">
-                                    <div className="text-xs font-medium text-muted-foreground">
-                                        Filters
-                                    </div>
-                                    <div className="space-y-3">
-                                        {uniqueStatusValues.map((value, i: number) => (
-                                            <div key={value} className="flex items-center gap-2">
-                                                <Checkbox
-                                                    id={`${id}-${i}`}
-                                                    checked={selectedStatuses.includes(value)}
-                                                    onCheckedChange={(checked: boolean) =>
-                                                        handleStatusChange(checked, value)
-                                                    }
-                                                />
-                                                <Label
-                                                    htmlFor={`${id}-${i}`}
-                                                    className="flex grow justify-between gap-2 font-normal"
-                                                >
-                                                    {value}{' '}
-                                                    <span className="ms-2 text-xs text-muted-foreground">
-                                                        {statusCounts.get(value)}
-                                                    </span>
-                                                </Label>
-                                            </div>
+        <ProtectedRoute>
+            <div className="w-full flex justify-center">
+                <div className="w-full max-w-6xl">
+                    <div className="flex items-center justify-between py-4">
+                        {/* filter and status */}
+                        <div className="flex items-center space-x-3">
+                            <Input
+                                placeholder="Filter by employee..."
+                                value={(table.getColumn("employeeName")?.getFilterValue() as string) ?? ""}
+                                onChange={(event) =>
+                                    table.getColumn("employeeName")?.setFilterValue(event.target.value)
+                                }
+                                className="max-w-sm"
+                            />
+                            <DropdownMenu>
+                                <DropdownMenuTrigger>
+                                    <Button variant="outline" className="bg-primary flex items-center">
+                                        <Columns3 className="ml-2" />View
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    {table
+                                        .getAllColumns()
+                                        .filter((column) => column.getCanHide())
+                                        .map((column) => (
+                                            <DropdownMenuCheckboxItem
+                                                key={column.id}
+                                                checked={column.getIsVisible()}
+                                                onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                                            >
+                                                {column.columnDef.header as string}
+                                            </DropdownMenuCheckboxItem>
                                         ))}
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button variant="outline" className="bg-primary flex items-center">
+                                        <Filter
+                                            className="ml-2"
+                                        />
+                                        Status
+                                        {selectedStatuses.length > 0 && (
+                                            <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">{selectedStatuses.length}</span>
+                                        )}
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="min-w-36 p-3" align="start">
+                                    <div className="space-y-3">
+                                        <div className="text-xs font-medium text-muted-foreground">Filters</div>
+                                        <div className="space-y-3">
+                                            {uniqueStatusValues.map((value, i) => (
+                                                <div key={value} className="flex items-center gap-2">
+                                                    <Checkbox
+                                                        id={`${id}-${i}`}
+                                                        checked={selectedStatuses.includes(value)}
+                                                        onCheckedChange={(checked: boolean) => handleStatusChange(checked, value)}
+                                                    />
+                                                    <Label
+                                                        htmlFor={`${id}-${i}`}
+                                                        className="flex grow justify-between gap-2 font-normal"
+                                                    >
+                                                        {value}{" "}
+                                                        <span className="ms-2 text-xs text-muted-foreground">{statusCounts.get(value)}</span>
+                                                    </Label>
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
-                                </div>
-                            </PopoverContent>
-                        </Popover>
-                    </div>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
 
-                    {/* Create Request Button  and delete aligned to the right */}
-                    <div className="ml-auto">
-                        {/* Delete Button */}
-                        {Object.keys(rowSelection).length > 0 && (
-                            <AlertDialog
-                                open={showDeleteConfirm}
-                                onOpenChange={setShowDeleteConfirm}
-                            >
-                                <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="ml-auto">
-                                        <Trash size={16} className="mr-2 opacity-60" />
-                                        Delete
-                                        <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
+                        {/* create request and delete button aligned to table on right */}
+                        <div className="flex justify-end items-center gap-4">
+                            {Object.keys(rowSelection).length > 0 && (
+                                <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="outline" className="bg-primary flex items-center">
+                                            <Trash size={16} className="mr-2 opacity-60" />
+                                            Delete
+                                            <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
                                             {Object.keys(rowSelection).length}
                                         </span>
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
+                                            <div className="flex size-9 items-center justify-center rounded-full border border-border">
+                                                <Trash className="opacity-80" size={16} strokeWidth={2} aria-hidden="true" />
+                                            </div>
+                                            <div className="flex flex-col gap-2">
+                                                <h3 className="font-semibold">Are you sure you want to delete {Object.keys(rowSelection).length} rows?</h3>
+                                                <p>This action cannot be undone. This will permanently delete the selected rows.</p>
+                                            </div>
+                                        </div>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel onClick={() => setShowDeleteConfirm(false)}>Cancel</AlertDialogCancel>
+                                            <AlertDialogAction onClick={handleDeleteRows}>Delete</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                            )}
+                            <DropdownMenu>
+                                <DropdownMenuTrigger>
+                                    <Button variant="outline" className="bg-primary flex items-center">
+                                        <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+                                        Create Request
                                     </Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                    <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
-                                        <div className="flex size-9 items-center justify-center rounded-full border border-border">
-                                            <Trash
-                                                className="opacity-80"
-                                                size={16}
-                                                strokeWidth={2}
-                                                aria-hidden="true"
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <Link to="/lang-form" className="inline-flex flex-col items-center">
+                                        <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link to="/maintenance-form" className="inline-flex flex-col items-center">
+                                        <DropdownMenuItem>Maintenance</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link to="/security-form" className="inline-flex flex-col items-center">
+                                        <DropdownMenuItem>Security</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link to="/sanitation-form" className="inline-flex flex-col items-center">
+                                        <DropdownMenuItem>Sanitation</DropdownMenuItem>
+                                    </Link>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
+                    </div>
+
+                    <div className="rounded-md border-4 border-solid border-primary">
+                        <Table className="bg-white">
+                            <TableHeader>
+                                {table.getHeaderGroups().map((headerGroup) => (
+                                    <TableRow className="border-b-4 border-primary" key={headerGroup.id}>
+                                        {headerGroup.headers.map((header) => (
+                                            <TableHead
+                                                key={header.id}
+                                                style={{ width: `${header.getSize()}px` }}
+                                                className="h-11"
+                                            >
+                                                {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                                                    <div
+                                                        className={cn(
+                                                            header.column.getCanSort() &&
+                                                            "flex h-full cursor-pointer select-none items-center justify-between gap-2",
+                                                        )}
+                                                        onClick={header.column.getToggleSortingHandler()}
+                                                        onKeyDown={(e) => {
+                                                            if (
+                                                                header.column.getCanSort() &&
+                                                                (e.key === "Enter" || e.key === " ")
+                                                            ) {
+                                                                e.preventDefault();
+                                                                header.column.getToggleSortingHandler()?.(e);
+                                                            }
+                                                        }}
+                                                        tabIndex={header.column.getCanSort() ? 0 : undefined}
+                                                    >
+                                                        {flexRender(header.column.columnDef.header, header.getContext())}
+                                                        {{
+                                                            asc: (
+                                                                <ChevronUp
+                                                                    className="shrink-0 opacity-60"
+                                                                    size={16}
+                                                                    strokeWidth={2}
+                                                                    aria-hidden="true"
+                                                                />
+                                                            ),
+                                                            desc: (
+                                                                <ChevronDown
+                                                                    className="shrink-0 opacity-60"
+                                                                    size={16}
+                                                                    strokeWidth={2}
+                                                                    aria-hidden="true"
+                                                                />
+                                                            ),
+                                                        }[header.column.getIsSorted() as string] ?? null}
+                                                    </div>
+                                                ) : (
+                                                    flexRender(header.column.columnDef.header, header.getContext())
+                                                )}
+                                            </TableHead>
+                                        ))}
+
+                                    </TableRow>
+                                ))}
+                            </TableHeader>
+                            <TableBody>
+                                {table.getRowModel().rows?.length ? (
+                                    table.getRowModel().rows.map((row) => (
+                                        <TableRow className="relative group"
+                                                  key={row.id}
+                                                  data-state={row.getIsSelected() && "selected"}
+                                                  onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
+                                                  onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                                        >
+                                            {row.getVisibleCells().map((cell) => (
+                                                <TableCell key={cell.id}>
+                                                    {flexRender(
+                                                        cell.column.columnDef.cell,
+                                                        cell.getContext()
+                                                    )}
+                                                </TableCell>
+
+                                            ))}
+
+                                            <TableCell className="relative p-0 w-12">
+                                                <Button variant="outline"
+                                                    className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200" onClick={() => handleEditClick(row)}>
+                                                    <Pencil size={16} strokeWidth={1} />
+                                                </Button>
+                                            </TableCell>
+
+                                        </TableRow>
+                                    ))
+                                ) : (
+                                    <TableRow>
+                                        <TableCell colSpan={columns.length} className="h-24 text-center">
+                                            No results.
+                                        </TableCell>
+                                    </TableRow>
+                                )}
+                            </TableBody>
+                        </Table>
+
+                    </div>
+
+                    {showPopup && popupData && (
+                        <div
+                            className="absolute"
+                            style={{
+                                top: `${popupPosition.top}px`,
+                                left: `${popupPosition.left}px`,
+                                zIndex: 1000,
+                            }}
+                            onMouseLeave={handleClosePopup}
+                        >
+                            <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
+                                <CardHeader className="text-center">
+                                    <CardTitle className="text-2xl font-semibold">Request Information</CardTitle>
+                                </CardHeader>
+                                <hr className="border-t-2 border-primary my-2" />
+
+                                {/* Shared Fields Section */}
+                                <CardContent className="space-y-4">
+                                    <div className="space-y-2">
+                                        <p className="font-medium text-lg">
+                                            <span>Employee:</span> {popupData.employeeName}
+                                        </p>
+                                        <p className="font-medium text-lg">
+                                            <span>Room:</span> {popupData.roomNumber}
+                                        </p>
+                                        <p className="font-medium text-lg">
+                                            <span>Department:</span> {popupData.department}
+                                        </p>
+                                        <p className="font-medium text-lg">
+                                            <span>Time:</span> {popupData.requestTime}
+                                        </p>
+                                    </div>
+
+                                    <hr className="border-t-2 border-primary my-2" />
+
+                                    {/* Form Fields Based on Request Type */}
+                                    <div className="space-y-4">
+                                        {popupData.languageInterpreter && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">Request: Language Interpreter</h4>
+                                                <p><span className="font-medium">Patient:</span> {popupData.languageInterpreter.patient}</p>
+                                                <p><span className="font-medium">Language:</span> {popupData.languageInterpreter.language}</p>
+                                            </div>
+                                        )}
+
+                                        {popupData.security && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">Request: Security</h4>
+                                                <p><span className="font-medium">Assistance Needed:</span> {popupData.security.asstNeeded}</p>
+                                                <p><span className="font-medium">Need MHP:</span> {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                                            </div>
+                                        )}
+
+                                        {popupData.sanitation && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">Request: Sanitation</h4>
+                                                <p><span className="font-medium">Sanitation Type:</span> {popupData.sanitation.sanitationType}</p>
+                                                <p><span className="font-medium">Description:</span> {popupData.sanitation.description}</p>
+                                            </div>
+                                        )}
+
+                                        {popupData.maintenance && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">Request: Maintenance</h4>
+                                                <p><span className="font-medium">Reason:</span> {popupData.maintenance.reason}</p>
+                                                <p><span className="font-medium">Category:</span> {popupData.maintenance.category}</p>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <hr className="border-t-2 border-primary my-2" />
+
+                                    {/* Status and Priority Section */}
+                                    <div className="space-y-4">
+                                        <p className="font-medium text-lg">
+                                            <span>Status:  </span>
+                                            <Badge
+                                                className={cn(
+                                                    popupData.status === 'Assigned'
+                                                        ? 'bg-blue-400 text-white'
+                                                        : popupData.status === 'Unassigned'
+                                                            ? 'bg-blue-300 text-white'
+                                                            : popupData.status === 'Done'
+                                                                ? 'bg-blue-900 text-white'
+                                                                : popupData.status === 'Working'
+                                                                    ? 'bg-blue-600 text-white'
+                                                                    : 'bg-neutral-500 text-white',
+                                                    'px-3 py-1 rounded-md'
+                                                )}
+                                            >
+                                                {popupData.status}
+                                            </Badge>
+                                        </p>
+
+                                        <p className="font-medium text-lg">
+                                            <span>Priority:  </span>
+                                            <Badge
+                                                className={cn(
+                                                    popupData.priority === 'Low'
+                                                        ? 'bg-green-500 text-white'
+                                                        : popupData.priority === 'Medium'
+                                                            ? 'bg-amber-400 text-white'
+                                                            : popupData.priority === 'High'
+                                                                ? 'bg-orange-500 text-white'
+                                                                : popupData.priority === 'Emergency'
+                                                                    ? 'bg-red-500 text-white'
+                                                                    : 'bg-neutral-500 text-white',
+                                                    'px-3 py-1 rounded-md'
+                                                )}
+                                            >
+                                                {popupData.priority}
+                                            </Badge>
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    )}
+
+
+                    <AlertDialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+                        <AlertDialogContent>
+                            <div className="flex flex-col gap-4">
+                                <h3 className="font-semibold">Edit Row</h3>
+                                {editingRow && (
+                                    <>
+                                        <div>
+                                            <Label>Employee Name</Label>
+                                            <Input
+                                                value={editingRow.employeeName}
+                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, employeeName: e.target.value }))}
                                             />
                                         </div>
-                                        <div className="flex flex-col gap-2">
-                                            <h3 className="font-semibold">
-                                                Are you sure you want to delete{' '}
-                                                {Object.keys(rowSelection).length} rows?
-                                            </h3>
-                                            <p>
-                                                This action cannot be undone. This will permanently
-                                                delete the selected rows. (lol, it just deleting
-                                                locally for now, just delete and reload :))
-                                            </p>
+                                        <div>
+                                            <Label>Room Number</Label>
+                                            <Input
+                                                value={editingRow.roomNumber}
+                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, roomNumber: e.target.value }))}
+                                            />
                                         </div>
-                                    </div>
-                                    <AlertDialogFooter>
-                                        <AlertDialogCancel
-                                            onClick={() => setShowDeleteConfirm(false)}
-                                        >
-                                            Cancel
-                                        </AlertDialogCancel>
-                                        <AlertDialogAction onClick={handleDeleteRows}>
-                                            Delete
-                                        </AlertDialogAction>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                            </AlertDialog>
-                        )}
-                        <DropdownMenu>
-                            <DropdownMenuTrigger>
-                                <Button variant="outline" className="ml-auto">
-                                    <Plus
-                                        className="-ms-1 me-2 opacity-60"
-                                        size={16}
-                                        strokeWidth={2}
-                                        aria-hidden="true"
-                                    />
-                                    Create Request
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                <Link to="/form" className="inline-flex flex-col items-center">
-                                    <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
-                                </Link>
-                                <br />
-                                <Link
-                                    to="/maintenance-form"
-                                    className="inline-flex flex-col items-center"
-                                >
-                                    <DropdownMenuItem>Maintenance</DropdownMenuItem>
-                                </Link>
-                                <br />
-                                <Link
-                                    to="/security-form"
-                                    className="inline-flex flex-col items-center"
-                                >
-                                    <DropdownMenuItem>Security</DropdownMenuItem>
-                                </Link>
-                                <br />
-                                <Link
-                                    to="/sanitation-form"
-                                    className="inline-flex flex-col items-center"
-                                >
-                                    <DropdownMenuItem>Sanitation</DropdownMenuItem>
-                                </Link>
-                                {/* Add more request types as needed */}
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    </div>
-                </div>
-
-                <div className="rounded-md border">
-                    <Table>
-                        <TableHeader>
-                            {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow key={headerGroup.id}>
-                                    {headerGroup.headers.map((header) => (
-                                        <TableHead
-                                            key={header.id}
-                                            style={{ width: `${header.getSize()}px` }}
-                                            className="h-11"
-                                        >
-                                            {header.isPlaceholder ? null : header.column.getCanSort() ? (
-                                                <div
-                                                    className={cn(
-                                                        header.column.getCanSort() &&
-                                                            'flex h-full cursor-pointer select-none items-center justify-between gap-2'
-                                                    )}
-                                                    onClick={header.column.getToggleSortingHandler()}
-                                                    onKeyDown={(e) => {
-                                                        // Enhanced keyboard handling for sorting
-                                                        if (
-                                                            header.column.getCanSort() &&
-                                                            (e.key === 'Enter' || e.key === ' ')
-                                                        ) {
-                                                            e.preventDefault();
-                                                            header.column.getToggleSortingHandler()?.(
-                                                                e
-                                                            );
-                                                        }
-                                                    }}
-                                                    tabIndex={
-                                                        header.column.getCanSort() ? 0 : undefined
-                                                    }
-                                                >
-                                                    {flexRender(
-                                                        header.column.columnDef.header,
-                                                        header.getContext()
-                                                    )}
-                                                    {{
-                                                        asc: (
-                                                            <ChevronUp
-                                                                className="shrink-0 opacity-60"
-                                                                size={16}
-                                                                strokeWidth={2}
-                                                                aria-hidden="true"
-                                                            />
-                                                        ),
-                                                        desc: (
-                                                            <ChevronDown
-                                                                className="shrink-0 opacity-60"
-                                                                size={16}
-                                                                strokeWidth={2}
-                                                                aria-hidden="true"
-                                                            />
-                                                        ),
-                                                    }[header.column.getIsSorted() as string] ??
-                                                        null}
+                                        <div>
+                                            <Label>Status</Label>
+                                            <Input
+                                                value={editingRow.status}
+                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, status: e.target.value }))}
+                                            />
+                                        </div>
+                                        <div>
+                                            <Label>Priority</Label>
+                                            <Input
+                                                value={editingRow.priority}
+                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, priority: e.target.value }))}
+                                            />
+                                        </div>
+                                        <div>
+                                            <Label>Comments</Label>
+                                            <Input
+                                                value={editingRow.comments}
+                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, comments: e.target.value }))}
+                                            />
+                                        </div>
+                                        {editingRow.languageInterpreter && (
+                                            <>
+                                                <div>
+                                                    <Label>Language</Label>
+                                                    <Input
+                                                        value={editingRow.languageInterpreter?.language}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, language: e.target.value,},}))}
+                                                    />
                                                 </div>
-                                            ) : (
-                                                flexRender(
-                                                    header.column.columnDef.header,
-                                                    header.getContext()
-                                                )
-                                            )}
-                                        </TableHead>
-                                    ))}
-                                </TableRow>
-                            ))}
-                        </TableHeader>
-                        <TableBody>
-                            {table.getRowModel().rows?.length ? (
-                                table.getRowModel().rows.map((row) => (
-                                    <TableRow
-                                        key={row.id}
-                                        data-state={row.getIsSelected() && 'selected'}
-                                    >
-                                        {row.getVisibleCells().map((cell) => (
-                                            <TableCell key={cell.id}>
-                                                {flexRender(
-                                                    cell.column.columnDef.cell,
-                                                    cell.getContext()
-                                                )}
-                                            </TableCell>
-                                        ))}
-                                    </TableRow>
-                                ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell
-                                        colSpan={columns.length}
-                                        className="h-24 text-center"
-                                    >
-                                        No results.
-                                    </TableCell>
-                                </TableRow>
-                            )}
-                        </TableBody>
-                    </Table>
-                </div>
+                                                <div>
+                                                    <Label>Patient</Label>
+                                                    <Input
+                                                        value={editingRow.languageInterpreter?.patient}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, patient: e.target.value,},}))}
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
 
-                <div className="flex items-center justify-end space-x-2 py-4">
-                    <div className="flex-1 text-sm text-muted-foreground">
-                        {table.getFilteredSelectedRowModel().rows.length} of{' '}
-                        {table.getFilteredRowModel().rows.length} row(s) selected.
-                    </div>
-                    <div className="space-x-2">
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => table.previousPage()}
-                            disabled={!table.getCanPreviousPage()}
-                        >
-                            Previous
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => table.nextPage()}
-                            disabled={!table.getCanNextPage()}
-                        >
-                            Next
-                        </Button>
+                                        {editingRow.maintenance && (
+                                            <>
+                                                <div>
+                                                    <Label>Category</Label>
+                                                    <Input
+                                                        value={editingRow.maintenance?.category}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, category: e.target.value,},}))}
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <Label>Reason</Label>
+                                                    <Input
+                                                        value={editingRow.maintenance?.reason}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, reason: e.target.value,},}))}
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {editingRow.security && (
+                                            <>
+                                                <div>
+                                                    <Label>Need More Help</Label>
+                                                    <Input
+                                                        value={editingRow.security?.needMHP ? 'Yes' : 'No'}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, needMHP: e.target.value === 'Yes',},}))}
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <Label>Level of Assistance</Label>
+                                                    <Input
+                                                        value={editingRow.security?.asstNeeded}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, asstNeeded: e.target.value,},}))}
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {editingRow.sanitation && (
+                                            <>
+                                                <div>
+                                                    <Label>Sanitation Type</Label>
+                                                    <Input
+                                                        value={editingRow.sanitation?.sanitationType}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, sanitationType: e.target.value,},}))}
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <Label>Description</Label>
+                                                    <Input
+                                                        value={editingRow.sanitation?.description}
+                                                        onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, description: e.target.value,},}))}
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+                                    </>
+                                )}
+                            </div>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel onClick={() => setShowEditDialog(false)}>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleSaveEdit}>Save</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+
+
+
+
+                    <div className="flex items-center justify-end space-x-2 py-4">
+                        <div className="flex-1 text-sm text-muted-foreground">
+                            {table.getFilteredSelectedRowModel().rows.length} of {" "}
+                            {table.getFilteredRowModel().rows.length} row(s) selected.
+                        </div>
+                        <div className="space-x-2">
+                            {/* pagination buttons */}
+                            <div>
+                                <Pagination>
+                                    <PaginationContent>
+                                        {/* first page button */}
+                                        <PaginationItem>
+                                            <Button
+                                                size="icon"
+                                                variant="outline"
+                                                className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                                onClick={() => table.firstPage()}
+                                                disabled={!table.getCanPreviousPage()}
+                                                aria-label="Go to first page"
+                                            >
+                                                <ChevronFirst
+                                                    size={16}
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                />
+                                            </Button>
+                                        </PaginationItem>
+                                        {/* previous page button */}
+                                        <PaginationItem>
+                                            <Button
+                                                size="icon"
+                                                variant="outline"
+                                                className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                                onClick={() => table.previousPage()}
+                                                disabled={!table.getCanPreviousPage()}
+                                                aria-label="Go to previous page"
+                                            >
+                                                <ChevronLeft
+                                                    size={16}
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                />
+                                            </Button>
+                                        </PaginationItem>
+                                        {/* next page button */}
+                                        <PaginationItem>
+                                            <Button
+                                                size="icon"
+                                                variant="outline"
+                                                className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                                onClick={() => table.nextPage()}
+                                                disabled={!table.getCanNextPage()}
+                                                aria-label="Go to next page"
+                                            >
+                                                <ChevronRight
+                                                    size={16}
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                />
+                                            </Button>
+                                        </PaginationItem>
+                                        {/* last page button */}
+                                        <PaginationItem>
+                                            <Button
+                                                size="icon"
+                                                variant="outline"
+                                                className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                                onClick={() => table.lastPage()}
+                                                disabled={!table.getCanNextPage()}
+                                                aria-label="Go to last page"
+                                            >
+                                                <ChevronLast
+                                                    size={16}
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                />
+                                            </Button>
+                                        </PaginationItem>
+                                    </PaginationContent>
+                                </Pagination>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </ProtectedRoute>
     );
+
+
 }

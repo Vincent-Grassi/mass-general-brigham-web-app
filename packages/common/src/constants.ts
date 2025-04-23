@@ -15,4 +15,8 @@ export const API_ROUTES = {
     SANITATION: '/api/sanitation',
     SECURITY: '/api/security',
     LANGUAGE_INTERPRETER: '/api/language-interpreter',
+    GRAPH: '/api/graph',
+    PATHFINDING: '/api/pathfinding',
+    MAPEDITOR: '/api/mapeditor',
+
 };

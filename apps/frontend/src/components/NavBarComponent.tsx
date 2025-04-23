@@ -1,4 +1,6 @@
 import React from 'react';
+import { useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button.tsx';
 import { useNavigate } from 'react-router-dom';
@@ -10,50 +12,75 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useAuth0 } from '@auth0/auth0-react';
 
 const NavBar = () => {
     const navigate = useNavigate();
+    const { loginWithRedirect, logout, isAuthenticated, user } = useAuth0();
 
     return (
-        <nav className="bg-[#033F73] p-3.5 border-b-10 border-accent">
+        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
             <div className="flex items-center justify-between w-full">
+                {/* Logo */}
                 <div className="flex items-center justify-between">
                     <Link to="/">
                         <img
                             src="/logo.png"
                             alt="Hosital Logo"
-                            className="h-18 w-auto cursor-pointer"
+                            className="h-20 w-auto cursor-pointer"
                         />
                     </Link>
                 </div>
+
+                {/* Navigation Menu */}
                 <div>
-                    <NavigationMenu className="ml-25">
+                    <NavigationMenu className="ml-5">
                         <NavigationMenuList>
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger
-                                    className="cursor-pointer"
-                                    onClick={(): void => navigate('/directory')}
+                                    className="cursor-pointer text-base text-white"
+                                    onClick={() => navigate('/directory-info')}
                                 >
                                     Plan a Visit
                                 </NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink>Chestnut Hill</NavigationMenuLink>
-                                    <NavigationMenuLink>Patriot Place</NavigationMenuLink>
-                                    <NavigationMenuLink>Main Campus</NavigationMenuLink>
-                                    <NavigationMenuLink>Faulkner</NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/chestnut-hill')}>
+                                        Chestnut Hill
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/patriot')}>
+                                        Patriot Place
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/faulkner')}>
+                                        Faulkner
+                                    </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger
-                                    className="cursor-pointer"
-                                    onClick={(): void => navigate('/directory-info')}
+                                    className="cursor-pointer text-base"
+                                    onClick={() => navigate('/directory')}
                                 >
-                                    Directory
+                                    Navigation
                                 </NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink
-                                        onClick={(): void => navigate('/directory-admin')}
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/map-editor')}
+                                    >
+                                        Map Editor
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/directory-admin')}
                                     >
                                         Directory Admin
                                     </NavigationMenuLink>
@@ -62,42 +89,53 @@ const NavBar = () => {
 
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger
-                                    className="cursor-pointer"
-                                    onClick={(): void => navigate('/directory')}
-                                >
-                                    Navigation
-                                </NavigationMenuTrigger>
-                            </NavigationMenuItem>
-
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer"
-                                    onClick={(): void => navigate('/service-request')}
+                                    className="cursor-pointer text-base"
+                                    onClick={() => navigate('/service-request')}
                                 >
                                     Service Requests
                                 </NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink
                                         className="cursor-pointer"
-                                        onClick={(): void => navigate('/form')}
+                                        onClick={() => navigate('/lang-form')}
                                     >
                                         Language Interpreter
                                     </NavigationMenuLink>
-                                    <NavigationMenuLink>Maintenance</NavigationMenuLink>
-                                    <NavigationMenuLink>Security</NavigationMenuLink>
-                                    <NavigationMenuLink>Sanitation</NavigationMenuLink>
                                     <NavigationMenuLink
-                                        onClick={() => navigate('/submitted-requests')}
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/maintenance-form')}
                                     >
-                                        Submitted Service Requests
+                                        Maintenance
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/security-form')}
+                                    >
+                                        Security
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/sanitation-form')}
+                                    >
+                                        Sanitation
                                     </NavigationMenuLink>
                                 </NavigationMenuContent>
+                            </NavigationMenuItem>
+
+                            <NavigationMenuItem>
+                                <NavigationMenuTrigger
+                                    className="cursor-pointer text-base"
+                                    onClick={() => navigate('/service-request-table')}
+                                >
+                                    Service Request Log
+                                </NavigationMenuTrigger>
                             </NavigationMenuItem>
                         </NavigationMenuList>
                     </NavigationMenu>
                 </div>
 
-                <div className="bg-[#F2F2F2] flex ml-20 px-5 py-3 rounded-md border-2 border-white overflow-hidden max-w-md mx-auto">
+                {/*//search box component from ReadyMadeUI*/}
+                <div className="bg-[#F2F2F2] flex px-5 py-3 rounded-md border-2 border-white overflow-hidden max-w-md mx-auto">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 192.904 192.904"
@@ -108,17 +146,37 @@ const NavBar = () => {
                     </svg>
                     <input
                         type="email"
-                        placeholder="Search Something..."
+                        placeholder="Search the Website"
                         className="w-full outline-none bg-transparent text-[#122140] text-sm"
                     />
                 </div>
 
-                <Button
-                    className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
-                    onClick={(): void => navigate('/login')}
-                >
-                    Login
-                </Button>
+                {/* Auth Button */}
+                <div className="ml-6">
+                    {isAuthenticated ? (
+                        <Button
+                            className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                            onClick={() =>
+                                logout({ logoutParams: { returnTo: window.location.origin } })
+                            }
+                        >
+                            Log Out
+                        </Button>
+                    ) : (
+                        <Button
+                            className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                            onClick={() =>
+                                loginWithRedirect({
+                                    appState: {
+                                        returnTo: location.pathname,
+                                    },
+                                })
+                            }
+                        >
+                            Log In
+                        </Button>
+                    )}
+                </div>
             </div>
         </nav>
     );

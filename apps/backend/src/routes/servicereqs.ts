@@ -15,6 +15,9 @@ router.get('/', async function (req: Request, res: Response) {
         include: {
             employee: true,
             languageInterpreter: true,
+            security: true,
+            sanitation: true,
+            maintenance: true,
         },
     });
 
@@ -40,13 +43,105 @@ router.post('/', async function (req: Request, res: Response) {
                 data: langInters,
             });
             console.log('saved form');
-        } catch (err) {
-            console.log('failed to save form', err);
+        } catch (error) {
+            console.log('failed to save form', error);
             res.sendStatus(400);
             return;
         }
 
         res.sendStatus(200);
+    }
+});
+
+router.delete('/:id', async (req: Request, res: Response) => {
+    try {
+        const requestID = parseInt(req.params.id, 10);
+        const deletedRecord = await PrismaClient.serviceReq.delete({
+            where: { id: requestID },
+        });
+        res.status(200).json({ message: 'Record deleted successfully', data: deletedRecord });
+    } catch (error: any) {
+        console.log('Error deleting record:', error);
+        res.sendStatus(400);
+        return;
+    }
+});
+
+router.put('/:id', async (req: Request, res: Response) => {
+    try {
+        const requestID = parseInt(req.params.id, 10);
+        const {
+            status,
+            priority,
+            department,
+            hospital,
+            roomNum,
+            languageInterpreter,
+            maintenance,
+            security,
+            sanitation,
+            comments,
+        } = req.body;
+        const data: any = {
+            roomNum: parseInt(roomNum, 10),
+            status,
+            priority,
+            comments,
+        };
+
+        if (languageInterpreter) {
+            data.languageInterpreter = {
+                update: {
+                    language: languageInterpreter.language,
+                    patient: languageInterpreter.patient,
+                },
+            };
+        }
+
+        if (sanitation) {
+            data.sanitation = {
+                update: {
+                    sanitationType: sanitation.sanitationType,
+                    description: sanitation.description,
+                },
+            };
+        }
+
+        if (maintenance) {
+            data.maintenance = {
+                update: {
+                    category: maintenance.category,
+                    reason: maintenance.reason,
+                },
+            };
+        }
+
+        if (security) {
+            data.security = {
+                update: {
+                    needMHP: security.needMHP,
+                    asstNeeded: security.asstNeeded,
+                },
+            };
+        }
+
+        const updatedRecord = await PrismaClient.serviceReq.update({
+            where: {
+                id: requestID,
+            },
+            data,
+        });
+
+        res.status(200).json({
+            message: 'Record updated successfully',
+            data: updatedRecord,
+        });
+    } catch (error: any) {
+        console.error('Error saving edited record:', error);
+        res.status(400).json({
+            message: 'Failed to update the record. Please try again.',
+            error: error.message,
+        });
     }
 });
 

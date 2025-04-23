@@ -270,11 +270,26 @@ router.get('/by-location-all/:location', async (req: Request, res: Response) => 
             },
             distinct: ['physicianGroup'], // ensure no duplicates
         });
-        console.log('all', all);
+        // console.log('all', all);
         res.json(all);
     } catch (error) {
         console.error('Failed to fetch departments:', error);
         res.status(500).send('Server Error');
+    }
+});
+
+// New endpoint to explicitly send JSON for locations
+router.get('/locations-json', async (req: Request, res: Response) => {
+    try {
+        const directory = await PrismaClient.directory.findMany();
+        if (!directory) {
+            res.status(404).json({ error: 'No directory found' });
+            return;
+        }
+        res.json(directory);
+    } catch (err) {
+        console.error('Error fetching locations:', err);
+        res.status(500).json({ error: 'Server Error' });
     }
 });
 
