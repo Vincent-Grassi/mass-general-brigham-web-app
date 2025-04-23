@@ -1,6 +1,6 @@
 import MapContainer from './MapContainer';
 // import Patriot3 from '../../../public/partriotplace-20-1-22-3.png';
-import Patriot3 from '../../../public/patriotfloor1andparkinglot.svg';
+import Patriot3 from '../../../public/patriotfloor3.svg';
 import { fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 
 export default function PatriotMap3({

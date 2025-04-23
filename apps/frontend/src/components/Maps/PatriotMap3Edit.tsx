@@ -1,5 +1,5 @@
 // import Patriot1 from './../../../public/partriotplace-20-1-22-3.png';
-import Patriot3 from '../../../public/patriotfloor1andparkinglot.svg';
+import Patriot3 from '../../../public/patriotfloor3.svg';
 import { fetchPatriotNodes3, fetchPatriotEdges } from '@/components/backend/graph';
 import MapEditorPage from './MapEditorPage';
 
