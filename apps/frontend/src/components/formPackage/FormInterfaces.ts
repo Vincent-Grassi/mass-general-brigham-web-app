@@ -83,13 +83,8 @@ export interface LanguageInterpreter {
  * Sends a promise of interface ServiceReq
  */
 export async function fetchServiceReq(): Promise<ServiceReq[]> {
-    // Update base URL for production to CloudFront domain
-    const baseUrl =
-        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-            ? 'http://localhost:3001'  // Local development
-            : 'https://d1c7tggz7ivl8h.cloudfront.net';  // Production API URL using CloudFront
-
-    const res = await axios.get(`${baseUrl}${API_ROUTES.SERVICEREQS}`);
+    const res = await axios.get('http://localhost:3001' + API_ROUTES.SERVICEREQS);
     return res.data;
 }
+
 

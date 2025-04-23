@@ -39,6 +39,13 @@ async function main() {
                 department: 'Department',
                 language: 'Language',
             },
+            {
+                id: 'cmsalois04@gmail.com',
+                firstName: 'Craig',
+                lastName: 'Salois',
+                department: 'Department',
+                language: 'Language',
+            },
         ],
         skipDuplicates: true,
     });
