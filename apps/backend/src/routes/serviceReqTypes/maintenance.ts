@@ -70,7 +70,6 @@ router.post('/', async function (req: Request, res: Response) {
 
                 maintenance: {
                     create: { reason, category },
-
                 },
             },
         });

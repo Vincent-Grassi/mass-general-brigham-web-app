@@ -73,20 +73,20 @@ export class Graph {
     }
 
     public setPathfindingStrategy(
-        new_strategy: 'dijkstra' | 'bfs' | 'dfs' | 'none' | IPathfindingStrategy
+        new_strategy: 'Dijkstra' | 'BFS' | 'DFS' | 'none' | IPathfindingStrategy
     ): void {
         if (typeof new_strategy == 'string') {
             switch (new_strategy) {
                 case 'none':
                     this.m_i_pathfinding_strategy = new NoPathfindingStrategy();
                     break;
-                case 'dijkstra':
+                case 'Dijkstra':
                     this.m_i_pathfinding_strategy = new DijkstraPathfindingStrategy();
                     break;
-                case 'bfs':
+                case 'BFS':
                     this.m_i_pathfinding_strategy = new bfsPathfindingStrategy();
                     break;
-                case 'dfs':
+                case 'DFS':
                     this.m_i_pathfinding_strategy = new dfsPathfindingStrategy();
                     break;
                 default:

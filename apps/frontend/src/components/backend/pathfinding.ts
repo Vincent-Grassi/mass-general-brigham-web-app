@@ -1,10 +1,10 @@
 import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 
-export async function fetchChestnutPath(nodes: string[]) {
+export async function fetchChestnutPath(nodes: string[], algo: string) {
     try {
         const response = await axios.get(API_ROUTES.PATHFINDING + '/chestnutPath', {
-            params: { nodes },
+            params: { nodes, algo },
         });
         console.log('Fetched path:', response.data);
         return response.data;
@@ -13,10 +13,10 @@ export async function fetchChestnutPath(nodes: string[]) {
     }
 }
 
-export async function fetchPatriotPath(nodes: string[]) {
+export async function fetchPatriotPath(nodes: string[], algo: string) {
     try {
         const response = await axios.get(API_ROUTES.PATHFINDING + '/patriotPath', {
-            params: { nodes },
+            params: { nodes, algo },
         });
         console.log('Fetched path:', response.data);
         return response.data;

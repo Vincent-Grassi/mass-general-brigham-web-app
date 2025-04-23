@@ -181,6 +181,7 @@ async function check_stair_elevator(point: string, building: string) {
 router.get('/chestnutPath', async (req: Request, res: Response) => {
     console.log(chestnutGraph);
     try {
+        chestnutGraph.setPathfindingStrategy(req.query.algo);
         const points = req.query.nodes as string[];
         console.log(points);
         const path = chestnutGraph.find_path(points[0], points[1]);
@@ -203,6 +204,7 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
 
 router.get('/patriotPath', async (req: Request, res: Response) => {
     try {
+        patriotGraph.setPathfindingStrategy(req.query.algo);
         const points = req.query.nodes as string[];
         console.log(points);
         const path = patriotGraph.find_path(points[0], points[1]);
