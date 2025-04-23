@@ -256,8 +256,7 @@ router.get('/faulknerPath', async (req: Request, res: Response) => {
     console.log('Faulkner edges:', faulknerGraph.getEdges());
 
     try {
-        const p = req.query.nodes as string[];
-        const points = p.reverse();
+        const points = req.query.nodes as string[];
         console.log('FAULK POINTs', points);
         let path = faulknerGraph.find_path(points[0], points[1]);
         console.log('FAULK PATH', path);
