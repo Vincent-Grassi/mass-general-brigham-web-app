@@ -22,6 +22,11 @@ import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
 import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
 import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
 import ProtectedRoute from "@/components/ProtectedRoutes.tsx";
+import AboutUs from './routes/AboutUs.tsx';
+import ChestnutHill from './routes/ChestnutHill';
+import Patriot from './routes/Patriot.tsx';
+import Faulkner from './routes/Faulkner';
+
 
 const router = createBrowserRouter([
     {
@@ -50,6 +55,10 @@ const router = createBrowserRouter([
             { path: 'service-request-table', element: <ServiceRequestTable /> },
             { path: 'maintenance-form', element: <MaintenanceFormPage /> },
             { path: 'map-editor', element: <MapEditor /> },
+            { path: 'about-us', element: <AboutUs /> },
+            { path: 'chestnut-hill', element: <ChestnutHill /> },
+            { path: 'patriot', element: <Patriot /> },
+            { path: 'faulkner', element: <Faulkner /> },
         ],
     },
 ]);

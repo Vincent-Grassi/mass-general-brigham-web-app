@@ -1,15 +1,18 @@
 import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path.js';
+import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path';
+import { useAlgoContext, usePathContext, usePointContext } from '@/components/contexts/context.ts';
+import isEqual from 'lodash.isequal';
 
 interface MapContainerProps {
     overlayImage: string;
     bounds: [[number, number], [number, number]];
     center: [number, number];
     fetchPath?: (
-        args: string[]
-    ) => Promise<{ path: [number, number][]; direction: [string, number][] }>;
+        nodes: string[],
+        algo: string
+    ) => Promise<{ path: [number, number][]; direction: [string, number, string][] }>;
     pathParams?: string[];
 }
 
@@ -34,41 +37,56 @@ export default function MapContainer({
     fetchPath,
     pathParams = [],
 }: MapContainerProps) {
+    const path = usePathContext();
+    const point = usePointContext();
+    const algoCont = useAlgoContext();
     const mapRef = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
         if (!mapRef.current) return;
 
         const map = leaflet.map(mapRef.current).setView(center, 19);
 
-        leaflet
-            .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 25,
-                attribution:
-                    "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
-            })
-            .addTo(map);
+        // leaflet
+        //     .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        //         maxZoom: 25,
+        //         attribution:
+        //             "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
+        //     })
+        //     .addTo(map);
 
         leaflet
             .imageOverlay(overlayImage, bounds, {
-                opacity: 0.9,
+                opacity: 1,
                 interactive: true,
             })
             .addTo(map);
 
-        // map.on('click', (e) => {
-        //     console.log('Clicked location:', [e.latlng.lat, e.latlng.lng]);
-        // });
+        map.on('click', (e) => {
+            console.log('Clicked location:', [e.latlng.lat, e.latlng.lng]);
+        });
 
         if (fetchPath) {
-            fetchPath(pathParams ?? []).then((value) => {
-                draw_path(map, value.path);
+            fetchPath(pathParams ?? [], algoCont.algo).then((value) => {
+                console.log(!isEqual(path.currentPath?.path, value.path));
+                if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
+                draw_path(map!, path.currentPath!.path);
+                if (point.point) {
+                    leaflet
+                        .circle([point.point![0], point.point![1]], {
+                            color: '#033F73',
+                            fillColor: '#033F73',
+                            fillOpacity: 1,
+                            radius: 1,
+                        })
+                        .addTo(map);
+                }
             });
         }
 
         return () => {
-            map.remove();
+            map!.remove();
         };
     }, [overlayImage, bounds, center, fetchPath, pathParams]);
 
-    return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
+    return <div ref={mapRef} className="z-0" style={{ height: '100%', width: '100%' }} />;
 }

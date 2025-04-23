@@ -8,7 +8,8 @@ import ProtectedRoute from '@/components/ProtectedRoutes.tsx'
 const SecurityFormPage = () => {
     return (
         <ProtectedRoute>
-            <div className="p-10">
+            <div className="p-10 bg-gradient-to-t from-secondary via-white to-secondary">
+            <div className="relative z-10 p-10">
                 {/*<h1 className="font-bold text-3xl pb-4">Security Request Form</h1>*/}
                 {/*<h4>Claire Desrosiers and Vincent Grassi</h4>*/}
                 <SecurityRequestPage></SecurityRequestPage>
@@ -17,6 +18,7 @@ const SecurityFormPage = () => {
                     </Button>
                 </Link>
             </div>
+        </div>
         </ProtectedRoute>
     );
 };

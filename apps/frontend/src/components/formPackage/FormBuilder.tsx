@@ -62,10 +62,17 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
     // Stores form data in useForm
     const form = useForm<T>({resolver: zodResolver(schema), defaultValues,});
 
-    //Creates an array of FieldConfigs with CommonFields populating first and the specific
-    const combinedFields = React.useMemo(
-        () => ([...CommonFields as FieldConfig<T>[], ...specificFields]), [specificFields]
-    );
+    // Creates an array of FieldConfigs with CommonFields populating first and the specific fields and then comments
+    const combinedFields = React.useMemo(() => {
+        const commons = CommonFields.slice()
+        const [comments] = commons.splice(6, 5) // Removes comments which is the eigth element in Common form
+        return [
+            ...commons,
+            ...specificFields,
+            comments,
+        ] as FieldConfig<T>[]
+    }, [specificFields]);
+
 
     // UseStates for Confirmation box
     const [dialogue, setDialogue] = React.useState<T | null>(null);
@@ -135,12 +142,18 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
                                         case 'radio':
                                             return (
                                                 <FormItem>
-                                                    <FormLabel>{f.label}</FormLabel>
+                                                    <FormLabel className="pb-1">{f.label}</FormLabel>
                                                     <FormControl>
                                                         <RadioGroup
                                                             onValueChange={field.onChange}
                                                             value={field.value}
-                                                            className="flex flex-col space-y-1">
+                                                            className={
+                                                            f.name === 'category'
+                                                                ? 'grid grid-cols-2 gap-x-6 gap-y-3'
+                                                                : f.name === 'sanitationType'
+                                                                    ? 'grid grid-cols-2 gap-x-6 gap-y-3'
+                                                                    : 'flex flex-col space-y-1'
+                                                                }>
                                                             {f.options.map(([label, val]) => (
                                                                 <FormItem
                                                                     key={val}
@@ -194,6 +207,3 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
     );
 
 }
-
-
-

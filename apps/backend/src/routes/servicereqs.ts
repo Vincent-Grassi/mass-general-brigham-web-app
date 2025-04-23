@@ -67,4 +67,82 @@ router.delete('/:id', async (req: Request, res: Response) => {
     }
 });
 
+router.put('/:id', async (req: Request, res: Response) => {
+    try {
+        const requestID = parseInt(req.params.id, 10);
+        const {
+            status,
+            priority,
+            department,
+            hospital,
+            roomNum,
+            languageInterpreter,
+            maintenance,
+            security,
+            sanitation,
+            comments,
+        } = req.body;
+        const data: any = {
+            roomNum: parseInt(roomNum, 10),
+            status,
+            priority,
+            comments,
+        };
+
+        if (languageInterpreter) {
+            data.languageInterpreter = {
+                update: {
+                    language: languageInterpreter.language,
+                    patient: languageInterpreter.patient,
+                },
+            };
+        }
+
+        if (sanitation) {
+            data.sanitation = {
+                update: {
+                    sanitationType: sanitation.sanitationType,
+                    description: sanitation.description,
+                },
+            };
+        }
+
+        if (maintenance) {
+            data.maintenance = {
+                update: {
+                    category: maintenance.category,
+                    reason: maintenance.reason,
+                },
+            };
+        }
+
+        if (security) {
+            data.security = {
+                update: {
+                    needMHP: security.needMHP,
+                    asstNeeded: security.asstNeeded,
+                },
+            };
+        }
+
+        const updatedRecord = await PrismaClient.serviceReq.update({
+            where: {
+                id: requestID,
+            },
+            data,
+        });
+
+        res.status(200).json({
+            message: 'Record updated successfully',
+            data: updatedRecord,
+        });
+    } catch (error: any) {
+        console.error('Error saving edited record:', error);
+        res.status(400).json({
+            message: 'Failed to update the record. Please try again.',
+            error: error.message,
+        });
+    }
+});
+
 export default router;
