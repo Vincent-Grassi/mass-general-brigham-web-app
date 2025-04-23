@@ -46,6 +46,13 @@ async function main() {
                 department: 'Department',
                 language: 'Language',
             },
+            {
+                id: 'athakur1@gmail.com',
+                firstName: 'Aditri',
+                lastName: 'Thakur',
+                department: 'Department',
+                language: 'Language',
+            },
         ],
         skipDuplicates: true,
     });
@@ -2295,6 +2302,20 @@ async function main() {
                 longitude: -71.26767813357954,
                 floor: 1,
             },
+            {
+                id: '42',
+                building: 'patriot',
+                latitude: 42.09238493181844,
+                longitude: -71.2667407840936,
+                floor: 1,
+            },
+            {
+                id: '43',
+                building: 'patriot',
+                latitude: 42.0923729922123,
+                longitude: -71.26699358226982,
+                floor: 1,
+            },
         ],
         skipDuplicates: true,
     });
@@ -2432,6 +2453,18 @@ async function main() {
                 originID: '41',
                 originBuilding: 'patriot',
                 destinationID: '40',
+                destinationBuilding: 'patriot',
+            },
+            {
+                originID: '42',
+                originBuilding: 'patriot',
+                destinationID: '1',
+                destinationBuilding: 'patriot',
+            },
+            {
+                originID: '43',
+                originBuilding: 'patriot',
+                destinationID: '42',
                 destinationBuilding: 'patriot',
             },
         ],
