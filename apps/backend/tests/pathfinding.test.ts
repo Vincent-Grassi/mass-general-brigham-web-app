@@ -56,4 +56,32 @@ describe('Small Graph Pathfinding', () => {
         const path = testGraph.find_path('Node 1', 'Node 4');
         expect(path).toStrictEqual(expected_answer);
     });
+
+    test('Path from 0 to 5 with DFS', () => {
+        testGraph.setPathfindingStrategy('dfs');
+        const node_0 = testGraph.find_node_by_id('Node 0');
+        const node_2 = testGraph.find_node_by_id('Node 2');
+        const node_1 = testGraph.find_node_by_id('Node 1');
+        const node_5 = testGraph.find_node_by_id('Node 5');
+
+        const expected_nodes = [node_0, node_2, node_1, node_5];
+        const expected_answer = expected_nodes.map(get_position);
+
+        expect(testGraph.find_path('Node 0', 'Node 5')).toStrictEqual(expected_answer);
+    });
+
+    test('Path from 0 to 3 with DFS', () => {
+        testGraph.setPathfindingStrategy('dfs');
+        const node_0 = testGraph.find_node_by_id('Node 0');
+        const node_2 = testGraph.find_node_by_id('Node 2');
+        const node_1 = testGraph.find_node_by_id('Node 1');
+        const node_5 = testGraph.find_node_by_id('Node 5');
+        const node_4 = testGraph.find_node_by_id('Node 4');
+        const node_3 = testGraph.find_node_by_id('Node 3');
+
+        const expected_nodes = [node_0, node_2, node_1, node_5, node_4, node_3];
+        const expected_answer = expected_nodes.map(get_position);
+
+        expect(testGraph.find_path('Node 0', 'Node 3')).toStrictEqual(expected_answer);
+    });
 });
