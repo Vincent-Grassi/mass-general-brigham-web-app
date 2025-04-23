@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path';
-import { useMapContext, usePathContext } from '@/components/contexts/context.ts';
+import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
 import isEqual from 'lodash.isequal';
 
 interface MapContainerProps {
@@ -28,7 +28,6 @@ function draw_path(map: leaflet.Map, path: [number, number][]) {
         pulseColor: 'white',
     }).addTo(map);
 }
-let previous_params = [''];
 
 export default function MapContainer({
     overlayImage,
@@ -38,23 +37,12 @@ export default function MapContainer({
     pathParams = [],
 }: MapContainerProps) {
     const path = usePathContext();
-    const mapcont = useMapContext();
+    const point = usePointContext();
     const mapRef = useRef<HTMLDivElement | null>(null);
-    let map;
-
     useEffect(() => {
         if (!mapRef.current) return;
-        console.log(mapcont.map);
 
-        map = leaflet.map(mapRef.current).setView(center, 19);
-        console.log('changed');
-        if (!mapcont.map || previous_params == pathParams) {
-            console.log('hi', pathParams, previous_params);
-            previous_params = pathParams;
-            mapcont.setMap(map!);
-            console.log('map stored', mapcont.map);
-            console.log('map changed', map);
-        }
+        const map = leaflet.map(mapRef.current).setView(center, 19);
 
         leaflet
             .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -80,6 +68,16 @@ export default function MapContainer({
                 console.log(!isEqual(path.currentPath?.path, value.path));
                 if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
                 draw_path(map!, path.currentPath!.path);
+                if (point.point) {
+                    leaflet
+                        .circle([point.point![0], point.point![1]], {
+                            color: '#033F73',
+                            fillColor: '#033F73',
+                            fillOpacity: 1,
+                            radius: 1,
+                        })
+                        .addTo(map);
+                }
             });
         }
 
@@ -87,13 +85,6 @@ export default function MapContainer({
             map!.remove();
         };
     }, [overlayImage, bounds, center, fetchPath, pathParams]);
-
-    // useEffect(() => {
-    //     console.log('changed');
-    //     previous_params = pathParams;
-    //     mapcont.setMap(map!);
-    //     console.log('map stored', mapcont.map);
-    // }, [map]);
 
     return <div ref={mapRef} style={{ height: '100%', width: '100%' }} />;
 }

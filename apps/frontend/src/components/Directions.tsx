@@ -1,11 +1,8 @@
-import { fetchChestnutPath, fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 import { Card, CardContent } from '@/components/ui/card.tsx';
 import { Button } from '@/components/ui/button.tsx';
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { IconVolume } from '@tabler/icons-react';
-import { PathContext, useMapContext, usePathContext } from '@/components/contexts/context.ts';
-import leaflet from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
 
 function textToSpeech(text: string) {
     const speech = new SpeechSynthesisUtterance(text);
@@ -16,19 +13,11 @@ function textToSpeech(text: string) {
     console.log(speechSynthesis.getVoices());
 }
 
-export function Directions({
-    startID,
-    endID,
-    building,
-}: {
-    startID: string;
-    endID: string;
-    building: string;
-}) {
+export function Directions() {
     const [step, setStep] = useState(0);
     const [direction, setDirection] = useState<[string, number, string][]>([]);
     const path = usePathContext();
-    const map = useMapContext();
+    const point = usePointContext();
 
     useEffect(() => {
         if (path.currentPath) {
@@ -37,20 +26,13 @@ export function Directions({
         }
     }, [path.currentPath]);
 
+    useEffect(() => {
+        if (path.currentPath)
+            mapPoint(path.currentPath!.path[step][0], path.currentPath!.path[step][1]);
+    }, [step]);
+
     function mapPoint(lat: number, lng: number) {
-        console.log('Map object:', map.map);
-        console.log('LatLng:', lat, lng);
-        console.log('Circle created:', leaflet.circle([lat, lng], { radius: 1 }));
-        console.log('🧭 Context map _leaflet_id:', (map.map as any)?._leaflet_id);
-        const circle = leaflet
-            .circle([lat, lng], {
-                color: 'red',
-                fillColor: '#f03',
-                fillOpacity: 0.5,
-                radius: 1,
-            })
-            .addTo(map.map!);
-        console.log('circle:', circle);
+        point.setPoint([lat, lng]);
     }
 
     if (!path.currentPath) {
@@ -85,10 +67,6 @@ export function Directions({
                         className="bg-accent disabled:bg-gray  disabled:cursor-not-allowed"
                         onClick={() => {
                             setStep(step + 1);
-                            mapPoint(
-                                path.currentPath!.path[step][0],
-                                path.currentPath!.path[step][1]
-                            );
                         }}
                     >
                         Next

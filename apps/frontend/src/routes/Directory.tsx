@@ -19,17 +19,11 @@ import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area.tsx';
-import {
-    ResizablePanelGroup,
-    ResizableHandle,
-    ResizablePanel,
-} from '@/components/ui/resizable.tsx';
 import Directions from '@/components/Directions.tsx';
-import { MapContext, PathContext, usePathContext } from '@/components/contexts/context.ts';
-import path from '@/components/contexts/context.type.ts';
-import leaflet from 'leaflet';
+import { PathContext, PointContext } from '@/components/contexts/context.ts';
+import { path } from '@/components/contexts/context.type.ts';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -167,11 +161,11 @@ const Directory = () => {
     };
 
     const [currentPath, setPath] = useState<path | null>(null);
-    const [map, setMapHome] = useState<leaflet.Map | null>(null);
+    const [point, setPoint] = useState<[number, number] | null>(null);
 
     return (
         <PathContext.Provider value={{ currentPath, setPath }}>
-            <MapContext.Provider value={{ map, setMap: (m: leaflet.Map | null) => setMapHome(m) }}>
+            <PointContext.Provider value={{ point, setPoint }}>
                 <div className="flex flex-row">
                     <Card className="rounded-none">
                         <CardContent className="flex flex-col w-full">
@@ -288,30 +282,14 @@ const Directory = () => {
                                         </Card>
                                     ) : selectedLocation === 'patriot' ? (
                                         floor === 1 ? (
-                                            <Directions
-                                                startID={'1'}
-                                                endID={endFloor1}
-                                                building={'patriot'}
-                                            />
+                                            <Directions />
                                         ) : floor === 2 ? (
-                                            <Directions
-                                                startID={'22'}
-                                                endID={endFloor2}
-                                                building={'patriot'}
-                                            />
+                                            <Directions />
                                         ) : (
-                                            <Directions
-                                                startID={'30'}
-                                                endID={endFloor3}
-                                                building={'patriot'}
-                                            />
+                                            <Directions />
                                         )
                                     ) : (
-                                        <Directions
-                                            startID={parkingID.toString()}
-                                            endID={departmentID.toString()}
-                                            building={'chestnut'}
-                                        />
+                                        <Directions />
                                     )}
                                 </div>
                             </div>
@@ -377,7 +355,7 @@ const Directory = () => {
                         </div>
                     </div>
                 </div>
-            </MapContext.Provider>
+            </PointContext.Provider>
         </PathContext.Provider>
     );
 };
