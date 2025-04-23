@@ -77,6 +77,8 @@ async function buildGraph(building: string) {
     }
 }
 
+buildGraph('faulkner').catch(console.error);
+
 function ConvertToDistance(
     latOrigin: number,
     lngOrigin: number,
@@ -208,7 +210,7 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
         console.log(points);
         const path = chestnutGraph.find_path(points[0], points[1]);
         console.log(path);
-        for (let i = 1; i < points.length; i++) {
+        for (let i = 1; i < points.length - 1; i++) {
             if (await check_stair_elevator(points[i], 'chestnut')) {
                 console.log('did not pop', points[i]);
             } else {
@@ -234,7 +236,7 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
         console.log(points);
         const path = patriotGraph.find_path(points[0], points[1]);
         console.log(path);
-        for (let i = 1; i < points.length; i++) {
+        for (let i = 1; i < points.length - 1; i++) {
             if (await check_stair_elevator(points[i], 'patriot')) {
                 console.log('did not pop', points[i]);
             } else {
@@ -250,7 +252,6 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
 });
 
 router.get('/faulknerPath', async (req: Request, res: Response) => {
-    buildGraph('faulkner').catch(console.error);
     console.log('Faulkner nodes:', faulknerGraph.getNodes());
     console.log('Faulkner edges:', faulknerGraph.getEdges());
 
@@ -261,7 +262,7 @@ router.get('/faulknerPath', async (req: Request, res: Response) => {
         let path = faulknerGraph.find_path(points[0], points[1]);
         console.log('FAULK PATH', path);
         console.log('FAULK POINT LEN', points.length);
-        for (let i = 1; i < points.length; i++) {
+        for (let i = 1; i < points.length - 1; i++) {
             console.log('I:', i);
             if (await check_stair_elevator(points[i], 'faulkner')) {
                 console.log('did not pop', points[i]);
