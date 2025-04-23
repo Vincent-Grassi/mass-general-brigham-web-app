@@ -9,10 +9,11 @@ echo "BACKEND_PORT: $BACKEND_PORT"
 echo "BACKEND_URL: $BACKEND_URL"
 echo "NODE_ENV: $NODE_ENV"
 
-# POSTGRES_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?schema=public
-#echo "POSTGRES_URL: ${POSTGRES_URL}"
 
-echo "POSTGRES_URL: $POSTGRES_URL"
+export POSTGRES_URL=postgresql://postgres:6kkno98jZplMb4OgMv1i@softeng-db.chc0kyqg0czv.us-east-2.rds.amazonaws.com:5432/postgres?schema=public
+echo "POSTGRES_URL: ${POSTGRES_URL}"
+
+#echo "POSTGRES_URL: $POSTGRES_URL"
 
 # Wait for Postgres to be ready
 #echo "Waiting for PostgreSQL to be ready..."

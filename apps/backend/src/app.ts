@@ -27,7 +27,8 @@ const cors = require('cors');
 // Setup the backend
 app.use(
     cors({
-        origin: 'http://localhost:3000',
+        //origin: 'http://localhost:3000',
+        origin: '*',
     })
 );
 
@@ -39,6 +40,11 @@ app.get('/', (req, res) => {
 // app.listen(port, () => {
 //     console.log(`Server running at http://localhost:${port}`);
 // });
+const PORT = process.env.PORT || 80;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
 app.get('/graph', (req, res) => {
     res.send('Hello, world!');
