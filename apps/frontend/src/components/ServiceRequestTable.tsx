@@ -45,7 +45,7 @@ import {
     getFilteredRowModel,
     getPaginationRowModel,
     getSortedRowModel,
-    useReactTable,
+    useReactTable, Row,
 } from "@tanstack/react-table";
 import {
     ChevronDown,
@@ -58,6 +58,7 @@ import {
     Filter,
     Plus,
     Trash,
+    Pencil
 } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
 import {
@@ -67,9 +68,8 @@ import {
     Sanitation,
     Maintenance
 } from "@/components/formPackage/FormInterfaces.ts"
-import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
-
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 export type InterpreterRow = {
     key: string;
     id: string
@@ -80,17 +80,12 @@ export type InterpreterRow = {
     requestTime: string
     status: string
     priority: string
+    comments?: string
     languageInterpreter?: LanguageInterpreter
     security?: Security
     sanitation?: Sanitation
     maintenance?: Maintenance
 }
-
-const multiColumnFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue) => {
-    const searchableRowContent = `${row.original.employeeName} `.toLowerCase();
-    const searchTerm = (filterValue ?? "").toLowerCase();
-    return searchableRowContent.includes(searchTerm);
-};
 
 const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
     if (!filterValue?.length) return true;
@@ -139,10 +134,10 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Language Interpreter</span>;
             } else if (security != null) {
                 return <span>Security</span>;
-             } else if (maintenance != null) {
-                 return <span>Maintenance</span>;
-             } else if (sanitation != null) {
-                 return <span>Sanitation</span>;
+            } else if (maintenance != null) {
+                return <span>Maintenance</span>;
+            } else if (sanitation != null) {
+                return <span>Sanitation</span>;
             }
             else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
@@ -216,9 +211,10 @@ export const columns: ColumnDef<InterpreterRow>[] = [
 ]
 
 export default function InterpreterDataTable() {
+    const [showEditDialog, setShowEditDialog] = useState(false);
+    const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null);
     const id = useId();
     const [data, setData] = useState<InterpreterRow[]>([])
-    const [filter, setFilter] = useState<string>("")
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: 10,
@@ -227,12 +223,7 @@ export default function InterpreterDataTable() {
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = useState({})
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-    const [sorting, setSorting] = useState<SortingState>([
-        {
-            id: "name",
-            desc: false,
-        },
-    ]);
+    const [sorting, setSorting] = useState<SortingState>([]);
 
     useEffect(() => {
         async function load() {
@@ -244,6 +235,7 @@ export default function InterpreterDataTable() {
                     employeeName: item.employee?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
                     department: item.department,
+                    comments: item.comments,
                     requestTime: new Date(item.requestTime).toLocaleString(),
                     status: item.status,
                     priority: item.priority,
@@ -285,6 +277,33 @@ export default function InterpreterDataTable() {
         },
     })
 
+    const [showPopup, setShowPopup] = useState(false); // To control popup visibility
+    const [popupData, setPopupData] = useState<InterpreterRow | null>(null); // The data to display in the popup
+    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+
+    const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
+        const rect = (e.target as HTMLElement).getBoundingClientRect();
+        const screenWidth = window.innerWidth;
+
+        // where tje end of right edge of cell is
+        const rightEdge = rect.right;
+
+        // positioning popup, and then seeing if its too close to edge of screen (hardcoded thresholds)
+        const leftPosition = rightEdge + 10;
+        const isCloseToRight = rightEdge + 300 > screenWidth;
+        setPopupPosition({
+            top: rect.top - 100,
+            left: isCloseToRight ? rect.left - 500 : leftPosition,
+        });
+        setPopupData(row);
+        setShowPopup(true);
+    };
+
+    // closing popup
+    const handleClosePopup = () => {
+        setShowPopup(false);
+    };
+
 
     // Get unique status values
     const uniqueStatusValues = useMemo(() => {
@@ -297,7 +316,6 @@ export default function InterpreterDataTable() {
         return values.sort();
     }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
-    // Get counts for each status
     const statusCounts = useMemo(() => {
         const statusColumn = table.getColumn("status");
         if (!statusColumn) return new Map();
@@ -325,23 +343,80 @@ export default function InterpreterDataTable() {
         table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
-    const handleDeleteRows = async () => {
-        const selectedID = Object.keys(rowSelection);
-        const selectedDBID = selectedID
-            .map(ID => {
-                const row = data.find(item => item.id === ID);
-                return row ? row.key : null;
-            })
-            .filter(Boolean);
+    const handleEditClick = (row: Row<InterpreterRow>) => {
+        setEditingRow(row.original);
+        setShowEditDialog(true);
+        row.toggleSelected(true);
+    };
 
-        if (selectedDBID.length > 0) {
+
+    /**
+     * Function that handles editing a row from frontend to database
+     */
+    const handleSaveEdit = async (): Promise<void> => {
+        if (!editingRow) {
+            console.error("Nothing to edit.");
+            return;
+        }
+
+        const { roomNumber, status, priority, comments, maintenance, sanitation, languageInterpreter, security} = editingRow;
+        const selectedRows = table.getSelectedRowModel().flatRows;
+        const selectedDBIDs = selectedRows.map(r => r.original.key);
+
+        try {
+            await Promise.all(
+                selectedDBIDs.map(DBID =>
+                    axios.put(`http://localhost:3001/api/servicereqs/${DBID}`, {
+                        roomNum:  roomNumber,
+                        status:   status,
+                        priority: priority,
+                        comments: comments,
+                        languageInterpreter: languageInterpreter,
+                        maintenance: maintenance,
+                        sanitation: sanitation,
+                        security: security,
+                    })
+                )
+            );
+            setData(prev =>
+                prev.map(item =>
+                    selectedDBIDs.includes(item.key)
+                        ? {
+                            ...item,
+                            roomNumber,
+                            status,
+                            priority,
+                            languageInterpreter,
+                            maintenance,
+                            sanitation,
+                            security,
+                        }
+                        : item
+                )
+            );
+            setRowSelection({});
+            setShowEditDialog(false);
+        } catch (error) {
+            console.error("Error updating record(s):", error);
+        }
+    };
+
+
+    /**
+     * Function that handles deleting row(s) from frontend to database
+     */
+    const handleDeleteRows = async () => {
+        const selectedRows = table.getSelectedRowModel().flatRows;
+        const selectedDBIDs = selectedRows.map(r => r.original.key);
+
+        if (selectedDBIDs.length > 0) {
             try {
                 await Promise.all(
-                    selectedDBID.map(DBID =>
+                    selectedDBIDs.map(DBID =>
                         axios.delete(`http://localhost:3001/api/servicereqs/${DBID}`)
                     )
                 );
-                const updatedData = data.filter(item => !selectedDBID.includes(item.key));
+                const updatedData = data.filter(item => !selectedDBIDs.includes(item.key));
                 setData(updatedData);
                 setRowSelection({});
                 setShowDeleteConfirm(false);
@@ -367,7 +442,7 @@ export default function InterpreterDataTable() {
                         />
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Columns3 className="ml-2" />View
                                 </Button>
                             </DropdownMenuTrigger>
@@ -381,14 +456,14 @@ export default function InterpreterDataTable() {
                                             checked={column.getIsVisible()}
                                             onCheckedChange={(value) => column.toggleVisibility(!!value)}
                                         >
-                                            {column.id}
+                                            {column.columnDef.header as string}
                                         </DropdownMenuCheckboxItem>
                                     ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Filter
                                         className="ml-2"
                                     />
@@ -425,11 +500,11 @@ export default function InterpreterDataTable() {
                     </div>
 
                     {/* create request and delete button aligned to table on right */}
-                    <div className="ml-auto">
+                    <div className="flex justify-end items-center gap-4">
                         {Object.keys(rowSelection).length > 0 && (
                             <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                    <Button variant="outline" className="bg-primary flex items-center">
                                         <Trash size={16} className="mr-2 opacity-60" />
                                         Delete
                                         <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
@@ -444,7 +519,7 @@ export default function InterpreterDataTable() {
                                         </div>
                                         <div className="flex flex-col gap-2">
                                             <h3 className="font-semibold">Are you sure you want to delete {Object.keys(rowSelection).length} rows?</h3>
-                                            <p>This action cannot be undone. This will permanently delete the selected rows. (lol, it just deleting locally for now, just delete and reload :))</p>
+                                            <p>This action cannot be undone. This will permanently delete the selected rows.</p>
                                         </div>
                                     </div>
                                     <AlertDialogFooter>
@@ -456,7 +531,7 @@ export default function InterpreterDataTable() {
                         )}
                         <DropdownMenu>
                             <DropdownMenuTrigger>
-                                <Button variant="outline" className="bg-[#033F73] flex items-center">
+                                <Button variant="outline" className="bg-primary flex items-center">
                                     <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
                                     Create Request
                                 </Button>
@@ -482,11 +557,11 @@ export default function InterpreterDataTable() {
                     </div>
                 </div>
 
-                <div className="rounded-md border-4 border-solid border-[#033F73]">
+                <div className="rounded-md border-4 border-solid border-primary">
                     <Table className="bg-white">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
-                                <TableRow className="border-b-4 border-[#033F73]" key={headerGroup.id}>
+                                <TableRow className="border-b-4 border-primary" key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
                                         <TableHead
                                             key={header.id}
@@ -536,15 +611,18 @@ export default function InterpreterDataTable() {
                                             )}
                                         </TableHead>
                                     ))}
+
                                 </TableRow>
                             ))}
                         </TableHeader>
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow className=""
-                                        key={row.id}
-                                        data-state={row.getIsSelected() && "selected"}
+                                    <TableRow className="relative group"
+                                              key={row.id}
+                                              data-state={row.getIsSelected() && "selected"}
+                                              onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
+                                              onMouseLeave={handleClosePopup} // Hide popup on mouse leave
                                     >
                                         {row.getVisibleCells().map((cell) => (
                                             <TableCell key={cell.id}>
@@ -553,7 +631,16 @@ export default function InterpreterDataTable() {
                                                     cell.getContext()
                                                 )}
                                             </TableCell>
+
                                         ))}
+
+                                        <TableCell className="relative p-0 w-12">
+                                            <Button variant="outline"
+                                                className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200" onClick={() => handleEditClick(row)}>
+                                                <Pencil size={16} strokeWidth={1} />
+                                            </Button>
+                                        </TableCell>
+
                                     </TableRow>
                                 ))
                             ) : (
@@ -565,7 +652,255 @@ export default function InterpreterDataTable() {
                             )}
                         </TableBody>
                     </Table>
+
                 </div>
+
+                {showPopup && popupData && (
+                    <div
+                        className="absolute"
+                        style={{
+                            top: `${popupPosition.top}px`,
+                            left: `${popupPosition.left}px`,
+                            zIndex: 1000,
+                        }}
+                        onMouseLeave={handleClosePopup}
+                    >
+                        <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
+                            <CardHeader className="text-center">
+                                <CardTitle className="text-2xl font-semibold">Request Information</CardTitle>
+                            </CardHeader>
+                            <hr className="border-t-2 border-primary my-2" />
+
+                            {/* Shared Fields Section */}
+                            <CardContent className="space-y-4">
+                                <div className="space-y-2">
+                                    <p className="font-medium text-lg">
+                                        <span>Employee:</span> {popupData.employeeName}
+                                    </p>
+                                    <p className="font-medium text-lg">
+                                        <span>Room:</span> {popupData.roomNumber}
+                                    </p>
+                                    <p className="font-medium text-lg">
+                                        <span>Department:</span> {popupData.department}
+                                    </p>
+                                    <p className="font-medium text-lg">
+                                        <span>Time:</span> {popupData.requestTime}
+                                    </p>
+                                </div>
+
+                                <hr className="border-t-2 border-primary my-2" />
+
+                                {/* Form Fields Based on Request Type */}
+                                <div className="space-y-4">
+                                    {popupData.languageInterpreter && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Language Interpreter</h4>
+                                            <p><span className="font-medium">Patient:</span> {popupData.languageInterpreter.patient}</p>
+                                            <p><span className="font-medium">Language:</span> {popupData.languageInterpreter.language}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.security && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Security</h4>
+                                            <p><span className="font-medium">Assistance Needed:</span> {popupData.security.asstNeeded}</p>
+                                            <p><span className="font-medium">Need MHP:</span> {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.sanitation && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Sanitation</h4>
+                                            <p><span className="font-medium">Sanitation Type:</span> {popupData.sanitation.sanitationType}</p>
+                                            <p><span className="font-medium">Description:</span> {popupData.sanitation.description}</p>
+                                        </div>
+                                    )}
+
+                                    {popupData.maintenance && (
+                                        <div>
+                                            <h4 className="font-semibold text-lg">Request: Maintenance</h4>
+                                            <p><span className="font-medium">Reason:</span> {popupData.maintenance.reason}</p>
+                                            <p><span className="font-medium">Category:</span> {popupData.maintenance.category}</p>
+                                        </div>
+                                    )}
+                                </div>
+
+                                <hr className="border-t-2 border-primary my-2" />
+
+                                {/* Status and Priority Section */}
+                                <div className="space-y-4">
+                                    <p className="font-medium text-lg">
+                                        <span>Status:  </span>
+                                        <Badge
+                                            className={cn(
+                                                popupData.status === 'Assigned'
+                                                    ? 'bg-blue-400 text-white'
+                                                    : popupData.status === 'Unassigned'
+                                                        ? 'bg-blue-300 text-white'
+                                                        : popupData.status === 'Done'
+                                                            ? 'bg-blue-900 text-white'
+                                                            : popupData.status === 'Working'
+                                                                ? 'bg-blue-600 text-white'
+                                                                : 'bg-neutral-500 text-white',
+                                                'px-3 py-1 rounded-md'
+                                            )}
+                                        >
+                                            {popupData.status}
+                                        </Badge>
+                                    </p>
+
+                                    <p className="font-medium text-lg">
+                                        <span>Priority:  </span>
+                                        <Badge
+                                            className={cn(
+                                                popupData.priority === 'Low'
+                                                    ? 'bg-green-500 text-white'
+                                                    : popupData.priority === 'Medium'
+                                                        ? 'bg-amber-400 text-white'
+                                                        : popupData.priority === 'High'
+                                                            ? 'bg-orange-500 text-white'
+                                                            : popupData.priority === 'Emergency'
+                                                                ? 'bg-red-500 text-white'
+                                                                : 'bg-neutral-500 text-white',
+                                                'px-3 py-1 rounded-md'
+                                            )}
+                                        >
+                                            {popupData.priority}
+                                        </Badge>
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
+
+
+                <AlertDialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+                    <AlertDialogContent>
+                        <div className="flex flex-col gap-4">
+                            <h3 className="font-semibold">Edit Row</h3>
+                            {editingRow && (
+                                <>
+                                    <div>
+                                        <Label>Employee Name</Label>
+                                        <Input
+                                            value={editingRow.employeeName}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, employeeName: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Room Number</Label>
+                                        <Input
+                                            value={editingRow.roomNumber}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, roomNumber: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Status</Label>
+                                        <Input
+                                            value={editingRow.status}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, status: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Priority</Label>
+                                        <Input
+                                            value={editingRow.priority}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, priority: e.target.value }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label>Comments</Label>
+                                        <Input
+                                            value={editingRow.comments}
+                                            onChange={(e) => setEditingRow((prev) => ({ ...prev!, comments: e.target.value }))}
+                                        />
+                                    </div>
+                                    {editingRow.languageInterpreter && (
+                                        <>
+                                            <div>
+                                                <Label>Language</Label>
+                                                <Input
+                                                    value={editingRow.languageInterpreter?.language}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, language: e.target.value,},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Patient</Label>
+                                                <Input
+                                                    value={editingRow.languageInterpreter?.patient}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, patient: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {editingRow.maintenance && (
+                                        <>
+                                            <div>
+                                                <Label>Category</Label>
+                                                <Input
+                                                    value={editingRow.maintenance?.category}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, category: e.target.value,},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Reason</Label>
+                                                <Input
+                                                    value={editingRow.maintenance?.reason}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, reason: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {editingRow.security && (
+                                        <>
+                                            <div>
+                                                <Label>Need More Help</Label>
+                                                <Input
+                                                    value={editingRow.security?.needMHP ? 'Yes' : 'No'}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, needMHP: e.target.value === 'Yes',},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Level of Assistance</Label>
+                                                <Input
+                                                    value={editingRow.security?.asstNeeded}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, asstNeeded: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {editingRow.sanitation && (
+                                        <>
+                                            <div>
+                                                <Label>Sanitation Type</Label>
+                                                <Input
+                                                    value={editingRow.sanitation?.sanitationType}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, sanitationType: e.target.value,},}))}
+                                                />
+                                            </div>
+                                            <div>
+                                                <Label>Description</Label>
+                                                <Input
+                                                    value={editingRow.sanitation?.description}
+                                                    onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, description: e.target.value,},}))}
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel onClick={() => setShowEditDialog(false)}>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleSaveEdit}>Save</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+
 
 
 
@@ -584,12 +919,16 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.firstPage()}
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to first page"
                                         >
-                                            <ChevronFirst size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronFirst
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                     {/* previous page button */}
@@ -597,12 +936,16 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.previousPage()}
                                             disabled={!table.getCanPreviousPage()}
                                             aria-label="Go to previous page"
                                         >
-                                            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronLeft
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                     {/* next page button */}
@@ -610,12 +953,16 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.nextPage()}
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to next page"
                                         >
-                                            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronRight
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                     {/* last page button */}
@@ -623,12 +970,16 @@ export default function InterpreterDataTable() {
                                         <Button
                                             size="icon"
                                             variant="outline"
-                                            className="bg-[#033F73] flex items-center disabled:pointer-events-none disabled:opacity-50"
+                                            className="bg-primary flex items-center disabled:pointer-events-none disabled:opacity-50"
                                             onClick={() => table.lastPage()}
                                             disabled={!table.getCanNextPage()}
                                             aria-label="Go to last page"
                                         >
-                                            <ChevronLast size={16} strokeWidth={2} aria-hidden="true" />
+                                            <ChevronLast
+                                                size={16}
+                                                strokeWidth={2}
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </PaginationItem>
                                 </PaginationContent>
@@ -638,7 +989,7 @@ export default function InterpreterDataTable() {
                 </div>
             </div>
         </div>
-    )
+    );
 
 
 }
