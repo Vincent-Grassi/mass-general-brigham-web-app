@@ -8,22 +8,6 @@ router.use((req: Request, res: Response, next: Function) => {
     next();
 });
 
-interface Node {
-    id: string;
-    latitude: number;
-    longitude: number;
-    floor: number;
-    building: string;
-    is_outside: boolean;
-    node_type?: string;
-}
-
-interface Edge {
-    originID: string;
-    originBuilding: string;
-    destinationID: string;
-    destinationBuilding: string;
-}
 router.post('/edges', async function (req: Request, res: Response) {
     {
         const edges = req.body;

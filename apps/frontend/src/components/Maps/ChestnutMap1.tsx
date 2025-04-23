@@ -1,6 +1,7 @@
 import MapContainer from '/src/components/Maps/MapContainer.tsx';
 import Chestnut from '../../../public/Chestnut.svg';
 import { fetchChestnutPath } from '@/components/backend/pathfinding';
+import { usePathContext } from '@/components/contexts/context.ts';
 
 export default function ChestnutMap1({
     parkingID,

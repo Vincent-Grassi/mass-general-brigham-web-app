@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -21,7 +21,10 @@ import { IconBike, IconCar, IconTrain, IconWalk } from '@tabler/icons-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent } from '@/components/ui/card';
-
+import { ScrollArea } from '@/components/ui/scroll-area.tsx';
+import Directions from '@/components/Directions.tsx';
+import { PathContext, PointContext } from '@/components/contexts/context.ts';
+import { path } from '@/components/contexts/context.type.ts';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -31,6 +34,9 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
+    const [steps, setSteps] = useState<google.maps.DirectionsStep[]>([]);
+
+    const panel = useRef<HTMLElement>(null);
 
     const handleLocation = async (location: string) => {
         try {
@@ -189,164 +195,199 @@ const Directory = () => {
         console.log('Hi, Im trying to go somewhere');
     };
 
+    const [currentPath, setPath] = useState<path | null>(null);
+    const [point, setPoint] = useState<[number, number] | null>(null);
+
     return (
-        <>
-            <div className="flex flex-row">
-                <Card className="rounded-none">
-                    <CardContent className="flex flex-col w-full">
-                        <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
-                            <Switch
-                                className="scale-150 border-[1px] border-secondary"
-                                onCheckedChange={() => {
-                                    toggleMap();
-                                    setUselocation(uselocation + 1);
-                                }}
-                                id="toggle-map"
-                            />
-                            <Label className="text-lg text-white" htmlFor="toggle-map">
-                                Switch to Hospital View
-                            </Label>
-                        </div>
-                        <div className="py-2" />
-
-                        <AutocompleteLocationSearch setStartLocation={setStartLocation} />
-
-                        <div className="p-4 flex justify-center flex-col">
-                            <div className="pb-2 flex flex-col w-full">
-                                <LocationDropdown
-                                    onSelect={(value) => {
-                                        setSelectedLocation(value);
-                                        setDepartmentLabel('Select Department');
+        <PathContext.Provider value={{ currentPath, setPath }}>
+            <PointContext.Provider value={{ point, setPoint }}>
+                <div className="flex flex-row">
+                    <Card className="rounded-none">
+                        <CardContent className="flex flex-col w-full">
+                            <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
+                                <Switch
+                                    className="scale-150 border-[1px] border-secondary"
+                                    onCheckedChange={() => {
+                                        toggleMap();
+                                        setUselocation(uselocation + 1);
                                     }}
+                                    id="toggle-map"
                                 />
+                                <Label className="text-lg text-white" htmlFor="toggle-map">
+                                    Switch to Hospital View
+                                </Label>
                             </div>
-                            {depLabel !== 'Please select a Location' ? ( //checking if a location has been selected before showing dept button
-                                <div className="pb-2 flex flex-col w-full">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger className="bg-primary shadow-sm text-white border-[3px] border-accent hover:bg-accent hover:text-black rounded-lg">
-                                            <div className="p-5">{depLabel}</div>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent className="w-full">
-                                            <DropdownMenuLabel>Departments</DropdownMenuLabel>
-                                            <DropdownMenuSeparator />
-                                            <DropdownMenuRadioGroup
-                                                onValueChange={(val) => {
-                                                    setDepartmentLabel(val);
-                                                    dropDownSubmit(val);
-                                                }}
-                                            >
-                                                {departments.map((dept) => (
-                                                    <DropdownMenuRadioItem key={dept} value={dept}>
-                                                        {dept}
-                                                    </DropdownMenuRadioItem>
-                                                ))}
-                                            </DropdownMenuRadioGroup>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </div>
-                            ) : (
-                                <></>
-                            )}
+                            <div className="py-2" />
 
-                            <Card className="border-3 border-accent">
-                                <CardContent className="flex justify-between items-center w-full mt-0">
-                                    <div
-                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                            <AutocompleteLocationSearch setStartLocation={setStartLocation} />
+
+                            <div className="p-4 flex justify-center flex-col">
+                                <div className="pb-2 flex flex-col w-full">
+                                    <LocationDropdown
+                                        onSelect={(value) => {
+                                            setSelectedLocation(value);
+                                            setDepartmentLabel('Select Department');
+                                        }}
+                                    />
+                                </div>
+                                {depLabel !== 'Please select a Location' ? ( //checking if a location has been selected before showing dept button
+                                    <div className="pb-2 flex flex-col w-full">
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger className="bg-primary shadow-sm text-white border-[3px] border-accent hover:bg-accent hover:text-black rounded-lg">
+                                                <div className="p-5">{depLabel}</div>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent className="w-full">
+                                                <DropdownMenuLabel>Departments</DropdownMenuLabel>
+                                                <DropdownMenuSeparator />
+                                                <DropdownMenuRadioGroup
+                                                    onValueChange={(val) => {
+                                                        setDepartmentLabel(val);
+                                                        dropDownSubmit(val);
+                                                    }}
+                                                >
+                                                    {departments.map((dept) => (
+                                                        <DropdownMenuRadioItem
+                                                            key={dept}
+                                                            value={dept}
+                                                        >
+                                                            {dept}
+                                                        </DropdownMenuRadioItem>
+                                                    ))}
+                                                </DropdownMenuRadioGroup>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </div>
+                                ) : (
+                                    <></>
+                                )}
+
+                                <Card className="border-3 border-accent pb-2">
+                                    <CardContent className="flex justify-between items-center w-full mt-0">
+                                        <div
+                                            className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
-                                        onClick={() => {
-                                            setTravelMode('WALKING');
-                                        }}
-                                    >
-                                        <IconWalk className="h-7 w-7 text-[#F2C063]"></IconWalk>
-                                    </div>
-                                    <div
-                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                            onClick={() => {
+                                                setTravelMode('WALKING');
+                                            }}
+                                        >
+                                            <IconWalk className="h-7 w-7 text-[#F2C063]"></IconWalk>
+                                        </div>
+                                        <div
+                                            className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'BICYCLING' ? 'bg-[#033F73]' : ''}`}
-                                        onClick={() => {
-                                            setTravelMode('BICYCLING');
-                                        }}
-                                    >
-                                        <IconBike className="h-7 w-7 text-[#F2C063]"></IconBike>
-                                    </div>
-                                    <div
-                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                            onClick={() => {
+                                                setTravelMode('BICYCLING');
+                                            }}
+                                        >
+                                            <IconBike className="h-7 w-7 text-[#F2C063]"></IconBike>
+                                        </div>
+                                        <div
+                                            className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'DRIVING' ? 'bg-[#033F73]' : ''}`}
-                                        onClick={() => {
-                                            setTravelMode('DRIVING');
-                                        }}
-                                    >
-                                        <IconCar className="h-7 w-7 text-[#F2C063]"></IconCar>
-                                    </div>
-                                    <div
-                                        className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                                            onClick={() => {
+                                                setTravelMode('DRIVING');
+                                            }}
+                                        >
+                                            <IconCar className="h-7 w-7 text-[#F2C063]"></IconCar>
+                                        </div>
+                                        <div
+                                            className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'TRANSIT' ? 'bg-[#033F73]' : ''}`}
-                                        onClick={() => {
-                                            setTravelMode('TRANSIT');
-                                        }}
-                                    >
-                                        <IconTrain className="h-7 w-7 text-[#F2C063]"></IconTrain>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                            onClick={() => {
+                                                setTravelMode('TRANSIT');
+                                            }}
+                                        >
+                                            <IconTrain className="h-7 w-7 text-[#F2C063]"></IconTrain>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                                <div className="pt-4">
+                                    {showGoogleMap ? (
+                                        <Card className="border-3 border-accent bg-primary">
+                                            <CardContent className="flex flex-col w-[280px] t-0 p-0">
+                                                <h2 className="text-lg text-card align-left px-6">
+                                                    Directions
+                                                </h2>
+                                                <br />
+                                                <span className="block w-full h-[3px] bg-accent align-center"></span>
+                                                <ScrollArea className="h-[230px] w-full bg-card">
+                                                    <div id="directionsPanel" className=""></div>
+                                                </ScrollArea>
+                                            </CardContent>
+                                        </Card>
+                                    ) : selectedLocation === 'patriot' ? (
+                                        floor === 1 ? (
+                                            <Directions />
+                                        ) : floor === 2 ? (
+                                            <Directions />
+                                        ) : (
+                                            <Directions />
+                                        )
+                                    ) : (
+                                        <Directions />
+                                    )}
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {selectedLocation === 'patriot' && (
+                        <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setFloor(1)}>Floor 1</Button>
+                            <Button onClick={() => setFloor(3)}>Floor 3</Button>
+                            <Button onClick={() => setFloor(4)}>Floor 4</Button>
                         </div>
-                    </CardContent>
-                </Card>
-                {selectedLocation === 'patriot' && (
-                    <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
-                        <Button onClick={() => setFloor(1)}>Floor 1</Button>
-                        <Button onClick={() => setFloor(3)}>Floor 3</Button>
-                        <Button onClick={() => setFloor(4)}>Floor 4</Button>
-                    </div>
-                )}
-                <div className="h-screen flex flex-col w-full rounded-lg">
-                    <div className="bg-[#033F73] flex align-top justify-center text-white text-center items-center text-[24px]">
-                        <p>{depLabel}</p>
-                        {/* Display the value of selected*/}
-                    </div>
-                    <div className="flex-grow flex items-center justify-center">
-                        {showGoogleMap ? (
-                            <MapDisplay
-                                origin={startLocation}
-                                address={destination}
-                                useUser={false}
-                                mode={travelMode}
-                            />
-                        ) : selectedLocation === 'faulkner' ? (
-                            <FaulknerMap1
-                                parkingID={parkingFID}
-                                departmentID={departmentFID}
-                                // algorithm="dijkstra"
-                            />
-                        ) : selectedLocation === 'patriot' && floor === 1 ? (
-                            <PatriotMap1
-                                parkingID={1}
-                                departmentID={endFloor1}
-                                algorithm="dijkstra"
-                            />
-                        ) : selectedLocation === 'patriot' && floor === 3 ? (
-                            <PatriotMap3
-                                parkingID={22}
-                                departmentID={endFloor2}
-                                algorithm="dijkstra"
-                            />
-                        ) : selectedLocation === 'patriot' && floor === 4 ? (
-                            <PatriotMap4
-                                parkingID={30}
-                                departmentID={endFloor3}
-                                algorithm="dijkstra"
-                            />
-                        ) : (
-                            // default
-                            <ChestnutMap1
-                                parkingID={parkingID}
-                                departmentID={departmentID}
-                                algorithm="dijkstra"
-                            />
-                        )}
+                    )}
+                    <div className="h-screen flex flex-col w-full rounded-lg">
+                        <div className="bg-[#033F73] flex align-top justify-center text-white text-center items-center text-[24px]">
+                            <p>{depLabel}</p>
+                            {/* Display the value of selected*/}
+                        </div>
+                        <div className="flex-grow flex items-center justify-center ">
+                            {showGoogleMap ? (
+                                <MapDisplay
+                                    origin={startLocation}
+                                    address={destination}
+                                    useUser={false}
+                                    mode={travelMode}
+                                />
+                            ) : selectedLocation === 'faulkner' ? (
+                                <FaulknerMap1
+                                    parkingID={parkingFID}
+                                    departmentID={departmentFID}
+                                    // algorithm="dijkstra"
+                                />
+                            ) : selectedLocation === 'patriot' && floor === 1 ? (
+                                <PatriotMap1
+                                    parkingID={1}
+                                    departmentID={endFloor1}
+                                    algorithm="dijkstra"
+                                />
+                            ) : selectedLocation === 'patriot' && floor === 3 ? (
+                                <PatriotMap3
+                                    parkingID={22}
+                                    departmentID={endFloor2}
+                                    algorithm="dijkstra"
+                                />
+                            ) : selectedLocation === 'patriot' && floor === 4 ? (
+                                <PatriotMap4
+                                    parkingID={30}
+                                    departmentID={endFloor3}
+                                    algorithm="dijkstra"
+                                />
+                            ) : (
+                                // default
+                                <ChestnutMap1
+                                    parkingID={parkingID}
+                                    departmentID={departmentID}
+                                    algorithm="dijkstra"
+                                />
+                            )}
+                        </div>
                     </div>
                 </div>
-            </div>
-        </>
+            </PointContext.Provider>
+        </PathContext.Provider>
     );
 };
 
