@@ -67,7 +67,7 @@ import {
     Security,
     Sanitation,
     Maintenance
-} from "@/components/backend/serviceReqsTypes"
+} from "@/components/formPackage/FormInterfaces.ts"
 import axios from "axios";
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 export type InterpreterRow = {
