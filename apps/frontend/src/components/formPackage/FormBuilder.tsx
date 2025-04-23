@@ -142,12 +142,18 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
                                         case 'radio':
                                             return (
                                                 <FormItem>
-                                                    <FormLabel>{f.label}</FormLabel>
+                                                    <FormLabel className="pb-1">{f.label}</FormLabel>
                                                     <FormControl>
                                                         <RadioGroup
                                                             onValueChange={field.onChange}
                                                             value={field.value}
-                                                            className="flex flex-col space-y-1">
+                                                            className={
+                                                            f.name === 'category'
+                                                                ? 'grid grid-cols-2 gap-x-6 gap-y-3'
+                                                                : f.name === 'sanitationType'
+                                                                    ? 'grid grid-cols-2 gap-x-6 gap-y-3'
+                                                                    : 'flex flex-col space-y-1'
+                                                                }>
                                                             {f.options.map(([label, val]) => (
                                                                 <FormItem
                                                                     key={val}
@@ -201,6 +207,3 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
     );
 
 }
-
-
-
