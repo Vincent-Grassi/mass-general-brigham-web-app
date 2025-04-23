@@ -26,7 +26,7 @@ export default function PatriotMap1({
             center={[42.09247005726179, -71.26654094033039]}
             fetchPath={fetchPath}
             // 41
-            pathParams={[parkingID.toString(), departmentID.toString()]}
+            pathParams={[parkingID.toString(), '41', departmentID.toString()]}
         />
     );
 }
