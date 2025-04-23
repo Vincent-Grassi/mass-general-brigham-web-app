@@ -170,5 +170,3 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
     },
     { type: 'textarea',    name: 'comments',      label: 'Comments' }
 ];
-
-

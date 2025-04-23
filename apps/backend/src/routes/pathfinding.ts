@@ -77,8 +77,6 @@ async function buildGraph(building: string) {
     }
 }
 
-buildGraph('faulkner').catch(console.error);
-
 function ConvertToDistance(
     latOrigin: number,
     lngOrigin: number,
@@ -260,6 +258,7 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
 router.get('/faulknerPath', async (req: Request, res: Response) => {
     console.log('Faulkner nodes:', faulknerGraph.getNodes());
     console.log('Faulkner edges:', faulknerGraph.getEdges());
+    buildGraph('faulkner').catch(console.error);
 
     try {
         const points = req.query.nodes as string[];
