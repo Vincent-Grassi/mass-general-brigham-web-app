@@ -70,7 +70,7 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
     }, [location, department, onChange]);
 
     return (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
             {/* Location Selector */}
             <Select value={location} onValueChange={setLocation}>
                 <SelectTrigger className="border border-gray-300 rounded p-2">

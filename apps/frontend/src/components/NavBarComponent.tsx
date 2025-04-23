@@ -20,20 +20,16 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useAuth0 } from '@auth0/auth0-react';
 
 const NavBar = () => {
     const navigate = useNavigate();
-
-const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
-
-useEffect(() => {
-    const loggedIn = localStorage.getItem("isAdminLoggedIn") === "true";
-    setIsAdminLoggedIn(loggedIn);
-}, []);
+    const { loginWithRedirect, logout, isAuthenticated, user } = useAuth0();
 
     return (
         <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
             <div className="flex items-center justify-between w-full">
+                {/* Logo */}
                 <div className="flex items-center justify-between">
                     <Link to="/">
                         <img
@@ -42,6 +38,8 @@ useEffect(() => {
                             className="h-20 w-auto cursor-pointer"/>
                     </Link>
                 </div>
+
+                {/* Navigation Menu */}
                 <div>
                     <NavigationMenu className="ml-5">
                         <NavigationMenuList>
@@ -94,37 +92,30 @@ useEffect(() => {
                            className="w-full outline-none bg-transparent text-[#122140] text-sm"/>
                 </div>
 
-                {isAdminLoggedIn ? (
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost"
-                                    className="text-white bg-secondary px-3 py-2 flex flex-col justify-center items-center gap-[4px] h-10 w-10"
-                                    aria-label="Settings Menu"
-                            >
-                                <div className="w-6 h-[2px] bg-white rounded" />
-                                <div className="w-6 h-[2px] bg-white rounded" />
-                                <div className="w-6 h-[2px] bg-white rounded" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>Settings</DropdownMenuLabel>
-                            <DropdownMenuItem onClick={() => navigate('/directory-admin')}>Directory</DropdownMenuItem>
-                            <DropdownMenuItem>Preferences</DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem onClick={() => {
-                                localStorage.setItem("isAdminLoggedIn", "false");
-                                setIsAdminLoggedIn(false);
-                                navigate('/');
-                            }}>Logout</DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                ) : (
-                    <Button className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
-                            onClick={() => navigate('/login')}>Login
-                    </Button>
-
-                )
-                }
+                {/* Auth Button */}
+                <div className="ml-6">
+                    {isAuthenticated ? (
+                        <Button
+                            className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                            onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
+                        >
+                            Log Out
+                        </Button>
+                    ) : (
+                        <Button
+                            className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                            onClick={() =>
+                                loginWithRedirect({
+                                    appState: {
+                                        returnTo: location.pathname,
+                                    },
+                                })
+                            }
+                        >
+                            Log In
+                        </Button>
+                    )}
+                </div>
             </div>
         </nav>
     )

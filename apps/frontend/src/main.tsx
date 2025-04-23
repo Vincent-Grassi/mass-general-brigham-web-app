@@ -21,6 +21,7 @@ import MapEditor from './routes/MapEditor.tsx';
 import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
 import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
 import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
+import ProtectedRoute from "@/components/ProtectedRoutes.tsx";
 import AboutUs from './routes/AboutUs.tsx';
 import ChestnutHill from './routes/ChestnutHill';
 import Patriot from './routes/Patriot.tsx';
@@ -68,4 +69,3 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
         <RouterProvider router={router} />
     </React.StrictMode>
 );
-
