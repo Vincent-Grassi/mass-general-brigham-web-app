@@ -5016,6 +5016,25 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/lodash", [\
+      ["npm:4.17.16", {\
+        "packageLocation": "./.yarn/cache/@types-lodash-npm-4.17.16-edc964ca5b-cf017901b8.zip/node_modules/@types/lodash/",\
+        "packageDependencies": [\
+          ["@types/lodash", "npm:4.17.16"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/lodash.isequal", [\
+      ["npm:4.5.8", {\
+        "packageLocation": "./.yarn/cache/@types-lodash.isequal-npm-4.5.8-8cd6da51fa-6db28cacf1.zip/node_modules/@types/lodash.isequal/",\
+        "packageDependencies": [\
+          ["@types/lodash.isequal", "npm:4.5.8"],\
+          ["@types/lodash", "npm:4.17.16"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/methods", [\
       ["npm:1.1.4", {\
         "packageLocation": "./.yarn/cache/@types-methods-npm-1.1.4-8565dc8af4-a78534d79c.zip/node_modules/@types/methods/",\
@@ -8424,6 +8443,7 @@ const RAW_RUNTIME_STATE =
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
+          ["@types/lodash.isequal", "npm:4.5.8"],\
           ["@types/node", "npm:22.13.13"],\
           ["@types/prop-types", "npm:15.7.14"],\
           ["@types/react", "npm:18.3.20"],\
@@ -8456,6 +8476,7 @@ const RAW_RUNTIME_STATE =
           ["leaflet-routing-machine", "npm:3.2.12"],\
           ["leaflet.gridlayer.googlemutant", "npm:0.15.0"],\
           ["localforage", "npm:1.10.0"],\
+          ["lodash.isequal", "npm:4.5.0"],\
           ["lucide-react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:0.487.0"],\
           ["match-sorter", "npm:6.3.4"],\
           ["next-themes", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:0.4.6"],\
@@ -9570,6 +9591,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/cache/lodash-npm-4.17.21-6382451519-d8cbea072b.zip/node_modules/lodash/",\
         "packageDependencies": [\
           ["lodash", "npm:4.17.21"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["lodash.isequal", [\
+      ["npm:4.5.0", {\
+        "packageLocation": "./.yarn/cache/lodash.isequal-npm-4.5.0-f8b0f64d63-dfdb2356db.zip/node_modules/lodash.isequal/",\
+        "packageDependencies": [\
+          ["lodash.isequal", "npm:4.5.0"]\
         ],\
         "linkType": "HARD"\
       }]\
