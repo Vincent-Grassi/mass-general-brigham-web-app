@@ -55,7 +55,128 @@ async function buildGraph(building: string) {
 
 buildGraph('chestnut').catch(console.error);
 buildGraph('patriot').catch(console.error);
-console.log(chestnutGraph);
+
+function ConvertToDistance(
+    latOrigin: number,
+    lngOrigin: number,
+    latDestination: number,
+    lngDestination: number
+) {
+    const toRadians = (deg: number) => deg * (Math.PI / 180);
+
+    const R = 6371008.7714;
+    const latDelta = toRadians(latDestination - latOrigin);
+    const lngDelta = toRadians(lngDestination - lngOrigin);
+    const sin2ofDeltaLatOver2 = Math.sin(latDelta / 2) ** 2;
+    const sin2ofDeltaLngOver2 = Math.sin(lngDelta / 2) ** 2;
+    const preArcSin =
+        sin2ofDeltaLatOver2 +
+        Math.cos(toRadians(latOrigin)) * Math.cos(toRadians(latDestination)) * sin2ofDeltaLngOver2;
+    return 2 * R * Math.asin(Math.sqrt(preArcSin));
+}
+
+function getDirection(changeLat: number, changeLng: number): string {
+    const angle = Math.atan2(changeLat, changeLng) * (180 / Math.PI); // compass-style angle
+
+    switch (true) {
+        case angle >= -22.5 && angle < 22.5:
+            return 'East';
+        case angle >= 22.5 && angle < 67.5:
+            return 'Northeast';
+        case angle >= 67.5 && angle < 112.5:
+            return 'North';
+        case angle >= 112.5 && angle < 157.5:
+            return 'Northwest';
+        case angle >= 157.5 || angle < -157.5:
+            return 'West';
+        case angle >= -157.5 && angle < -112.5:
+            return 'Southwest';
+        case angle >= -112.5 && angle < -67.5:
+            return 'South';
+        case angle >= -67.5 && angle < -22.5:
+            return 'Southeast';
+    }
+
+    return '';
+}
+
+function getRelativeDirection(current: string, before: string): string {
+    const directions = [
+        'North',
+        'Northeast',
+        'East',
+        'Southeast',
+        'South',
+        'Southwest',
+        'West',
+        'Northwest',
+    ];
+
+    const currentIndex = directions.indexOf(current);
+    const lastIndex = directions.indexOf(before);
+    const diff = (currentIndex - lastIndex + directions.length) % directions.length;
+    switch (true) {
+        case diff === 0:
+            return 'Move forward';
+        case diff <= 3:
+            return `Turn right ${45 * diff}degrees and walk`;
+        case diff === 4:
+            return 'Turn behind and walk';
+        case diff >= 5:
+            return `Turn left ${45 * (directions.length - diff)} degrees and walk`;
+        default:
+            return 'unknown';
+    }
+}
+
+function pathToDirections(paths: number[][], initialDirection: string) {
+    const directions: [string, number, string][] = [];
+    directions.push([
+        initialDirection,
+        Math.round(ConvertToDistance(paths[0][0], paths[0][1], paths[1][0], paths[1][1])),
+        getDirection(paths[0][0] - paths[1][0], paths[0][1] - paths[1][1]),
+    ]);
+    for (let i = 1; i < paths.length - 1; i++) {
+        const changeLat = paths[i][0] - paths[i + 1][0];
+        const changeLng = paths[i][1] - paths[i + 1][1];
+        if (changeLat == 0 && changeLng == 0) {
+            directions.push(['Use the elevator', 0, directions[i - 1][2]]);
+            continue;
+        }
+
+        let facing = getDirection(changeLat, changeLng);
+
+        directions.push([
+            getRelativeDirection(facing, directions[i - 1][2]),
+            Math.round(
+                ConvertToDistance(paths[i][0], paths[i][1], paths[i + 1][0], paths[i + 1][1])
+            ),
+            facing,
+        ]);
+    }
+
+    return directions;
+}
+
+async function check_stair_elevator(point: string, building: string) {
+    const node = await PrismaClient.nodes.findUnique({
+        where: {
+            id_building: {
+                id: point,
+                building: building,
+            },
+        },
+    });
+    if (!node) {
+        return false;
+    }
+    if (node.type == 'elevator' || node.type == 'stairs') {
+        console.log('elevator', node);
+        return true;
+    } else {
+        return false;
+    }
+}
 
 router.get('/chestnutPath', async (req: Request, res: Response) => {
     console.log(chestnutGraph);
@@ -65,9 +186,15 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
         const path = chestnutGraph.find_path(points[0], points[1]);
         console.log(path);
         for (let i = 1; i < points.length; i++) {
+            if (await check_stair_elevator(points[i], 'chestnut')) {
+                console.log('did not pop', points[i]);
+            } else {
+                path.pop();
+            }
             path.push(...chestnutGraph.find_path(points[i], points[i + 1]));
         }
-        res.send(path);
+        const direction = pathToDirections(path, 'forward');
+        res.send({ path: path, direction: direction });
     } catch (error) {
         console.error('Error fetching finding path:', error);
         res.sendStatus(500);
@@ -81,9 +208,14 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
         const path = patriotGraph.find_path(points[0], points[1]);
         console.log(path);
         for (let i = 1; i < points.length; i++) {
+            if (await check_stair_elevator(points[i], 'patriot')) {
+                console.log('did not pop', points[i]);
+            } else {
+            }
             path.push(...patriotGraph.find_path(points[i], points[i + 1]));
         }
-        res.send(path);
+        const direction = pathToDirections(path, 'forward');
+        res.send({ path: path, direction: direction });
     } catch (error) {
         console.error('Error fetching finding path:', error);
         res.sendStatus(500);
