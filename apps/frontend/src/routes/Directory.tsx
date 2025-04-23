@@ -120,7 +120,7 @@ const Directory = () => {
         //Floor 4
         { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
         { name: 'Community Room', endfloor1: 10, endfloor2: 22, endfloor3: 38 },
-        { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
+        { name: 'Primary Care', endfloor1: 43, endfloor2: 22, endfloor3: 39 },
         //Floor 3
         { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
         { name: 'Cardiac Arrhythmia', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
@@ -134,7 +134,7 @@ const Directory = () => {
         { name: 'Optometry', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
         { name: 'Pulmonology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
         { name: 'Rheumatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Vein Care', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Vein Care', endfloor1: 21, endfloor2: 29, endfloor3: 30 },
         { name: 'Womens Health', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
     ];
 
