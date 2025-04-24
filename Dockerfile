@@ -4,6 +4,9 @@ FROM node:20-alpine AS builder
 # Set working directory
 WORKDIR /app
 
+ARG VITE_GOOGLE_API_KEY
+ENV VITE_GOOGLE_API_KEY=$VITE_GOOGLE_API_KEY
+
 # Copy package files and Yarn configuration
 COPY package.json yarn.lock ./
 COPY .yarn .yarn
@@ -44,6 +47,9 @@ ARG POSTGRES_HOST
 ARG POSTGRES_PORT
 ARG POSTGRES_DB
 ARG POSTGRES_URL
+
+ARG VITE_GOOGLE_API_KEY
+ENV VITE_GOOGLE_API_KEY=$VITE_GOOGLE_API_KEY
 
 # Make them available at runtime
 ENV NODE_ENV=$NODE_ENV \

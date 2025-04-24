@@ -6,7 +6,7 @@
             "env": ["FRONTEND_PORT", "BACKEND_PORT", "BACKEND_SOURCE", "BACKEND_URL", "VITE_GOOGLE_API_KEY", "DEFAULT_GOOGLE_MAP_ID"]
         },
         "deploy": {
-            "env": ["FRONTEND_PORT", "BACKEND_URL"]
+            "env": ["FRONTEND_PORT", "BACKEND_URL", "VITE_GOOGLE_API_KEY"]
         }
     }
 }
