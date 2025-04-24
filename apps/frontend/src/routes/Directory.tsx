@@ -262,8 +262,8 @@ const Directory = () => {
                                     <></>
                                 )}
 
-                                <Card className="border-3 border-accent pb-2">
-                                    <CardContent className="flex justify-between items-center w-full mt-0">
+                                <Card className="border-3 border-accent mt-2 pb-3 pt-3">
+                                    <CardContent className="flex justify-between items-center w-full">
                                         <div
                                             className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
