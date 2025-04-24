@@ -119,7 +119,7 @@ const Directory = () => {
         { name: 'Urgent Care', endfloor1: 4, endfloor2: 22, endfloor3: 1 },
         //Floor 4
         { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
-        { name: 'Community Room', endfloor1: 10, endfloor2: 22, endfloor3: 38 },
+        { name: 'Community Room', endfloor1: 7, endfloor2: 22, endfloor3: 38 },
         { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
         //Floor 3
         { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
@@ -134,27 +134,31 @@ const Directory = () => {
         { name: 'Optometry', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
         { name: 'Pulmonology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
         { name: 'Rheumatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Vein Care', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Vein Care', endfloor1: 21, endfloor2: 29, endfloor3: 30 },
         { name: 'Womens Health', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
     ];
 
     const lookup = [
         { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
         { name: 'Backup Child Care Center', id: 3, parking: 22 },
-        { name: 'Brigham Obstetrics and Gynecology Group', id: 8, parking: 22 },
+        {
+            name: 'Brigham Obstetrics and Gynecology Group',
+            id: 'Brigham Obstetrics and Gynecology Group',
+            parking: 22,
+        },
         { name: 'Brigham Physicians Group', id: 3, parking: 22 },
         { name: 'Brigham Psychiatric Specialities', id: 3, parking: 22 },
         { name: 'Center for Pain Medicine', id: 3, parking: 22 },
         { name: "Crohn's and Colitis Center", id: 3, parking: 22 },
         { name: 'Endoscopy Center', id: 3, parking: 22 },
         { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
-        { name: 'Laboratory', id: 12, parking: 22 },
-        { name: 'Multi-Speciality Clinic', id: 4, parking: 22 },
+        { name: 'Laboratory', id: 'Laboratory', parking: 22 },
+        { name: 'Multi-Speciality Clinic', id: 'Multi-Speciality Clinic', parking: 22 },
         { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
         { name: 'Patient Financial Services', id: 3, parking: 22 },
         { name: 'Pharmacy', id: 3, parking: 22 },
         { name: 'Radiology', id: 3, parking: 22 },
-        { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
+        { name: 'Radiology, MRI/CT scan', id: 'Radiology, MRI/CT scan', parking: 22 },
         { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
 
