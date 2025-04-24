@@ -69,11 +69,11 @@ const Directory = () => {
 
     const [departmentID, setDepartmentID] = useState<number>(3);
     const [parkingID, setParkingID] = useState<number>(22);
-    const [endFloor1, setEndFloor1] = useState<string>(1);
-    const [endFloor2, setEndFloor2] = useState<string>(22);
-    const [endFloor3, setEndFloor3] = useState<string>(1);
     const [departmentFID, setDepartmentFID] = useState<number>(1);
     const [parkingFID, setParkingFID] = useState<number>(29);
+
+    const [endDeps, setEndDeps] = useState<string[]>([]);
+    const [parkingIDs, setParkingIDs] = useState<string[]>(['1', '22', '30']);
 
     const lookup3 = [
         { name: 'Admitting/Registration', id: 3, parking: 29 },
@@ -164,9 +164,9 @@ const Directory = () => {
             if (depID) {
                 // setDepartmentID(depID.id);
                 // setParkingID(depID.parking);
-                setEndFloor1(depID.endfloor1);
-                setEndFloor2(depID.endfloor2);
-                setEndFloor3(depID.endfloor3);
+                setEndDeps([depID.endfloor1, depID.endfloor2, depID.endfloor3]);
+                console.log(endDeps);
+                console.log('depts test');
             }
         }
         if (selectedLocation === 'chestnut') {
@@ -354,23 +354,10 @@ const Directory = () => {
                                     departmentID={departmentFID}
                                     // algorithm="dijkstra"
                                 />
-                            ) : selectedLocation === 'patriot' && floor === 1 ? (
+                            ) : selectedLocation === 'patriot' ? (
                                 <PatriotMap1
-                                    parkingID={1}
-                                    departmentID={endFloor1}
-                                    algorithm="dijkstra"
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 3 ? (
-                                <PatriotMap3
-                                    // 22 for sky bridge, 27 for 20 ele
-                                    parkingID={22}
-                                    departmentID={endFloor2}
-                                    algorithm="dijkstra"
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 4 ? (
-                                <PatriotMap4
-                                    parkingID={30}
-                                    departmentID={endFloor3}
+                                    parkingID={parkingIDs[floor]}
+                                    departmentID={endDeps[floor]}
                                     algorithm="dijkstra"
                                 />
                             ) : (
