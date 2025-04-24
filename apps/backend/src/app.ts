@@ -25,12 +25,15 @@ import { auth } from 'express-oauth2-jwt-bearer';
 const app: Express = express(); // Setup the backend
 const cors = require('cors');
 // Setup the backend
+const allowedOrigins = ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'];
 app.use(
     cors({
-        //origin: 'http://localhost:3000',
-        origin: '*',
+        origin: allowedOrigins,
+        credentials: true,
     })
 );
+// Also handle preflight (OPTIONS) requests
+app.options('*', cors());
 
 //page for just localhost3001
 app.get('/', (req, res) => {

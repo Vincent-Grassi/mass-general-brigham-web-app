@@ -1,26 +1,26 @@
 'use client';
-import * as z from 'zod'
+import * as z from 'zod';
 import { useCallback } from 'react';
-import {FieldConfig, FormBuilder} from "@/components/formPackage/FormBuilder.tsx";
+import { FieldConfig, FormBuilder } from '@/components/formPackage/FormBuilder.tsx';
 import { Security } from './FormInterfaces.ts';
-import {commonSchema, commonDefaults} from "@/components/formPackage/CommonForm.tsx";
+import { commonSchema, commonDefaults } from '@/components/formPackage/CommonForm.tsx';
 import ConfirmDialog from '@/components/formPackage/ConfirmDialog.tsx';
-import {API_ROUTES} from "common/src/constants.ts";
-import axios from "axios";
+import { API_ROUTES } from 'common/src/constants.ts';
+import axios from 'axios';
 
 // Security schema with specific fields
 export const securitySchema = commonSchema.extend({
-    asstNeeded:  z.string().min(1),
-    needMHP:     z.boolean(),
-})
+    asstNeeded: z.string().min(1),
+    needMHP: z.boolean(),
+});
 
 // Combined schema with security and common fields
-export type SecurityFormValues = z.infer<typeof securitySchema>
+export type SecurityFormValues = z.infer<typeof securitySchema>;
 export const securityDefaults: Partial<SecurityFormValues> = {
     ...commonDefaults,
-    asstNeeded:  '',
-    needMHP:     false,
-}
+    asstNeeded: '',
+    needMHP: false,
+};
 // Specific fields regarding Security Form, uses FieldConfig to create the form elements
 export const securityFields: FieldConfig<SecurityFormValues>[] = [
     {
@@ -28,13 +28,13 @@ export const securityFields: FieldConfig<SecurityFormValues>[] = [
         name: 'asstNeeded',
         label: 'Assistance Needed',
         options: [
-            ['Minimal','minimal'],
-            ['Moderate','moderate'],
-            ['Extensive','extensive'],
+            ['Minimal', 'minimal'],
+            ['Moderate', 'moderate'],
+            ['Extensive', 'extensive'],
         ],
     },
-    { type: 'checkbox', name: 'needMHP',     label: 'Need MHP?' },
-]
+    { type: 'checkbox', name: 'needMHP', label: 'Need MHP?' },
+];
 
 /**
  * Creates a payload that can be passed into ConfirmDialog and SubmitSecurityRequest
@@ -43,17 +43,17 @@ export const securityFields: FieldConfig<SecurityFormValues>[] = [
 function buildSecurityPayload(values: SecurityFormValues): Security {
     return {
         serviceReq: {
-            roomNum:     Number(values.roomNum),
-            employeeID:  values.employeeID,
+            roomNum: Number(values.roomNum),
+            employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
-            comments:    values.comments,
-            priority:    values.priority,
-            status:      values.status,
-            department:  values.department,
-            hospital:    values.hospital,
+            comments: values.comments,
+            priority: values.priority,
+            status: values.status,
+            department: values.department,
+            hospital: values.hospital,
         },
         asstNeeded: values.asstNeeded,
-        needMHP:    values.needMHP,
+        needMHP: values.needMHP,
     };
 }
 
@@ -62,7 +62,7 @@ function buildSecurityPayload(values: SecurityFormValues): Security {
  * @param request is a Security interface that passes the values
  */
 export async function submitSecurityRequest(request: Security) {
-    await axios.post("http://localhost:3001" + API_ROUTES.SECURITY, request);
+    await axios.post(API_ROUTES.SECURITY, request);
 }
 
 /**
@@ -96,9 +96,7 @@ export default function SecurityRequestPage() {
                         />
                     );
                 }}
-                    />
-
+            />
         </div>
     );
 }
-

@@ -1,4 +1,4 @@
-import { API_ROUTES } from "common/src/constants.ts";
+import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 
 // Interfaces for Forms and sending data from frontend to backend
@@ -22,7 +22,7 @@ export interface ServiceReq {
 }
 
 // Employee Interface
-export interface Employee{
+export interface Employee {
     firstName: string;
     lastName: string;
     department: string;
@@ -83,8 +83,6 @@ export interface LanguageInterpreter {
  * Sends a promise of interface ServiceReq
  */
 export async function fetchServiceReq(): Promise<ServiceReq[]> {
-    const res = await axios.get('http://localhost:3001' + API_ROUTES.SERVICEREQS);
+    const res = await axios.get(API_ROUTES.SERVICEREQS);
     return res.data;
 }
-
-
