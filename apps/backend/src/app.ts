@@ -23,34 +23,17 @@ import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
 
 const app: Express = express(); // Setup the backend
-// const cors = require('cors');
-// // Setup the backend
-// const allowedOrigins = ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'];
-// app.use(
-//     cors({
-//         origin: allowedOrigins,
-//         credentials: true,
-//     })
-// );
-// // Also handle preflight (OPTIONS) requests
-// app.options('*', cors());
-import cors, { CorsOptions } from 'cors';
-
+const cors = require('cors');
+// Setup the backend
 const allowedOrigins = ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'];
-
-const corsOptions: CorsOptions = {
-    origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error('Not allowed by CORS'));
-        }
-    },
-    credentials: false,
-};
-
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
+app.use(
+    cors({
+        origin: allowedOrigins,
+        credentials: true,
+    })
+);
+// Also handle preflight (OPTIONS) requests
+app.options('*', cors());
 
 //page for just localhost3001
 app.get('/', (req, res) => {
@@ -60,11 +43,6 @@ app.get('/', (req, res) => {
 // app.listen(port, () => {
 //     console.log(`Server running at http://localhost:${port}`);
 // });
-const PORT = process.env.PORT || 80;
-
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
 
 app.get('/graph', (req, res) => {
     res.send('Hello, world!');
