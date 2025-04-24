@@ -23,17 +23,34 @@ import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
 
 const app: Express = express(); // Setup the backend
-const cors = require('cors');
-// Setup the backend
+// const cors = require('cors');
+// // Setup the backend
+// const allowedOrigins = ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'];
+// app.use(
+//     cors({
+//         origin: allowedOrigins,
+//         credentials: true,
+//     })
+// );
+// // Also handle preflight (OPTIONS) requests
+// app.options('*', cors());
+import cors, { CorsOptions } from 'cors';
+
 const allowedOrigins = ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'];
-app.use(
-    cors({
-        origin: allowedOrigins,
-        credentials: true,
-    })
-);
-// Also handle preflight (OPTIONS) requests
-app.options('*', cors());
+
+const corsOptions: CorsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 //page for just localhost3001
 app.get('/', (req, res) => {
