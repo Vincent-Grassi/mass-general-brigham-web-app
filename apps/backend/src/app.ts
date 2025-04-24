@@ -46,7 +46,7 @@ const corsOptions: CorsOptions = {
             callback(new Error('Not allowed by CORS'));
         }
     },
-    credentials: true,
+    credentials: false,
 };
 
 app.use(cors(corsOptions));
