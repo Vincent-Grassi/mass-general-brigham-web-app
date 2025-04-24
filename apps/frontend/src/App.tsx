@@ -13,6 +13,7 @@ import NavBar from './components/NavBarComponent.tsx';
 import PageFooter from '@/components/PageFooter.tsx';
 import { Auth0Provider } from '@auth0/auth0-react';
 import { AlgoContext } from '@/components/contexts/context.ts';
+import NotificationComponent from "@/components/NotificationComponent.tsx";
 
 function App() {
     const navigate = useNavigate();
@@ -34,6 +35,7 @@ function App() {
                     scope: 'openid profile email offline_access',
                 }}
             >
+                <NotificationComponent />
                 <NavBar />
                 <Outlet />
                 <PageFooter />

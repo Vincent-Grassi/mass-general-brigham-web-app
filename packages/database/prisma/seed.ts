@@ -47,6 +47,13 @@ async function main() {
                 language: 'Language',
             },
             {
+                id: 'thakuraditri412@gmail.com',
+                firstName: 'Aditri',
+                lastName: 'Thakur',
+                department: 'Department',
+                language: 'Language',
+            },
+            {
                 id: 'cmsalois04@gmail.com',
                 firstName: 'Craig',
                 lastName: 'Salois',
