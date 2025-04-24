@@ -72,6 +72,7 @@ import axios from "axios";
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import ProtectedRoute from './ProtectedRoutes.tsx'
 
+// fields to access for table
 export type InterpreterRow = {
     key: string;
     id: string
@@ -89,14 +90,18 @@ export type InterpreterRow = {
     maintenance?: Maintenance
 }
 
+// status button filtering functionality
 const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
     if (!filterValue?.length) return true;
     const status = row.getValue(columnId) as string;
     return filterValue.includes(status);
 };
 
+
+// for organizing all the columns
 export const columns: ColumnDef<InterpreterRow>[] = [
     {
+        // checkbox cell on the side for selecting rows (used for editing and deleting)
         id: "select",
         header: ({ table }) => (
 
@@ -125,7 +130,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         enableSorting: false,
         enableHiding: false,
     },
-
+    // type of request form
     {
         accessorKey: "requestType",
         header: "Request Type",
@@ -146,6 +151,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
             }
         }
     },
+    // priority and ui functionality
     {
         accessorKey: "priority",
         header: "Priority",
@@ -169,22 +175,25 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         },
 
     },
+    // employee name (pulls name from employee id)
     {
         accessorKey: "employeeName",
         header: "Employee",
         cell: ({ row }) => row.getValue("employeeName"),
     },
+    // room number
     {
         accessorKey: "roomNumber",
         header: "Location",
         cell: ({ row }) => row.getValue("roomNumber"),
     },
+    // time request should be fulfilled
     {
         accessorKey: "requestTime",
         header: "Request Time",
         cell: ({ row }) => row.getValue("requestTime"),
     },
-
+    // status with ui badge functionality
     {
         header: "Status",
         accessorKey: "status",
@@ -212,21 +221,26 @@ export const columns: ColumnDef<InterpreterRow>[] = [
 
 ]
 
+/**
+ *
+ * @constructor creates table
+ */
 export default function InterpreterDataTable() {
-    const [showEditDialog, setShowEditDialog] = useState(false);
-    const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null);
-    const id = useId();
-    const [data, setData] = useState<InterpreterRow[]>([])
+    const [showEditDialog, setShowEditDialog] = useState(false); // edit popup
+    const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null); // selects row for editing
+    const id = useId(); //used to switch from database id to table id
+    const [data, setData] = useState<InterpreterRow[]>([]) // sets data in the table from db
+    // loading data gradually from db on several pages
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: 10,
     });
-    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
-    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
-    const [rowSelection, setRowSelection] = useState({})
-    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-    const [sorting, setSorting] = useState<SortingState>([]);
+    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({}) // used in view button for filtering rows
+    const [rowSelection, setRowSelection] = useState({}) // selecting the rows
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false); // delete popup
+    const [sorting, setSorting] = useState<SortingState>([]); // sorts in ascending/descending order based on column
 
+    // handles loading data from service request into the table
     useEffect(() => {
         async function load() {
             try {
@@ -255,12 +269,11 @@ export default function InterpreterDataTable() {
         }
         load()
     }, [])
-
+// manages use state
     const table = useReactTable({
         data,
         columns,
         onSortingChange: setSorting,
-        onColumnFiltersChange: setColumnFilters,
         getCoreRowModel: getCoreRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
         onPaginationChange: setPagination,
@@ -272,7 +285,6 @@ export default function InterpreterDataTable() {
         getFacetedUniqueValues: getFacetedUniqueValues(),
         state: {
             sorting,
-            columnFilters,
             columnVisibility,
             rowSelection,
             pagination,
@@ -281,8 +293,9 @@ export default function InterpreterDataTable() {
 
     const [showPopup, setShowPopup] = useState(false); // To control popup visibility
     const [popupData, setPopupData] = useState<InterpreterRow | null>(null); // The data to display in the popup
-    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({ top: 0, left: 0 }); // so it does not go off the screen and changes side when it is necessary
 
+    // allows popup when hovering over table entry and fixes orientation
     const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
         const rect = (e.target as HTMLElement).getBoundingClientRect();
         const screenWidth = window.innerWidth;
@@ -318,17 +331,20 @@ export default function InterpreterDataTable() {
         return values.sort();
     }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
+    //numbering next to status type
     const statusCounts = useMemo(() => {
         const statusColumn = table.getColumn("status");
         if (!statusColumn) return new Map();
         return statusColumn.getFacetedUniqueValues();
     }, [table.getColumn("status")?.getFacetedUniqueValues()]);
 
+    // filters by status
     const selectedStatuses = useMemo(() => {
         const filterValue = table.getColumn("status")?.getFilterValue() as string[];
         return filterValue ?? [];
     }, [table.getColumn("status")?.getFilterValue()]);
 
+    // updates table when status type is selected
     const handleStatusChange = (checked: boolean, value: string) => {
         const filterValue = table.getColumn("status")?.getFilterValue() as string[];
         const newFilterValue = filterValue ? [...filterValue] : [];
@@ -345,6 +361,7 @@ export default function InterpreterDataTable() {
         table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
+    // actions that proceed once edit option is selected
     const handleEditClick = (row: Row<InterpreterRow>) => {
         setEditingRow(row.original);
         setShowEditDialog(true);
