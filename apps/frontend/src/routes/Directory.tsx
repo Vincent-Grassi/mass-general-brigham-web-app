@@ -141,20 +141,24 @@ const Directory = () => {
     const lookup = [
         { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
         { name: 'Backup Child Care Center', id: 3, parking: 22 },
-        { name: 'Brigham Obstetrics and Gynecology Group', id: 8, parking: 22 },
+        {
+            name: 'Brigham Obstetrics and Gynecology Group',
+            id: 'Brigham Obstetrics and Gynecology Group',
+            parking: 22,
+        },
         { name: 'Brigham Physicians Group', id: 3, parking: 22 },
         { name: 'Brigham Psychiatric Specialities', id: 3, parking: 22 },
         { name: 'Center for Pain Medicine', id: 3, parking: 22 },
         { name: "Crohn's and Colitis Center", id: 3, parking: 22 },
         { name: 'Endoscopy Center', id: 3, parking: 22 },
         { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
-        { name: 'Laboratory', id: 12, parking: 22 },
-        { name: 'Multi-Speciality Clinic', id: 4, parking: 22 },
+        { name: 'Laboratory', id: 'Laboratory', parking: 22 },
+        { name: 'Multi-Speciality Clinic', id: 'Multi-Speciality Clinic', parking: 22 },
         { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
         { name: 'Patient Financial Services', id: 3, parking: 22 },
         { name: 'Pharmacy', id: 3, parking: 22 },
         { name: 'Radiology', id: 3, parking: 22 },
-        { name: 'Radiology, MRI/CT scan', id: 15, parking: 22 },
+        { name: 'Radiology, MRI/CT scan', id: 'Radiology, MRI/CT scan', parking: 22 },
         { name: 'Rehabilitation Services', id: 3, parking: 22 },
     ];
 

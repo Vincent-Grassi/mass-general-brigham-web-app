@@ -1397,7 +1397,7 @@ async function main() {
                 type: 'reception desk',
             },
             {
-                id: '4',
+                id: 'Multi-Speciality Clinic',
                 building: 'chestnut',
                 longitude: -71.14965523,
                 latitude: 42.32602372,
@@ -1429,7 +1429,7 @@ async function main() {
                 type: 'hall',
             },
             {
-                id: '8',
+                id: 'Brigham Obstetrics and Gynecology Group',
                 building: 'chestnut',
                 longitude: -71.1495264,
                 latitude: 42.32578594,
@@ -1461,7 +1461,7 @@ async function main() {
                 type: 'laboratory',
             },
             {
-                id: '12',
+                id: 'Laboratory',
                 building: 'chestnut',
                 longitude: -71.1492645,
                 latitude: 42.32583451,
@@ -1485,7 +1485,7 @@ async function main() {
                 type: 'radiology',
             },
             {
-                id: '15',
+                id: 'Radiology, MRI/CT scan',
                 building: 'chestnut',
                 longitude: -71.14959745,
                 latitude: 42.32550968,
@@ -1702,19 +1702,19 @@ async function main() {
             {
                 originID: '3',
                 originBuilding: 'chestnut',
-                destinationID: '4',
+                destinationID: 'Multi-Speciality Clinic',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '4',
+                originID: 'Multi-Speciality Clinic',
                 originBuilding: 'chestnut',
                 destinationID: '3',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '4',
+                originID: 'Multi-Speciality Clinic',
                 originBuilding: 'chestnut',
                 destinationID: '5',
                 destinationBuilding: 'chestnut',
@@ -1723,7 +1723,7 @@ async function main() {
             {
                 originID: '5',
                 originBuilding: 'chestnut',
-                destinationID: '4',
+                destinationID: 'Multi-Speciality Clinic',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
@@ -1758,19 +1758,19 @@ async function main() {
             {
                 originID: '7',
                 originBuilding: 'chestnut',
-                destinationID: '8',
+                destinationID: 'Brigham Obstetrics and Gynecology Group',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '8',
+                originID: 'Brigham Obstetrics and Gynecology Group',
                 originBuilding: 'chestnut',
                 destinationID: '7',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '8',
+                originID: 'Brigham Obstetrics and Gynecology Group',
                 originBuilding: 'chestnut',
                 destinationID: '10',
                 destinationBuilding: 'chestnut',
@@ -1779,7 +1779,7 @@ async function main() {
             {
                 originID: '10',
                 originBuilding: 'chestnut',
-                destinationID: '8',
+                destinationID: 'Brigham Obstetrics and Gynecology Group',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
@@ -1828,12 +1828,12 @@ async function main() {
             {
                 originID: '11',
                 originBuilding: 'chestnut',
-                destinationID: '12',
+                destinationID: 'Laboratory',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '12',
+                originID: 'Laboratory',
                 originBuilding: 'chestnut',
                 destinationID: '11',
                 destinationBuilding: 'chestnut',
@@ -1870,19 +1870,19 @@ async function main() {
             {
                 originID: '14',
                 originBuilding: 'chestnut',
-                destinationID: '15',
+                destinationID: 'Radiology, MRI/CT scan',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '15',
+                originID: 'Radiology, MRI/CT scan',
                 originBuilding: 'chestnut',
                 destinationID: '14',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
             {
-                originID: '15',
+                originID: 'Radiology, MRI/CT scan',
                 originBuilding: 'chestnut',
                 destinationID: '16',
                 destinationBuilding: 'chestnut',
@@ -1891,7 +1891,7 @@ async function main() {
             {
                 originID: '16',
                 originBuilding: 'chestnut',
-                destinationID: '15',
+                destinationID: 'Radiology, MRI/CT scan',
                 destinationBuilding: 'chestnut',
                 edgeLength: 1.0,
             },
