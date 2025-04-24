@@ -10,7 +10,7 @@ const ServiceRequestPage = () => {
         <div className="p-10">
             <Card className="border-4 border-[#033F73]">
                 <CardHeader>
-                    <h1 className="font-bold text-center text-5xl pb-8 text-[#122140] ">
+                    <h1 className="font-bold text-center text-5xl pt-5 pb-5 text-[#122140] ">
                         Service Requests
                     </h1>
                 </CardHeader>
