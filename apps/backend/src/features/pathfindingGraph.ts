@@ -113,17 +113,12 @@ export class Graph {
      * @return A two-dimensional array of coordinates, representing the location of each node along the path from start to end.
      */
     public find_path(start_node_id: string, end_node_id: string) {
-        const path_nodes = this.m_i_pathfinding_strategy.generate_path(
+        return this.m_i_pathfinding_strategy.generate_path(
             start_node_id,
             end_node_id,
             this.m_nodes,
             this.m_edges
         );
-        const path_positions: number[][] = [];
-        for (let i = 0; i < path_nodes.length; i++) {
-            path_positions.push([path_nodes[i].getLatitude(), path_nodes[i].getLongitude()]);
-        }
-        return path_positions;
     }
 
     /**
