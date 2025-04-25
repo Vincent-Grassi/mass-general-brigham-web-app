@@ -1,6 +1,39 @@
+import React, {useState, useEffect} from 'react';
+import Fuse from 'fuse.js';
+
 const SearchBar = () => {
+
+    // what users enter in the search bar
+    const [searchQuery, setSearchQuery] = useState('');
+    // list of search results that will show oncd something is entered in the search bar
+    const [filteredResults, setFilteredResults] = useState('');
+
+    // will update searchQuery everytime user types something and then run search on the new query
+    const handleSearchChange = (event) => {
+        const query = event.target.value; // what user enters in the bar
+        setSearchQuery(query);
+    }
+
+    const extractContent = () => {
+        const elements = document.querySelectorAll('*');
+        const content = [];
+
+        elements.forEach((element) => {
+            if (element && element.offsetParent !== null && element.textContent.trim()) {
+                textContent.push({
+                    text: element.textContent.trim(),
+                    element: element,
+
+                });
+            }
+        })
+    }
+
+
+
+
     return (
-        // search box compinent from ready made ui
+        // search box component from ready made ui
         <div className="bg-[#F2F2F2] flex px-5 py-3 rounded-md border-2 border-white overflow-hidden max-w-md mx-auto">
             <svg
                 xmlns="http://www.w3.org/2000/svg"
