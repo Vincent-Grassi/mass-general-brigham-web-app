@@ -114,6 +114,8 @@ model Directory {
   telephone      String
   address        String
   hospital       String
+
+  @@unique([physicianGroup,hospital,floor])
 }
 
 model Nodes {
