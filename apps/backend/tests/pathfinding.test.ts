@@ -3,10 +3,6 @@ import { Graph } from '../src/features/pathfindingGraph.ts';
 import { PathfindingNode } from '../src/features/pathfindingNode.ts';
 
 describe('Small Graph Pathfinding', () => {
-    function get_position(node: PathfindingNode) {
-        return [node.getLatitude(), node.getLongitude()];
-    }
-
     const testGraph = new Graph();
 
     /*****************************************************/
