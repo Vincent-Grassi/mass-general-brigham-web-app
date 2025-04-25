@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 export function ServiceRequestGrid() {
     return (
-        <div className="grid grid-cols-4 gap-5 space-y-5 max-w-[1240px] mx-auto">
+        <div className="grid grid-cols-4 gap-6 max-w-[1240px] mx-auto">
             {items.map((item, i) => (
                 <BentoGridItem
                     key={i}
@@ -155,6 +155,6 @@ const items = [
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
 ];
