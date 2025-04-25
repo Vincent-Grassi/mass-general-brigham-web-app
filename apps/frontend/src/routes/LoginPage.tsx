@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-
+import {API_ROUTES} from "common/src/constants.ts";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
 import { toast } from 'sonner';
 import NotificationComponent from "@/components/NotificationComponent.tsx";
+import axios from "axios";
 //admin username and password
 const adminUsername: string = 'admin';
 const adminPassword: string = 'admin';
@@ -16,61 +17,54 @@ const LoginPage = () => {
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
 
-    function storeInformation(username: string, password: string) {
-        localStorage.setItem(username, password);
-    }
-
-    function isValidUser(username: string, password: string) {
-        return localStorage.getItem(username) === password;
-    }
-
-    async function successfullyLogIn(username: string) {
-        localStorage.setItem('username', username);
-        alert('Logged In as ' + username);
-        try {
-            const tasks = await getAllAssignedTasks();
-            console.log(tasks);
-            for (const task of tasks.data) {
-                toast.success(`Task ${task.id}`);
-            }
-        } catch (error) {
-            toast.error('Failed to locate task');
-            console.log(error);
-        }
-        navigate('/');
-    }
+    // function storeInformation(username: string, password: string) {
+    //     localStorage.setItem(username, password);
+    // }
+    //
+    // function isValidUser(username: string, password: string) {
+    //     return localStorage.getItem(username) === password;
+    // }
+    //
+    // async function successfullyLogIn(username: string) {
+    //     localStorage.setItem('username', username);
+    //     alert('Logged In as ' + username);
+    //     try {
+    //         const tasks = await getAllAssignedTasks();
+    //         console.log(tasks);
+    //         for (const task of tasks.data) {
+    //             toast.success(`Task ${task.id}`);
+    //         }
+    //     } catch (error) {
+    //         toast.error('Failed to locate task');
+    //         console.log(error);
+    //     }
+    //     navigate('/');
+    // }
 
     function loginFailed() {
         setPassword('');
         alert('Incorrect Password');
     }
 
-    function adminLogin(username: string) {
-        localStorage.setItem('username', username);
-        localStorage.setItem('isAdminLoggedIn', 'true');
-        alert('Logged In as Administrator');
-        window.location.href = '/';
-        alert('Logged In as Administrator.');
-        navigate('/directory');
-    }
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (!username || !password) {
             alert('Please fill out the fields.');
             return;
         }
-        if (!localStorage.getItem(username)) {
-            storeInformation(username, password);
+        try {
+            await axios.post(API_ROUTES.AUTHENTICATOR + '/login', {username, password});
+
+            // localStorage.setItem('access_token', token);
+            navigate('/about-us');
         }
-        if (username === adminUsername && password === adminPassword) {
-            adminLogin(username);
-        } else if (isValidUser(username, password)) {
-            successfullyLogIn(username);
-        } else {
-            /*Incorrect Password*/
-            loginFailed();
+        catch (err) {
+            console.log(err);
         }
+        navigate('/');
+
+
     }
 
     function loginCanceled() {

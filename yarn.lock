@@ -4558,7 +4558,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.7.4":
+"axios@npm:^1.7.4, axios@npm:^1.8.4":
   version: 1.8.4
   resolution: "axios@npm:1.8.4"
   dependencies:
@@ -4584,6 +4584,7 @@ __metadata:
     "@types/node": "npm:*"
     "@types/pg": "npm:^8.10.1"
     "@types/supertest": "npm:^6.0.3"
+    axios: "npm:^1.8.4"
     common: "npm:*"
     cookie-parser: "npm:~1.4.4"
     cors: "npm:^2.8.5"

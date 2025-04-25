@@ -19,6 +19,8 @@ import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
 import pathfinding from './routes/pathfinding.ts';
 import mapeditor from './routes/mapeditor.ts';
+import authenticator from './routes/authenticator.ts';
+import checkJwt from './routes/authenticator.ts';
 import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
 
@@ -34,6 +36,14 @@ app.use(
 //page for just localhost3001
 app.get('/', (req, res) => {
     res.send('Hello, world!');
+});
+
+app.get('/authenticator', (req, res) => {
+    res.send('Authenticator');
+});
+
+app.get('/checkJwt', (req, res) => {
+    res.send('Checked JWT');
 });
 //
 // app.listen(port, () => {
@@ -96,6 +106,8 @@ app.use(API_ROUTES.LANGUAGE_INTERPRETER, languageInterpreter);
 app.use(API_ROUTES.GRAPH, graph);
 app.use(API_ROUTES.PATHFINDING, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, mapeditor);
+app.use(API_ROUTES.AUTHENTICATOR, authenticator);
+app.use(API_ROUTES.CHECKJWT, checkJwt);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 

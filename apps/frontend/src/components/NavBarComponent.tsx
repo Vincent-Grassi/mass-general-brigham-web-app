@@ -166,12 +166,13 @@ const NavBar = () => {
                         <Button
                             className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
                             onClick={() =>
-                                loginWithRedirect({
-                                    appState: {
-                                        returnTo: location.pathname,
-                                    },
-                                })
-                            }
+                            //     loginWithRedirect({
+                            //         appState: {
+                            //             returnTo: location.pathname,
+                            //         },
+                            //     })
+                            // }
+                                navigate("./login")}
                         >
                             Log In
                         </Button>
