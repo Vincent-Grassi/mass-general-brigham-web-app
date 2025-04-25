@@ -1,50 +1,52 @@
 'use client';
-import * as z from 'zod'
+import * as z from 'zod';
 import { useCallback } from 'react';
-import {FieldConfig, FormBuilder} from "@/components/formPackage/FormBuilder.tsx";
+import { FieldConfig, FormBuilder } from '@/components/formPackage/FormBuilder.tsx';
 import type { LanguageInterpreter } from './FormInterfaces.ts';
-import {commonSchema, commonDefaults} from "@/components/formPackage/CommonForm.tsx";
+import { commonSchema, commonDefaults } from '@/components/formPackage/CommonForm.tsx';
 import ConfirmDialog from '@/components/formPackage/ConfirmDialog.tsx';
-import {API_ROUTES} from "common/src/constants.ts";
-import axios from "axios";
+import { API_ROUTES } from 'common/src/constants.ts';
+import axios from 'axios';
 
 // Langauge Interpreter schema with specific fields
 export const languageInterpreterSchema = commonSchema.extend({
-    patient:  z.string().min(1),
-    language:   z.string().min(1),
-})
+    patient: z.string().min(1),
+    language: z.string().min(1),
+});
 
 // Combined schema with Language Interpreter and common fields
-export type LanguageInterpreterFormValues = z.infer<typeof languageInterpreterSchema>
+export type LanguageInterpreterFormValues = z.infer<typeof languageInterpreterSchema>;
 export const languageInterpreterDefaults: Partial<LanguageInterpreterFormValues> = {
     ...commonDefaults,
-    patient:  '',
+    patient: '',
     language: '',
-}
+};
 // Specific fields regarding Language Interpreter Form, uses FieldConfig to create the form elements
 export const languageInterpreterFields: FieldConfig<LanguageInterpreterFormValues>[] = [
-    { type: 'input', name: 'patient',     label: 'Patient' },
-    { type: 'input', name: 'language',     label: 'Language' },
-]
+    { type: 'input', name: 'patient', label: 'Patient' },
+    { type: 'input', name: 'language', label: 'Language' },
+];
 
 /**
  * Creates a payload that can be passed into ConfirmDialog and SubmitLanguageInterpreter
  * @param values zod schema that holds the form values
  */
-function buildLanguageInterpreterPayload(values: LanguageInterpreterFormValues): LanguageInterpreter{
+function buildLanguageInterpreterPayload(
+    values: LanguageInterpreterFormValues
+): LanguageInterpreter {
     return {
         serviceReq: {
-            roomNum:     Number(values.roomNum),
-            employeeID:  values.employeeID,
+            roomNum: Number(values.roomNum),
+            employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
-            comments:    values.comments,
-            priority:    values.priority,
-            status:      values.status,
-            department:  values.department,
-            hospital:    values.hospital,
+            comments: values.comments,
+            priority: values.priority,
+            status: values.status,
+            department: values.department,
+            hospital: values.hospital,
         },
         patient: values.patient,
-        language:    values.language,
+        language: values.language,
     };
 }
 
@@ -53,7 +55,7 @@ function buildLanguageInterpreterPayload(values: LanguageInterpreterFormValues):
  * @param request is a LanguageInterpreter interface that passes the values
  */
 export async function submitLanguageInterpreterRequest(request: LanguageInterpreter) {
-    await axios.post("http://localhost:3001" + API_ROUTES.LANGUAGE_INTERPRETER, request);
+    await axios.post(API_ROUTES.LANGUAGE_INTERPRETER, request);
 }
 
 /**
@@ -88,8 +90,6 @@ export default function LanguageInterpreterRequestPage() {
                     );
                 }}
             />
-
         </div>
     );
 }
-

@@ -8,8 +8,8 @@ export default function PatriotMap1({
     departmentID,
     algorithm,
 }: {
-    parkingID: number;
-    departmentID: number;
+    parkingID: string;
+    departmentID: string;
     algorithm: string;
 }) {
     let fetchPath;
@@ -26,7 +26,7 @@ export default function PatriotMap1({
             center={[42.09247005726179, -71.26654094033039]}
             fetchPath={fetchPath}
             // 41
-            pathParams={[parkingID.toString(), '41', departmentID.toString()]}
+            pathParams={[parkingID, '41', departmentID]}
         />
     );
 }

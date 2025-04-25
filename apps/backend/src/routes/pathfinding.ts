@@ -63,17 +63,13 @@ async function buildGraph(building: string) {
         if (edge.originBuilding == building) {
             switch (building) {
                 case 'chestnut':
-                    chestnutGraph.add_edge(edge.originID, edge.destinationID);
-                    chestnutGraph.add_edge(edge.originID, edge.destinationID);
+                    chestnutGraph.add_edge(edge.originID, edge.destinationID, true);
                     break;
                 case 'patriot':
-                    patriotGraph.add_edge(edge.originID, edge.destinationID);
-                    patriotGraph.add_edge(edge.destinationID, edge.originID);
-                    console.log('Edge', edge.originID, edge.destinationID);
+                    patriotGraph.add_edge(edge.originID, edge.destinationID, true);
                     break;
                 case 'faulkner':
-                    faulknerGraph.add_edge(edge.originID, edge.destinationID);
-                    faulknerGraph.add_edge(edge.destinationID, edge.originID);
+                    faulknerGraph.add_edge(edge.originID, edge.destinationID, true);
                     break;
             }
         }

@@ -1,26 +1,26 @@
 'use client';
-import * as z from 'zod'
+import * as z from 'zod';
 import { useCallback } from 'react';
-import {FieldConfig, FormBuilder} from "@/components/formPackage/FormBuilder.tsx";
+import { FieldConfig, FormBuilder } from '@/components/formPackage/FormBuilder.tsx';
 import type { Sanitation } from './FormInterfaces.ts';
-import {commonSchema, commonDefaults} from "@/components/formPackage/CommonForm.tsx";
+import { commonSchema, commonDefaults } from '@/components/formPackage/CommonForm.tsx';
 import ConfirmDialog from '@/components/formPackage/ConfirmDialog.tsx';
-import {API_ROUTES} from "common/src/constants.ts";
-import axios from "axios";
+import { API_ROUTES } from 'common/src/constants.ts';
+import axios from 'axios';
 
 // Sanitation schema with specific fields
 export const sanitationSchema = commonSchema.extend({
-    sanitationType:  z.string().min(1),
-    description:     z.string().min(1),
-})
+    sanitationType: z.string().min(1),
+    description: z.string().min(1),
+});
 
 // Combined schema with Sanitation and common fields
-export type SanitationFormValues = z.infer<typeof sanitationSchema>
+export type SanitationFormValues = z.infer<typeof sanitationSchema>;
 export const sanitationDefaults: Partial<SanitationFormValues> = {
     ...commonDefaults,
-    sanitationType:  '',
+    sanitationType: '',
     description: '',
-}
+};
 
 // Specific fields regarding Sanitation Form, uses FieldConfig to create the form elements
 export const sanitationFields: FieldConfig<SanitationFormValues>[] = [
@@ -36,8 +36,8 @@ export const sanitationFields: FieldConfig<SanitationFormValues>[] = [
             ['General Cleanup', 'General-Cleanup'],
         ],
     },
-    { type: 'input', name: 'description',     label: 'Description' },
-]
+    { type: 'input', name: 'description', label: 'Description' },
+];
 
 /**
  * Creates a payload that can be passed into ConfirmDialog and SubmitSanitationRequest
@@ -46,17 +46,17 @@ export const sanitationFields: FieldConfig<SanitationFormValues>[] = [
 function buildSanitationPayload(values: SanitationFormValues): Sanitation {
     return {
         serviceReq: {
-            roomNum:     Number(values.roomNum),
-            employeeID:  values.employeeID,
+            roomNum: Number(values.roomNum),
+            employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
-            comments:    values.comments,
-            priority:    values.priority,
-            status:      values.status,
-            department:  values.department,
-            hospital:    values.hospital,
+            comments: values.comments,
+            priority: values.priority,
+            status: values.status,
+            department: values.department,
+            hospital: values.hospital,
         },
         sanitationType: values.sanitationType,
-        description:    values.description,
+        description: values.description,
     };
 }
 
@@ -65,7 +65,7 @@ function buildSanitationPayload(values: SanitationFormValues): Sanitation {
  * @param request is a Sanitation interface that passes the values
  */
 export async function submitSanitationRequest(request: Sanitation) {
-    await axios.post("http://localhost:3001" + API_ROUTES.SANITATION, request);
+    await axios.post(API_ROUTES.SANITATION, request);
 }
 
 /**
@@ -81,8 +81,6 @@ export default function SanitationRequestPage() {
     return (
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
             <div className="flex items-center space-x-4">
-
-
                 <h1 className="text-2xl font-bold pt-3">Sanitation Request</h1>
             </div>
 
@@ -108,4 +106,3 @@ export default function SanitationRequestPage() {
         </div>
     );
 }
-

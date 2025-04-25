@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -34,6 +34,13 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
+    const [departmentID, setDepartmentID] = useState<string>('3');
+    const [parkingID, setParkingID] = useState<string>('22');
+    const [endFloor1, setEndFloor1] = useState<string>('1');
+    const [endFloor2, setEndFloor2] = useState<string>('22');
+    const [endFloor3, setEndFloor3] = useState<string>('1');
+    const [departmentFID, setDepartmentFID] = useState<string>('1');
+    const [parkingFID, setParkingFID] = useState<string>('29');
 
     const handleLocation = async (location: string) => {
         try {
@@ -67,99 +74,92 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const [departmentID, setDepartmentID] = useState<number>(3);
-    const [parkingID, setParkingID] = useState<number>(22);
-    const [endFloor1, setEndFloor1] = useState<string>(1);
-    const [endFloor2, setEndFloor2] = useState<string>(22);
-    const [endFloor3, setEndFloor3] = useState<string>(1);
-    const [departmentFID, setDepartmentFID] = useState<number>(1);
-    const [parkingFID, setParkingFID] = useState<number>(29);
-
     const lookup3 = [
-        { name: 'Admitting/Registration', id: 3, parking: 29 },
-        { name: 'Atrium Café', id: 1, parking: 29 },
-        { name: 'Audiology', id: 7, parking: 29 },
-        { name: 'Blood Drawing Lab', id: 7, parking: 29 },
-        { name: 'Cardiac Rehab', id: 7, parking: 29 },
-        { name: 'Emergency Department', id: 9, parking: 29 },
-        { name: 'Emergency Entrance', id: 10, parking: 29 },
-        { name: 'GI Endoscopy', id: 16, parking: 29 },
-        { name: 'Information', id: 3, parking: 29 },
-        { name: 'MRI/CT', id: 5, parking: 29 },
-        { name: 'Patient Finances', id: 3, parking: 29 },
-        { name: 'Pre-Admittance Screening', id: 14, parking: 29 },
-        { name: 'Pulmonary Lab', id: 14, parking: 29 },
-        { name: 'Radiology', id: 6, parking: 29 },
-        { name: 'Special Testing', id: 7, parking: 29 },
-        { name: 'Taiclet Family Center', id: 17, parking: 29 },
-        { name: 'Valet Parking', id: 12, parking: 29 },
-        { name: 'Vascular Lab', id: 19, parking: 29 },
-        { name: 'Dialysis Clinic', id: 27, parking: 29 },
-        { name: 'Common Health Marketing Philanthropy', id: 34, parking: 29 },
-        { name: 'Radiology Admin', id: 32, parking: 29 },
+        { name: 'Admitting/Registration', id: '3', parking: '29' },
+        { name: 'Atrium Café', id: '1', parking: '29' },
+        { name: 'Audiology', id: '7', parking: '29' },
+        { name: 'Blood Drawing Lab', id: '7', parking: '29' },
+        { name: 'Cardiac Rehab', id: '7', parking: '29' },
+        { name: 'Emergency Department', id: '9', parking: '29' },
+        { name: 'Emergency Entrance', id: '10', parking: '29' },
+        { name: 'GI Endoscopy', id: '16', parking: '29' },
+        { name: 'Information', id: '3', parking: '29' },
+        { name: 'MRI/CT', id: '5', parking: '29' },
+        { name: 'Patient Finances', id: '3', parking: '29' },
+        { name: 'Pre-Admittance Screening', id: '14', parking: '29' },
+        { name: 'Pulmonary Lab', id: '14', parking: '29' },
+        { name: 'Radiology', id: '6', parking: '29' },
+        { name: 'Special Testing', id: '7', parking: '29' },
+        { name: 'Taiclet Family Center', id: '17', parking: '29' },
+        { name: 'Valet Parking', id: '12', parking: '29' },
+        { name: 'Vascular Lab', id: '19', parking: '29' },
+        { name: 'Dialysis Clinic', id: '27', parking: '29' },
+        { name: 'Common Health Marketing Philanthropy', id: '34', parking: '29' },
+        { name: 'Radiology Admin', id: '32', parking: '29' },
     ];
 
     const lookup1 = [
-        { name: 'Nutrition', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Pain Management', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Physiatry', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Electromyography', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Pulmonary Function Testing', endfloor1: 22, endfloor2: 1, endfloor3: 30 },
-        { name: 'Day Surgery Center', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Sports Medicine Center', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Surgical Specialities', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Orthopaedics', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        { name: 'Rehabilitation Services', endfloor1: 1, endfloor2: 22, endfloor3: 30 },
-        //Floor 1
-        { name: 'Blood Draw/Phlebotomy', endfloor1: 12, endfloor2: 22, endfloor3: 30 },
-        { name: 'Pharmacy', endfloor1: 13, endfloor2: 1, endfloor3: 22 },
-        { name: 'Radiology', endfloor1: 14, endfloor2: 1, endfloor3: 22 },
-        { name: 'Cardiovascular Services', endfloor1: 5, endfloor2: 22, endfloor3: 30 },
-        { name: 'Urology', endfloor1: 5, endfloor2: 22, endfloor3: 1 },
-        { name: 'Urgent Care', endfloor1: 4, endfloor2: 22, endfloor3: 1 },
-        //Floor 4
-        { name: 'Blood Draw/Phlebotomy', endfloor1: 7, endfloor2: 22, endfloor3: 37 },
-        { name: 'Community Room', endfloor1: 7, endfloor2: 22, endfloor3: 38 },
-        { name: 'Primary Care', endfloor1: 7, endfloor2: 22, endfloor3: 39 },
-        //Floor 3
-        { name: 'Allergy/Immunology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Cardiac Arrhythmia', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Dermatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Endocrinology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Gastroenterology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Kidney Medicine', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Neurology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Neurosurgery', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Ophthalmology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Optometry', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Pulmonology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Rheumatology', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
-        { name: 'Vein Care', endfloor1: 21, endfloor2: 29, endfloor3: 30 },
-        { name: 'Womens Health', endfloor1: 7, endfloor2: 29, endfloor3: 30 },
+        { name: 'Nutrition', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Pain Management', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Physiatry', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Electromyography', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Pulmonary Function Testing', endfloor1: '22', endfloor2: '1', endfloor3: '30' },
+        { name: 'Day Surgery Center', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Sports Medicine Center', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Surgical Specialities', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Orthopaedics', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Rehabilitation Services', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
+        { name: 'Blood Draw/Phlebotomy', endfloor1: '12', endfloor2: '22', endfloor3: '30' },
+        { name: 'Pharmacy', endfloor1: '13', endfloor2: '1', endfloor3: '22' },
+        { name: 'Radiology', endfloor1: '14', endfloor2: '1', endfloor3: '22' },
+        { name: 'Cardiovascular Services', endfloor1: '5', endfloor2: '22', endfloor3: '30' },
+        { name: 'Urology', endfloor1: '5', endfloor2: '22', endfloor3: '1' },
+        { name: 'Urgent Care', endfloor1: '4', endfloor2: '22', endfloor3: '1' },
+        { name: 'Blood Draw/Phlebotomy', endfloor1: '7', endfloor2: '22', endfloor3: '37' },
+        { name: 'Community Room', endfloor1: '7', endfloor2: '22', endfloor3: '38' },
+        { name: 'Primary Care', endfloor1: '7', endfloor2: '22', endfloor3: '39' },
+        { name: 'Allergy/Immunology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Cardiac Arrhythmia', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Dermatology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Endocrinology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Gastroenterology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Kidney Medicine', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Neurology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Neurosurgery', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Ophthalmology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Optometry', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Pulmonology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Rheumatology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Vein Care', endfloor1: '21', endfloor2: '29', endfloor3: '30' },
+        { name: 'Womens Health', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
     ];
 
     const lookup = [
-        { name: 'Allergy and Clinical Immunology', id: 3, parking: 22 },
-        { name: 'Backup Child Care Center', id: 3, parking: 22 },
+        { name: 'Allergy and Clinical Immunology', id: '3', parking: '22' },
+        { name: 'Backup Child Care Center', id: '3', parking: '22' },
         {
             name: 'Brigham Obstetrics and Gynecology Group',
             id: 'Brigham Obstetrics and Gynecology Group',
-            parking: 22,
+            parking: '22',
         },
-        { name: 'Brigham Physicians Group', id: 3, parking: 22 },
-        { name: 'Brigham Psychiatric Specialities', id: 3, parking: 22 },
-        { name: 'Center for Pain Medicine', id: 3, parking: 22 },
-        { name: "Crohn's and Colitis Center", id: 3, parking: 22 },
-        { name: 'Endoscopy Center', id: 3, parking: 22 },
-        { name: "Gretchen S. and Edward A. Fish Center for Women's Health", id: 3, parking: 22 },
-        { name: 'Laboratory', id: 'Laboratory', parking: 22 },
-        { name: 'Multi-Speciality Clinic', id: 'Multi-Speciality Clinic', parking: 22 },
-        { name: 'Osher Clinical Center for Integrative Health', id: 3, parking: 22 },
-        { name: 'Patient Financial Services', id: 3, parking: 22 },
-        { name: 'Pharmacy', id: 3, parking: 22 },
-        { name: 'Radiology', id: 3, parking: 22 },
-        { name: 'Radiology, MRI/CT scan', id: 'Radiology, MRI/CT scan', parking: 22 },
-        { name: 'Rehabilitation Services', id: 3, parking: 22 },
+        { name: 'Brigham Physicians Group', id: '3', parking: '22' },
+        { name: 'Brigham Psychiatric Specialities', id: '3', parking: '22' },
+        { name: 'Center for Pain Medicine', id: '3', parking: '22' },
+        { name: "Crohn's and Colitis Center", id: '3', parking: '22' },
+        { name: 'Endoscopy Center', id: '3', parking: '22' },
+        {
+            name: "Gretchen S. and Edward A. Fish Center for Women's Health",
+            id: '3',
+            parking: '22',
+        },
+        { name: 'Laboratory', id: 'Laboratory', parking: '22' },
+        { name: 'Multi-Speciality Clinic', id: 'Multi-Speciality Clinic', parking: '22' },
+        { name: 'Osher Clinical Center for Integrative Health', id: '3', parking: '22' },
+        { name: 'Patient Financial Services', id: '3', parking: '22' },
+        { name: 'Pharmacy', id: '3', parking: '22' },
+        { name: 'Radiology', id: '3', parking: '22' },
+        { name: 'Radiology, MRI/CT scan', id: 'Radiology, MRI/CT scan', parking: '22' },
+        { name: 'Rehabilitation Services', id: '3', parking: '22' },
     ];
 
     const handlePath = (location: string) => {
@@ -262,8 +262,8 @@ const Directory = () => {
                                     <></>
                                 )}
 
-                                <Card className="border-3 border-accent pb-2">
-                                    <CardContent className="flex justify-between items-center w-full mt-0">
+                                <Card className="border-3 border-accent mt-2 pb-3 pt-3">
+                                    <CardContent className="flex justify-between items-center w-full">
                                         <div
                                             className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
@@ -356,24 +356,24 @@ const Directory = () => {
                                 <FaulknerMap1
                                     parkingID={parkingFID}
                                     departmentID={departmentFID}
-                                    // algorithm="dijkstra"
+                                    algorithm="dijkstra"
                                 />
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
-                                    parkingID={1}
+                                    parkingID={'1'}
                                     departmentID={endFloor1}
                                     algorithm="dijkstra"
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
                                     // 22 for sky bridge, 27 for 20 ele
-                                    parkingID={22}
+                                    parkingID={'22'}
                                     departmentID={endFloor2}
                                     algorithm="dijkstra"
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
-                                    parkingID={30}
+                                    parkingID={'30'}
                                     departmentID={endFloor3}
                                     algorithm="dijkstra"
                                 />
