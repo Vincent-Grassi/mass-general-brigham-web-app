@@ -1,9 +1,9 @@
 import React from 'react';
-import { useState } from 'react';
-import { useEffect } from 'react';
+
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button.tsx';
 import { useNavigate } from 'react-router-dom';
+import { NavigateFunction } from 'react-router-dom';
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -12,18 +12,10 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { useAuth0 } from '@auth0/auth0-react';
 
-const NavBar = () => {
-    const navigate = useNavigate();
+const NavBar: () => JSX.Element = () => {
+    const navigate: NavigateFunction = useNavigate();
     const { loginWithRedirect, logout, isAuthenticated, user } = useAuth0();
 
     return (
