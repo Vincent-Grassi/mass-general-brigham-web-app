@@ -54,11 +54,6 @@ router.post('/edges', async function (req: Request, res: Response) {
 router.post('/nodes', async function (req: Request, res: Response) {
     {
         const nodes = req.body;
-        await PrismaClient.edges.deleteMany({
-            where: {
-                originBuilding: nodes[0].building,
-            },
-        });
         await PrismaClient.nodes.deleteMany({
             where: {
                 building: nodes[0].building,
