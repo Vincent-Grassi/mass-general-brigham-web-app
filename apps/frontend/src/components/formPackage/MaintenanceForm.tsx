@@ -1,30 +1,30 @@
 'use client';
-import * as z from 'zod'
+import * as z from 'zod';
 import { useCallback } from 'react';
-import {FieldConfig, FormBuilder} from "@/components/formPackage/FormBuilder.tsx";
+import { FieldConfig, FormBuilder } from '@/components/formPackage/FormBuilder.tsx';
 import type { Maintenance } from './FormInterfaces.ts';
-import {commonSchema, commonDefaults} from "@/components/formPackage/CommonForm.tsx";
+import { commonSchema, commonDefaults } from '@/components/formPackage/CommonForm.tsx';
 import ConfirmDialog from '@/components/formPackage/ConfirmDialog.tsx';
-import {API_ROUTES} from "common/src/constants.ts";
-import axios from "axios";
+import { API_ROUTES } from 'common/src/constants.ts';
+import axios from 'axios';
 
 // Maintenance schema with specific fields
 export const maintenanceSchema = commonSchema.extend({
-    reason:  z.string().min(1),
-    category:   z.string().min(1),
-})
+    reason: z.string().min(1),
+    category: z.string().min(1),
+});
 
 // Combined schema with Maintenance and common fields
-export type MaintenanceFormValues = z.infer<typeof maintenanceSchema>
+export type MaintenanceFormValues = z.infer<typeof maintenanceSchema>;
 export const maintenanceDefaults: Partial<MaintenanceFormValues> = {
     ...commonDefaults,
-    reason:  '',
+    reason: '',
     category: '',
-}
+};
 
 // Specific fields regarding Maintenance Form, uses FieldConfig to create the form elements
 export const maintenanceFields: FieldConfig<MaintenanceFormValues>[] = [
-    { type: 'input', name: 'reason',     label: 'Reason' },
+    { type: 'input', name: 'reason', label: 'Reason' },
     {
         type: 'radio',
         name: 'category',
@@ -40,26 +40,26 @@ export const maintenanceFields: FieldConfig<MaintenanceFormValues>[] = [
             ['Safety', 'Safety'],
         ],
     },
-]
+];
 
 /**
  * Creates a payload that can be passed into ConfirmDialog and SubmitMaintenanceRequest
  * @param values zod schema that holds the form values
  */
-function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance{
+function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance {
     return {
         serviceReq: {
-            roomNum:     Number(values.roomNum),
-            employeeID:  values.employeeID,
+            roomNum: Number(values.roomNum),
+            employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
-            comments:    values.comments,
-            priority:    values.priority,
-            status:      values.status,
-            department:  values.department,
-            hospital:    values.hospital,
+            comments: values.comments,
+            priority: values.priority,
+            status: values.status,
+            department: values.department,
+            hospital: values.hospital,
         },
         reason: values.reason,
-        category:    values.category,
+        category: values.category,
     };
 }
 
@@ -68,7 +68,7 @@ function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance{
  * @param request is a Maintenance interface that passes the values
  */
 export async function submitMaintenanceRequest(request: Maintenance) {
-    await axios.post("http://localhost:3001" + API_ROUTES.MAINTENANCE, request);
+    await axios.post(API_ROUTES.MAINTENANCE, request);
 }
 
 /**
@@ -103,8 +103,6 @@ export default function MaintenanceRequestPage() {
                     );
                 }}
             />
-
         </div>
     );
 }
-

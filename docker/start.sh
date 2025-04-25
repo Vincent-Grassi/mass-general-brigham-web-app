@@ -8,13 +8,19 @@ echo "FRONTEND_PORT: $FRONTEND_PORT"
 echo "BACKEND_PORT: $BACKEND_PORT"
 echo "BACKEND_URL: $BACKEND_URL"
 echo "NODE_ENV: $NODE_ENV"
+echo "GOOGLE: $VITE_GOOGLE_API_KEY"
+
+
+
 
 export POSTGRES_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?schema=public
 echo "POSTGRES_URL: ${POSTGRES_URL}"
 
+
 # Push schema to DB
+#yarn workspace database push
 yarn workspace database push
-yarn workspace database push
+#yarn workspace database seed
 
 # Build the frontend
 #echo "Building frontend..."
@@ -26,6 +32,7 @@ echo "Starting backend..."
 cd /app/apps/backend
 PORT=$BACKEND_PORT yarn docker:run &
 BACKEND_PID=$!
+
 
 # Handle signals properly
 trap "kill $BACKEND_PID; exit" SIGINT SIGTERM
