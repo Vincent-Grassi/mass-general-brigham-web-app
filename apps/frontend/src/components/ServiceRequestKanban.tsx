@@ -35,7 +35,7 @@ const items = [
                     src="/language.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit"
+                    className="max-h-full max-w-full object-fit mt-3"
                     // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
@@ -98,7 +98,7 @@ const items = [
                     src="/sanitation.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit"
+                    className="max-h-full max-w-full object-fit mt-2"
                     // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
