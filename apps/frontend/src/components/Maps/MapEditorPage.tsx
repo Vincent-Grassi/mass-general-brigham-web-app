@@ -56,7 +56,7 @@ export default function MapEditorPage({
         console.log('Saved Nodes', nodes);
         console.log('Saved Edges', edges);
         updateNodes(nodes!).then(() => {
-            updateEdges(edges!);
+            updateEdges(edges!).then();
         });
     };
 
