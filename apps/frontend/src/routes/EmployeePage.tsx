@@ -1,7 +1,7 @@
 import React from 'react';
 import EmployeeComponent from '../components/EmployeeComponent.tsx';
 
-const EmployeePage = () => {
+const EmployeePage: () => JSX.Element = () => {
     return (
         <div className="p-10">
             <h1>Hello Employee</h1>

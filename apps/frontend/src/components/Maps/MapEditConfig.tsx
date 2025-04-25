@@ -41,6 +41,8 @@ interface MapConfigProps {
     building: string;
 }
 
+export default MapConfigProps;
+
 export const mapConfigs: Record<string, Record<number, MapConfigProps>> = {
     chestnut: {
         1: {

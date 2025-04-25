@@ -5,17 +5,17 @@ import LocationDropdown from '@/components/LocationDropdown.tsx';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage.tsx';
 import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
-const DirectoryInfo = () => {
+const DirectoryInfo: () => JSX.Element = () => {
     const [departments, setDepartments] = useState<string[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
 
-    const handleLocation = async (location: string) => {
+    const handleLocation: (location: string) => Promise<void> = async (location: string) => {
         try {
-            const response = await fetch(
+            const response: Response = await fetch(
                 `/api/directory/by-location/${encodeURIComponent(location)}`
             );
-            const fullResponse = await fetch(
+            const fullResponse: Response = await fetch(
                 `/api/directory/by-location-all/${encodeURIComponent(location)}`
             );
             // if (!response.ok) throw new Error('Failed to fetch departments');
@@ -30,7 +30,7 @@ const DirectoryInfo = () => {
         }
     };
 
-    useEffect(() => {
+    useEffect((): void => {
         if (selectedLocation) {
             handleLocation(selectedLocation);
         }
@@ -41,7 +41,7 @@ const DirectoryInfo = () => {
             <div className="flex flex-col w-[20%] h-screen">
                 <div className="p-4 flex justify-center flex-col">
                     <LocationDropdown
-                        onSelect={(value) => {
+                        onSelect={(value: string): void => {
                             setSelectedLocation(value);
                             setSelectedDepartment('');
                         }}
@@ -50,22 +50,24 @@ const DirectoryInfo = () => {
                 <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
                     {/* Sidebar*/}
                     <div>
-                        {departments.map((dept) => (
-                            <div
-                                key={dept}
-                                className="flex items-center justify-center w-full py-1"
-                            >
-                                <Button
-                                    variant="ghost"
-                                    className="text-sm w-full text-center whitespace-break-spaces"
-                                    onClick={() => {
-                                        setSelectedDepartment(dept);
-                                    }}
+                        {departments.map(
+                            (dept: string): JSX.Element => (
+                                <div
+                                    key={dept}
+                                    className="flex items-center justify-center w-full py-1"
                                 >
-                                    {dept}
-                                </Button>
-                            </div>
-                        ))}
+                                    <Button
+                                        variant="ghost"
+                                        className="text-sm w-full text-center whitespace-break-spaces"
+                                        onClick={(): void => {
+                                            setSelectedDepartment(dept);
+                                        }}
+                                    >
+                                        {dept}
+                                    </Button>
+                                </div>
+                            )
+                        )}
                     </div>
                 </ScrollArea>
             </div>
@@ -74,10 +76,6 @@ const DirectoryInfo = () => {
                 <div className="flex justify-start max-w-full max-h-full">
                     {selectedLocation && selectedDepartment && (
                         <div className="max-w-full">
-                            {/*<DirectoryDepartmentDetails*/}
-                            {/*    location={selectedLocation}*/}
-                            {/*    department={selectedDepartment}*/}
-                            {/*/>*/}
                             <DefaultDirectoryPage
                                 location={selectedLocation}
                                 department={selectedDepartment}
