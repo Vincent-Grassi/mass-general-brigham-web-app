@@ -1,4 +1,4 @@
-import MapContainer from '/src/components/Maps/MapContainer.tsx';
+import MapContainer from '@/components/Maps/MapContainer';
 import Chestnut from '../../../public/Chestnut.svg';
 import { fetchChestnutPath } from '@/components/backend/pathfinding';
 import { usePathContext } from '@/components/contexts/context.ts';
@@ -8,8 +8,8 @@ export default function ChestnutMap1({
     departmentID,
     algorithm,
 }: {
-    parkingID: number;
-    departmentID: number;
+    parkingID: string;
+    departmentID: string;
     algorithm: string;
 }) {
     let fetchPath;
@@ -25,7 +25,7 @@ export default function ChestnutMap1({
             ]}
             center={[42.32578125688653, -71.14968776471345]}
             fetchPath={fetchPath}
-            pathParams={['20', parkingID.toString(), '3', departmentID.toString()]}
+            pathParams={['20', parkingID, '3', departmentID]}
         />
     );
 }
