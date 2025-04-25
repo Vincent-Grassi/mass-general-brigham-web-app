@@ -18,8 +18,10 @@ const ProtectedRoute = ({ children }: { children: React.ReactElement }) => {
     //
     // return isAuthenticated ? children : null;
 
+    // Boolean value whether token is valid or not
     const { isAuthenticated }= useAuth();
 
+    // If not valid navigate to login again
     if(!isAuthenticated) {
         return <Navigate to='/login' replace/>;
     }
