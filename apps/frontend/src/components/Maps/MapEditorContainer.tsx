@@ -25,7 +25,7 @@ interface MapContainerProps {
     edges: Edge[];
 }
 
-// if node moves, redraw edges on call back
+// if node moves, call a re-draw function
 function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
     let isDragging = false;
 
@@ -57,7 +57,6 @@ function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
                 direction: 'top',
                 sticky: true,
                 opacity: 0.9,
-                className: 'custom-tooltip', // optional, for custom CSS
             })
             .getTooltip();
 
@@ -67,7 +66,7 @@ function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
             }
         });
 
-        circle.on('mousedown', (e) => {
+        circle.on('mousedown', () => {
             isDragging = true;
             map.dragging.disable();
         });
@@ -84,7 +83,7 @@ function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
                     tooltip.setLatLng(e.latlng);
                 }
 
-                // when nodes, coordinates are updated, also update polylines
+                // when nodes, coordinates are updated, also update polylines on callback
                 if (onNodeMove) onNodeMove();
             }
         });
@@ -157,7 +156,7 @@ export default function MapEditorContainer({
         });
 
         draw_nodes(map, nodes, () => {
-            // this function is given to draw Nodes
+            // this function is given to draw Nodes as a call back, it needs to know nodes
             edgePolylines.forEach(({ edge, polyline }) => {
                 // all the inital lines that were drawn
                 const origin = nodes.find((n) => n.id === edge.originID); // get the node associated with origin id

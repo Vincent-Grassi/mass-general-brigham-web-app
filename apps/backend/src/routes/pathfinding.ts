@@ -37,6 +37,7 @@ async function buildGraph(building: string) {
                 break;
             case 'patriot':
                 patriotGraph.add_node(newNode);
+                console.log(newNode);
                 break;
             case 'faulkner':
                 faulknerGraph.add_node(newNode);
@@ -62,15 +63,13 @@ async function buildGraph(building: string) {
         if (edge.originBuilding == building) {
             switch (building) {
                 case 'chestnut':
-                    chestnutGraph.add_edge(edge.originID, edge.destinationID);
-
+                    chestnutGraph.add_edge(edge.originID, edge.destinationID, true);
                     break;
                 case 'patriot':
-                    patriotGraph.add_edge(edge.originID, edge.destinationID);
+                    patriotGraph.add_edge(edge.originID, edge.destinationID, true);
                     break;
                 case 'faulkner':
-                    faulknerGraph.add_edge(edge.originID, edge.destinationID);
-                    faulknerGraph.add_edge(edge.destinationID, edge.originID);
+                    faulknerGraph.add_edge(edge.originID, edge.destinationID, true);
                     break;
             }
         }
@@ -232,6 +231,7 @@ router.get('/chestnutPath', async (req: Request, res: Response) => {
 
 router.get('/patriotPath', async (req: Request, res: Response) => {
     buildGraph('patriot').catch(console.error);
+    // console.log('Graph', patriotGraph);
 
     try {
         const points = req.query.nodes as string[];
@@ -239,7 +239,7 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
         patriotGraph.setPathfindingStrategy(algo);
         console.log(points);
         const path = patriotGraph.find_path(points[0], points[1]);
-        console.log(path);
+        console.log('First Path', path);
         for (let i = 1; i < points.length - 1; i++) {
             if (await check_stair_elevator(points[i], 'patriot')) {
                 console.log('did not pop', points[i]);
@@ -247,6 +247,7 @@ router.get('/patriotPath', async (req: Request, res: Response) => {
             }
             path.push(...patriotGraph.find_path(points[i], points[i + 1]));
         }
+        console.log('Final Path', path);
         const direction = pathToDirections(path, 'forward');
         res.send({ path: path, direction: direction });
     } catch (error) {

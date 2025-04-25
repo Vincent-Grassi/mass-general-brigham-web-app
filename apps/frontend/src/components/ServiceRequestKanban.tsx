@@ -5,15 +5,16 @@ import { Link } from 'react-router-dom';
 
 export function ServiceRequestGrid() {
     return (
-        <div className="grid grid-cols-4 gap-4 max-w-[1240px] mx-auto ">
-            {items.map((item, i: number) => (
+        <div className="grid grid-cols-4 gap-6 max-w-[1240px] mx-auto">
+            {items.map((item, i) => (
                 <BentoGridItem
                     key={i}
                     title={item.title}
                     description={item.description}
                     header={item.header}
                     icon={item.icon}
-                    className="max-w-[300px] max-h-[300px] text-[#033F73] border-4 rounded-xl border-[#033F73]"
+                    className="max-w-[300px] max-h-[300px] text-[#033F73] border-4 rounded-xl border-[#033F73]
+                    shadow-lg hover:shadow-lg hover:shadow-gray-400 transform hover:scale-105 transition: all duration-300"
                 />
             ))}
         </div>
@@ -34,7 +35,8 @@ const items = [
                     src="/language.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit mt-3"
+                    // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -54,7 +56,8 @@ const items = [
                     src="/maintenance.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    //rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -72,7 +75,8 @@ const items = [
                     src="/security.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    //rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -94,7 +98,8 @@ const items = [
                     src="/sanitation.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit mt-2"
+                    // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -111,7 +116,7 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
@@ -129,7 +134,7 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
@@ -146,10 +151,10 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
     },
 ];

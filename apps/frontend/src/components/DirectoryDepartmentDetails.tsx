@@ -100,19 +100,43 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
     const [error, setError] = useState<string | null>(null);
 
     // Fetch department information when location or department changes
-    useEffect((): void => {
-        const fetchDepartmentInfo = async (): Promise<void> => {
+    // useEffect(() => {
+    //     const fetchDepartmentInfo = async () => {
+    //         try {
+    //             // Make the API request
+    //             const res = await fetch(
+    //                 `${API_ROUTES.DIRECTORY_DETAILS}/${encodeURIComponent(location)}/${encodeURIComponent(department)}`
+    //             );
+    //
+    //             const response = JSON.parse(await res.json());
+    //
+    //             // Log the response data to ensure it matches your expectations
+    //             console.log('Fetched department info:', response.data);
+    //
+    //             // Assuming the API response structure is correct
+    //             setData(response.data);
+    //         } catch (err) {
+    //             setError('Error fetching data');
+    //             console.error(err);
+    //         } finally {
+    //             setLoading(false);
+    //         }
+    //     };
+    //
+    //     // Only fetch if location and department are available
+    //     if (location && department) {
+    //         fetchDepartmentInfo();
+    //     }
+    // }, [location, department]);
+    useEffect(() => {
+        const fetchDepartmentInfo = async () => {
             try {
-                // Make the API request
                 const response = await axios.get(
                     `${API_ROUTES.DIRECTORY_DETAILS}/${encodeURIComponent(location)}/${encodeURIComponent(department)}`
                 );
 
-                // Log the response data to ensure it matches your expectations
                 console.log('Fetched department info:', response.data);
-
-                // Assuming the API response structure is correct
-                setData(response.data);
+                setData(response.data); // Assuming the API returns { floor, telephone, address }
             } catch (err) {
                 setError('Error fetching data');
                 console.error(err);
@@ -121,7 +145,6 @@ const DirectoryDepartmentDetails: React.FC<DirectoryDepartmentDetailsProps> = ({
             }
         };
 
-        // Only fetch if location and department are available
         if (location && department) {
             fetchDepartmentInfo();
         }
