@@ -23,9 +23,9 @@ import authenticator from './routes/authenticator.ts';
 import checkJwt from './routes/checkJwt.ts';
 import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
-const app: Express = express(); // Setup the backend
+const app: Express = express(); // Set up the backend
 const cors = require('cors');
-// Setup the backend
+// Set up the backend
 const allowedOrigins = ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'];
 app.use(
     cors({

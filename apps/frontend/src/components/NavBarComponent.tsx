@@ -159,7 +159,7 @@ const NavBar = () => {
                             className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
                             onClick={() =>
                                 // logout({ logoutParams: { returnTo: window.location.origin } })
-                                logout()
+                                logout() // Uses JWT authentication now from AuthContext, resets token to null
                             }
                         >
                             Log Out
@@ -174,7 +174,7 @@ const NavBar = () => {
                             //         },
                             //     })
                             // }
-                                navigate("./login")}
+                                navigate("./login")} // Goes to login page
                         >
                             Log In
                         </Button>

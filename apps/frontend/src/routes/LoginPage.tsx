@@ -12,12 +12,10 @@ const LoginPage = () => {
     const navigate = useNavigate();
     const { login } = useAuth();
 
-    function loginFailed() {
-        setPassword('');
-        alert('Incorrect Password');
-    }
-
-
+    /**
+     * Submits the login to authenticator to be approved
+     * @param e takes the inputs from the username and password inputs
+     */
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (!username || !password) {
@@ -34,6 +32,9 @@ const LoginPage = () => {
         }
     }
 
+    /**
+     * function to cancel login and go to home page
+     */
     function loginCanceled() {
         navigate('/');
     }
