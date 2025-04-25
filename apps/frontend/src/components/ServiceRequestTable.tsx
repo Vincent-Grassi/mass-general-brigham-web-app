@@ -384,10 +384,10 @@ export default function InterpreterDataTable() {
 
         try {
             await Promise.all(
-                selectedDBIDs.map(DBID =>
-                    axios.put(`http://localhost:3001/api/servicereqs/${DBID}`, {
-                        roomNum:  roomNumber,
-                        status:   status,
+                selectedDBIDs.map((DBID) =>
+                    axios.put(`/api/servicereqs/${DBID}`, {
+                        roomNum: roomNumber,
+                        status: status,
                         priority: priority,
                         comments: comments,
                         languageInterpreter: languageInterpreter,
@@ -431,9 +431,7 @@ export default function InterpreterDataTable() {
         if (selectedDBIDs.length > 0) {
             try {
                 await Promise.all(
-                    selectedDBIDs.map(DBID =>
-                        axios.delete(`http://localhost:3001/api/servicereqs/${DBID}`)
-                    )
+                    selectedDBIDs.map((DBID) => axios.delete(`/api/servicereqs/${DBID}`))
                 );
                 const updatedData = data.filter(item => !selectedDBIDs.includes(item.key));
                 setData(updatedData);
