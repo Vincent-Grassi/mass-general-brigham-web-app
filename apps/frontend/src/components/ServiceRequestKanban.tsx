@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 export function ServiceRequestGrid() {
     return (
-        <div className="grid grid-cols-4 gap-4 max-w-[1240px] mx-auto ">
+        <div className="grid grid-cols-4 gap-5 space-y-5 max-w-[1240px] mx-auto">
             {items.map((item, i) => (
                 <BentoGridItem
                     key={i}
@@ -13,7 +13,8 @@ export function ServiceRequestGrid() {
                     description={item.description}
                     header={item.header}
                     icon={item.icon}
-                    className="max-w-[300px] max-h-[300px] text-[#033F73] border-4 rounded-xl border-[#033F73]"
+                    className="max-w-[300px] max-h-[300px] text-[#033F73] border-4 rounded-xl border-[#033F73]
+                    shadow-lg hover:shadow-lg hover:shadow-gray-400 transform hover:scale-105 transition: all duration-300"
                 />
             ))}
         </div>
@@ -34,7 +35,8 @@ const items = [
                     src="/language.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -54,7 +56,8 @@ const items = [
                     src="/maintenance.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    //rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -72,7 +75,8 @@ const items = [
                     src="/security.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    //rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -94,7 +98,8 @@ const items = [
                     src="/sanitation.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
@@ -111,7 +116,7 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
@@ -129,7 +134,7 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
@@ -146,7 +151,7 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
