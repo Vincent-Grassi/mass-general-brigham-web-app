@@ -19,6 +19,7 @@ export interface ServiceReq {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
+    equipment?: MedicalEquipmentDelivery;
 }
 
 // Employee Interface
@@ -46,8 +47,7 @@ export interface PatientTransport {
 export interface MedicalEquipmentDelivery {
     serviceReq: ServiceReq;
     equipment: string;
-    quantity: number;
-    roomNum: number;
+    quantity: string;
 }
 
 // Maintenance Interface
