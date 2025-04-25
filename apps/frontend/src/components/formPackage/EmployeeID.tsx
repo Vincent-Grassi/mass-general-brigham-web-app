@@ -1,5 +1,6 @@
 'use client';
 import { useAuth0 } from '@auth0/auth0-react';
+import { useAuth} from "@/components/AuthContext.tsx";
 import { useFormContext } from 'react-hook-form';
 import { FormField, FormItem, FormLabel, FormControl } from '@/components/ui/form';
 import { useEffect } from 'react';

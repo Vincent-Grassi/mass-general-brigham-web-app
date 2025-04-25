@@ -21,10 +21,11 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth0 } from '@auth0/auth0-react';
+import {useAuth} from "@/components/AuthContext.tsx";
 
 const NavBar = () => {
     const navigate = useNavigate();
-    const { loginWithRedirect, logout, isAuthenticated, user } = useAuth0();
+    const {isAuthenticated, logout} = useAuth();
 
     return (
         <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
@@ -157,7 +158,8 @@ const NavBar = () => {
                         <Button
                             className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
                             onClick={() =>
-                                logout({ logoutParams: { returnTo: window.location.origin } })
+                                // logout({ logoutParams: { returnTo: window.location.origin } })
+                                logout()
                             }
                         >
                             Log Out

@@ -4,42 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
-import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
-import { toast } from 'sonner';
-import NotificationComponent from "@/components/NotificationComponent.tsx";
-import axios from "axios";
-//admin username and password
-const adminUsername: string = 'admin';
-const adminPassword: string = 'admin';
+import { useAuth} from "@/components/AuthContext.tsx";
 
 const LoginPage = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
-
-    // function storeInformation(username: string, password: string) {
-    //     localStorage.setItem(username, password);
-    // }
-    //
-    // function isValidUser(username: string, password: string) {
-    //     return localStorage.getItem(username) === password;
-    // }
-    //
-    // async function successfullyLogIn(username: string) {
-    //     localStorage.setItem('username', username);
-    //     alert('Logged In as ' + username);
-    //     try {
-    //         const tasks = await getAllAssignedTasks();
-    //         console.log(tasks);
-    //         for (const task of tasks.data) {
-    //             toast.success(`Task ${task.id}`);
-    //         }
-    //     } catch (error) {
-    //         toast.error('Failed to locate task');
-    //         console.log(error);
-    //     }
-    //     navigate('/');
-    // }
+    const { login } = useAuth();
 
     function loginFailed() {
         setPassword('');
@@ -54,17 +25,13 @@ const LoginPage = () => {
             return;
         }
         try {
-            await axios.post(API_ROUTES.AUTHENTICATOR + '/login', {username, password});
-
-            // localStorage.setItem('access_token', token);
+            await login(username, password);
             navigate('/about-us');
         }
         catch (err) {
             console.log(err);
+            alert('Failed to login');
         }
-        navigate('/');
-
-
     }
 
     function loginCanceled() {

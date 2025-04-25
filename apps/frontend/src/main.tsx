@@ -26,6 +26,7 @@ import AboutUs from './routes/AboutUs.tsx';
 import ChestnutHill from './routes/ChestnutHill';
 import Patriot from './routes/Patriot.tsx';
 import Faulkner from './routes/Faulkner';
+import {AuthProvider} from "@/components/AuthContext.tsx";
 
 
 const router = createBrowserRouter([
@@ -65,7 +66,9 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
-        <Toaster richColors position="top-right" visibleToasts={20} />
-        <RouterProvider router={router} />
+        <AuthProvider>
+            <Toaster richColors position="top-right" visibleToasts={20} />
+            <RouterProvider router={router} />
+        </AuthProvider>
     </React.StrictMode>
 );
