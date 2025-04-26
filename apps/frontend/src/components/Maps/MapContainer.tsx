@@ -4,17 +4,16 @@ import 'leaflet/dist/leaflet.css';
 import { antPath } from 'leaflet-ant-path/dist/leaflet-ant-path';
 import { useAlgoContext, usePathContext, usePointContext } from '@/components/contexts/context.ts';
 import isEqual from 'lodash.isequal';
+import { fetchPath } from '@/components/backend/pathfinding.ts';
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
 
 interface MapContainerProps {
     overlayImage: string;
     bounds: [[number, number], [number, number]];
     center: [number, number];
-    fetchPath?: (
-        nodes: string[],
-        algo: string
-    ) => Promise<{ path: [number, number][]; direction: [string, number, string][] }>;
     pathParams?: string[];
     floor?: number;
+    building: string;
 }
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
@@ -44,8 +43,9 @@ export default function MapContainer({
     overlayImage,
     bounds,
     center,
-    fetchPath,
     pathParams = [],
+    floor,
+    building,
 }: MapContainerProps) {
     const path = usePathContext();
     const point = usePointContext();
@@ -67,23 +67,21 @@ export default function MapContainer({
             console.log('Clicked location:', [e.latlng.lat, e.latlng.lng]);
         });
 
-        if (fetchPath) {
-            fetchPath(pathParams ?? [], algoCont.algo).then((value) => {
-                console.log(!isEqual(path.currentPath?.path, value.path));
-                if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
-                draw_path(map!, path.currentPath!.path);
-                if (point.point) {
-                    leaflet
-                        .circle([point.point![0], point.point![1]], {
-                            color: '#033F73',
-                            fillColor: '#033F73',
-                            fillOpacity: 1,
-                            radius: 1,
-                        })
-                        .addTo(map);
-                }
-            });
-        }
+        fetchPath(pathParams ?? [], algoCont.algo, building).then((value) => {
+            console.log(!isEqual(path.currentPath?.path, value.path));
+            if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
+            draw_path(map!, path.currentPath!.path);
+            if (point.point) {
+                leaflet
+                    .circle([point.point![0], point.point![1]], {
+                        color: '#033F73',
+                        fillColor: '#033F73',
+                        fillOpacity: 1,
+                        radius: 1,
+                    })
+                    .addTo(map);
+            }
+        });
 
         return () => {
             map!.remove();

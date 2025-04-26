@@ -1,4 +1,4 @@
-import { Graph } from './pathfindingGraph';
+import { Graph } from '../../../apps/backend/src/features/pathfindingGraph';
 export class PathfindingNode {
     private m_id: string;
     private m_latitude: number;

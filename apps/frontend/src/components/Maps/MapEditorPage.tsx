@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { updateEdges, updateNodes } from '@/components/backend/mapeditor.ts';
+import { getEdges, getNodes, getNodesByFloor } from '@/components/backend/graph.ts';
 
 interface Node {
     id: string;
@@ -23,8 +24,6 @@ interface Edge {
 }
 
 interface MapEditorPageProps {
-    fetchNodes: () => Promise<Node[]>;
-    fetchEdges: () => Promise<Edge[]>;
     overlayImage: string;
     center: [number, number];
     bounds: [[number, number], [number, number]];
@@ -33,8 +32,6 @@ interface MapEditorPageProps {
 }
 
 export default function MapEditorPage({
-    fetchNodes,
-    fetchEdges,
     overlayImage,
     center,
     bounds,
@@ -48,9 +45,9 @@ export default function MapEditorPage({
     const [deleteNodeID, setDeleteNodeID] = useState<string>('');
 
     useEffect(() => {
-        fetchNodes().then(setNodes);
-        fetchEdges().then(setEdges);
-    }, [fetchNodes, fetchEdges]);
+        getNodesByFloor(building, floor).then(setNodes);
+        getEdges(building).then(setEdges);
+    }, [building, floor]);
 
     const save = () => {
         console.log('Saved Nodes', nodes);

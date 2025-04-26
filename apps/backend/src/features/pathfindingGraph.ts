@@ -1,4 +1,4 @@
-import { PathfindingNode, premade_nodes } from './pathfindingNode';
+import { PathfindingNode, premade_nodes } from 'common/src/pathfindingNode.ts';
 import { PathfindingEdge } from './pathfindingEdge';
 import { IPathfindingStrategy } from './IPathfindingStrategy.ts';
 import { NoPathfindingStrategy } from './pathfinding_strategies/noPathfindingStrategy.ts';

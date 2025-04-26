@@ -1,19 +1,17 @@
 import MapContainer from './MapContainer';
-// import Patriot3 from '../../../public/partriotplace-20-1-22-3.png';
 import Patriot3 from '../../../public/patriotfloor3.svg';
-import { fetchPatriotPath } from '@/components/backend/pathfinding.ts';
 
 export default function PatriotMap3({
     parkingID,
     departmentID,
     floor,
+    building,
 }: {
     parkingID: string;
     departmentID: string;
     floor: number;
+    building: string;
 }) {
-    const fetchPath = fetchPatriotPath;
-
     return (
         <MapContainer
             overlayImage={Patriot3 as string}
@@ -22,9 +20,9 @@ export default function PatriotMap3({
                 [42.08127965977266, -71.25198487858879],
             ]}
             center={[42.09247005726179, -71.26654094033039]}
-            fetchPath={fetchPath}
             pathParams={[parkingID, departmentID]}
             floor={floor}
+            building={building}
         />
     );
 }

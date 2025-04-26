@@ -26,7 +26,6 @@ router.get('/nodesOfBuildingFloor', async (req: Request, res: Response) => {
 
 router.get('/nodesOfBuilding', async (req: Request, res: Response) => {
     try {
-        const floor = Number(req.query.floor);
         const building = String(req.query.building);
         const nodes = await PrismaClient.nodes.findMany({
             where: {

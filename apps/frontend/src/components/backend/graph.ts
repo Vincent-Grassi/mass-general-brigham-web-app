@@ -12,7 +12,7 @@ export async function getNodes(building: string) {
     }
 }
 
-export async function getNodesByBuilding(building: string, floor: number) {
+export async function getNodesByFloor(building: string, floor: number) {
     try {
         const response = await axios.get(API_ROUTES.GRAPH + '/nodesOfBuildingFloor', {
             params: { building: building, floor: floor },

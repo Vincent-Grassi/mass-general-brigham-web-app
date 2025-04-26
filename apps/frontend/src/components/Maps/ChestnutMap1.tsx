@@ -1,19 +1,17 @@
 import MapContainer from '@/components/Maps/MapContainer';
 import Chestnut from '../../../public/Chestnut.svg';
-import { fetchChestnutPath } from '@/components/backend/pathfinding';
-import { usePathContext } from '@/components/contexts/context.ts';
 
 export default function ChestnutMap1({
     parkingID,
     departmentID,
     floor,
+    building,
 }: {
     parkingID: string;
     departmentID: string;
     floor: number;
+    building: string;
 }) {
-    const fetchPath = fetchChestnutPath;
-
     return (
         <MapContainer
             overlayImage={Chestnut as string}
@@ -22,9 +20,9 @@ export default function ChestnutMap1({
                 [42.32490187550619, -71.14515578962148],
             ]}
             center={[42.32578125688653, -71.14968776471345]}
-            fetchPath={fetchPath}
             pathParams={['20', parkingID, '3', departmentID]}
             floor={floor}
+            building={building}
         />
     );
 }

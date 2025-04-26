@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { Graph } from '../src/features/pathfindingGraph.ts';
-import { PathfindingNode } from '../src/features/pathfindingNode.ts';
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
 
 describe('Small Graph Pathfinding', () => {
     const testGraph = new Graph();

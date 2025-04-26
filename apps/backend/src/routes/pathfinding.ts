@@ -1,5 +1,5 @@
 import { Graph } from '../features/pathfindingGraph.ts';
-import { PathfindingNode } from '../features/pathfindingNode.ts';
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
 import PrismaClient from '../bin/prisma-client.ts';
 import express, { Router, Request, Response } from 'express';
 const router: Router = express.Router();
