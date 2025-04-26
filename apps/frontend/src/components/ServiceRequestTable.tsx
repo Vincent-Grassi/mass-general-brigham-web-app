@@ -877,6 +877,7 @@ export default function InterpreterDataTable() {
                                                 </p>
                                             </div>
                                         )}
+
                                         {popupData.equipment && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">

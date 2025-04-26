@@ -57,7 +57,7 @@ function buildEquipmentPayload(values: EquipmentFormValues): MedicalEquipmentDel
 }
 
 export async function submitEquipmentRequest(request: MedicalEquipmentDelivery) {
-    await axios.post('http://localhost:3001' + API_ROUTES.MEDICAL_EQUIPMENT_DELIVERY, request);
+    await axios.post(API_ROUTES.MEDICAL_EQUIPMENT_DELIVERY, request);
 }
 
 export default function EquipmentRequestPage() {

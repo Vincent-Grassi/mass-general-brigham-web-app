@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import EquipmentRequestPage from '@/components/formPackage/EquipmentForm.tsx';
 import ProtectedRoute from '@/components/ProtectedRoutes.tsx';
-import MaintenanceRequestPage from '@/components/formPackage/MaintenanceForm.tsx';
 
 const EquipmentFormPage = () => {
     return (

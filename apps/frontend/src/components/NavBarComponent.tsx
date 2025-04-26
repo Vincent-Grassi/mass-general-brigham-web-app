@@ -119,6 +119,12 @@ const NavBar = () => {
                                     >
                                         Sanitation
                                     </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/equipment-form')}
+                                    >
+                                        Equipment
+                                    </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 
