@@ -12,7 +12,7 @@ interface Node {
     longitude: number;
     floor: number;
     building: string;
-    is_outside: boolean;
+    outside: boolean;
     node_type?: string;
 }
 
@@ -83,7 +83,6 @@ export default function MapEditorPage({
                 latitude: center[0],
                 longitude: center[1],
                 floor: floor,
-                is_outside: false,
                 outside: false, // quick fix need to change node type in front and back end
                 type: type,
             };
