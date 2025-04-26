@@ -42,6 +42,7 @@ export default function MapEditorPage({
     const [edges, setEdges] = useState<Edge[] | null>(null);
     const [newNodeID, setNewNodeID] = useState<string>('');
     const [newEdgeIDs, setNewEdgeIDs] = useState<string>('');
+    const [type, setType] = useState<string>('');
     const [deleteNodeID, setDeleteNodeID] = useState<string>('');
 
     useEffect(() => {
@@ -83,6 +84,8 @@ export default function MapEditorPage({
                 longitude: center[1],
                 floor: floor,
                 is_outside: false,
+                outside: false, // quick fix need to change node type in front and back end
+                type: type,
             };
             setNodes([...nodes!, newNode]);
         }
@@ -102,6 +105,7 @@ export default function MapEditorPage({
         setEdges([...edges!, ...addedEdges]);
         setNewEdgeIDs('');
         setNewNodeID('');
+        setType('');
     };
 
     const isReady = nodes !== null && edges !== null;
@@ -118,9 +122,15 @@ export default function MapEditorPage({
                     />
                     <Input
                         id="EdgeIDs"
-                        placeholder="Enter Edge IDs"
+                        placeholder="Enter IDs of Connected Nodes"
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
+                    />
+                    <Input
+                        id="Type"
+                        placeholder="Enter Type of Node"
+                        value={type}
+                        onChange={(e) => setType(e.target.value)}
                     />
                     <Button onClick={addNode}>Add Node</Button>
                 </CardContent>
