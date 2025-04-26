@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { updateEdges, updateNodes } from '@/components/backend/mapeditor.ts';
 import { getEdges, getNodes, getNodesByFloor } from '@/components/backend/graph.ts';
+import { Switch } from '@/components/ui/switch';
 
 interface Node {
     id: string;
@@ -43,6 +44,7 @@ export default function MapEditorPage({
     const [newNodeID, setNewNodeID] = useState<string>('');
     const [newEdgeIDs, setNewEdgeIDs] = useState<string>('');
     const [type, setType] = useState<string>('');
+    const [outside, setOutside] = useState<boolean>(false);
     const [deleteNodeID, setDeleteNodeID] = useState<string>('');
 
     useEffect(() => {
@@ -83,8 +85,8 @@ export default function MapEditorPage({
                 latitude: center[0],
                 longitude: center[1],
                 floor: floor,
-                outside: false, // quick fix need to change node type in front and back end
-                type: type,
+                outside: outside,
+                type: type.trim() === '' ? 'untyped' : type, // if no type given, untyped
             };
             setNodes([...nodes!, newNode]);
         }
@@ -105,6 +107,7 @@ export default function MapEditorPage({
         setNewEdgeIDs('');
         setNewNodeID('');
         setType('');
+        setOutside(false);
     };
 
     const isReady = nodes !== null && edges !== null;
@@ -124,6 +127,11 @@ export default function MapEditorPage({
                         placeholder="Enter IDs of Connected Nodes"
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
+                    />
+                    <Switch
+                        id="Outside"
+                        checked={outside}
+                        onCheckedChange={(checked) => setOutside(checked)}
                     />
                     <Input
                         id="Type"
