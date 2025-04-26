@@ -17,7 +17,8 @@ router.get('/nodesOfBuildingFloor', async (req: Request, res: Response) => {
             res.status(404).end();
             return;
         }
-        res.sendStatus(200).send(nodes);
+        // res.sendStatus(200).send(nodes);
+        res.status(200).send(nodes);
     } catch (err) {
         console.log(err);
         res.status(500);
@@ -37,7 +38,8 @@ router.get('/nodesOfBuilding', async (req: Request, res: Response) => {
             res.status(404).end();
             return;
         }
-        res.sendStatus(200).send(nodes);
+        // res.sendStatus(200).send(nodes);
+        res.status(200).send(nodes);
     } catch (err) {
         console.log(err);
         res.status(500);
