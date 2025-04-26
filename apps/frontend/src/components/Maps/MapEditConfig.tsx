@@ -27,8 +27,11 @@ interface Node {
 
 interface Edge {
     originID: string;
+    originBuilding: string;
     destinationID: string;
+    destinationBuilding: string;
 }
+
 interface MapConfigProps {
     fetchNodes: () => Promise<Node[]>;
     fetchEdges: () => Promise<Edge[]>;
@@ -38,7 +41,7 @@ interface MapConfigProps {
     building: string;
 }
 
-const mapConfigs: Record<string, Record<number, MapConfigProps>> = {
+export const mapConfigs: Record<string, Record<number, MapConfigProps>> = {
     chestnut: {
         1: {
             fetchNodes: fetchChestnutNodes1,
