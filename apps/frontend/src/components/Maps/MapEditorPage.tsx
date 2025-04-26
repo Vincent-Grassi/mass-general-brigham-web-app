@@ -118,7 +118,7 @@ export default function MapEditorPage({
 
     return isReady ? (
         <>
-            <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg">
+            <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg w-[25%]">
                 <CardContent>
                     <Input
                         id="NodeID"
@@ -132,6 +132,7 @@ export default function MapEditorPage({
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
+                    Outside?
                     <Switch
                         id="Outside"
                         checked={outside}
