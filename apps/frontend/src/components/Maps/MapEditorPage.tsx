@@ -14,7 +14,7 @@ interface Node {
     floor: number;
     building: string;
     outside: boolean;
-    node_type?: string;
+    type?: string;
 }
 
 interface Edge {
@@ -77,7 +77,8 @@ export default function MapEditorPage({
             return;
         }
 
-        const nodeExists = nodes!.some((node) => node.id === newNodeID);
+        // const nodeExists = nodes!.some((node) => node.id === newNodeID);
+        const nodeExists = nodes!.find((node) => node.id === newNodeID);
         if (!nodeExists) {
             const newNode = {
                 id: newNodeID,
@@ -89,6 +90,9 @@ export default function MapEditorPage({
                 type: type.trim() === '' ? 'untyped' : type, // if no type given, untyped
             };
             setNodes([...nodes!, newNode]);
+        } else {
+            nodeExists.outside = outside;
+            nodeExists.type = type.trim() === '' ? 'untyped' : type;
         }
 
         const newEdgeIdsArray = newEdgeIDs
