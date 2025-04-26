@@ -32,8 +32,6 @@ const MapEditor = () => {
                             </div>
                         )}
                         <MapEditorPage
-                            fetchNodes={config.fetchNodes}
-                            fetchEdges={config.fetchEdges}
                             overlayImage={config.overlayImage}
                             center={config.center}
                             bounds={config.bounds}
