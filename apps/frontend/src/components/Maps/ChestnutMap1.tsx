@@ -6,16 +6,14 @@ import { usePathContext } from '@/components/contexts/context.ts';
 export default function ChestnutMap1({
     parkingID,
     departmentID,
-    algorithm,
+    floor,
 }: {
     parkingID: string;
     departmentID: string;
-    algorithm: string;
+    floor: number;
 }) {
-    let fetchPath;
-    if (algorithm === 'dijkstra') {
-        fetchPath = fetchChestnutPath;
-    }
+    const fetchPath = fetchChestnutPath;
+
     return (
         <MapContainer
             overlayImage={Chestnut as string}
@@ -26,6 +24,7 @@ export default function ChestnutMap1({
             center={[42.32578125688653, -71.14968776471345]}
             fetchPath={fetchPath}
             pathParams={['20', parkingID, '3', departmentID]}
+            floor={floor}
         />
     );
 }

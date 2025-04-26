@@ -9,16 +9,13 @@ import 'leaflet/dist/leaflet.css';
 export default function FaulknerMap1({
     parkingID,
     departmentID,
-    algorithm,
+    floor,
 }: {
     parkingID: string;
     departmentID: string;
-    algorithm: string;
+    floor: number;
 }) {
-    let fetchPath;
-    if (algorithm === 'dijkstra') {
-        fetchPath = fetchFaulknerPath;
-    }
+    const fetchPath = fetchFaulknerPath;
     return (
         <MapContainer
             overlayImage={Faulkner as string}
@@ -29,6 +26,7 @@ export default function FaulknerMap1({
             center={[42.301468, -71.128317]}
             fetchPath={fetchPath}
             pathParams={['24', parkingID.toString(), departmentID.toString()]}
+            floor={floor}
         />
     );
 }

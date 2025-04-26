@@ -14,14 +14,24 @@ interface MapContainerProps {
         algo: string
     ) => Promise<{ path: [number, number][]; direction: [string, number, string][] }>;
     pathParams?: string[];
+    floor?: number;
 }
 
 let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 
-function draw_path(map: leaflet.Map, path: [number, number][]) {
-    const points_list = path.map((p) => leaflet.latLng(p[0], p[1]));
+function draw_path(map: leaflet.Map, path: PathfindingNode[], floor?: number) {
+    let floorNodes: PathfindingNode[];
+    if (floor) {
+        floorNodes = path.filter((node) => node.getFloor() === floor);
+    } else {
+        floorNodes = path;
+    }
+    const pointsList = floorNodes.map((node) => ({
+        lat: node.getLatitude(),
+        lng: node.getLongitude(),
+    }));
     previous_route.remove();
-    previous_route = antPath(points_list, {
+    previous_route = antPath(pointsList, {
         delay: 2000, //speed
         dashArray: [10, 20],
         weight: 6,
@@ -45,14 +55,6 @@ export default function MapContainer({
         if (!mapRef.current) return;
 
         const map = leaflet.map(mapRef.current).setView(center, 19);
-
-        // leaflet
-        //     .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        //         maxZoom: 25,
-        //         attribution:
-        //             "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
-        //     })
-        //     .addTo(map);
 
         leaflet
             .imageOverlay(overlayImage, bounds, {

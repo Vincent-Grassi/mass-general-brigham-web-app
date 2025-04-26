@@ -6,16 +6,14 @@ import { fetchPatriotPath } from '@/components/backend/pathfinding';
 export default function PatriotMap1({
     parkingID,
     departmentID,
-    algorithm,
+    floor,
 }: {
     parkingID: string;
     departmentID: string;
-    algorithm: string;
+    floor: number;
 }) {
-    let fetchPath;
-    if (algorithm === 'dijkstra') {
-        fetchPath = fetchPatriotPath;
-    }
+    const fetchPath = fetchPatriotPath;
+
     return (
         <MapContainer
             overlayImage={Patriot1 as string}
@@ -27,6 +25,7 @@ export default function PatriotMap1({
             fetchPath={fetchPath}
             // 41
             pathParams={[parkingID, '41', departmentID]}
+            floor={floor}
         />
     );
 }

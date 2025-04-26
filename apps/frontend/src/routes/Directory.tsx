@@ -356,33 +356,33 @@ const Directory = () => {
                                 <FaulknerMap1
                                     parkingID={parkingFID}
                                     departmentID={departmentFID}
-                                    algorithm="dijkstra"
+                                    floor={1}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
                                     parkingID={'1'}
                                     departmentID={endFloor1}
-                                    algorithm="dijkstra"
+                                    floor={floor}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
                                     // 22 for sky bridge, 27 for 20 ele
                                     parkingID={'22'}
                                     departmentID={endFloor2}
-                                    algorithm="dijkstra"
+                                    floor={floor}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
                                     parkingID={'30'}
                                     departmentID={endFloor3}
-                                    algorithm="dijkstra"
+                                    floor={floor}
                                 />
                             ) : (
                                 // default
                                 <ChestnutMap1
                                     parkingID={parkingID}
                                     departmentID={departmentID}
-                                    algorithm="dijkstra"
+                                    floor={1}
                                 />
                             )}
                         </div>
