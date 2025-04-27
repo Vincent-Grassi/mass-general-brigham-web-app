@@ -166,8 +166,6 @@ const Directory = () => {
         if (selectedLocation === 'patriot') {
             const depID = lookup1.find((e) => e.name === location);
             if (depID) {
-                // setDepartmentID(depID.id);
-                // setParkingID(depID.parking);
                 setStartID('1');
                 setParkingID('41');
                 setCheckInID('3');
@@ -177,7 +175,8 @@ const Directory = () => {
         if (selectedLocation === 'chestnut') {
             const depID = lookup.find((e) => e.name === location);
             if (depID) {
-                // setDepartmentID(depID.id);
+                setFloor(1);
+
                 setStartID('20');
                 setParkingID(depID.parking);
                 setCheckInID('3');
@@ -187,7 +186,8 @@ const Directory = () => {
         if (selectedLocation === 'faulkner') {
             const depID = lookup3.find((e) => e.name === location);
             if (depID) {
-                // setDepartmentFID(depID.id);
+                setFloor(1);
+
                 setStartID('24');
                 setParkingID(depID.parking);
                 setCheckInID('2');
@@ -361,33 +361,33 @@ const Directory = () => {
                             ) : selectedLocation === 'faulkner' ? (
                                 <FaulknerMap1
                                     stopParams={[startID, parkingID, checkInID, endFloor]}
-                                    floor={1}
-                                    building={'faulkner'}
+                                    floor={floor}
+                                    building={selectedLocation}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
                                     stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
-                                    building={'patriot'}
+                                    building={selectedLocation}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
                                     stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
-                                    building={'patriot'}
+                                    building={selectedLocation}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
                                     stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
-                                    building={'patriot'}
+                                    building={selectedLocation}
                                 />
                             ) : (
                                 // default
                                 <ChestnutMap1
                                     stopParams={[startID, parkingID, checkInID, endFloor]}
-                                    floor={1}
-                                    building={'chestnut'}
+                                    floor={floor}
+                                    building={selectedLocation}
                                 />
                             )}
                         </div>
