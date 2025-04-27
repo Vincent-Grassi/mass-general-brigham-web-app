@@ -30,8 +30,13 @@ export function Directions() {
     }, [path.currentPath]);
 
     useEffect(() => {
-        if (path.currentPath)
-            mapPoint(path.currentPath!.path[step][0], path.currentPath!.path[step][1]);
+        if (path.currentPath) {
+            console.log('current step', path.currentPath!.path[step]);
+            mapPoint(
+                path.currentPath!.path[step].m_latitude,
+                path.currentPath!.path[step].m_longitude
+            );
+        }
     }, [step]);
 
     function mapPoint(lat: number, lng: number) {

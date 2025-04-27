@@ -34,7 +34,7 @@ async function buildGraph(building: string) {
         );
     });
     edges.map((edge) => {
-        graph.add_edge(edge.originID, edge.originID, true);
+        graph.add_edge(edge.originID, edge.destinationID, true);
     });
 }
 
@@ -181,8 +181,7 @@ router.get('/path', async (req: Request, res: Response) => {
     const points = req.query.nodes as string[];
     const algo = req.query.algo as string;
     const building = req.query.building as string;
-    buildGraph(building).catch(console.error);
-
+    await buildGraph(building).catch(console.error);
     try {
         graph.setPathfindingStrategy(algo);
         let path = graph.find_path(points[0], points[1]);
@@ -192,8 +191,10 @@ router.get('/path', async (req: Request, res: Response) => {
             } else {
                 path.pop();
             }
-            path.push(...path, ...graph.find_path(points[i], points[i + 1]));
+            path.push(...graph.find_path(points[i], points[i + 1]));
         }
+        console.log('path params', points);
+        console.log(path);
         const direction = pathToDirections(path, 'forward');
         res.send({ path: path, direction: direction });
     } catch (error) {

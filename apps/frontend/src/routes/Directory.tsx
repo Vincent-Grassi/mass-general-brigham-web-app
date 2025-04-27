@@ -357,12 +357,14 @@ const Directory = () => {
                                     parkingID={parkingFID}
                                     departmentID={departmentFID}
                                     floor={1}
+                                    building={'faulkner'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
                                     parkingID={'1'}
                                     departmentID={endFloor1}
                                     floor={floor}
+                                    building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
@@ -370,12 +372,14 @@ const Directory = () => {
                                     parkingID={'22'}
                                     departmentID={endFloor2}
                                     floor={floor}
+                                    building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
                                     parkingID={'30'}
                                     departmentID={endFloor3}
                                     floor={floor}
+                                    building={'patriot'}
                                 />
                             ) : (
                                 // default
@@ -383,6 +387,7 @@ const Directory = () => {
                                     parkingID={parkingID}
                                     departmentID={departmentID}
                                     floor={1}
+                                    building={'chestnut'}
                                 />
                             )}
                         </div>

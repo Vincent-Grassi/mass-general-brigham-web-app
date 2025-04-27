@@ -21,13 +21,13 @@ let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 function draw_path(map: leaflet.Map, path: PathfindingNode[], floor?: number) {
     let floorNodes: PathfindingNode[];
     if (floor) {
-        floorNodes = path.filter((node) => node.getFloor() === floor);
+        floorNodes = path.filter((node) => node.m_floor === floor);
     } else {
         floorNodes = path;
     }
     const pointsList = floorNodes.map((node) => ({
-        lat: node.getLatitude(),
-        lng: node.getLongitude(),
+        lat: node.m_latitude,
+        lng: node.m_longitude,
     }));
     previous_route.remove();
     previous_route = antPath(pointsList, {
@@ -69,8 +69,9 @@ export default function MapContainer({
 
         fetchPath(pathParams ?? [], algoCont.algo, building).then((value) => {
             console.log(!isEqual(path.currentPath?.path, value.path));
+            console.log('path', value.path);
             if (!isEqual(path.currentPath?.path, value.path)) path.setPath(value);
-            draw_path(map!, path.currentPath!.path);
+            draw_path(map!, path.currentPath!.path, floor);
             if (point.point) {
                 leaflet
                     .circle([point.point![0], point.point![1]], {
