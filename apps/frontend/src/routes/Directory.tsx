@@ -34,13 +34,11 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const [departmentID, setDepartmentID] = useState<string>('3');
+
+    const [startID, setStartID] = useState<string>('20');
     const [parkingID, setParkingID] = useState<string>('22');
+    const [checkInID, setCheckInID] = useState<string>('3');
     const [endFloor, setEndFloor] = useState<string>('1');
-    // const [endFloor2, setEndFloor2] = useState<string>('22');
-    // const [endFloor3, setEndFloor3] = useState<string>('1');
-    const [departmentFID, setDepartmentFID] = useState<string>('1');
-    const [parkingFID, setParkingFID] = useState<string>('29');
 
     const handleLocation = async (location: string) => {
         try {
@@ -170,21 +168,30 @@ const Directory = () => {
             if (depID) {
                 // setDepartmentID(depID.id);
                 // setParkingID(depID.parking);
+                setStartID('1');
+                setParkingID('41');
+                setCheckInID('3');
                 setEndFloor(depID.endfloor);
             }
         }
         if (selectedLocation === 'chestnut') {
             const depID = lookup.find((e) => e.name === location);
             if (depID) {
-                setDepartmentID(depID.id);
+                // setDepartmentID(depID.id);
+                setStartID('20');
                 setParkingID(depID.parking);
+                setCheckInID('3');
+                setEndFloor(depID.id);
             }
         }
         if (selectedLocation === 'faulkner') {
             const depID = lookup3.find((e) => e.name === location);
             if (depID) {
-                setDepartmentFID(depID.id);
-                setParkingFID(depID.parking);
+                // setDepartmentFID(depID.id);
+                setStartID('24');
+                setParkingID(depID.parking);
+                setCheckInID('2');
+                setEndFloor(depID.id);
             }
         }
     };
@@ -353,32 +360,32 @@ const Directory = () => {
                                 />
                             ) : selectedLocation === 'faulkner' ? (
                                 <FaulknerMap1
-                                    stopParams={['24', parkingFID, departmentFID]}
+                                    stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={1}
                                     building={'faulkner'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
-                                    stopParams={['1', '41', endFloor]}
+                                    stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
-                                    stopParams={['1', '41', endFloor]}
+                                    stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
-                                    stopParams={['1', '41', endFloor]}
+                                    stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : (
                                 // default
                                 <ChestnutMap1
-                                    stopParams={['20', parkingID, '3', departmentID]}
+                                    stopParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={1}
                                     building={'chestnut'}
                                 />
