@@ -69,8 +69,8 @@ router.post('/nodes', async function (req: Request, res: Response) {
                     latitude: number;
                     longitude: number;
                     floor: number;
-                    is_outside: boolean;
-                    node_type: string;
+                    outside: boolean;
+                    type: string;
                 }) =>
                     PrismaClient.nodes.upsert({
                         where: {
@@ -83,8 +83,8 @@ router.post('/nodes', async function (req: Request, res: Response) {
                             latitude: node.latitude,
                             longitude: node.longitude,
                             floor: node.floor,
-                            outside: node.is_outside,
-                            type: node.node_type,
+                            outside: node.outside,
+                            type: node.type,
                         },
                         create: {
                             id: node.id,
@@ -92,8 +92,8 @@ router.post('/nodes', async function (req: Request, res: Response) {
                             latitude: node.latitude,
                             longitude: node.longitude,
                             floor: node.floor,
-                            outside: node.is_outside,
-                            type: node.node_type,
+                            outside: node.outside,
+                            type: node.type,
                         },
                     })
             )

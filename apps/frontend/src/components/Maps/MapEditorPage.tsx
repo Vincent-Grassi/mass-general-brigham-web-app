@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { updateEdges, updateNodes } from '@/components/backend/mapeditor.ts';
 import { getEdges, getNodes, getNodesByFloor } from '@/components/backend/graph.ts';
+import { Switch } from '@/components/ui/switch';
 
 interface Node {
     id: string;
@@ -12,8 +13,8 @@ interface Node {
     longitude: number;
     floor: number;
     building: string;
-    is_outside: boolean;
-    node_type?: string;
+    outside: boolean;
+    type?: string;
 }
 
 interface Edge {
@@ -42,6 +43,8 @@ export default function MapEditorPage({
     const [edges, setEdges] = useState<Edge[] | null>(null);
     const [newNodeID, setNewNodeID] = useState<string>('');
     const [newEdgeIDs, setNewEdgeIDs] = useState<string>('');
+    const [type, setType] = useState<string>('');
+    const [outside, setOutside] = useState<boolean>(false);
     const [deleteNodeID, setDeleteNodeID] = useState<string>('');
 
     useEffect(() => {
@@ -77,7 +80,8 @@ export default function MapEditorPage({
             return;
         }
 
-        const nodeExists = nodes!.some((node) => node.id === newNodeID);
+        // const nodeExists = nodes!.some((node) => node.id === newNodeID);
+        const nodeExists = nodes!.find((node) => node.id === newNodeID);
         if (!nodeExists) {
             const newNode = {
                 id: newNodeID,
@@ -85,9 +89,13 @@ export default function MapEditorPage({
                 latitude: center[0],
                 longitude: center[1],
                 floor: floor,
-                is_outside: false,
+                outside: outside,
+                type: type.trim() === '' ? 'untyped' : type, // if no type given, untyped
             };
             setNodes([...nodes!, newNode]);
+        } else {
+            nodeExists.outside = outside;
+            nodeExists.type = type.trim() === '' ? 'untyped' : type;
         }
 
         const newEdgeIdsArray = newEdgeIDs
@@ -105,13 +113,15 @@ export default function MapEditorPage({
         setEdges([...edges!, ...addedEdges]);
         setNewEdgeIDs('');
         setNewNodeID('');
+        setType('');
+        setOutside(false);
     };
 
     const isReady = nodes !== null && edges !== null;
 
     return isReady ? (
         <>
-            <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg">
+            <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg w-[25%]">
                 <CardContent>
                     <Input
                         id="NodeID"
@@ -121,9 +131,21 @@ export default function MapEditorPage({
                     />
                     <Input
                         id="EdgeIDs"
-                        placeholder="Enter Edge IDs"
+                        placeholder="Enter IDs of Connected Nodes"
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
+                    />
+                    Outside?
+                    <Switch
+                        id="Outside"
+                        checked={outside}
+                        onCheckedChange={(checked) => setOutside(checked)}
+                    />
+                    <Input
+                        id="Type"
+                        placeholder="Enter Type of Node"
+                        value={type}
+                        onChange={(e) => setType(e.target.value)}
                     />
                     <Button onClick={addNode}>Add Node</Button>
                 </CardContent>

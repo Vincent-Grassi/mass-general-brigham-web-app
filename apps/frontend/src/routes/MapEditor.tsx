@@ -3,10 +3,12 @@ import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { Button } from '@/components/ui/button.tsx';
 import MapEditorPage from '@/components/Maps/MapEditorPage';
 import { mapConfigs } from '@/components/Maps/MapEditConfig';
+import InstructionPopups from '@/components/Maps/InstructionPopups';
 
 const MapEditor = () => {
     const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
     const [floor, setFloor] = useState<number>(1);
+    const [instructionsOpen, setInstructionsOpen] = useState(false);
 
     // set config based on location and floor
     const config = mapConfigs[selectedLocation!]?.[floor];
@@ -24,6 +26,9 @@ const MapEditor = () => {
             <div className="h-screen flex flex-col w-full">
                 {selectedLocation && config && (
                     <>
+                        <div className="absolute bottom-10 left-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setInstructionsOpen(true)}>Instructions</Button>
+                        </div>
                         {selectedLocation === 'patriot' && (
                             <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
                                 <Button onClick={() => setFloor(1)}>Floor 1</Button>
@@ -32,8 +37,6 @@ const MapEditor = () => {
                             </div>
                         )}
                         <MapEditorPage
-                            fetchNodes={config.fetchNodes}
-                            fetchEdges={config.fetchEdges}
                             overlayImage={config.overlayImage}
                             center={config.center}
                             bounds={config.bounds}
@@ -43,6 +46,7 @@ const MapEditor = () => {
                     </>
                 )}
             </div>
+            <InstructionPopups open={instructionsOpen} onClose={() => setInstructionsOpen(false)} />
         </>
     );
 };
