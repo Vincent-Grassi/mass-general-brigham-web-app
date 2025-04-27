@@ -89,12 +89,12 @@ app.use(cookieParser()); // Cookie parser
 // Setup routers. ALL ROUTERS MUST use /api as a start point, or they
 // won't be reached by the default proxy and prod setup
 
-app.use(API_ROUTES.AUTHENTICATOR, authenticator);  // This must be before checkJwt for authentication to work properly
+app.use(API_ROUTES.AUTHENTICATOR, authenticator); // This must be before checkJwt for authentication to work properly
 app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
 app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.ASSIGNED, assignedRouter);
-app.use(API_ROUTES.SERVICEREQS, checkJwt, servicereqsRouter);  // checkJwt protects routes from invalid tokens
+app.use(API_ROUTES.SERVICEREQS, checkJwt, servicereqsRouter); // checkJwt protects routes from invalid tokens
 app.use(API_ROUTES.DIRECTORY, checkJwt, directoryRouter);
 app.use(API_ROUTES.PATIENT_TRANSPORT, checkJwt, patientTransportRouter);
 app.use(API_ROUTES.AUDIO_VISUAL_REQUESTS, checkJwt, audioVisualRouter);
@@ -121,6 +121,7 @@ app.use('/healthcheck', function (req, res): void {
     res.sendStatus(200);
 });
 
+/*
 if (!process.env['VITETEST']) {
     app.use(
         auth({
@@ -130,6 +131,8 @@ if (!process.env['VITETEST']) {
         })
     );
 }
+
+ */
 
 /**
  * Generic error handler
