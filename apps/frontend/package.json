@@ -48,6 +48,7 @@
         "@tsparticles/engine": "^3.8.1",
         "@tsparticles/react": "^3.0.0",
         "@tsparticles/slim": "^3.8.1",
+        "@types/google-maps": "^4.0.0",
         "@types/leaflet-imageoverlay-rotated": "^0.1.4",
         "@vis.gl/react-google-maps": "^1.5.2",
         "axios": "^1.7.4",
