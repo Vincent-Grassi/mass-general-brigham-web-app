@@ -2543,7 +2543,7 @@ async function main() {
         data: [
             // elevator from 1st floor to third floor
             {
-                originID: '11',
+                originID: '7',
                 originBuilding: 'patriot',
                 destinationID: '22',
                 destinationBuilding: 'patriot',

@@ -36,9 +36,9 @@ const Directory = () => {
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
     const [departmentID, setDepartmentID] = useState<string>('3');
     const [parkingID, setParkingID] = useState<string>('22');
-    const [endFloor1, setEndFloor1] = useState<string>('1');
-    const [endFloor2, setEndFloor2] = useState<string>('22');
-    const [endFloor3, setEndFloor3] = useState<string>('1');
+    const [endFloor, setEndFloor] = useState<string>('1');
+    // const [endFloor2, setEndFloor2] = useState<string>('22');
+    // const [endFloor3, setEndFloor3] = useState<string>('1');
     const [departmentFID, setDepartmentFID] = useState<string>('1');
     const [parkingFID, setParkingFID] = useState<string>('29');
 
@@ -99,39 +99,41 @@ const Directory = () => {
     ];
 
     const lookup1 = [
-        { name: 'Nutrition', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Pain Management', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Physiatry', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Electromyography', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Pulmonary Function Testing', endfloor1: '22', endfloor2: '1', endfloor3: '30' },
-        { name: 'Day Surgery Center', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Sports Medicine Center', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Surgical Specialities', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Orthopaedics', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Rehabilitation Services', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Blood Draw/Phlebotomy', endfloor1: '12', endfloor2: '22', endfloor3: '30' },
-        { name: 'Pharmacy', endfloor1: '13', endfloor2: '1', endfloor3: '22' },
-        { name: 'Radiology', endfloor1: '14', endfloor2: '1', endfloor3: '22' },
-        { name: 'Cardiovascular Services', endfloor1: '5', endfloor2: '22', endfloor3: '30' },
-        { name: 'Urology', endfloor1: '5', endfloor2: '22', endfloor3: '1' },
-        { name: 'Urgent Care', endfloor1: '4', endfloor2: '22', endfloor3: '1' },
-        { name: 'Blood Draw/Phlebotomy', endfloor1: '7', endfloor2: '22', endfloor3: '37' },
-        { name: 'Community Room', endfloor1: '7', endfloor2: '22', endfloor3: '38' },
-        { name: 'Primary Care', endfloor1: '7', endfloor2: '22', endfloor3: '39' },
-        { name: 'Allergy/Immunology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Cardiac Arrhythmia', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Dermatology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Endocrinology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Gastroenterology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Kidney Medicine', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Neurology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Neurosurgery', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Ophthalmology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Optometry', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Pulmonology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Rheumatology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Vein Care', endfloor1: '21', endfloor2: '29', endfloor3: '30' },
-        { name: 'Womens Health', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
+        { name: 'Nutrition', endfloor: '1' },
+        { name: 'Pain Management', endfloor: '1' },
+        { name: 'Physiatry', endfloor: '1' },
+        { name: 'Electromyography', endfloor: '1' },
+        { name: 'Pulmonary Function Testing', endfloor: '1' },
+        { name: 'Day Surgery Center', endfloor: '1' },
+        { name: 'Sports Medicine Center', endfloor: '1' },
+        { name: 'Surgical Specialities', endfloor: '1' },
+        { name: 'Orthopaedics', endfloor: '1' },
+        { name: 'Rehabilitation Services', endfloor: '1' },
+
+        { name: 'Blood Draw/Phlebotomy', endfloor: '12' },
+        { name: 'Pharmacy', endfloor: '13' },
+        { name: 'Radiology', endfloor: '14' },
+        { name: 'Cardiovascular Services', endfloor: '5' },
+        { name: 'Urology', endfloor: '5' },
+        { name: 'Urgent Care', endfloor: '4' },
+        { name: 'Blood Draw/Phlebotomy', endfloor: '37' },
+        { name: 'Community Room', endfloor: '38' },
+        { name: 'Primary Care', endfloor: '39' },
+
+        { name: 'Allergy/Immunology', endfloor: '29' },
+        { name: 'Cardiac Arrhythmia', endfloor: '29' },
+        { name: 'Dermatology', endfloor: '29' },
+        { name: 'Endocrinology', endfloor: '29' },
+        { name: 'Gastroenterology', endfloor: '29' },
+        { name: 'Kidney Medicine', endfloor: '29' },
+        { name: 'Neurology', endfloor: '29' },
+        { name: 'Neurosurgery', endfloor: '29' },
+        { name: 'Ophthalmology', endfloor: '29' },
+        { name: 'Optometry', endfloor: '29' },
+        { name: 'Pulmonology', endfloor: '29' },
+        { name: 'Rheumatology', endfloor: '29' },
+        { name: 'Vein Care', endfloor: '29' },
+        { name: 'Womens Health', endfloor: '29' },
     ];
 
     const lookup = [
@@ -168,9 +170,7 @@ const Directory = () => {
             if (depID) {
                 // setDepartmentID(depID.id);
                 // setParkingID(depID.parking);
-                setEndFloor1(depID.endfloor1);
-                setEndFloor2(depID.endfloor2);
-                setEndFloor3(depID.endfloor3);
+                setEndFloor(depID.endfloor);
             }
         }
         if (selectedLocation === 'chestnut') {
@@ -182,7 +182,6 @@ const Directory = () => {
         }
         if (selectedLocation === 'faulkner') {
             const depID = lookup3.find((e) => e.name === location);
-            console.log('HIIII IM IN FAULKNER', depID);
             if (depID) {
                 setDepartmentFID(depID.id);
                 setParkingFID(depID.parking);
@@ -362,7 +361,7 @@ const Directory = () => {
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
                                     parkingID={'1'}
-                                    departmentID={endFloor1}
+                                    departmentID={endFloor}
                                     floor={floor}
                                     building={'patriot'}
                                 />
@@ -370,14 +369,14 @@ const Directory = () => {
                                 <PatriotMap3
                                     // 22 for sky bridge, 27 for 20 ele
                                     parkingID={'1'}
-                                    departmentID={endFloor2}
+                                    departmentID={endFloor}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
                                     parkingID={'1'}
-                                    departmentID={endFloor3}
+                                    departmentID={endFloor}
                                     floor={floor}
                                     building={'patriot'}
                                 />
