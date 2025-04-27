@@ -383,8 +383,7 @@ const Directory = () => {
                             ) : (
                                 // default
                                 <ChestnutMap1
-                                    parkingID={parkingID}
-                                    departmentID={departmentID}
+                                    stopParams={['20', parkingID, '3', departmentID]}
                                     floor={1}
                                     building={'chestnut'}
                                 />

@@ -2,13 +2,11 @@ import MapContainer from '@/components/Maps/MapContainer';
 import Chestnut from '../../../public/Chestnut.svg';
 
 export default function ChestnutMap1({
-    parkingID,
-    departmentID,
+    stopParams,
     floor,
     building,
 }: {
-    parkingID: string;
-    departmentID: string;
+    stopParams: string[];
     floor: number;
     building: string;
 }) {
@@ -20,7 +18,7 @@ export default function ChestnutMap1({
                 [42.32490187550619, -71.14515578962148],
             ]}
             center={[42.32578125688653, -71.14968776471345]}
-            pathParams={['20', parkingID, '3', departmentID]}
+            pathParams={stopParams}
             floor={floor}
             building={building}
         />
