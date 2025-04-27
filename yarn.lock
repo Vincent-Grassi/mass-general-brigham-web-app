@@ -3736,6 +3736,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/jwt-decode@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "@types/jwt-decode@npm:3.1.0"
+  dependencies:
+    jwt-decode: "npm:*"
+  checksum: 10c0/3757ac7fdd09ae74c47f6aea815f08f4ca9890b8a09a75be0947f6ff7bc9e2206ed619e3db4ebb414adee37888dc55d260705530b5a43b79a029f45469bbff92
+  languageName: node
+  linkType: hard
+
 "@types/keyv@npm:^3.1.4":
   version: 3.1.4
   resolution: "@types/keyv@npm:3.1.4"
@@ -7416,6 +7425,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jwt-decode@npm:*, jwt-decode@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "jwt-decode@npm:4.0.0"
+  checksum: 10c0/de75bbf89220746c388cf6a7b71e56080437b77d2edb29bae1c2155048b02c6b8c59a3e5e8d6ccdfd54f0b8bda25226e491a4f1b55ac5f8da04cfbadec4e546c
+  languageName: node
+  linkType: hard
+
 "kdbush@npm:^4.0.2":
   version: 4.0.2
   resolution: "kdbush@npm:4.0.2"
@@ -9842,6 +9858,7 @@ __metadata:
     "@radix-ui/react-popover": "npm:^1.1.7"
     "@react-google-maps/api": "npm:^2.20.6"
     "@shadcn/ui": "npm:^0.0.4"
+    "@types/jwt-decode": "npm:^3.1.0"
     "@types/leaflet": "npm:^1.9.17"
     "@types/leaflet-imageoverlay-rotated": "npm:^0"
     "@types/leaflet-routing-machine": "npm:^3.2.8"
@@ -9857,6 +9874,7 @@ __metadata:
     eslint: "npm:^9.23.0"
     eslint-config-custom: "workspace:*"
     husky: "npm:^9.1.7"
+    jwt-decode: "npm:^4.0.0"
     leaflet: "npm:^1.9.4"
     leaflet-imageoverlay-rotated: "npm:^0.2.1"
     multer: "npm:^1.4.5-lts.2"

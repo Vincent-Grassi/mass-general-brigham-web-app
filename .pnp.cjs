@@ -67,6 +67,7 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-popover", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:1.1.7"],\
           ["@react-google-maps/api", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:2.20.6"],\
           ["@shadcn/ui", "npm:0.0.4"],\
+          ["@types/jwt-decode", "npm:3.1.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -82,6 +83,7 @@ const RAW_RUNTIME_STATE =
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
+          ["jwt-decode", "npm:4.0.0"],\
           ["leaflet", "npm:1.9.4"],\
           ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
           ["multer", "npm:1.4.5-lts.2"],\
@@ -4976,6 +4978,16 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/jwt-decode", [\
+      ["npm:3.1.0", {\
+        "packageLocation": "./.yarn/cache/@types-jwt-decode-npm-3.1.0-7f93d5cb7a-3757ac7fdd.zip/node_modules/@types/jwt-decode/",\
+        "packageDependencies": [\
+          ["@types/jwt-decode", "npm:3.1.0"],\
+          ["jwt-decode", "npm:4.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/keyv", [\
       ["npm:3.1.4", {\
         "packageLocation": "./.yarn/cache/@types-keyv-npm-3.1.4-a8082ea56b-ff8f54fc49.zip/node_modules/@types/keyv/",\
@@ -9359,6 +9371,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["jwt-decode", [\
+      ["npm:4.0.0", {\
+        "packageLocation": "./.yarn/cache/jwt-decode-npm-4.0.0-4cd8e89909-de75bbf892.zip/node_modules/jwt-decode/",\
+        "packageDependencies": [\
+          ["jwt-decode", "npm:4.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["kdbush", [\
       ["npm:4.0.2", {\
         "packageLocation": "./.yarn/cache/kdbush-npm-4.0.2-e4894ed9f4-d50183b299.zip/node_modules/kdbush/",\
@@ -12315,6 +12336,7 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-popover", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:1.1.7"],\
           ["@react-google-maps/api", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:2.20.6"],\
           ["@shadcn/ui", "npm:0.0.4"],\
+          ["@types/jwt-decode", "npm:3.1.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -12330,6 +12352,7 @@ const RAW_RUNTIME_STATE =
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
+          ["jwt-decode", "npm:4.0.0"],\
           ["leaflet", "npm:1.9.4"],\
           ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
           ["multer", "npm:1.4.5-lts.2"],\

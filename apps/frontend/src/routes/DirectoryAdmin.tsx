@@ -6,6 +6,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group.tsx';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button.tsx';
 import { useAlgoContext } from '@/components/contexts/context.ts';
+import AdminProtectedRoute from '@/components/AdminProtectedRoutes.tsx';
 
 const DirectoryAdmin = () => {
     const [destination, setDestination] = useState<string>('');
@@ -61,47 +62,49 @@ const DirectoryAdmin = () => {
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
     return (
-        <div className="w-full min-h-screen bg-background pt-12 pb-12">
-            <div className="flex justify-center">
-                <LocationDropdown
-                    onSelect={(value) => {
-                        setSelectedLocation(value);
-                    }}
-                />
-            </div>
-            <div className="flex justify-center"></div>
-            <div className="w-full flex justify-center mt-12">
-                <DirectoryComponent location={selectedLocation} />
-            </div>
-            <div className="flex justify-center mt-12">
-                <RadioGroup>
-                    <RadioGroupItem
-                        value="Dijkstra"
-                        id="Dijkstra"
-                        onClick={() => {
-                            algoCont.setAlgo('Dijkstra');
+        <AdminProtectedRoute>
+            <div className="w-full min-h-screen bg-background pt-12 pb-12">
+                <div className="flex justify-center">
+                    <LocationDropdown
+                        onSelect={(value) => {
+                            setSelectedLocation(value);
                         }}
                     />
-                    <Label htmlFor="Dijkstra">Dijkstra</Label>
-                    <RadioGroupItem
-                        value="BFS"
-                        id="BFS"
-                        onClick={() => {
-                            algoCont.setAlgo('BFS');
-                        }}
-                    />
-                    <Label htmlFor="BFS">BFS</Label>
-                    <RadioGroupItem
-                        value="DFS"
-                        id="DFS"
-                        onClick={() => {
-                            algoCont.setAlgo('DFS');
-                        }}
-                    />
-                    <Label htmlFor="DFS">DFS</Label>
-                </RadioGroup>
+                </div>
+                <div className="flex justify-center"></div>
+                <div className="w-full flex justify-center mt-12">
+                    <DirectoryComponent location={selectedLocation} />
+                </div>
+                <div className="flex justify-center mt-12">
+                    <RadioGroup>
+                        <RadioGroupItem
+                            value="Dijkstra"
+                            id="Dijkstra"
+                            onClick={() => {
+                                algoCont.setAlgo('Dijkstra');
+                            }}
+                        />
+                        <Label htmlFor="Dijkstra">Dijkstra</Label>
+                        <RadioGroupItem
+                            value="BFS"
+                            id="BFS"
+                            onClick={() => {
+                                algoCont.setAlgo('BFS');
+                            }}
+                        />
+                        <Label htmlFor="BFS">BFS</Label>
+                        <RadioGroupItem
+                            value="DFS"
+                            id="DFS"
+                            onClick={() => {
+                                algoCont.setAlgo('DFS');
+                            }}
+                        />
+                        <Label htmlFor="DFS">DFS</Label>
+                    </RadioGroup>
+                </div>
             </div>
-        </div>
+        </AdminProtectedRoute>
     );
 };
 
