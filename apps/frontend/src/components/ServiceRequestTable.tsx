@@ -66,7 +66,7 @@ import {
     LanguageInterpreter,
     Security,
     Sanitation,
-    Maintenance
+    Maintenance, Employee
 } from "@/components/formPackage/FormInterfaces.ts"
 import axios from "axios";
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -83,6 +83,7 @@ export type InterpreterRow = {
     requestTime: string
     status: string
     priority: string
+    assignee?: Employee
     comments?: string
     languageInterpreter?: LanguageInterpreter
     security?: Security
@@ -248,7 +249,7 @@ export default function InterpreterDataTable() {
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
                     id: String(index),
                     key: String(item.id),
-                    employeeName: item.employee?.firstName || "Unknown",
+                    employeeName: item.creator?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
                     department: item.department,
                     comments: item.comments,
@@ -259,7 +260,8 @@ export default function InterpreterDataTable() {
                     languageInterpreter: item.languageInterpreter,
                     security: item.security,
                     sanitation: item.sanitation,
-                    maintenance: item.maintenance
+                    maintenance: item.maintenance,
+                    assignee: item.assignee,
 
                 }))
                 setData(formatted)
@@ -706,8 +708,17 @@ export default function InterpreterDataTable() {
                                         </p>
                                     </div>
 
-                                    <hr className="border-t-2 border-primary my-2" />
+                                    <div className="space-y-4">
+                                        {popupData.assignee && (
+                                            <div>
+                                                <p className="font-medium text-lg">
+                                                    <span>Assignee:</span> {popupData.assignee.id}
+                                                </p>
+                                            </div>
+                                        )}
+                                    </div>
 
+                                    <hr className="border-t-2 border-primary my-2" />
                                     {/* Form Fields Based on Request Type */}
                                     <div className="space-y-4">
                                         {popupData.languageInterpreter && (

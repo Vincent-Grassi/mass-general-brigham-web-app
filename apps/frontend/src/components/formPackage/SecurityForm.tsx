@@ -51,6 +51,7 @@ function buildSecurityPayload(values: SecurityFormValues): Security {
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         asstNeeded: values.asstNeeded,
         needMHP: values.needMHP,

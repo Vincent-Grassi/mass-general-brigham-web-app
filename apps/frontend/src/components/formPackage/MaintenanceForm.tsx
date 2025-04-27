@@ -57,6 +57,7 @@ function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance {
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         reason: values.reason,
         category: values.category,

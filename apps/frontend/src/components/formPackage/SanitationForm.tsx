@@ -54,6 +54,7 @@ function buildSanitationPayload(values: SanitationFormValues): Sanitation {
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         sanitationType: values.sanitationType,
         description: values.description,

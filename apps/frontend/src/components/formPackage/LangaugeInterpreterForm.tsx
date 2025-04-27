@@ -44,6 +44,7 @@ function buildLanguageInterpreterPayload(
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         patient: values.patient,
         language: values.language,
