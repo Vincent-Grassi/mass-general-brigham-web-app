@@ -2541,6 +2541,13 @@ async function main() {
     //patriot floor 3 edges
     await prismaClient.edges.createMany({
         data: [
+            // elevator from 1st floor to third floor
+            {
+                originID: '11',
+                originBuilding: 'patriot',
+                destinationID: '22',
+                destinationBuilding: 'patriot',
+            },
             {
                 originID: '22',
                 originBuilding: 'patriot',
@@ -2667,6 +2674,13 @@ async function main() {
     //patriot 4th floor edges
     await prismaClient.edges.createMany({
         data: [
+            // elevator from third floor to fourth floor
+            {
+                originID: '22',
+                originBuilding: 'patriot',
+                destinationID: '30',
+                destinationBuilding: 'patriot',
+            },
             {
                 originID: '30',
                 originBuilding: 'patriot',
