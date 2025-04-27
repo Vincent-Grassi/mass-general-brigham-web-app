@@ -126,6 +126,7 @@ export class Graph {
      * @param new_strategy Either the name of the strategy or the IPathfindingStrategy object itself
      */
     public setPathfindingStrategy(new_strategy: string | IPathfindingStrategy): void {
+        console.log('the strat i recieved is ', new_strategy);
         if (typeof new_strategy == 'string') {
             switch (new_strategy) {
                 case 'none':

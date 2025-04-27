@@ -1,13 +1,13 @@
 import { Graph } from '../../../apps/backend/src/features/pathfindingGraph';
 export class PathfindingNode {
-    private m_id: string;
-    private m_latitude: number;
-    private m_longitude: number;
-    private m_floor: number;
+    m_id: string;
+    m_latitude: number;
+    m_longitude: number;
+    m_floor: number;
 
-    private m_is_outside: boolean;
-    private m_building: string;
-    private m_node_type: string;
+    m_is_outside: boolean;
+    m_building: string;
+    m_node_type: string;
 
     constructor(
         id: string,

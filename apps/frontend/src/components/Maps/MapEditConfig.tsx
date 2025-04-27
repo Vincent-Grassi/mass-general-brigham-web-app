@@ -4,17 +4,6 @@ import Patriot1 from '../../../public/patriotfloor1andparkinglot.svg';
 import Patriot3 from '../../../public/patriotfloor3.svg';
 import Patriot4 from '../../../public/patriotfloor1andparkinglot.svg';
 
-import {
-    fetchChestnutNodes1,
-    fetchChestnutEdges,
-    fetchFaulknerNodes1,
-    fetchFaulknerEdges,
-    fetchPatriotNodes1,
-    fetchPatriotNodes3,
-    fetchPatriotNodes4,
-    fetchPatriotEdges,
-} from '@/components/backend/graph';
-
 interface Node {
     id: string;
     latitude: number;
