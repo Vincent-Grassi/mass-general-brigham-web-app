@@ -2,13 +2,11 @@ import MapContainer from './MapContainer';
 import Patriot4 from '../../../public/patriotfloor1andparkinglot.svg';
 
 export default function PatriotMap4({
-    parkingID,
-    departmentID,
+    stopParams,
     floor,
     building,
 }: {
-    parkingID: string;
-    departmentID: string;
+    stopParams: string[];
     floor: number;
     building: string;
 }) {
@@ -20,7 +18,7 @@ export default function PatriotMap4({
                 [42.08127965977266, -71.25198487858879],
             ]}
             center={[42.09247005726179, -71.26654094033039]}
-            pathParams={[parkingID, departmentID]}
+            pathParams={stopParams}
             floor={floor}
             building={building}
         />

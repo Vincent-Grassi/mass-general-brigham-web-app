@@ -93,7 +93,7 @@ const Directory = () => {
         { name: 'Taiclet Family Center', id: '17', parking: '29' },
         { name: 'Valet Parking', id: '12', parking: '29' },
         { name: 'Vascular Lab', id: '19', parking: '29' },
-        { name: 'Dialysis Clinic', id: '27', parking: '29' },
+        { name: 'Dialysis', id: '27', parking: '29' },
         { name: 'Common Health Marketing Philanthropy', id: '34', parking: '29' },
         { name: 'Radiology Admin', id: '32', parking: '29' },
     ];
@@ -359,23 +359,19 @@ const Directory = () => {
                                 />
                             ) : selectedLocation === 'patriot' && floor === 1 ? (
                                 <PatriotMap1
-                                    parkingID={'1'}
-                                    departmentID={endFloor}
+                                    stopParams={['1', '41', endFloor]}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
-                                    // 22 for sky bridge, 27 for 20 ele
-                                    parkingID={'1'}
-                                    departmentID={endFloor}
+                                    stopParams={['1', '41', endFloor]}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
-                                    parkingID={'1'}
-                                    departmentID={endFloor}
+                                    stopParams={['1', '41', endFloor]}
                                     floor={floor}
                                     building={'patriot'}
                                 />
