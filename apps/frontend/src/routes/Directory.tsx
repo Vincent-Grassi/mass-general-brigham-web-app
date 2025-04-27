@@ -72,7 +72,7 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const lookup3 = [
+    const faulknerLookup = [
         { name: 'Admitting/Registration', id: '3', parking: '29' },
         { name: 'Atrium Café', id: '1', parking: '29' },
         { name: 'Audiology', id: '7', parking: '29' },
@@ -80,7 +80,7 @@ const Directory = () => {
         { name: 'Cardiac Rehab', id: '7', parking: '29' },
         { name: 'Emergency Department', id: '9', parking: '29' },
         { name: 'Emergency Entrance', id: '10', parking: '29' },
-        { name: 'GI Endoscopy', id: '16', parking: '29' },
+        { name: 'Endoscopy', id: '16', parking: '29' },
         { name: 'Information', id: '3', parking: '29' },
         { name: 'MRI/CT', id: '5', parking: '29' },
         { name: 'Patient Finances', id: '3', parking: '29' },
@@ -96,7 +96,7 @@ const Directory = () => {
         { name: 'Radiology Admin', id: '32', parking: '29' },
     ];
 
-    const lookup1 = [
+    const patriotLookup = [
         { name: 'Nutrition', endfloor: '1' },
         { name: 'Pain Management', endfloor: '1' },
         { name: 'Physiatry', endfloor: '1' },
@@ -134,7 +134,7 @@ const Directory = () => {
         { name: 'Womens Health', endfloor: '29' },
     ];
 
-    const lookup = [
+    const chestnutLookup = [
         { name: 'Allergy and Clinical Immunology', id: '3', parking: '22' },
         { name: 'Backup Child Care Center', id: '3', parking: '22' },
         {
@@ -164,7 +164,7 @@ const Directory = () => {
 
     const handlePath = (location: string) => {
         if (selectedLocation === 'patriot') {
-            const depID = lookup1.find((e) => e.name === location);
+            const depID = patriotLookup.find((e) => e.name === location);
             if (depID) {
                 setStartID('1');
                 setParkingID('41');
@@ -173,23 +173,23 @@ const Directory = () => {
             }
         }
         if (selectedLocation === 'chestnut') {
-            const depID = lookup.find((e) => e.name === location);
+            const depID = chestnutLookup.find((e) => e.name === location);
             if (depID) {
                 setFloor(1);
 
                 setStartID('20');
-                setParkingID(depID.parking);
+                setParkingID('22');
                 setCheckInID('3');
                 setEndFloor(depID.id);
             }
         }
         if (selectedLocation === 'faulkner') {
-            const depID = lookup3.find((e) => e.name === location);
+            const depID = faulknerLookup.find((e) => e.name === location);
             if (depID) {
                 setFloor(1);
 
                 setStartID('24');
-                setParkingID(depID.parking);
+                setParkingID('29');
                 setCheckInID('2');
                 setEndFloor(depID.id);
             }
