@@ -369,14 +369,14 @@ const Directory = () => {
                             ) : selectedLocation === 'patriot' && floor === 3 ? (
                                 <PatriotMap3
                                     // 22 for sky bridge, 27 for 20 ele
-                                    parkingID={'22'}
+                                    parkingID={'1'}
                                     departmentID={endFloor2}
                                     floor={floor}
                                     building={'patriot'}
                                 />
                             ) : selectedLocation === 'patriot' && floor === 4 ? (
                                 <PatriotMap4
-                                    parkingID={'30'}
+                                    parkingID={'1'}
                                     departmentID={endFloor3}
                                     floor={floor}
                                     building={'patriot'}
