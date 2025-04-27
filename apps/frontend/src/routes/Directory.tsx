@@ -353,8 +353,7 @@ const Directory = () => {
                                 />
                             ) : selectedLocation === 'faulkner' ? (
                                 <FaulknerMap1
-                                    parkingID={parkingFID}
-                                    departmentID={departmentFID}
+                                    stopParams={['24', parkingFID, departmentFID]}
                                     floor={1}
                                     building={'faulkner'}
                                 />
