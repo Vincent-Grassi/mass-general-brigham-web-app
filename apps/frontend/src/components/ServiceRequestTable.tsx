@@ -71,6 +71,7 @@ import {
 import axios from "axios";
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import ProtectedRoute from './ProtectedRoutes.tsx'
+import ChartsDisplay from "@/components/ChartsDisplay.tsx";
 
 // fields to access for table
 export type InterpreterRow = {
@@ -1005,6 +1006,9 @@ export default function InterpreterDataTable() {
                             </div>
                         </div>
                     </div>
+                </div>
+                <div >
+                    <ChartsDisplay data={data} />
                 </div>
             </div>
         </ProtectedRoute>
