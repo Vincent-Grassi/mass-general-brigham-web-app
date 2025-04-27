@@ -72,127 +72,118 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const faulknerLookup = [
-        { name: 'Admitting/Registration', id: '3', parking: '29' },
-        { name: 'Atrium Café', id: '1', parking: '29' },
-        { name: 'Audiology', id: '7', parking: '29' },
-        { name: 'Blood Drawing Lab', id: '7', parking: '29' },
-        { name: 'Cardiac Rehab', id: '7', parking: '29' },
-        { name: 'Emergency Department', id: '9', parking: '29' },
-        { name: 'Emergency Entrance', id: '10', parking: '29' },
-        { name: 'Endoscopy', id: '16', parking: '29' },
-        { name: 'Information', id: '3', parking: '29' },
-        { name: 'MRI/CT', id: '5', parking: '29' },
-        { name: 'Patient Finances', id: '3', parking: '29' },
-        { name: 'Pre-Admittance Screening', id: '14', parking: '29' },
-        { name: 'Pulmonary Lab', id: '14', parking: '29' },
-        { name: 'Radiology', id: '6', parking: '29' },
-        { name: 'Special Testing', id: '7', parking: '29' },
-        { name: 'Taiclet Family Center', id: '17', parking: '29' },
-        { name: 'Valet Parking', id: '12', parking: '29' },
-        { name: 'Vascular Lab', id: '19', parking: '29' },
-        { name: 'Dialysis', id: '27', parking: '29' },
-        { name: 'Common Health Marketing Philanthropy', id: '34', parking: '29' },
-        { name: 'Radiology Admin', id: '32', parking: '29' },
-    ];
+    const combinedLookup = [
+        // Faulkner
+        { name: 'Admitting/Registration', building: 'faulkner', id: '3' },
+        { name: 'Atrium Café', building: 'faulkner', id: '1' },
+        { name: 'Audiology', building: 'faulkner', id: '7' },
+        { name: 'Blood Drawing Lab', building: 'faulkner', id: '7' },
+        { name: 'Cardiac Rehab', building: 'faulkner', id: '7' },
+        { name: 'Emergency Department', building: 'faulkner', id: '9' },
+        { name: 'Emergency Entrance', building: 'faulkner', id: '10' },
+        { name: 'Endoscopy', building: 'faulkner', id: '16' },
+        { name: 'Information', building: 'faulkner', id: '3' },
+        { name: 'MRI/CT', building: 'faulkner', id: '5' },
+        { name: 'Patient Finances', building: 'faulkner', id: '3' },
+        { name: 'Pre-Admittance Screening', building: 'faulkner', id: '14' },
+        { name: 'Pulmonary Lab', building: 'faulkner', id: '14' },
+        { name: 'Radiology', building: 'faulkner', id: '6' },
+        { name: 'Special Testing', building: 'faulkner', id: '7' },
+        { name: 'Taiclet Family Center', building: 'faulkner', id: '17' },
+        { name: 'Valet Parking', building: 'faulkner', id: '12' },
+        { name: 'Vascular Lab', building: 'faulkner', id: '19' },
+        { name: 'Dialysis', building: 'faulkner', id: '27' },
+        { name: 'Common Health Marketing Philanthropy', building: 'faulkner', id: '34' },
+        { name: 'Radiology Admin', building: 'faulkner', id: '32' },
 
-    const patriotLookup = [
-        { name: 'Nutrition', endfloor: '1' },
-        { name: 'Pain Management', endfloor: '1' },
-        { name: 'Physiatry', endfloor: '1' },
-        { name: 'Electromyography', endfloor: '1' },
-        { name: 'Pulmonary Function Testing', endfloor: '1' },
-        { name: 'Day Surgery Center', endfloor: '1' },
-        { name: 'Sports Medicine Center', endfloor: '1' },
-        { name: 'Surgical Specialities', endfloor: '1' },
-        { name: 'Orthopaedics', endfloor: '1' },
-        { name: 'Rehabilitation Services', endfloor: '1' },
+        // Patriot
+        { name: 'Nutrition', building: 'patriot', id: '1' },
+        { name: 'Pain Management', building: 'patriot', id: '1' },
+        { name: 'Physiatry', building: 'patriot', id: '1' },
+        { name: 'Electromyography', building: 'patriot', id: '1' },
+        { name: 'Pulmonary Function Testing', building: 'patriot', id: '1' },
+        { name: 'Day Surgery Center', building: 'patriot', id: '1' },
+        { name: 'Sports Medicine Center', building: 'patriot', id: '1' },
+        { name: 'Surgical Specialities', building: 'patriot', id: '1' },
+        { name: 'Orthopaedics', building: 'patriot', id: '1' },
+        { name: 'Rehabilitation Services', building: 'patriot', id: '1' },
+        { name: 'Blood Draw/Phlebotomy', building: 'patriot', id: '12' },
+        { name: 'Pharmacy', building: 'patriot', id: '13' },
+        { name: 'Radiology', building: 'patriot', id: '14' },
+        { name: 'Cardiovascular Services', building: 'patriot', id: '5' },
+        { name: 'Urology', building: 'patriot', id: '5' },
+        { name: 'Urgent Care', building: 'patriot', id: '4' },
+        { name: 'Blood Draw/Phlebotomy', building: 'patriot', id: '37' },
+        { name: 'Community Room', building: 'patriot', id: '38' },
+        { name: 'Primary Care', building: 'patriot', id: '39' },
+        { name: 'Allergy/Immunology', building: 'patriot', id: '29' },
+        { name: 'Cardiac Arrhythmia', building: 'patriot', id: '29' },
+        { name: 'Dermatology', building: 'patriot', id: '29' },
+        { name: 'Endocrinology', building: 'patriot', id: '29' },
+        { name: 'Gastroenterology', building: 'patriot', id: '29' },
+        { name: 'Kidney Medicine', building: 'patriot', id: '29' },
+        { name: 'Neurology', building: 'patriot', id: '29' },
+        { name: 'Neurosurgery', building: 'patriot', id: '29' },
+        { name: 'Ophthalmology', building: 'patriot', id: '29' },
+        { name: 'Optometry', building: 'patriot', id: '29' },
+        { name: 'Pulmonology', building: 'patriot', id: '29' },
+        { name: 'Rheumatology', building: 'patriot', id: '29' },
+        { name: 'Vein Care', building: 'patriot', id: '29' },
+        { name: 'Womens Health', building: 'patriot', id: '29' },
 
-        { name: 'Blood Draw/Phlebotomy', endfloor: '12' },
-        { name: 'Pharmacy', endfloor: '13' },
-        { name: 'Radiology', endfloor: '14' },
-        { name: 'Cardiovascular Services', endfloor: '5' },
-        { name: 'Urology', endfloor: '5' },
-        { name: 'Urgent Care', endfloor: '4' },
-        { name: 'Blood Draw/Phlebotomy', endfloor: '37' },
-        { name: 'Community Room', endfloor: '38' },
-        { name: 'Primary Care', endfloor: '39' },
-
-        { name: 'Allergy/Immunology', endfloor: '29' },
-        { name: 'Cardiac Arrhythmia', endfloor: '29' },
-        { name: 'Dermatology', endfloor: '29' },
-        { name: 'Endocrinology', endfloor: '29' },
-        { name: 'Gastroenterology', endfloor: '29' },
-        { name: 'Kidney Medicine', endfloor: '29' },
-        { name: 'Neurology', endfloor: '29' },
-        { name: 'Neurosurgery', endfloor: '29' },
-        { name: 'Ophthalmology', endfloor: '29' },
-        { name: 'Optometry', endfloor: '29' },
-        { name: 'Pulmonology', endfloor: '29' },
-        { name: 'Rheumatology', endfloor: '29' },
-        { name: 'Vein Care', endfloor: '29' },
-        { name: 'Womens Health', endfloor: '29' },
-    ];
-
-    const chestnutLookup = [
-        { name: 'Allergy and Clinical Immunology', id: '3', parking: '22' },
-        { name: 'Backup Child Care Center', id: '3', parking: '22' },
+        // Chestnut
+        { name: 'Allergy and Clinical Immunology', building: 'chestnut', id: '3' },
+        { name: 'Backup Child Care Center', building: 'chestnut', id: '3' },
         {
             name: 'Brigham Obstetrics and Gynecology Group',
+            building: 'chestnut',
             id: 'Brigham Obstetrics and Gynecology Group',
-            parking: '22',
         },
-        { name: 'Brigham Physicians Group', id: '3', parking: '22' },
-        { name: 'Brigham Psychiatric Specialities', id: '3', parking: '22' },
-        { name: 'Center for Pain Medicine', id: '3', parking: '22' },
-        { name: "Crohn's and Colitis Center", id: '3', parking: '22' },
-        { name: 'Endoscopy Center', id: '3', parking: '22' },
+        { name: 'Brigham Physicians Group', building: 'chestnut', id: '3' },
+        { name: 'Brigham Psychiatric Specialities', building: 'chestnut', id: '3' },
+        { name: 'Center for Pain Medicine', building: 'chestnut', id: '3' },
+        { name: "Crohn's and Colitis Center", building: 'chestnut', id: '3' },
+        { name: 'Endoscopy Center', building: 'chestnut', id: '3' },
         {
             name: "Gretchen S. and Edward A. Fish Center for Women's Health",
+            building: 'chestnut',
             id: '3',
-            parking: '22',
         },
-        { name: 'Laboratory', id: 'Laboratory', parking: '22' },
-        { name: 'Multi-Speciality Clinic', id: 'Multi-Speciality Clinic', parking: '22' },
-        { name: 'Osher Clinical Center for Integrative Health', id: '3', parking: '22' },
-        { name: 'Patient Financial Services', id: '3', parking: '22' },
-        { name: 'Pharmacy', id: '3', parking: '22' },
-        { name: 'Radiology', id: '3', parking: '22' },
-        { name: 'Radiology, MRI/CT scan', id: 'Radiology, MRI/CT scan', parking: '22' },
-        { name: 'Rehabilitation Services', id: '3', parking: '22' },
+        { name: 'Laboratory', building: 'chestnut', id: 'Laboratory' },
+        { name: 'Multi-Speciality Clinic', building: 'chestnut', id: 'Multi-Speciality Clinic' },
+        { name: 'Osher Clinical Center for Integrative Health', building: 'chestnut', id: '3' },
+        { name: 'Patient Financial Services', building: 'chestnut', id: '3' },
+        { name: 'Pharmacy', building: 'chestnut', id: '3' },
+        { name: 'Radiology', building: 'chestnut', id: '3' },
+        { name: 'Radiology, MRI/CT scan', building: 'chestnut', id: 'Radiology, MRI/CT scan' },
+        { name: 'Rehabilitation Services', building: 'chestnut', id: '3' },
     ];
 
     const handlePath = (location: string) => {
-        if (selectedLocation === 'patriot') {
-            const depID = patriotLookup.find((e) => e.name === location);
-            if (depID) {
-                setStartID('1');
-                setParkingID('41');
-                setCheckInID('3');
-                setEndFloor(depID.endfloor);
-            }
+        const depID = combinedLookup.find(
+            (e) => e.name === location && e.building === selectedLocation
+        );
+        if (selectedLocation === 'patriot' && depID) {
+            setStartID('1');
+            setParkingID('41');
+            setCheckInID('3');
+            setEndFloor(depID.id);
         }
-        if (selectedLocation === 'chestnut') {
-            const depID = chestnutLookup.find((e) => e.name === location);
-            if (depID) {
-                setFloor(1);
+        if (selectedLocation === 'chestnut' && depID) {
+            setFloor(1);
 
-                setStartID('20');
-                setParkingID('22');
-                setCheckInID('3');
-                setEndFloor(depID.id);
-            }
+            setStartID('20');
+            setParkingID('22');
+            setCheckInID('3');
+            setEndFloor(depID.id);
         }
-        if (selectedLocation === 'faulkner') {
-            const depID = faulknerLookup.find((e) => e.name === location);
-            if (depID) {
-                setFloor(1);
+        if (selectedLocation === 'faulkner' && depID) {
+            setFloor(1);
 
-                setStartID('24');
-                setParkingID('29');
-                setCheckInID('2');
-                setEndFloor(depID.id);
-            }
+            setStartID('24');
+            setParkingID('29');
+            setCheckInID('2');
+            setEndFloor(depID.id);
         }
     };
 
