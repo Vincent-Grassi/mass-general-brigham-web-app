@@ -9,11 +9,8 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import ChestnutMap1 from '@/components/Maps/ChestnutMap1'; // Chestnut
-import PatriotMap1 from '@/components/Maps/PatriotMap1'; // Partiot 1
-import PatriotMap3 from '@/components/Maps/PatriotMap3'; // Patriot 3
-import PatriotMap4 from '@/components/Maps/PatriotMap4'; // Patriot 4
-import FaulknerMap1 from '@/components/Maps/FaulknerMap1'; // Faulkner
+import { mapConfigs } from '@/components/Maps/MapEditConfig';
+import MapContainer from '@/components/Maps/MapContainer';
 import { MapDisplay } from '@/components/GoogleMapsDisplay';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch';
 import LocationDropdown from '@/components/LocationDropdown';
@@ -225,6 +222,13 @@ const Directory = () => {
                                         onSelect={(value) => {
                                             setSelectedLocation(value);
                                             setDepartmentLabel('Select Department');
+
+                                            // so prev paths are drawn on new maps
+                                            setFloor(1);
+                                            setStartID('');
+                                            setParkingID('');
+                                            setCheckInID('');
+                                            setEndFloor('');
                                         }}
                                     />
                                 </div>
@@ -349,37 +353,17 @@ const Directory = () => {
                                     useUser={false}
                                     mode={travelMode}
                                 />
-                            ) : selectedLocation === 'faulkner' ? (
-                                <FaulknerMap1
-                                    stopParams={[startID, parkingID, checkInID, endFloor]}
-                                    floor={floor}
-                                    building={selectedLocation}
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 1 ? (
-                                <PatriotMap1
-                                    stopParams={[startID, parkingID, checkInID, endFloor]}
-                                    floor={floor}
-                                    building={selectedLocation}
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 3 ? (
-                                <PatriotMap3
-                                    stopParams={[startID, parkingID, checkInID, endFloor]}
-                                    floor={floor}
-                                    building={selectedLocation}
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 4 ? (
-                                <PatriotMap4
-                                    stopParams={[startID, parkingID, checkInID, endFloor]}
+                            ) : selectedLocation && mapConfigs[selectedLocation]?.[floor] ? (
+                                <MapContainer
+                                    overlayImage={mapConfigs[selectedLocation][floor].overlayImage}
+                                    center={mapConfigs[selectedLocation][floor].center}
+                                    bounds={mapConfigs[selectedLocation][floor].bounds}
+                                    pathParams={[startID, parkingID, checkInID, endFloor]}
                                     floor={floor}
                                     building={selectedLocation}
                                 />
                             ) : (
-                                // default
-                                <ChestnutMap1
-                                    stopParams={[startID, parkingID, checkInID, endFloor]}
-                                    floor={floor}
-                                    building={selectedLocation}
-                                />
+                                <div>Waiting for more info...</div>
                             )}
                         </div>
                     </div>
