@@ -47,7 +47,7 @@ const DirectoryComponent = ({ location }: { location: string }) => {
                         <img
                             src="/export-icon.png"
                             alt="Export Icon"
-                            className={`w-auto h-60 border-secondary ${
+                            className={`w-auto h-25 border-secondary ${
                                 !location ? 'opacity-50 grayscale' : ''
                             }`}
                         />
@@ -71,7 +71,7 @@ const DirectoryComponent = ({ location }: { location: string }) => {
                         <img
                             src="/import-icon.png"
                             alt="Import Icon"
-                            className={`w-auto h-60 border-secondary ${
+                            className={`w-auto h-25 border-secondary ${
                                 !location ? 'opacity-50 grayscale' : ''
                             }`}
                         />
