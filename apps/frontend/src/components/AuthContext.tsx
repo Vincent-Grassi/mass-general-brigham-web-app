@@ -2,18 +2,20 @@ import React, { createContext, ReactNode, useContext, useEffect, useState } from
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-// Define the structure of the JWT payload
+//Structure of the JWT payload
 interface JwtPayload {
     sub: string; // User's unique identifier
     exp: number; // Expiration time
     permissions: string[]; // Array of permissions
+    email: string;
 }
 
-// Define the context type with the new isAdmin field
+//Define the context type
 interface AuthContextType {
     access_token: string | null;
     isAuthenticated: boolean;
     isAdmin: boolean;
+    email: string;
     login: (username: string, password: string) => Promise<void>;
     logout: () => void;
 }
@@ -48,14 +50,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // New state for admin status
     const [isAdmin, setIsAdmin] = useState<boolean>(false);
 
+    const [email, setEmail] = useState<string>('');
+
     useEffect(() => {
         if (token) {
             localStorage.setItem('access_token', token); // Sets local storage item access_token to token if not null
             axios.defaults.headers.common['Authorization'] = `Bearer ${token}`; // Attaches the token to every HTTP request
             const decodedToken = decodeJwtPayload(token);
             const permissions = decodedToken.permissions || [];
+            //const sub = decodedToken.sub;
+            //console.log(sub);
+            const email = decodedToken.email;
+            console.log(email);
+            //console.log(token);
 
             setIsAdmin(permissions.includes('access:directory_admin')); //Check if the user has an admin permission
+            setEmail(email);
         } else {
             localStorage.removeItem('access_token'); // If token is null, remove item access_token from local storage
             delete axios.defaults.headers.common['Authorization'];
@@ -86,7 +96,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             value={{
                 access_token: token,
                 isAuthenticated: !!token,
-                isAdmin: isAdmin, //Add isAdmin to the provider value
+                isAdmin: isAdmin,
+                email: email,
                 login,
                 logout,
             }}
