@@ -3686,7 +3686,7 @@ async function main() {
                 longitude: -71.1070125035162,
                 floor: 1,
                 type: 'untyped',
-                aliases: [],
+                aliases: ['Endoscopy'],
             },
             {
                 id: '44',

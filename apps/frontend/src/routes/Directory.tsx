@@ -102,9 +102,9 @@ const Directory = () => {
         if (selectedLocation === 'main' && depID) {
             setFloor(1);
 
-            setStartID('24');
-            setParkingID('29');
-            setCheckInID('2');
+            setStartID('1');
+            setParkingID('4');
+            setCheckInID('8');
             setEndFloor(depID);
         }
     };
