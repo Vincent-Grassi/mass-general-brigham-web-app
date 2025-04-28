@@ -20,6 +20,9 @@ let previous_route = leaflet.polyline([leaflet.latLng(0, 0)]);
 
 function draw_path(map: leaflet.Map, path: PathfindingNode[], floor?: number) {
     let floorNodes: PathfindingNode[];
+    const start: PathfindingNode = path[0];
+    const destination: PathfindingNode = path[path.length - 1];
+
     if (floor) {
         floorNodes = path.filter((node) => node.m_floor === floor);
     } else {
@@ -37,6 +40,32 @@ function draw_path(map: leaflet.Map, path: PathfindingNode[], floor?: number) {
         color: 'blue',
         pulseColor: 'white',
     }).addTo(map);
+    antPath(pointsList, {
+        delay: 2000, //speed
+        dashArray: [1, 700],
+        weight: 9,
+        color: 'white',
+        opacity: 0.5,
+        pulseColor: 'blue',
+    }).addTo(map);
+    if (start.m_floor === floor) {
+        leaflet
+            .circleMarker([start.m_latitude, start.m_longitude], {
+                radius: 8,
+                color: 'blue',
+                fillOpacity: 0.5,
+            })
+            .addTo(map);
+    }
+    if (destination.m_floor === floor) {
+        leaflet
+            .circleMarker([destination.m_latitude, destination.m_longitude], {
+                radius: 8,
+                color: 'red',
+                fillOpacity: 0.5,
+            })
+            .addTo(map);
+    }
 }
 
 export default function MapContainer({
