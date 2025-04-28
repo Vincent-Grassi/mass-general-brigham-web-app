@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -20,7 +19,7 @@ export function KaitoCard() {
                 </div>
             </CardHeader>
             <CardContent>
-                <p> Hi</p>
+                <p>I can't trust my code, it’s always full of exceptions!</p>
             </CardContent>
         </Card>
     )
