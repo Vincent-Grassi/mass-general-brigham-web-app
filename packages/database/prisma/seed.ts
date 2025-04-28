@@ -49,7 +49,7 @@ async function main() {
             {
                 id: 'dominicdipofi@gmail.com',
                 firstName: 'Dominic',
-                lastName: 'DiPof',
+                lastName: 'DiPofi',
                 department: 'Department',
                 language: 'Language',
             },
