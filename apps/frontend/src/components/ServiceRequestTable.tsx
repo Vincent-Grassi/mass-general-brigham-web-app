@@ -642,7 +642,7 @@ export default function InterpreterDataTable() {
                                                   key={row.id}
                                                   data-state={row.getIsSelected() && "selected"}
                                                   onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
-                                                  onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                                                  onMouseLeave={handleClosePopup}
                                         >
                                             {row.getVisibleCells().map((cell) => (
                                                 <TableCell key={cell.id}>
