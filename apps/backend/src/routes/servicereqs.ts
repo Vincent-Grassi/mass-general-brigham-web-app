@@ -19,7 +19,7 @@ router.get('/', async function (req: Request, res: Response) {
             security: true,
             sanitation: true,
             maintenance: true,
-            equipment: true,
+            medicalEquipmentDelivery: true,
         },
     });
 
