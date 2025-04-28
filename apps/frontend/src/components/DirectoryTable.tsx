@@ -94,13 +94,21 @@ type Item = {
 };
 
 // Custom filter function for multi-column searching
-const multiColumnFilterFn: FilterFn<Item> = (row, columnId, filterValue) => {
-    const searchableRowContent = `${row.original.name} ${row.original.email}`.toLowerCase();
+const multiColumnFilterFn: FilterFn<Item> = (
+    row: Row<Item>,
+    columnId: string,
+    filterValue
+): boolean => {
+    const searchableRowContent: string = `${row.original.name} ${row.original.email}`.toLowerCase();
     const searchTerm = (filterValue ?? '').toLowerCase();
     return searchableRowContent.includes(searchTerm);
 };
 
-const statusFilterFn: FilterFn<Item> = (row, columnId, filterValue: string[]) => {
+const statusFilterFn: FilterFn<Item> = (
+    row: Row<Item>,
+    columnId: string,
+    filterValue: string[]
+): boolean => {
     if (!filterValue?.length) return true;
     const status = row.getValue(columnId) as string;
     return filterValue.includes(status);
@@ -115,14 +123,14 @@ const columns: ColumnDef<Item>[] = [
                     table.getIsAllPageRowsSelected() ||
                     (table.getIsSomePageRowsSelected() && 'indeterminate')
                 }
-                onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+                onCheckedChange={(value): void => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
             />
         ),
         cell: ({ row }) => (
             <Checkbox
                 checked={row.getIsSelected()}
-                onCheckedChange={(value) => row.toggleSelected(!!value)}
+                onCheckedChange={(value): void => row.toggleSelected(!!value)}
                 aria-label="Select row"
             />
         ),
@@ -408,10 +416,12 @@ export default function DirectoryTable() {
                                             key={column.id}
                                             className="capitalize"
                                             checked={column.getIsVisible()}
-                                            onCheckedChange={(value) =>
-                                                column.toggleVisibility(!!value)
+                                            onCheckedChange={(value: boolean): void =>
+                                                column.toggleVisibility(value)
                                             }
-                                            onSelect={(event) => event.preventDefault()}
+                                            onSelect={(event: Event): void =>
+                                                event.preventDefault()
+                                            }
                                         >
                                             {column.id}
                                         </DropdownMenuCheckboxItem>
