@@ -10,9 +10,13 @@ import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
-export function LargeCarousel() {
-    const carouselItems = ['Hospital', 'Services', 'Navigation'];
-    const carouselImages = ['/hospitalfront.jpeg', '/homepage-service.jpg', '/homepage-map.jpg'];
+export function LargeCarousel(): JSX.Element {
+    const carouselItems: string[] = ['Hospital', 'Services', 'Navigation'];
+    const carouselImages: string[] = [
+        '/hospitalfront.jpeg',
+        '/homepage-service.jpg',
+        '/homepage-map.jpg',
+    ];
     const autoplay = React.useRef(Autoplay({ delay: 6000, stopOnInteraction: false }));
     // If we ever want to bring up the blue highlight bar
     // <div className="absolute inset-x-50 top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-[2px] w-3/4 blur-sm" />
@@ -27,23 +31,25 @@ export function LargeCarousel() {
                 className="w-full h-full"
             >
                 <CarouselContent>
-                    {carouselItems.map((_, index) => (
-                        <CarouselItem key={index} className="basis-auto w-full h-100">
-                            <Card
-                                style={{ backgroundImage: `url(${carouselImages[index]})` }}
-                                className="w-full h-full bg-cover bg-center pt-12"
-                            >
-                                <CardContent className="relative flex items-center justify-center h-full p-6">
-                                    <div className="h-full w-full flex flex-col items-end justify-center text-right">
-                                        <h1 className="md:text-7xl text-3xl lg:text-9xl font-bold text-center text-white relative z-20">
-                                            {carouselItems[index]}
-                                        </h1>
-                                        <div className="w-[100rem] h-40 relative mt-6"></div>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </CarouselItem>
-                    ))}
+                    {carouselItems.map(
+                        (_: string, index: number): JSX.Element => (
+                            <CarouselItem key={index} className="basis-auto w-full h-100">
+                                <Card
+                                    style={{ backgroundImage: `url(${carouselImages[index]})` }}
+                                    className="w-full h-full bg-cover bg-center pt-12"
+                                >
+                                    <CardContent className="relative flex items-center justify-center h-full p-6">
+                                        <div className="h-full w-full flex flex-col items-end justify-center text-right">
+                                            <h1 className="md:text-7xl text-3xl lg:text-9xl font-bold text-center text-white relative z-20">
+                                                {carouselItems[index]}
+                                            </h1>
+                                            <div className="w-[100rem] h-40 relative mt-6"></div>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </CarouselItem>
+                        )
+                    )}
                 </CarouselContent>
                 <CarouselPrevious />
                 <CarouselNext />
@@ -52,12 +58,16 @@ export function LargeCarousel() {
     );
 }
 
-export function HomePageCarousel() {
-    const carouselItems1 = ['Welcome to', 'Seek Help', 'Find your way to'];
-    const carouselItems2 = ['Brigham and', 'From', 'Brigham and'];
-    const carouselItems3 = ["Women's Hospital", 'Our Staff', "Women's Hospital"];
-    const carouselButton = ['Login', 'Request', 'Start Navigating'];
-    const carouselImages = ['/hospitalfront.jpeg', '/homepage-service.jpg', '/homepage-map.jpg'];
+export function HomePageCarousel(): JSX.Element {
+    const carouselItems1: string[] = ['Welcome to', 'Seek Help', 'Find your way to'];
+    const carouselItems2: string[] = ['Brigham and', 'From', 'Brigham and'];
+    const carouselItems3: string[] = ["Women's Hospital", 'Our Staff', "Women's Hospital"];
+    const carouselButton: string[] = ['Login', 'Request', 'Start Navigating'];
+    const carouselImages: string[] = [
+        '/hospitalfront.jpeg',
+        '/homepage-service.jpg',
+        '/homepage-map.jpg',
+    ];
     const autoplay = React.useRef(Autoplay({ delay: 6000, stopOnInteraction: false }));
     // If we ever want to bring up the blue highlight bar
     // <div className="absolute inset-x-50 top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-[2px] w-3/4 blur-sm" />
@@ -65,7 +75,7 @@ export function HomePageCarousel() {
     // <div className="absolute inset-x-150 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-[5px] w-1/4 blur-sm" />
     // <div className="absolute inset-x-150 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-px w-1/4" />
     const navigate = useNavigate();
-    const carouselLinks = ['/login', '/service-request', '/directory'];
+    const carouselLinks: string[] = ['/login', '/service-request', '/directory'];
     const handleClick = (index: number) => {
         navigate(carouselLinks[index]);
     };
@@ -77,7 +87,7 @@ export function HomePageCarousel() {
                 className="w-full h-full relative"
             >
                 <CarouselContent>
-                    {carouselItems1.map((_, index) => (
+                    {carouselItems1.map((_: string, index: number) => (
                         <CarouselItem key={index} className="w-full h-125">
                             <Card
                                 style={{

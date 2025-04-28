@@ -7,8 +7,8 @@ interface Node {
     longitude: number;
     floor: number;
     building: string;
-    is_outside: boolean;
-    node_type?: string;
+    outside: boolean;
+    type?: string;
 }
 
 interface Edge {
