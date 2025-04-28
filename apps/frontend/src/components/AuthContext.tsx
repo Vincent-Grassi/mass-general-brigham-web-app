@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             //const sub = decodedToken.sub;
             //console.log(sub);
             const email = decodedToken.email;
-            console.log(email);
+            //console.log(email);
             //console.log(token);
 
             setIsAdmin(permissions.includes('access:directory_admin')); //Check if the user has an admin permission
