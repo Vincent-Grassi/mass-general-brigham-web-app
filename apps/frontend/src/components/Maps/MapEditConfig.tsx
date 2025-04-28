@@ -93,5 +93,14 @@ export const mapConfigs: Record<string, Record<number, MapConfigProps>> = {
             ],
             building: 'main',
         },
+        2: {
+            overlayImage: MainCampus as string,
+            center: [42.3354, -71.1062],
+            bounds: [
+                [42.33728, -71.109502],
+                [42.334092, -71.103792],
+            ],
+            building: 'main',
+        },
     },
 };

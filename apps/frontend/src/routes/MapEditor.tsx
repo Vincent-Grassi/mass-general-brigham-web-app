@@ -20,11 +20,6 @@ const MapEditor: () => JSX.Element = () => {
                 <LocationDropdown
                     onSelect={(value: string) => {
                         setSelectedLocation(value);
-                        // if (value === 'main') {
-                        //     setFloor(2); // because no first floor?
-                        // } else {
-                        //     setFloor(1); // default
-                        // }
                         setFloor(1);
                     }}
                 />
@@ -40,6 +35,12 @@ const MapEditor: () => JSX.Element = () => {
                                 <Button onClick={(): void => setFloor(1)}>Floor 1</Button>
                                 <Button onClick={(): void => setFloor(3)}>Floor 3</Button>
                                 <Button onClick={(): void => setFloor(4)}>Floor 4</Button>
+                            </div>
+                        )}
+                        {selectedLocation === 'main' && (
+                            <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                                <Button onClick={(): void => setFloor(1)}>Floor 1</Button>
+                                <Button onClick={(): void => setFloor(2)}>Floor 2</Button>
                             </div>
                         )}
                         <MapEditorPage

@@ -104,7 +104,7 @@ const Directory = () => {
 
             setStartID('1');
             setParkingID('4');
-            setCheckInID('8');
+            setCheckInID('58');
             setEndFloor(depID);
         }
     };
@@ -263,6 +263,12 @@ const Directory = () => {
                             <Button onClick={() => setFloor(1)}>Floor 1</Button>
                             <Button onClick={() => setFloor(3)}>Floor 3</Button>
                             <Button onClick={() => setFloor(4)}>Floor 4</Button>
+                        </div>
+                    )}
+                    {selectedLocation === 'main' && (
+                        <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setFloor(1)}>Floor 1</Button>
+                            <Button onClick={() => setFloor(2)}>Floor 2</Button>
                         </div>
                     )}
                     <div className="h-screen flex flex-col w-full rounded-lg">
