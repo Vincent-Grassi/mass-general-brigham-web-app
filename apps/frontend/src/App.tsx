@@ -36,11 +36,15 @@ function App() {
                     scope: 'openid profile email offline_access',
                 }}
             >
-                <WebsiteInstructions />
-                <NotificationComponent />
-                <NavBar />
-                <Outlet />
-                <PageFooter />
+                <div className="flex flex-col min-h-screen">
+                    <WebsiteInstructions />
+                    <NotificationComponent />
+                    <NavBar />
+                    <main className="flex-grow min-h-[700px]">
+                        <Outlet />
+                    </main>
+                    <PageFooter />
+                </div>
             </Auth0Provider>
         </AlgoContext.Provider>
     );
