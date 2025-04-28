@@ -13,7 +13,7 @@ interface JwtPayload {
 interface AuthContextType {
     access_token: string | null;
     isAuthenticated: boolean;
-    isAdmin: boolean; // Track admin status
+    isAdmin: boolean;
     login: (username: string, password: string) => Promise<void>;
     logout: () => void;
 }
@@ -30,7 +30,7 @@ function decodeJwtPayload(token: string): JwtPayload {
 
     const payload = parts[1];
 
-    // Base64 decode using atob (built-in in browsers)
+    //Base64 decode
     const decodedPayload = atob(payload);
 
     return JSON.parse(decodedPayload);
@@ -54,8 +54,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             axios.defaults.headers.common['Authorization'] = `Bearer ${token}`; // Attaches the token to every HTTP request
             const decodedToken = decodeJwtPayload(token);
             const permissions = decodedToken.permissions || [];
-            // Check if the user has an admin role or permission
-            setIsAdmin(permissions.includes('access:directory_admin'));
+
+            setIsAdmin(permissions.includes('access:directory_admin')); //Check if the user has an admin permission
         } else {
             localStorage.removeItem('access_token'); // If token is null, remove item access_token from local storage
             delete axios.defaults.headers.common['Authorization'];
@@ -86,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             value={{
                 access_token: token,
                 isAuthenticated: !!token,
-                isAdmin, // Add isAdmin to the provider value
+                isAdmin: isAdmin, //Add isAdmin to the provider value
                 login,
                 logout,
             }}

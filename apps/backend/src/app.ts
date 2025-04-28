@@ -94,6 +94,8 @@ app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
 app.use(API_ROUTES.SCORE, highscoreRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.ASSIGNED, assignedRouter);
+app.use(API_ROUTES.DIRECTORY_EXPORT, checkJwt, directoryRouter);
+app.use(API_ROUTES.DIRECTORY_IMPORT, checkJwt, directoryRouter);
 app.use(API_ROUTES.SERVICEREQS, checkJwt, servicereqsRouter); // checkJwt protects routes from invalid tokens
 app.use(API_ROUTES.DIRECTORY, checkJwt, directoryRouter);
 app.use(API_ROUTES.PATIENT_TRANSPORT, checkJwt, patientTransportRouter);
