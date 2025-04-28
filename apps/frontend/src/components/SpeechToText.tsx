@@ -25,9 +25,10 @@ export default function SpeechToText() {
             for (let i = event.resultIndex; i < event.results.length; i++) {
                 const result = event.results[i];
                 if (result.isFinal) {
-                    setText((prev) => prev + result[0].transcript + ' ');
+                    setText(text + result[0].transcript + ' ');
                 } else {
                     script += result[0].transcript;
+                    setText(script);
                 }
             }
         };
