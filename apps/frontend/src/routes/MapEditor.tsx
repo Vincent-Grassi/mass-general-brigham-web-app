@@ -1,55 +1,55 @@
 import { useState } from 'react';
-import ChestnutMap1Edit from '@/components/Maps/ChestnutMap1Edit.tsx';
-import PatriotMap1Edit from '@/components/Maps/PatriotMap1Edit.tsx';
-import PatriotMap3Edit from '@/components/Maps/PatriotMap3Edit.tsx';
-import PatriotMap4Edit from '@/components/Maps/PatriotMap4Edit.tsx';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import { Button } from '@/components/ui/button.tsx';
-import FaulknerMap1Edit from '@/components/Maps/FaulknerMap1Edit.tsx';
+import MapEditorPage from '@/components/Maps/MapEditorPage';
+import { mapConfigs } from '@/components/Maps/MapEditConfig';
+import InstructionPopups from '@/components/Maps/InstructionPopups';
+import MapConfigProps from '@/components/Maps/MapEditConfig';
 
-const MapEditor = () => {
+const MapEditor: () => JSX.Element = () => {
     const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
     const [floor, setFloor] = useState<number>(1);
+    const [instructionsOpen, setInstructionsOpen] = useState(false);
+
+    // set config based on location and floor
+    const config: MapConfigProps = mapConfigs[selectedLocation!]?.[floor];
 
     return (
         <>
             <div className="pb-2 flex flex-col w-full">
                 <LocationDropdown
-                    onSelect={(value) => {
+                    onSelect={(value: string) => {
                         setSelectedLocation(value);
-                        setFloor(1); // patriot floor 1 is default
+                        setFloor(1); // default
                     }}
                 />
             </div>
             <div className="h-screen flex flex-col w-full">
-                {/* Chestnut */}
-                {selectedLocation === 'chestnut' && (
-                    <div className="w-full h-full">
-                        <ChestnutMap1Edit />
-                    </div>
-                )}
-                {selectedLocation === 'faulkner' && (
-                    <div className="w-full h-full">
-                        <FaulknerMap1Edit />
-                    </div>
-                )}
-                {/* Patriot */}
-                {selectedLocation === 'patriot' && (
+                {selectedLocation && config && (
                     <>
-                        <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
-                            <Button onClick={() => setFloor(1)}>Floor 1</Button>
-                            <Button onClick={() => setFloor(3)}>Floor 3</Button>
-                            <Button onClick={() => setFloor(4)}>Floor 4</Button>
+                        <div className="absolute bottom-10 left-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setInstructionsOpen(true)}>Instructions</Button>
                         </div>
-                        <div className="w-full h-full">
-                            {floor === 1 && <PatriotMap1Edit />}
-                            {floor === 3 && <PatriotMap3Edit />}
-                            {floor === 4 && <PatriotMap4Edit />}
-                        </div>
+                        {selectedLocation === 'patriot' && (
+                            <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                                <Button onClick={(): void => setFloor(1)}>Floor 1</Button>
+                                <Button onClick={(): void => setFloor(3)}>Floor 3</Button>
+                                <Button onClick={(): void => setFloor(4)}>Floor 4</Button>
+                            </div>
+                        )}
+                        <MapEditorPage
+                            overlayImage={config.overlayImage}
+                            center={config.center}
+                            bounds={config.bounds}
+                            floor={floor}
+                            building={config.building}
+                        />
                     </>
                 )}
             </div>
+            <InstructionPopups open={instructionsOpen} onClose={() => setInstructionsOpen(false)} />
         </>
     );
 };
+
 export default MapEditor;

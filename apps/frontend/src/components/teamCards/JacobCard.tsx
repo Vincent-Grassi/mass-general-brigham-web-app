@@ -19,7 +19,7 @@ export function JacobCard() {
                 </div>
             </CardHeader>
             <CardContent>
-                <p> Hi</p>
+                <p>Why don’t programmers like nature? Too many bugs.</p>
             </CardContent>
         </Card>
     )

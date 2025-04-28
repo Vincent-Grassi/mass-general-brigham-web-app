@@ -1,7 +1,7 @@
 import React from 'react';
-import AssignedComponent from "../components/AssignedComponent.tsx";
+import AssignedComponent from '../components/AssignedComponent.tsx';
 
-const AssignedPage = () => {
+const AssignedPage: () => JSX.Element = () => {
     return (
         <div className="p-10">
             <h1>Hello Assigned</h1>

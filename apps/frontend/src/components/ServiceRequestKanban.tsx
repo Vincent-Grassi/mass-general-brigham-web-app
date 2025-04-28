@@ -3,17 +3,18 @@ import { BentoGridItem } from '@/components/ui/bento-grid.tsx';
 import { IconClipboardCopy } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 
-export function ServiceRequestGrid() {
+export function ServiceRequestGrid(): JSX.Element {
     return (
-        <div className="grid grid-cols-4 gap-4 max-w-[1240px] mx-auto ">
-            {items.map((item, i) => (
+        <div className="grid grid-cols-4 gap-6 max-w-[1240px] mx-auto">
+            {items.map((item, i: number) => (
                 <BentoGridItem
                     key={i}
                     title={item.title}
                     description={item.description}
                     header={item.header}
                     icon={item.icon}
-                    className="max-w-[300px] max-h-[300px] text-[#033F73] border-4 rounded-xl border-[#033F73]"
+                    className="max-w-[300px] max-h-[300px] text-primary border-4 rounded-xl border-primary
+                    shadow-lg hover:shadow-lg hover:shadow-gray-400 transform hover:scale-105 transition: all duration-300"
                 />
             ))}
         </div>
@@ -21,9 +22,9 @@ export function ServiceRequestGrid() {
 }
 const items = [
     {
-        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        title: <span className="text-primary">Language Interpreter Request</span>,
         description: (
-            <span className="text-[#033F73]">Request a language interpreter for a patient </span>
+            <span className="text-primary">Request a language interpreter for a patient </span>
         ),
         header: (
             <Link
@@ -34,16 +35,17 @@ const items = [
                     src="/language.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit mt-3"
+                    // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
     {
-        title: <span className="text-[#033F73]">Maintenance Request</span>,
+        title: <span className="text-primary">Maintenance Request</span>,
         description: (
-            <span className="text-[#033F73]">Request maintenance for hospital equipment</span>
+            <span className="text-primary">Request maintenance for hospital equipment</span>
         ),
         header: (
             <Link
@@ -54,15 +56,16 @@ const items = [
                     src="/maintenance.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    //rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
     {
-        title: <span className="text-[#033F73]">Security Request</span>,
-        description: <span className="text-[#033F73]">Request hospital security for help</span>,
+        title: <span className="text-primary">Security Request</span>,
+        description: <span className="text-primary">Request hospital security for help</span>,
         header: (
             <Link
                 to="/security-form"
@@ -72,18 +75,17 @@ const items = [
                     src="/security.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
+                    //rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
     {
-        title: <span className="text-[#033F73]">Sanitation Request</span>,
+        title: <span className="text-primary">Sanitation Request</span>,
         description: (
-            <span className="text-[#033F73]">
-                Request a location in the hospital to be sanitized
-            </span>
+            <span className="text-primary">Request a location in the hospital to be sanitized</span>
         ),
         header: (
             <Link
@@ -94,16 +96,17 @@ const items = [
                     src="/sanitation.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit mt-2"
+                    // rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none
                 />
             </Link>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
     {
-        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        title: <span className="text-primary">Language Interpreter Request</span>,
         description: (
-            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+            <span className="text-primary">Request a language interpreter for a patient</span>
         ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
@@ -111,17 +114,17 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
     {
         // Form some reason I need to set color in span individually and cant do it from the bento item class
-        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        title: <span className="text-primary">Language Interpreter Request</span>,
         description: (
-            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+            <span className="text-primary">Request a language interpreter for a patient</span>
         ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
@@ -129,16 +132,16 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#F2C063]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
     {
-        title: <span className="text-[#033F73]">Language Interpreter Request</span>,
+        title: <span className="text-primary">Language Interpreter Request</span>,
         description: (
-            <span className="text-[#033F73]">Request a language interpreter for a patient</span>
+            <span className="text-primary">Request a language interpreter for a patient</span>
         ),
         header: (
             <div className="w-full h-40 flex items-center justify-center rounded-xl bg-white ">
@@ -146,10 +149,10 @@ const items = [
                     src="/form.png"
                     loading="lazy"
                     alt="Interpreter Request Form"
-                    className="max-h-full max-w-full object-fit  rounded-lg transition-transform duration-300 hover:scale-117 hover:border-0 hover:shadow-none"
+                    className="max-h-full max-w-full object-fit"
                 />
             </div>
         ),
-        icon: <IconClipboardCopy className="h-4 w-4 text-[#033F73]" />,
+        icon: <IconClipboardCopy className="h-4 w-4 text-accent" />,
     },
 ];

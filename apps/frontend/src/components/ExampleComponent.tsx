@@ -11,12 +11,12 @@ const ExampleComponent = () => {
 
     // React useEffect hook — read more here: https://react.dev/reference/react/useEffect
     // This will run on page load
-    useEffect(() => {
+    useEffect((): void => {
         fetchScore();
     }, []);
 
     // Fetches the current score from the backend and updates the corresponding useStates
-    async function fetchScore() {
+    async function fetchScore(): Promise<void> {
         try {
             // Send a GET request to the backend at API_ROUTES.SCORE
             const res = await axios.get(API_ROUTES.SCORE);
@@ -43,15 +43,15 @@ const ExampleComponent = () => {
 
             // Retry the request after a short delay
             // During development, if the frontend loads before the backend, the request will fail
-            setTimeout(() => fetchScore(), 1500);
+            setTimeout((): Promise<void> => fetchScore(), 1500);
         }
     }
 
     // Sends a post request to update the score
-    async function submitScore() {
+    async function submitScore(): Promise<void> {
         try {
             // Build data JSON
-            const data = JSON.stringify({
+            const data: string = JSON.stringify({
                 time: new Date(),
                 score: score,
             });
@@ -78,20 +78,24 @@ const ExampleComponent = () => {
             </div>
             <div className="flex flex-row gap-2">
                 <ExampleButton
-                    onClick={() => setScore(score - 1)}
+                    onClick={(): void => setScore(score - 1)}
                     variant="secondary"
                     disabled={loading}
                 >
                     -
                 </ExampleButton>
                 <ExampleButton
-                    onClick={() => setScore(score + 1)}
+                    onClick={(): void => setScore(score + 1)}
                     variant="secondary"
                     disabled={loading}
                 >
                     +
                 </ExampleButton>
-                <ExampleButton onClick={() => submitScore()} variant="primary" disabled={loading}>
+                <ExampleButton
+                    onClick={(): Promise<void> => submitScore()}
+                    variant="primary"
+                    disabled={loading}
+                >
                     Submit
                 </ExampleButton>
             </div>
