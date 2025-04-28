@@ -48,6 +48,7 @@
     "dotenv": "^16.4.7",
     "dotenv-cli": "^7.4.4",
     "embla-carousel-autoplay": "^8.6.0",
+    "fuse.js": "^7.1.0",
     "leaflet": "^1.9.4",
     "leaflet-imageoverlay-rotated": "^0.2.1",
     "lucide-react": "^0.503.0",
