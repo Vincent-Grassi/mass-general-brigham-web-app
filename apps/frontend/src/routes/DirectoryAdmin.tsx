@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import ImportExportCard from '@/components/ImportExportCard.tsx';
 import AlgoCard from "@/components/AlgoCard.tsx";
+import CreditsCard from "@/components/ui/CreditsCard.tsx";
 
 const DirectoryAdmin: () => JSX.Element = () => {
     const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
@@ -18,6 +19,7 @@ const DirectoryAdmin: () => JSX.Element = () => {
             <div className="flex items-start gap-6 px-10">
                 <ImportExportCard></ImportExportCard>
                 <AlgoCard></AlgoCard>
+                <CreditsCard></CreditsCard>
             </div>
         </div>
     );
