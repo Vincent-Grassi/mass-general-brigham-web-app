@@ -129,7 +129,16 @@ const NavBar = () => {
                                 >
                                     Service Request Log
                                 </NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                    <NavigationMenuLink onClick={() => navigate('/service-request-table')}>
+                                        Table
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/statistics')}>
+                                        Statistics
+                                    </NavigationMenuLink>
+                                </NavigationMenuContent>
                             </NavigationMenuItem>
+
                         </NavigationMenuList>
                     </NavigationMenu>
                 </div>

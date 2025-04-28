@@ -26,6 +26,7 @@ import AboutUs from './routes/AboutUs.tsx';
 import ChestnutHill from './routes/ChestnutHill';
 import Patriot from './routes/Patriot.tsx';
 import Faulkner from './routes/Faulkner';
+import StatisticsPage from "@/routes/StatisticsPage.tsx";
 
 
 const router = createBrowserRouter([
@@ -59,6 +60,7 @@ const router = createBrowserRouter([
             { path: 'chestnut-hill', element: <ChestnutHill /> },
             { path: 'patriot', element: <Patriot /> },
             { path: 'faulkner', element: <Faulkner /> },
+            { path: 'statistics', element: <StatisticsPage /> },
         ],
     },
 ]);

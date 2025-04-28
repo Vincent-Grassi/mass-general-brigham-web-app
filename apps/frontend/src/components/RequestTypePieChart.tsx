@@ -6,30 +6,30 @@ export default function RequestTypePieChart({ data }: { data: InterpreterRow[] }
     const [chartData, setChartData] = React.useState<{ name: string, value: number }[]>([]);
 
     // counts the processed data based off of req type
+
+    // color labeling
+    const PRIORITY_COLORS: Record<string, string> = {
+        Low: "#22c55e",
+        Medium:  "#fbbf24",
+        High:    "#f97316",
+        Emergency: "#ef4444",
+    };
+
     React.useEffect(() => {
-        const requestTypeCounts = data.reduce((acc: { [key: string]: number }, request: InterpreterRow) => {
-            // You can adjust this logic based on how the requestType is structured
-            const requestType = request.languageInterpreter ? "Language Interpreter" :
-                request.security ? "Security" :
-                    request.sanitation ? "Sanitation" :
-                        request.maintenance ? "Maintenance" : "Unknown";
-            acc[requestType] = (acc[requestType] || 0) + 1;
+        const statusCounts = data.reduce((acc: Record<string, number>, req) => {
+            acc[req.status] = (acc[req.status] || 0) + 1;
             return acc;
         }, {});
 
-        const chartData = [
-            { name: "Language Interpreter", value: requestTypeCounts["Language Interpreter"] || 0 },
-            { name: "Security", value: requestTypeCounts["Security"] || 0 },
-            { name: "Sanitation", value: requestTypeCounts["Sanitation"] || 0 },
-            { name: "Maintenance", value: requestTypeCounts["Maintenance"] || 0 },
-            { name: "Unknown", value: requestTypeCounts["Unknown"] || 0 }
-        ];
+        const statuses = ["Unassigned", "Assigned", "Working", "Done"];
+        const newData = statuses.map((name) => ({
+            name,
+            value: statusCounts[name] || 0,
+            color: PRIORITY_COLORS[name] || "#ccc",
+        }));
 
-        setChartData(chartData);
+        setChartData(newData);
     }, [data]);
-
-    // color labeling
-    const COLORS = ["#FFBB28", "#FF8042", "#00C49F", "#0088FE", "#AAAAAA"];
 
     return (
         <div>
@@ -47,7 +47,7 @@ export default function RequestTypePieChart({ data }: { data: InterpreterRow[] }
                         label
                     >
                         {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                            <Cell key={`cell-${index}`} fill={PRIORITY_COLORS[index % PRIORITY_COLORS.length]} />
                         ))}
                     </Pie>
                     <Tooltip />
