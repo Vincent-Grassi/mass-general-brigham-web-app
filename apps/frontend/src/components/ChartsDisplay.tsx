@@ -30,14 +30,19 @@ export default function ChartsDisplay({ data }: ChartsDisplayProps) {
     const priorityData = data.filter((item) => item.priority);
 
     return (
-        <div className="w-full flex flex-col">
-            <div className="w-full max-w-6xl mt-8">
-                {/* tabs foir the three types of stats we want to display */}
-                <Tabs defaultValue="status" className="w-[400px]">
-                    <TabsList>
-                        <TabsTrigger value="status">Status Stats</TabsTrigger>
-                        <TabsTrigger value="requestType">Request Type Stats</TabsTrigger>
-                        <TabsTrigger value="priority">Priority Stats</TabsTrigger>
+        <div className="w-full flex flex-col rounded-md bg-white p-4 border-4 border-primary">
+            <div className="w-full max-w-6xl mt-4">
+                {/* tabs for the three types of stats we want to display */}
+                <h1 className="flex justify-center text-2xl font-bold text-[#122140] mb-6">Service Requests Stats</h1>
+                <Tabs defaultValue="status"
+                      className="w-full">
+                    <TabsList className="flex justify-items-start">
+                        <TabsTrigger className="border-2 border-secondary hover:bg-secondary hover:text-primary"
+                                     value="status">Status Stats</TabsTrigger>
+                        <TabsTrigger className="border-2 border-secondary hover:bg-secondary hover:text-primary"
+                                     value="requestType">Request Type Stats</TabsTrigger>
+                        <TabsTrigger className="border-2 border-secondary hover:bg-secondary hover:text-primary"
+                                     value="priority">Priority Stats</TabsTrigger>
                     </TabsList>
 
                     <div className="mt-4">

@@ -447,7 +447,7 @@ export default function InterpreterDataTable() {
     return (
         <ProtectedRoute>
             <div className="w-full flex justify-center">
-                <div className="w-full max-w-6xl">
+                <div className="w-full max-w-7xl p-10">
                     <div className="flex items-center justify-between py-4">
                         {/* filter and status */}
                         <div className="flex items-center space-x-3">
@@ -684,14 +684,14 @@ export default function InterpreterDataTable() {
                             }}
                             onMouseLeave={handleClosePopup}
                         >
-                            <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
+                            <Card className="w-[380px] shadow-lg rounded-md bg-white border-2 border-primary">
                                 <CardHeader className="text-center">
                                     <CardTitle className="text-2xl font-semibold">Request Information</CardTitle>
                                 </CardHeader>
-                                <hr className="border-t-2 border-primary my-2" />
+                                <hr className="border-t-2 border-primary" />
 
                                 {/* Shared Fields Section */}
-                                <CardContent className="space-y-4">
+                                <CardContent className="space-y-2">
                                     <div className="space-y-2">
                                         <p className="font-medium text-lg">
                                             <span>Employee:</span> {popupData.employeeName}
@@ -1007,7 +1007,7 @@ export default function InterpreterDataTable() {
                         </div>
                     </div>
                 </div>
-                <div >
+                <div className="p-8" >
                     <ChartsDisplay data={data} />
                 </div>
             </div>
