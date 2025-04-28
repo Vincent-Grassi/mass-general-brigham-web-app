@@ -4933,11 +4933,30 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/google-maps", [\
+      ["npm:4.0.0", {\
+        "packageLocation": "./.yarn/cache/@types-google-maps-npm-4.0.0-be082562af-f0cbfd59a1.zip/node_modules/@types/google-maps/",\
+        "packageDependencies": [\
+          ["@types/google-maps", "npm:4.0.0"],\
+          ["google-maps", "npm:4.3.3"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/google.maps", [\
       ["npm:3.58.1", {\
         "packageLocation": "./.yarn/cache/@types-google.maps-npm-3.58.1-df719add21-0247c61d2a.zip/node_modules/@types/google.maps/",\
         "packageDependencies": [\
           ["@types/google.maps", "npm:3.58.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/googlemaps", [\
+      ["npm:3.43.3", {\
+        "packageLocation": "./.yarn/cache/@types-googlemaps-npm-3.43.3-939f03d9ce-7ad03a8107.zip/node_modules/@types/googlemaps/",\
+        "packageDependencies": [\
+          ["@types/googlemaps", "npm:3.43.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -8453,6 +8472,7 @@ const RAW_RUNTIME_STATE =
           ["@tsparticles/engine", "npm:3.8.1"],\
           ["@tsparticles/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:3.0.0"],\
           ["@tsparticles/slim", "npm:3.8.1"],\
+          ["@types/google-maps", "npm:4.0.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -8699,6 +8719,16 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/cache/globals-npm-14.0.0-5fc3d8d5da-b96ff42620.zip/node_modules/globals/",\
         "packageDependencies": [\
           ["globals", "npm:14.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["google-maps", [\
+      ["npm:4.3.3", {\
+        "packageLocation": "./.yarn/cache/google-maps-npm-4.3.3-2c068ee7fe-f1d41e97a3.zip/node_modules/google-maps/",\
+        "packageDependencies": [\
+          ["google-maps", "npm:4.3.3"],\
+          ["@types/googlemaps", "npm:3.43.3"]\
         ],\
         "linkType": "HARD"\
       }]\

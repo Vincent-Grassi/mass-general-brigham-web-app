@@ -1,24 +1,40 @@
 import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
-
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-// Holds the data associated with logging through JWT
+// Define the structure of the JWT payload
+interface JwtPayload {
+    sub: string; // User's unique identifier
+    exp: number; // Expiration time
+    permissions: string[]; // Array of permissions
+}
+
+// Define the context type with the new isAdmin field
 interface AuthContextType {
     access_token: string | null;
     isAuthenticated: boolean;
-    admin: boolean;
+    isAdmin: boolean; // Track admin status
     login: (username: string, password: string) => Promise<void>;
     logout: () => void;
 }
 
-interface DecodedToken {
-    permissions: string[];
-    exp: number;
-}
-
-// Creates the context with data from AuthContextType with default value undefinde
+// Creates the context with data from AuthContextType with default value undefined
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// Function to decode the JWT and extract user data like permissions
+function decodeJwtPayload(token: string): JwtPayload {
+    const parts = token.split('.');
+    if (parts.length !== 3) {
+        throw new Error('Invalid JWT');
+    }
+
+    const payload = parts[1];
+
+    // Base64 decode using atob (built-in in browsers)
+    const decodedPayload = atob(payload);
+
+    return JSON.parse(decodedPayload);
+}
 
 /**
  * AuthContext provider that wraps all functions with the data
@@ -27,37 +43,25 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
     // UseState to set token value, initially null
-    const [token, setToken] = useState<string | null>(
-        () => localStorage.getItem('access_token') // Gets access_token from local storage if user has signed in
-    );
+    const [token, setToken] = useState<string | null>(() => localStorage.getItem('access_token'));
 
-    const [hasAdminPermission, setHasAdminPermission] = useState<boolean>(false);
+    // New state for admin status
+    const [isAdmin, setIsAdmin] = useState<boolean>(false);
 
     useEffect(() => {
         if (token) {
             localStorage.setItem('access_token', token); // Sets local storage item access_token to token if not null
-            axios.defaults.headers.common['Authorization'] = `Bearer ${token}`; // Attaches the token to every http request so checkJwt can access the token data for backend app.use(ROUTE, checkJWT, exampleRoute)
-            checkAdminPermissions(token);
+            axios.defaults.headers.common['Authorization'] = `Bearer ${token}`; // Attaches the token to every HTTP request
+            const decodedToken = decodeJwtPayload(token);
+            const permissions = decodedToken.permissions || [];
+            // Check if the user has an admin role or permission
+            setIsAdmin(permissions.includes('access:directory_admin'));
         } else {
-            localStorage.removeItem('access_token'); // If token is null it removes item access_token from local storage
+            localStorage.removeItem('access_token'); // If token is null, remove item access_token from local storage
             delete axios.defaults.headers.common['Authorization'];
+            setIsAdmin(false); // Reset admin status if no token
         }
     }, [token]);
-
-    const checkAdminPermissions = (token: string) => {
-        try {
-            const decodedToken = jwtDecode<DecodedToken>(token);
-            const permissions = decodedToken.permissions;
-            if (permissions.includes('access:directory_admin')) {
-                setHasAdminPermission(true);
-            } else {
-                setHasAdminPermission(false);
-            }
-        } catch (error) {
-            console.log(error);
-            setHasAdminPermission(false);
-        }
-    };
 
     /**
      * Login function that posts the username and password to backend to be authorized
@@ -66,7 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
      */
     const login = async (username: string, password: string) => {
         const resp = await axios.post(API_ROUTES.AUTHENTICATOR, { username, password });
-        setToken(resp.data.access_token);
+        setToken(resp.data.access_token); // Set token on successful login
     };
 
     /**
@@ -76,13 +80,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setToken(null);
     };
 
-    // Retruns provider with functions and data
+    // Returns provider with functions and data
     return (
         <AuthContext.Provider
             value={{
                 access_token: token,
                 isAuthenticated: !!token,
-                admin: hasAdminPermission,
+                isAdmin, // Add isAdmin to the provider value
                 login,
                 logout,
             }}
@@ -93,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 /**
- * functions containing the context for Authorization
+ * Function to access the context for Authorization
  */
 export function useAuth() {
     const ctx = useContext(AuthContext);
