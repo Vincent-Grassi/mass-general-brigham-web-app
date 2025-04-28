@@ -99,6 +99,14 @@ const Directory = () => {
             setCheckInID('2');
             setEndFloor(depID);
         }
+        if (selectedLocation === 'main' && depID) {
+            setFloor(1);
+
+            setStartID('24');
+            setParkingID('29');
+            setCheckInID('2');
+            setEndFloor(depID);
+        }
     };
 
     const dropDownSubmit = (location: string) => {
