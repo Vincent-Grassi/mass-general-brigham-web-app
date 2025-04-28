@@ -31,7 +31,7 @@ const Faulkner: () => JSX.Element = () => {
         <div className="bg-background flex flex-row p-4 gap-4">
             {/*//left side of screen with list of departments*/}
             <div className="flex flex-col w-[20%] min-h-screen">
-                <ScrollArea className="bg-secondary p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[85vh]">
+                <ScrollArea className="bg-white p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[85vh]">
                     <h2 className="text-lg font-bold text-center text-primary mb-4">Departments</h2>
                     <div className="flex flex-col gap-2">
                         {departments.map((dept: string) => (
@@ -62,7 +62,7 @@ const Faulkner: () => JSX.Element = () => {
                             />
                         </div>
                     ) : (
-                        <div className="relative rounded-lg w-full min-h-[800px] bg-background border">
+                        <div className="relative rounded-lg w-full min-h-[800px] bg-background">
                             {/*<FlickeringGrid*/}
                             {/*    className="z-0 absolute inset-0 size-full"*/}
                             {/*    squareSize={10}*/}
@@ -84,24 +84,24 @@ const Faulkner: () => JSX.Element = () => {
                                     <p>
                                         <strong>Address:</strong><br />
                                         850 Boylston Street<br />
-                                        Chestnut Hill, MA 02467
+                                        Chestnut Hill, MA 02467 <br />
                                     </p>
                                     <p>
                                         <strong>Phone:</strong><br />
-                                        800-294-9999
+                                        800-294-9999 <br />
                                     </p>
                                     <p>
                                         <strong>Hours of Operation:</strong><br />
-                                        Monday–Friday: 8:00 AM – 5:30 PM<br />
-                                        Saturday–Sunday: CLOSED
+                                        Monday–Friday: 8:00 AM – 5:30 PM <br />
+                                        Saturday–Sunday: CLOSED <br />
                                     </p>
                                     <p>
-                                        <strong>Parking Information:</strong><br />
-                                        Free on-site parking. Valet service available weekdays.
+                                        <strong>Parking Information:</strong> <br />
+                                        Free on-site parking. Valet service available weekdays. <br />
                                     </p>
                                     <p>
-                                        <strong>Directions:</strong><br />
-                                        Accessible via MBTA Bus 60 or driving via Route 9.
+                                        <strong>Directions:</strong> <br />
+                                        Use our Navigation Page to help find your way there! <br />
                                     </p>
                                 </div>
                             </div>

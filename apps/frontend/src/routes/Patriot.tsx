@@ -28,11 +28,13 @@ const Patriot: () => JSX.Element = () => {
     }, []);
 
     return (
-        <div className="bg-background flex flex-row p-4 gap-4">
+        <div className="bg-background flex flex-row mt-5 p-4 gap-4">
             {/*//left side of screen with list of departments*/}
-            <div className="flex flex-col w-[20%] min-h-screen">
-                <ScrollArea className="bg-secondary p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[85vh]">
-                    <h2 className="text-lg font-bold text-center text-primary mb-4">Departments</h2>
+            <div className="bg-white p-4 rounded-lg border-2 border-primary flex flex-col items-center">
+                <div className="bg-primary text-white font-semibold text-md px-6 py-2 rounded-full mb-4">
+                    Departments
+                </div>
+                <ScrollArea className="p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[120vh] border-primary border-2 bg-white">
                     <div className="flex flex-col gap-2">
                         {departments.map((dept: string) => (
                             <div
@@ -62,7 +64,7 @@ const Patriot: () => JSX.Element = () => {
                             />
                         </div>
                     ) : (
-                        <div className="relative rounded-lg w-full min-h-[800px] bg-background border">
+                        <div className="relative rounded-lg w-full min-h-[800px] bg-background">
                             <div className="p-6">
                                 <div className="text-xl text-primary">
                                     <h1 className="text-5xl font-bold text-[#122140] mb-5">

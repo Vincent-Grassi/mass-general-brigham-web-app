@@ -43,7 +43,7 @@ const LocationDropdown: React.FC<LocationDropdownProps> = ({
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="bg-[#033F73] text-white shadow-sm border-[3px] border-[#F2C063] hover:bg-[#F2C063] hover:text-black rounded-lg">
+            <DropdownMenuTrigger className="bg-primary text-white shadow-sm border-[3px] border-[#F2C063] hover:bg-[#F2C063] hover:text-black rounded-lg">
                 <div className="p-5">{label}</div>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-full z-50">
