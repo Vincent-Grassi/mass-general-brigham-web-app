@@ -33,3 +33,14 @@ export async function getEdges(building: string) {
         console.error('Error fetching edges:', error);
     }
 }
+
+export async function getDepartmentOfBuilding(building: string, department: string) {
+    try {
+        const response = await axios.get(API_ROUTES.GRAPH + '/DepartmentOfBuilding', {
+            params: { building: building, department: department },
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching department node ', building, department, ':', error);
+    }
+}

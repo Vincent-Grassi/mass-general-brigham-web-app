@@ -22,6 +22,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import Directions from '@/components/Directions';
 import { PathContext, PointContext } from '@/components/contexts/context';
 import { path } from '@/components/contexts/context.type';
+import { getDepartmentOfBuilding } from '@/components/backend/graph.ts';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -48,8 +49,8 @@ const Directory = () => {
             if (!response.ok) throw new Error('Failed to fetch departments');
             const full = await fullresponse.json();
             const data = await response.json();
-            console.log(location, data);
-            console.log(full);
+            // console.log(location, data);
+            // console.log(full);
             setDepartments(data);
             setDestination(full[0].address); // Set the address for the destination
         } catch (err) {
@@ -69,102 +70,18 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const combinedLookup = [
-        // Faulkner
-        { name: 'Admitting/Registration', building: 'faulkner', id: '3' },
-        { name: 'Atrium Café', building: 'faulkner', id: '1' },
-        { name: 'Audiology', building: 'faulkner', id: '7' },
-        { name: 'Blood Drawing Lab', building: 'faulkner', id: '7' },
-        { name: 'Cardiac Rehab', building: 'faulkner', id: '7' },
-        { name: 'Emergency Department', building: 'faulkner', id: '9' },
-        { name: 'Emergency Entrance', building: 'faulkner', id: '10' },
-        { name: 'Endoscopy', building: 'faulkner', id: '16' },
-        { name: 'Information', building: 'faulkner', id: '3' },
-        { name: 'MRI/CT', building: 'faulkner', id: '5' },
-        { name: 'Patient Finances', building: 'faulkner', id: '3' },
-        { name: 'Pre-Admittance Screening', building: 'faulkner', id: '14' },
-        { name: 'Pulmonary Lab', building: 'faulkner', id: '14' },
-        { name: 'Radiology', building: 'faulkner', id: '6' },
-        { name: 'Special Testing', building: 'faulkner', id: '7' },
-        { name: 'Taiclet Family Center', building: 'faulkner', id: '17' },
-        { name: 'Valet Parking', building: 'faulkner', id: '12' },
-        { name: 'Vascular Lab', building: 'faulkner', id: '19' },
-        { name: 'Dialysis', building: 'faulkner', id: '27' },
-        { name: 'Common Health Marketing Philanthropy', building: 'faulkner', id: '34' },
-        { name: 'Radiology Admin', building: 'faulkner', id: '32' },
+    const handlePath = async (location: string) => {
+        // const depID = combinedLookup.find(
+        //     (e) => e.name === location && e.building === selectedLocation
+        // );
+        const node = await getDepartmentOfBuilding(selectedLocation, location);
+        const depID = node.id;
 
-        // Patriot
-        { name: 'Nutrition', building: 'patriot', id: '1' },
-        { name: 'Pain Management', building: 'patriot', id: '1' },
-        { name: 'Physiatry', building: 'patriot', id: '1' },
-        { name: 'Electromyography', building: 'patriot', id: '1' },
-        { name: 'Pulmonary Function Testing', building: 'patriot', id: '1' },
-        { name: 'Day Surgery Center', building: 'patriot', id: '1' },
-        { name: 'Sports Medicine Center', building: 'patriot', id: '1' },
-        { name: 'Surgical Specialities', building: 'patriot', id: '1' },
-        { name: 'Orthopaedics', building: 'patriot', id: '1' },
-        { name: 'Rehabilitation Services', building: 'patriot', id: '1' },
-        { name: 'Blood Draw/Phlebotomy', building: 'patriot', id: '12' },
-        { name: 'Pharmacy', building: 'patriot', id: '13' },
-        { name: 'Radiology', building: 'patriot', id: '14' },
-        { name: 'Cardiovascular Services', building: 'patriot', id: '5' },
-        { name: 'Urology', building: 'patriot', id: '5' },
-        { name: 'Urgent Care', building: 'patriot', id: '4' },
-        { name: 'Blood Draw/Phlebotomy', building: 'patriot', id: '37' },
-        { name: 'Community Room', building: 'patriot', id: '38' },
-        { name: 'Primary Care', building: 'patriot', id: '39' },
-        { name: 'Allergy/Immunology', building: 'patriot', id: '29' },
-        { name: 'Cardiac Arrhythmia', building: 'patriot', id: '29' },
-        { name: 'Dermatology', building: 'patriot', id: '29' },
-        { name: 'Endocrinology', building: 'patriot', id: '29' },
-        { name: 'Gastroenterology', building: 'patriot', id: '29' },
-        { name: 'Kidney Medicine', building: 'patriot', id: '29' },
-        { name: 'Neurology', building: 'patriot', id: '29' },
-        { name: 'Neurosurgery', building: 'patriot', id: '29' },
-        { name: 'Ophthalmology', building: 'patriot', id: '29' },
-        { name: 'Optometry', building: 'patriot', id: '29' },
-        { name: 'Pulmonology', building: 'patriot', id: '29' },
-        { name: 'Rheumatology', building: 'patriot', id: '29' },
-        { name: 'Vein Care', building: 'patriot', id: '29' },
-        { name: 'Womens Health', building: 'patriot', id: '29' },
-
-        // Chestnut
-        { name: 'Allergy and Clinical Immunology', building: 'chestnut', id: '3' },
-        { name: 'Backup Child Care Center', building: 'chestnut', id: '3' },
-        {
-            name: 'Brigham Obstetrics and Gynecology Group',
-            building: 'chestnut',
-            id: 'Brigham Obstetrics and Gynecology Group',
-        },
-        { name: 'Brigham Physicians Group', building: 'chestnut', id: '3' },
-        { name: 'Brigham Psychiatric Specialities', building: 'chestnut', id: '3' },
-        { name: 'Center for Pain Medicine', building: 'chestnut', id: '3' },
-        { name: "Crohn's and Colitis Center", building: 'chestnut', id: '3' },
-        { name: 'Endoscopy Center', building: 'chestnut', id: '3' },
-        {
-            name: "Gretchen S. and Edward A. Fish Center for Women's Health",
-            building: 'chestnut',
-            id: '3',
-        },
-        { name: 'Laboratory', building: 'chestnut', id: 'Laboratory' },
-        { name: 'Multi-Speciality Clinic', building: 'chestnut', id: 'Multi-Speciality Clinic' },
-        { name: 'Osher Clinical Center for Integrative Health', building: 'chestnut', id: '3' },
-        { name: 'Patient Financial Services', building: 'chestnut', id: '3' },
-        { name: 'Pharmacy', building: 'chestnut', id: '3' },
-        { name: 'Radiology', building: 'chestnut', id: '3' },
-        { name: 'Radiology, MRI/CT scan', building: 'chestnut', id: 'Radiology, MRI/CT scan' },
-        { name: 'Rehabilitation Services', building: 'chestnut', id: '3' },
-    ];
-
-    const handlePath = (location: string) => {
-        const depID = combinedLookup.find(
-            (e) => e.name === location && e.building === selectedLocation
-        );
         if (selectedLocation === 'patriot' && depID) {
             setStartID('1');
             setParkingID('41');
             setCheckInID('3');
-            setEndFloor(depID.id);
+            setEndFloor(depID);
         }
         if (selectedLocation === 'chestnut' && depID) {
             setFloor(1);
@@ -172,7 +89,7 @@ const Directory = () => {
             setStartID('20');
             setParkingID('22');
             setCheckInID('3');
-            setEndFloor(depID.id);
+            setEndFloor(depID);
         }
         if (selectedLocation === 'faulkner' && depID) {
             setFloor(1);
@@ -180,7 +97,7 @@ const Directory = () => {
             setStartID('24');
             setParkingID('29');
             setCheckInID('2');
-            setEndFloor(depID.id);
+            setEndFloor(depID);
         }
     };
 
