@@ -32,8 +32,6 @@ export function EmployeeDropDown({ value, onChange }: EmployeeDropDownProps) {
     const [open, setOpen] = React.useState(false);
     const [employeeList, setEmployeeList] = useState<Employee[]>([]);
 
-    console.log("Dropdown sees value:", value);
-
     useEffect(() => {
         axios.get(API_ROUTES.EMPLOYEE).then((res) => {
             setEmployeeList(res.data); // <-- no map needed

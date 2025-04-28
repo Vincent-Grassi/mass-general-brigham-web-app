@@ -60,9 +60,10 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
                         <FormLabel className="pb-1">Directory</FormLabel>
                         <FormControl>
                             <LocationDepartmentSelector
-                                onChange={(hosp, dept) => {
+                                onChange={(hosp, dept, roomNum) => {
                                     form.setValue('hospital', hosp);
                                     form.setValue('department', dept);
+                                    form.setValue('roomNum', roomNum);
                                 }}
                             />
                         </FormControl>
@@ -86,7 +87,14 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
     },
 
     // Room Number Field
-    { type: 'input',    name: 'roomNum',      label: 'Room Number' },
+    { type: 'custom',    name: 'roomNum',      render: (form) => (
+            <FormField
+                control={form.control}
+                name="roomNum"
+                render={({ field }) => <input type="hidden" {...field} />}
+            />
+        ),
+    },
 
     // Request Time Field
     {

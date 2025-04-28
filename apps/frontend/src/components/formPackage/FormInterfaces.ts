@@ -6,7 +6,7 @@ import axios from 'axios';
 // Service Request Interface
 export interface ServiceReq {
     id?: number;
-    roomNum: number;
+    roomNum: string;
     employeeID?: string;
     creator?: Employee;
     assigneeID?: string;
