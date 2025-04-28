@@ -30,7 +30,7 @@ const ChestnutHill: () => JSX.Element = () => {
         <div className="bg-background flex flex-row p-4 gap-4">
             {/*//left side of screen with list of departments*/}
             <div className="flex flex-col w-[20%] min-h-screen">
-                <ScrollArea className="bg-secondary p-4 flex justify-center rounded-lg overflow-auto mt-3">
+                <ScrollArea className="bg-secondary p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[85vh]">
                 <h2 className="text-lg font-bold text-center text-primary mb-4">Departments</h2>
                     <div className="flex flex-col gap-2">
                         {departments.map((dept: string) => (
@@ -65,42 +65,41 @@ const ChestnutHill: () => JSX.Element = () => {
                         (
                         <div className="relative rounded-lg w-full min-h-[800px]">
                             <div className="p-6">
-                            <div className="text-xl text-primary">
-                                <h1 className="text-5xl font-bold text-[#122140] mb-5">
-                                    Mass General Brigham Healthcare Center (Chestnut Hill)
-                                </h1>
-                                <img
-                                    src="/chestnuthillPic.jpg"
-                                    alt="Chestnut Hill"
-                                    className="w-full h-100 object-cover mb-3"
-                                />
-                                <p>
-                                    <strong>Address:</strong><br />
-                                    850 Boylston Street<br />
-                                    Chestnut Hill, MA 02467
-                                </p>
-                                <p>
-                                    <strong>Phone:</strong><br />
-                                    800-294-9999
-                                </p>
-                                <p>
-                                    <strong>Hours of Operation:</strong><br />
-                                    Monday–Friday: 8:00 AM – 5:30 PM<br />
-                                    Saturday–Sunday: CLOSED
-                                </p>
-                                <p>
-                                    <strong>Parking Information:</strong><br />
-                                    Free on-site parking. Valet service available weekdays.
-                                </p>
-                                <p>
-                                    <strong>Directions:</strong><br />
-                                    Accessible via MBTA Bus 60 or driving via Route 9.
-                                </p>
+                                <div className="text-xl text-primary">
+                                    <h1 className="text-5xl font-bold text-[#122140] mb-5">
+                                        Mass General Brigham Healthcare Center (Chestnut Hill)
+                                    </h1>
+                                    <img
+                                        src="/chestnuthillPic.jpg"
+                                        alt="Chestnut Hill"
+                                        className="w-full h-100 object-cover mb-3"
+                                    />
+                                    <p>
+                                        <strong>Address:</strong><br />
+                                        850 Boylston Street<br />
+                                        Chestnut Hill, MA 02467
+                                    </p>
+                                    <p>
+                                        <strong>Phone:</strong><br />
+                                        800-294-9999
+                                    </p>
+                                    <p>
+                                        <strong>Hours of Operation:</strong><br />
+                                        Monday–Friday: 8:00 AM – 5:30 PM<br />
+                                        Saturday–Sunday: CLOSED
+                                    </p>
+                                    <p>
+                                        <strong>Parking Information:</strong><br />
+                                        Free on-site parking. Valet service available weekdays.
+                                    </p>
+                                    <p>
+                                        <strong>Directions:</strong><br />
+                                        Accessible via MBTA Bus 60 or driving via Route 9.
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                        </div>
-                    )
-                    }
+                        )}
                 </div>
             </div>
         </div>
