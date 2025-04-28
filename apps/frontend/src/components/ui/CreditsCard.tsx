@@ -14,23 +14,23 @@ import {Button} from "@/components/ui/button";
 const CreditsCard:() => JSX.Element = () => {
     const navigate: NavigateFunction = useNavigate();
     return(
-        <Card>
+        <Card className="w-70">
             <CardHeader>
-                <CardTitle>Take a Look at Our Credits Page</CardTitle>
-                <CardDescription>Interested about of website? Visit our credits page to learn more and view all of the software tools, libraries, and frameworks that our website has incorporated.</CardDescription>
+                <CardTitle>Visit Our Credits Page</CardTitle>
+                <CardDescription>Interested about of website? Learn more and view all of the software tools, libraries, and frameworks that our website has incorporated.</CardDescription>
             </CardHeader>
             <CardContent>
                 <img
                     src="/shadcn-logo.png"
                     alt="Shadcn Logo"
-                    className="w-full h-36 object-cover"
+                    className="w-70 h-20 object-cover"
                 />
             </CardContent>
             <CardContent>
                 <img
                     src="/tailwindcss-logo.png"
                     alt="Tailwindcss Logo"
-                    className="w-full h-36 object-cover"
+                    className="w-full h-10 object-cover"
                 />
             </CardContent>
             <CardFooter>

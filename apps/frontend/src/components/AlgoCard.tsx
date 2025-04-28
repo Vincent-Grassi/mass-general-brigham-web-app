@@ -26,7 +26,7 @@ const AlgoCard: () => JSX.Element = () => {
     }, [isLoading, isAuthenticated, loginWithRedirect]);
 
     return (
-            <Card className="w-[700px]">
+            <Card className="w-150 ml-5">
                 <CardHeader>
                     <CardTitle>Pathfinding Algorithm Settings</CardTitle>
                     <CardDescription>
@@ -45,7 +45,7 @@ const AlgoCard: () => JSX.Element = () => {
                                         setSelectedAlgo('Dijkstra');
                                     }}
                                 />
-                                <Label htmlFor="Dijkstra" className="text-lg text-primary">Dijkstra</Label>
+                                <Label htmlFor="Dijkstra" className="text-base text-primary">Dijkstra</Label>
                             </div>
                             <div className="flex items-center space-x-3">
                                 <RadioGroupItem
@@ -56,9 +56,9 @@ const AlgoCard: () => JSX.Element = () => {
                                         setSelectedAlgo('BFS');
                                     }}
                                 />
-                                <Label htmlFor="BFS" className="text-lg text-primary">BFS</Label>
+                                <Label htmlFor="BFS" className="text-base text-primary">BFS</Label>
                             </div>
-                            <div className="flex items-center space-x-3">
+                            <div className="flex justify-items-start space-x-3">
                                 <RadioGroupItem
                                     value="DFS"
                                     id="DFS"
@@ -67,7 +67,7 @@ const AlgoCard: () => JSX.Element = () => {
                                         setSelectedAlgo('DFS');
                                     }}
                                 />
-                                <Label htmlFor="DFS" className="text-lg text-primary">DFS</Label>
+                                <Label htmlFor="DFS" className="text-base text-primary">DFS</Label>
                             </div>
                         </RadioGroup>
                     </div>
