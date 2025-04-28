@@ -25,7 +25,8 @@ model Employee {
   department String
   language   String
 
-  ServiceReq ServiceReq[]
+  createdServiceReqs  ServiceReq[] @relation("Creator")
+  assignedServiceReqs ServiceReq[] @relation("Assignee")
 }
 
 model ServiceReq {
@@ -33,12 +34,17 @@ model ServiceReq {
   department  String
   roomNum     Int
   requestTime DateTime
-  employeeID  String?
-  employee    Employee? @relation(fields: [employeeID], references: [id])
   comments    String?
   status      String
   priority    String
   hospital    String
+
+  employeeID   String?
+  creator     Employee? @relation("Creator", fields: [employeeID], references: [id])
+
+  assigneeID  String?
+  assignee    Employee? @relation("Assignee", fields: [assigneeID], references: [id])
+
 
   audioVisualRequest AudioVisualRequest?
 

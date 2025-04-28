@@ -5,7 +5,7 @@ import { FormField, FormItem, FormLabel, FormControl } from '@/components/ui/for
 import { useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 export function EmployeeIDField() {
-    const { user} = useAuth0();
+    const { user } = useAuth0();
     const { setValue, control } = useFormContext();
 
     useEffect(() => {

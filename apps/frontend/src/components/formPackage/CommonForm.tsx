@@ -12,6 +12,7 @@ import { z } from 'zod';
 import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {EmployeeIDField} from "@/components/formPackage/EmployeeID.tsx";
+import { EmployeeDropDown} from "@/components/formPackage/EmployeeDropDown.tsx";
 
 // Common schema using shared values from service request to populate the form
 export const commonSchema = z.object({
@@ -21,6 +22,7 @@ export const commonSchema = z.object({
     roomNum:      z.string(),
     requestTime:  z.date(),
     status:       z.string(),
+    assigneeID:     z.string().optional(),
     comments:     z.string().optional(),
     hospital:     z.string().min(1),
 });
@@ -34,6 +36,7 @@ export const commonDefaults: Partial<CommonFormValues> = {
     roomNum:     '',
     requestTime: new Date(),
     status:      '',
+    assigneeID:   '',
     comments:    '',
     hospital:    '',
 };
@@ -168,5 +171,27 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
             </div>
         )
     },
+
+    {type: 'custom',       name: 'assigneeID',   render: (form) => (
+            <FormField
+                control={form.control}
+                name="assigneeID"
+                render={({ field }) => (
+                    <FormItem>
+                        <FormLabel className="pb-1">Assigned Employee</FormLabel>
+                        <FormControl>
+                            <EmployeeDropDown
+                                value={field.value}
+                                onChange={(employeeID) => {
+                                    console.log("Selected EmployeeID:", employeeID);
+                                    field.onChange(employeeID ?? "");
+                                }}
+                            />
+                        </FormControl>
+                    </FormItem>
+                )}
+            />
+        )},
+
     { type: 'textarea',    name: 'comments',      label: 'Comments' }
 ];

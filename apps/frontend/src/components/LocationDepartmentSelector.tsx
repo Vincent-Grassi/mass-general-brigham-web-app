@@ -8,6 +8,22 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import {
+    Command,
+    CommandEmpty,
+    CommandGroup,
+    CommandInput,
+    CommandItem,
+    CommandList,
+} from "@/components/ui/command"
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@/components/ui/popover"
+import { Check, ChevronsUpDown } from "lucide-react"
 
 interface LocationDepartmentSelectorsProps {
     onChange?: (location: string, department: string) => void;
@@ -90,18 +106,44 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
             </Select>
 
             {/* Department Selector */}
-            <Select value={department} onValueChange={setDepartment} disabled={!location}>
-                <SelectTrigger className="border border-gray-300 rounded p-2">
-                    <SelectValue placeholder="Select a department" />
-                </SelectTrigger>
-                <SelectContent>
-                    {departments.map((dept, index) => (
-                        <SelectItem key={index} value={dept}>
-                            {dept}
-                        </SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
+            <Popover>
+                <PopoverTrigger asChild>
+                    <Button
+                        variant="ghost"
+                        role="combobox"
+                        disabled={!location}
+                        className="w-full h-10 justify-between border border-gray-300 rounded px-3 py-2 text-sm"
+                    >
+                        {department || "Select a department"}
+                        <ChevronsUpDown className="ml-2 h-4 w-4 opacity-50" />
+                    </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-[300px] p-0">
+                    <Command>
+                        <CommandInput placeholder="Search department..." />
+                        <CommandList>
+                            <CommandEmpty>No department found.</CommandEmpty>
+                            <CommandGroup>
+                                {departments.map((dept) => (
+                                    <CommandItem
+                                        key={dept}
+                                        value={dept}
+                                        onSelect={(currentValue) => {
+                                            setDepartment(currentValue);
+                                        }}
+                                    >
+                                        {dept}
+                                        <Check className={cn(
+                                            "ml-auto",
+                                            department === dept ? "opacity-100" : "opacity-0"
+                                        )} />
+                                    </CommandItem>
+                                ))}
+                            </CommandGroup>
+                        </CommandList>
+                    </Command>
+                </PopoverContent>
+            </Popover>
         </div>
     );
 }

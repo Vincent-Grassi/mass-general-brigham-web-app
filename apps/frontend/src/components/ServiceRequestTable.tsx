@@ -69,6 +69,7 @@ import {
     Sanitation,
     Maintenance,
     MedicalEquipmentDelivery,
+    Employee
 } from '@/components/formPackage/FormInterfaces.ts';
 import axios from 'axios';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -91,6 +92,7 @@ export type InterpreterRow = {
     sanitation?: Sanitation;
     maintenance?: Maintenance;
     equipment?: MedicalEquipmentDelivery;
+    assignee?: Employee
 };
 
 // status button filtering functionality
@@ -238,7 +240,7 @@ export default function InterpreterDataTable() {
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
                     id: String(index),
                     key: String(item.id),
-                    employeeName: item.employee?.firstName || 'Unknown',
+                    employeeName: item.creator?.firstName || "Unknown",
                     roomNumber: String(item.roomNum),
                     department: item.department,
                     comments: item.comments,
@@ -251,6 +253,7 @@ export default function InterpreterDataTable() {
                     sanitation: item.sanitation,
                     maintenance: item.maintenance,
                     equipment: item.equipment,
+                    assignee: item.assignee,
                 }));
                 setData(formatted);
             } catch (err) {

@@ -8,7 +8,9 @@ export interface ServiceReq {
     id?: number;
     roomNum: number;
     employeeID?: string;
-    employee?: Employee;
+    creator?: Employee;
+    assigneeID?: string;
+    assignee?: Employee;
     requestTime: Date;
     comments?: string;
     priority: string;
@@ -24,6 +26,7 @@ export interface ServiceReq {
 
 // Employee Interface
 export interface Employee {
+    id: string;
     firstName: string;
     lastName: string;
     department: string;
