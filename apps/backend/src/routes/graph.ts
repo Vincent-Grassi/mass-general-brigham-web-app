@@ -45,6 +45,29 @@ router.get('/nodesOfBuilding', async (req: Request, res: Response) => {
         res.status(500);
     }
 });
+router.get('/DepartmentOfBuilding', async (req: Request, res: Response) => {
+    try {
+        const building = String(req.query.building);
+        const department = String(req.query.department);
+        const node = await PrismaClient.nodes.findFirst({
+            where: {
+                building: building,
+                aliases: {
+                    has: department,
+                },
+            },
+        });
+        if (!node) {
+            console.log('No Node found');
+            res.sendStatus(200);
+            return;
+        }
+        res.status(200).send(node);
+    } catch (err) {
+        console.log(err);
+        res.status(500);
+    }
+});
 
 router.get('/Edges', async (req: Request, res: Response) => {
     try {
