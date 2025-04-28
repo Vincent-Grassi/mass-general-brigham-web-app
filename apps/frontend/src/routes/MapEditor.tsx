@@ -20,7 +20,12 @@ const MapEditor: () => JSX.Element = () => {
                 <LocationDropdown
                     onSelect={(value: string) => {
                         setSelectedLocation(value);
-                        setFloor(1); // default
+                        // if (value === 'main') {
+                        //     setFloor(2); // because no first floor?
+                        // } else {
+                        //     setFloor(1); // default
+                        // }
+                        setFloor(1);
                     }}
                 />
             </div>
