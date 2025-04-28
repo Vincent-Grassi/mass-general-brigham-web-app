@@ -51,7 +51,7 @@ export default function SpeechToText() {
 
     return (
         <div style={{ padding: '20px' }}>
-            <h1>Voice Recognition Demo 🎤</h1>
+            <h1>Voice Recognition Demo </h1>
             <button onClick={listening ? stopListening : listen}>
                 {listening ? 'Stop Listening' : 'Start Listening'}
             </button>
