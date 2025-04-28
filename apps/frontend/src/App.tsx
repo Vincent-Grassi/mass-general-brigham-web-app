@@ -39,7 +39,7 @@ function App() {
                     }}
                 >
                     <WebsiteInstructions />
-                <NotificationComponent />
+                    <NotificationComponent />
                     <NavBar />
                     <Outlet />
                     <PageFooter />
