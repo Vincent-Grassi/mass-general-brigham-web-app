@@ -21,7 +21,7 @@ const AboutUs: () => JSX.Element = () => {
                     className="w-full h-125 object-cover"
                 />
             </div>
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 justify-items-center">
                 <ClaireCard />
                 <AngelaCard />
                 <KaitoCard />
@@ -33,9 +33,35 @@ const AboutUs: () => JSX.Element = () => {
                 <VincentCard />
                 <JacobCard />
             </div>
+            <br />
+            <div className="flex w-full h-64 rounded-lg overflow-hidden shadow-md transition-transform duration-300 ease-in-out hover:scale-102 hover:shadow-lg">
+                <div className="w-1/2 overflow-hidden">
+                    <img
+                        src="/faulknerPic.jpg"
+                        alt="Hospital"
+                        className="w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                    />
+                </div>
+
+                <div className="w-1/2 bg-gray-50 flex flex-col justify-center p-8">
+                    <h2 className="text-2xl font-bold mb-2">Thank you to Brigham and Women's Hospital</h2>
+                    <p className="text-gray-700 mb-4">
+                        We sincerely appreciate the support of the hospital and of their representative, Andrew Shinn.
+                    </p>
+                    <p className="text-sm text-gray-500">
+                        Please note: The Brigham & Women’s Hospital maps and data used in this application are
+                        copyrighted and provided for the sole use of educational purposes.
+                    </p>
+                </div>
+            </div>
+
+
+
             <div className="mt-12">
                 <MarqueeDemo />
             </div>
+
+
         </div>
     );
 };
