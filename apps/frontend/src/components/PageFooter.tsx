@@ -3,14 +3,14 @@ import { Label } from '@/components/ui/label';
 
 const PageFooter: React.FC = (): JSX.Element => {
     return (
-        <footer className="bg-primary text-white py-8 mt-10 border-b-10 border-accent">
-            <div className="px-4 flex flex-col md:flex-row items-start justify-between gap-10">
+        <footer className="bg-primary text-white py-8 border-b-10 border-accent">
+            <div className="px-6 flex flex-col md:flex-row items-start justify-between gap-10">
                 <img src="/logo-symbol2.png"
                      alt="Hosital Logo Symbol"
                      className="h-50 w-auto" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 text-sm w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 space-y-3 text-sm w-full">
                     <div>
-                        <Label className="text-white text-base block mb-1">
+                        <Label className="text-white text-base block">
                             Brigham and Women’s Hospital
                         </Label>
                         <p>
@@ -20,7 +20,7 @@ const PageFooter: React.FC = (): JSX.Element => {
                         </p>
                     </div>
                     <div>
-                        <Label className="text-white text-base block mb-1">
+                        <Label className="text-white text-base block">
                             Brigham and Women’s Faulkner Hospital
                         </Label>
                         <p>
@@ -30,7 +30,7 @@ const PageFooter: React.FC = (): JSX.Element => {
                         </p>
                     </div>
                     <div>
-                        <Label className="text-white text-base block mb-1">
+                        <Label className="text-white text-base block">
                             Mass General Brigham Healthcare Center (Chestnut Hill)
                         </Label>
                         <p>
@@ -40,7 +40,7 @@ const PageFooter: React.FC = (): JSX.Element => {
                         </p>
                     </div>
                     <div>
-                        <Label className="text-white text-base block mb-1">
+                        <Label className="text-white text-base block">
                             Dana-Farber Brigham Cancer Center at Foxborough
                         </Label>
                         <p>

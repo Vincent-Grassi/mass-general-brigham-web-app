@@ -13,6 +13,7 @@ import {
     NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
 import { useAuth0 } from '@auth0/auth0-react';
+import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
 
 const NavBar: () => JSX.Element = () => {
     const navigate: NavigateFunction = useNavigate();
@@ -110,6 +111,24 @@ const NavBar: () => JSX.Element = () => {
                                         onClick={() => navigate('/sanitation-form')}
                                     >
                                         Sanitation
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/equipment-form')}
+                                    >
+                                        Equipment
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/transport-form')}
+                                    >
+                                        Transport
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/audio-visual-form')}
+                                    >
+                                        Audio/Visual
                                     </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>

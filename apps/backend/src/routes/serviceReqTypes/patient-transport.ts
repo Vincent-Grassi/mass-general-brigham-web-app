@@ -3,11 +3,43 @@ import PrismaClient from '../../bin/prisma-client.ts';
 
 const router: Router = express.Router();
 
+router.use((req: Request, res: Response, next: Function) => {
+    res.setHeader('Content-Type', 'application/json');
+    next();
+});
+
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
     const requests = await PrismaClient.patientTransport.findMany({
         include: {
-            serviceReq: true,
+            serviceReq: {
+                select: {
+                    roomNum: true,
+                    hospital: true,
+                    department: true,
+                    requestTime: true,
+                    employeeID: true,
+                    comments: true,
+                    status: true,
+                    priority: true,
+                    creator: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            department: true,
+                        },
+                    },
+                    assignee: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            department: true,
+                        },
+                    },
+                },
+            },
         },
     });
 
@@ -22,6 +54,46 @@ router.get('/', async function (req: Request, res: Response) {
         // Otherwise, send the score
         // res.send(requests);
         console.log('Error no requests');
+    }
+});
+
+router.post('/', async function (req: Request, res: Response) {
+    const { serviceReq, patient, vehicle } = req.body;
+    const {
+        employeeID,
+        roomNum,
+        requestTime,
+        status,
+        priority,
+        department,
+        hospital,
+        comments,
+        assigneeID,
+    } = serviceReq;
+
+    try {
+        const createdRecord = await PrismaClient.serviceReq.create({
+            data: {
+                employeeID,
+                roomNum,
+                requestTime,
+                status,
+                priority,
+                department,
+                hospital,
+                comments,
+                assigneeID,
+
+                patientTransport: {
+                    create: { patient, vehicle },
+                },
+            },
+        });
+        console.log('Saved form:', createdRecord);
+        res.status(200).json(createdRecord);
+    } catch (err) {
+        console.error('Failed to save form', err);
+        res.sendStatus(400);
     }
 });
 

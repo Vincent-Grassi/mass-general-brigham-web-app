@@ -34,6 +34,7 @@ import {
 } from '@/components/ui/table';
 import {
     ColumnDef,
+    ColumnFiltersState,
     FilterFn,
     PaginationState,
     SortingState,
@@ -67,12 +68,14 @@ import {
     Security,
     Sanitation,
     Maintenance,
-    ServiceReq,
+    MedicalEquipmentDelivery,
+    Employee,
+    PatientTransport,
+    AudioVisualRequest,
 } from '@/components/formPackage/FormInterfaces.ts';
 import axios from 'axios';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import ProtectedRoute from './ProtectedRoutes.tsx';
-import { CheckedState } from '@radix-ui/react-checkbox';
 
 // fields to access for table
 export type InterpreterRow = {
@@ -90,14 +93,14 @@ export type InterpreterRow = {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
+    medicalEquipmentDelivery?: MedicalEquipmentDelivery;
+    assignee?: Employee;
+    patientTransport?: PatientTransport;
+    audioVisualRequest?: AudioVisualRequest;
 };
 
 // status button filtering functionality
-const statusFilterFn: FilterFn<InterpreterRow> = (
-    row: Row<InterpreterRow>,
-    columnId: string,
-    filterValue: string[]
-): boolean => {
+const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
     if (!filterValue?.length) return true;
     const status = row.getValue(columnId) as string;
     return filterValue.includes(status);
@@ -114,9 +117,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                     table.getIsAllPageRowsSelected() ||
                     (table.getIsSomePageRowsSelected() && 'indeterminate')
                 }
-                onCheckedChange={(value: CheckedState): void =>
-                    table.toggleAllPageRowsSelected(!!value)
-                }
+                onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
                 className="translate-y-[2px]"
             />
@@ -124,7 +125,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         cell: ({ row }) => (
             <Checkbox
                 checked={row.getIsSelected()}
-                onCheckedChange={(value: CheckedState): void => row.toggleSelected(!!value)}
+                onCheckedChange={(value) => row.toggleSelected(!!value)}
                 aria-label="Select row"
                 className="translate-y-[2px]"
             />
@@ -138,7 +139,15 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: 'requestType',
         header: 'Request Type',
         cell: ({ row }) => {
-            const { languageInterpreter, security, sanitation, maintenance } = row.original;
+            const {
+                languageInterpreter,
+                security,
+                sanitation,
+                maintenance,
+                medicalEquipmentDelivery,
+                patientTransport,
+                audioVisualRequest,
+            } = row.original;
 
             if (languageInterpreter != null) {
                 return <span>Language Interpreter</span>;
@@ -148,6 +157,12 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Maintenance</span>;
             } else if (sanitation != null) {
                 return <span>Sanitation</span>;
+            } else if (medicalEquipmentDelivery != null) {
+                return <span>Medical Equipment Delivery</span>;
+            } else if (patientTransport != null) {
+                return <span>Patient Transport</span>;
+            } else if (audioVisualRequest != null) {
+                return <span>Audio Visual Request</span>;
             } else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
             }
@@ -158,7 +173,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: 'priority',
         header: 'Priority',
         cell: ({ row }) => {
-            const status: string = String(row.getValue('priority'));
+            const status = String(row.getValue('priority'));
             const bgClass =
                 status === 'Low'
                     ? 'bg-green-500 text-white'
@@ -195,7 +210,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         header: 'Status',
         accessorKey: 'status',
         cell: ({ row }) => {
-            const status: string = String(row.getValue('status'));
+            const status = String(row.getValue('status'));
             const bgClass =
                 status === 'Assigned'
                     ? 'bg-blue-400 text-white'
@@ -217,10 +232,10 @@ export const columns: ColumnDef<InterpreterRow>[] = [
  *
  * @constructor creates table
  */
-export default function InterpreterDataTable(): JSX.Element {
+export default function InterpreterDataTable() {
     const [showEditDialog, setShowEditDialog] = useState(false); // edit popup
     const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null); // selects row for editing
-    const id: string = useId(); //used to switch from database id to table id
+    const id = useId(); //used to switch from database id to table id
     const [data, setData] = useState<InterpreterRow[]>([]); // sets data in the table from db
     // loading data gradually from db on several pages
     const [pagination, setPagination] = useState<PaginationState>({
@@ -233,28 +248,30 @@ export default function InterpreterDataTable(): JSX.Element {
     const [sorting, setSorting] = useState<SortingState>([]); // sorts in ascending/descending order based on column
 
     // handles loading data from service request into the table
-    useEffect((): void => {
-        async function load(): Promise<void> {
+    useEffect(() => {
+        async function load() {
             try {
-                const rawData: ServiceReq[] = await fetchServiceReq();
-                const formatted: InterpreterRow[] = rawData.map(
-                    (item: ServiceReq, index: number) => ({
-                        id: String(index),
-                        key: String(item.id),
-                        employeeName: item.employee?.firstName || 'Unknown',
-                        roomNumber: String(item.roomNum),
-                        department: item.department,
-                        comments: item.comments,
-                        requestTime: new Date(item.requestTime).toLocaleString(),
-                        status: item.status,
-                        priority: item.priority,
-                        hospital: item.hospital,
-                        languageInterpreter: item.languageInterpreter,
-                        security: item.security,
-                        sanitation: item.sanitation,
-                        maintenance: item.maintenance,
-                    })
-                );
+                const rawData = await fetchServiceReq();
+                const formatted: InterpreterRow[] = rawData.map((item, index) => ({
+                    id: String(index),
+                    key: String(item.id),
+                    employeeName: item.creator?.firstName || 'Unknown',
+                    roomNumber: String(item.roomNum),
+                    department: item.department,
+                    comments: item.comments,
+                    requestTime: new Date(item.requestTime).toLocaleString(),
+                    status: item.status,
+                    priority: item.priority,
+                    hospital: item.hospital,
+                    languageInterpreter: item.languageInterpreter,
+                    security: item.security,
+                    sanitation: item.sanitation,
+                    maintenance: item.maintenance,
+                    medicalEquipmentDelivery: item.medicalEquipmentDelivery,
+                    patientTransport: item.patientTransport,
+                    audioVisualRequest: item.audioVisualRequest,
+                    assignee: item.assignee,
+                }));
                 setData(formatted);
             } catch (err) {
                 console.error('Error fetching data:', err);
@@ -292,16 +309,16 @@ export default function InterpreterDataTable(): JSX.Element {
     }); // so it does not go off the screen and changes side when it is necessary
 
     // allows popup when hovering over table entry and fixes orientation
-    const handleHover = (e: React.MouseEvent, row: InterpreterRow): void => {
-        const rect: DOMRect = (e.target as HTMLElement).getBoundingClientRect();
-        const screenWidth: number = window.innerWidth;
+    const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
+        const rect = (e.target as HTMLElement).getBoundingClientRect();
+        const screenWidth = window.innerWidth;
 
         // where tje end of right edge of cell is
-        const rightEdge: number = rect.right;
+        const rightEdge = rect.right;
 
         // positioning popup, and then seeing if its too close to edge of screen (hardcoded thresholds)
-        const leftPosition: number = rightEdge + 10;
-        const isCloseToRight: boolean = rightEdge + 300 > screenWidth;
+        const leftPosition = rightEdge + 10;
+        const isCloseToRight = rightEdge + 300 > screenWidth;
         setPopupPosition({
             top: rect.top - 100,
             left: isCloseToRight ? rect.left - 500 : leftPosition,
@@ -311,7 +328,7 @@ export default function InterpreterDataTable(): JSX.Element {
     };
 
     // closing popup
-    const handleClosePopup: () => void = () => {
+    const handleClosePopup = () => {
         setShowPopup(false);
     };
 
@@ -334,23 +351,20 @@ export default function InterpreterDataTable(): JSX.Element {
     }, [table.getColumn('status')?.getFacetedUniqueValues()]);
 
     // filters by status
-    const selectedStatuses: string[] = useMemo((): string[] => {
+    const selectedStatuses = useMemo(() => {
         const filterValue = table.getColumn('status')?.getFilterValue() as string[];
         return filterValue ?? [];
     }, [table.getColumn('status')?.getFilterValue()]);
 
     // updates table when status type is selected
-    const handleStatusChange: (checked: boolean, value: string) => void = (
-        checked: boolean,
-        value: string
-    ) => {
+    const handleStatusChange = (checked: boolean, value: string) => {
         const filterValue = table.getColumn('status')?.getFilterValue() as string[];
-        const newFilterValue: string[] = filterValue ? [...filterValue] : [];
+        const newFilterValue = filterValue ? [...filterValue] : [];
 
         if (checked) {
             newFilterValue.push(value);
         } else {
-            const index: number = newFilterValue.indexOf(value);
+            const index = newFilterValue.indexOf(value);
             if (index > -1) {
                 newFilterValue.splice(index, 1);
             }
@@ -386,6 +400,9 @@ export default function InterpreterDataTable(): JSX.Element {
             sanitation,
             languageInterpreter,
             security,
+            medicalEquipmentDelivery,
+            patientTransport,
+            audioVisualRequest,
         } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map((r) => r.original.key);
@@ -402,6 +419,9 @@ export default function InterpreterDataTable(): JSX.Element {
                         maintenance: maintenance,
                         sanitation: sanitation,
                         security: security,
+                        medicalEquipmentDelivery: medicalEquipmentDelivery,
+                        patientTransport: patientTransport,
+                        audioVisualRequest: audioVisualRequest,
                     })
                 )
             );
@@ -417,6 +437,9 @@ export default function InterpreterDataTable(): JSX.Element {
                               maintenance,
                               sanitation,
                               security,
+                              medicalEquipmentDelivery,
+                              patientTransport,
+                              audioVisualRequest,
                           }
                         : item
                 )
@@ -642,6 +665,27 @@ export default function InterpreterDataTable(): JSX.Element {
                                         className="inline-flex flex-col items-center"
                                     >
                                         <DropdownMenuItem>Sanitation</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link
+                                        to="/equipment-form"
+                                        className="inline-flex flex-col items-center"
+                                    >
+                                        <DropdownMenuItem>Equipment</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link
+                                        to="/transport-form"
+                                        className="inline-flex flex-col items-center"
+                                    >
+                                        <DropdownMenuItem>Transport</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link
+                                        to="/audio-visual-form"
+                                        className="inline-flex flex-col items-center"
+                                    >
+                                        <DropdownMenuItem>Audio/Visual</DropdownMenuItem>
                                     </Link>
                                 </DropdownMenuContent>
                             </DropdownMenu>
@@ -870,6 +914,49 @@ export default function InterpreterDataTable(): JSX.Element {
                                                 <p>
                                                     <span className="font-medium">Category:</span>{' '}
                                                     {popupData.maintenance.category}
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {popupData.medicalEquipmentDelivery && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">
+                                                    Request: Equipment
+                                                </h4>
+                                                <p>
+                                                    <span className="font-medium">Reason:</span>{' '}
+                                                    {popupData.medicalEquipmentDelivery.equipment}
+                                                </p>
+                                                <p>
+                                                    <span className="font-medium">Category:</span>{' '}
+                                                    {popupData.medicalEquipmentDelivery.quantity}
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {popupData.patientTransport && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">
+                                                    Request: Patient Transport
+                                                </h4>
+                                                <p>
+                                                    <span className="font-medium">Patient:</span>{' '}
+                                                    {popupData.patientTransport.patient}
+                                                </p>
+                                                <p>
+                                                    <span className="font-medium">Vehicle:</span>{' '}
+                                                    {popupData.patientTransport.vehicle}
+                                                </p>
+                                            </div>
+                                        )}
+                                        {popupData.audioVisualRequest && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">
+                                                    Request: Audio Visual
+                                                </h4>
+                                                <p>
+                                                    <span className="font-medium">Type:</span>{' '}
+                                                    {popupData.audioVisualRequest.type}
                                                 </p>
                                             </div>
                                         )}
@@ -1133,6 +1220,102 @@ export default function InterpreterDataTable(): JSX.Element {
                                                                 sanitation: {
                                                                     ...prev!.sanitation!,
                                                                     description: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+                                        {editingRow.medicalEquipmentDelivery && (
+                                            <>
+                                                <div>
+                                                    <Label>Equipment Type</Label>
+                                                    <Input
+                                                        value={
+                                                            editingRow.medicalEquipmentDelivery
+                                                                ?.equipment
+                                                        }
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                equipment: {
+                                                                    ...prev!
+                                                                        .medicalEquipmentDelivery!,
+                                                                    equipment: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <Label>Quantity</Label>
+                                                    <Input
+                                                        value={
+                                                            editingRow.medicalEquipmentDelivery
+                                                                ?.equipment
+                                                        }
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                equipment: {
+                                                                    ...prev!
+                                                                        .medicalEquipmentDelivery!,
+                                                                    quantity: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {editingRow.patientTransport && (
+                                            <>
+                                                <div>
+                                                    <Label>Transport</Label>
+                                                    <Input
+                                                        value={editingRow.patientTransport?.patient}
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                transport: {
+                                                                    ...prev!.patientTransport!,
+                                                                    patient: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <Label>Vehicle</Label>
+                                                    <Input
+                                                        value={editingRow.patientTransport?.vehicle}
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                transport: {
+                                                                    ...prev!.patientTransport!,
+                                                                    vehicle: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+                                        {editingRow.audioVisualRequest && (
+                                            <>
+                                                <div>
+                                                    <Label>Type</Label>
+                                                    <Input
+                                                        value={editingRow.audioVisualRequest?.type}
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                audioVisual: {
+                                                                    ...prev!.audioVisualRequest!,
+                                                                    type: e.target.value,
                                                                 },
                                                             }))
                                                         }
