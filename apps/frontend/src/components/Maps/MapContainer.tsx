@@ -49,22 +49,37 @@ function draw_path(map: leaflet.Map, path: PathfindingNode[], floor?: number) {
         pulseColor: 'blue',
     }).addTo(map);
     if (start.m_floor === floor) {
-        leaflet
-            .circleMarker([start.m_latitude, start.m_longitude], {
-                radius: 8,
+        const startCircle = leaflet
+            .circle([start.m_latitude, start.m_longitude], {
+                radius: 2,
                 color: 'blue',
                 fillOpacity: 0.5,
             })
             .addTo(map);
+
+        startCircle
+            .bindTooltip('Start', {
+                permanent: true,
+                direction: 'top',
+                offset: [0, -8],
+            })
+            .openTooltip();
     }
     if (destination.m_floor === floor) {
-        leaflet
-            .circleMarker([destination.m_latitude, destination.m_longitude], {
-                radius: 8,
+        const endCircle = leaflet
+            .circle([destination.m_latitude, destination.m_longitude], {
+                radius: 2,
                 color: 'red',
                 fillOpacity: 0.5,
             })
             .addTo(map);
+        endCircle
+            .bindTooltip('Destination', {
+                permanent: true,
+                direction: 'top',
+                offset: [0, -8],
+            })
+            .openTooltip();
     }
 }
 
