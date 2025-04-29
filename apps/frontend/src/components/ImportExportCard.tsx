@@ -39,7 +39,7 @@ const ImportExportCard: () => JSX.Element = () => {
                             }}
                         />
                     </div>
-                    <div className="w-full flex justify-center mt-4 mb-10">
+                    <div className="w-full flex justify-center mt-8 mb-10">
                         <DirectoryComponent location={selectedLocation}/>
                     </div>
                 </CardContent>

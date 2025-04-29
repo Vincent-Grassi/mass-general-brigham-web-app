@@ -34,7 +34,7 @@ const AlgoCard: () => JSX.Element = () => {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="flex flex-col ml-10 mt-4 gap-4">
+                    <div className="flex flex-col ml-5 gap-4">
                         <RadioGroup className="flex flex-col gap-4">
                             <div className="flex items-center space-x-3">
                                 <RadioGroupItem
@@ -71,7 +71,7 @@ const AlgoCard: () => JSX.Element = () => {
                             </div>
                         </RadioGroup>
                     </div>
-                    <div className="flex justify-start ml-10 mt-6">
+                    <div className="flex justify-end mt-6">
                         <Button className=""
                                 onClick={(): void => {
                                     algoCont.setAlgo(selectedAlgo);

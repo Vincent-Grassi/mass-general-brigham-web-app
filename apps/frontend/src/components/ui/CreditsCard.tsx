@@ -14,27 +14,25 @@ import {Button} from "@/components/ui/button";
 const CreditsCard:() => JSX.Element = () => {
     const navigate: NavigateFunction = useNavigate();
     return(
-        <Card className="w-70">
+        <Card className="w-70 h-92">
             <CardHeader>
                 <CardTitle>Visit Our Credits Page</CardTitle>
                 <CardDescription>Interested about the website? <br/>
                     Learn more about how it was built and what was used.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex flex-col">
                 <img
                     src="/shadcn-logo.png"
                     alt="Shadcn Logo"
-                    className="w-50 h-25 object-cover"
+                    className="w-50 h-25 -mt-4 object-cover"
                 />
-            </CardContent>
-            <CardContent>
                 <img
                     src="/tailwindcss-logo.png"
                     alt="Tailwindcss Logo"
-                    className="w-50 h-20 object-cover"
+                    className="w-50 h-25 -mt-2 object-cover"
                 />
             </CardContent>
-            <CardFooter className="flex justify-end">
+            <CardFooter className="flex justify-end ml-33 -mt-6">
                 <Button onClick={() => navigate('/about-us')}>View Credits</Button>
             </CardFooter>
         </Card>

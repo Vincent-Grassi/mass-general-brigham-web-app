@@ -16,7 +16,7 @@ const DirectoryAdmin: () => JSX.Element = () => {
 
     return (
         <div className="w-full min-h-screen bg-background pt-12 pb-12">
-            <h1 className="ml-10 mb-10 text-4xl font-bold text-[#122140]">
+            <h1 className="ml-12 mb-10 text-4xl font-bold text-[#122140]">
                 Directory Admin Settings
             </h1>
             <div className="flex items-start gap-6 px-10">

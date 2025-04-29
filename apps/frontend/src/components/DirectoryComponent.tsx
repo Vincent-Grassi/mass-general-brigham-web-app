@@ -98,7 +98,8 @@ const DirectoryComponent = ({ location }: { location: string }) => {
                         onChange={handleFileChange}
                         className="w-full max-w-md text-base bg-white text-gray-500 border border-gray-300 rounded-lg cursor-pointer focus:outline-none"
                     />
-                    <Button className="cursor-pointer px-9 py-5" onClick={handleFileUpload}>
+                    <Button className="cursor-pointer px-9 py-5"
+                            onClick={handleFileUpload}>
                         Upload File
                     </Button>
                 </div>
