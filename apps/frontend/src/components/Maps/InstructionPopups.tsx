@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import image from './../../../public/partriotplace-20-1-22-3.png';
+import tooltipclip from './../../../public/mapeditortooltip.mp4';
+import switchLocations from './../../../public/SwitchLocations.mp4';
+import switchFloors from './../../../public/switchingfloors.mp4';
+import dragNodes from '../../../public/MapEditorInstructions/draggingnodes.mp4';
+import addNodes from '../../../public/MapEditorInstructions/AddNode.mp4';
+import updateNodes from './../../../public/UpdateNode.mp4';
+import deleteNodes from '../../../public/MapEditorInstructions/DeleteNode.mp4';
+import saveChanges from './../../../public/savebutton.mp4';
 
 const instructionSteps = [
     {
@@ -9,13 +17,43 @@ const instructionSteps = [
         content: 'hi',
     },
     {
-        title: 'Welcome to Map Editor',
-        image: image,
+        title: 'Switch Locations',
+        video: switchLocations,
         content: 'no image',
     },
     {
-        title: 'Welcome to Map Editor',
-        video: image,
+        title: 'Switch Floors',
+        video: switchFloors,
+        content: 'no image',
+    },
+    {
+        title: 'Hover Over Nodes',
+        video: tooltipclip,
+        content: 'no image',
+    },
+    {
+        title: 'Drag Nodes',
+        video: dragNodes,
+        content: 'no image',
+    },
+    {
+        title: 'Add Nodes',
+        video: addNodes,
+        content: 'no image',
+    },
+    {
+        title: 'Update Nodes',
+        video: updateNodes,
+        content: 'no image',
+    },
+    {
+        title: 'Delete Nodes',
+        video: deleteNodes,
+        content: 'no image',
+    },
+    {
+        title: 'Save Changes',
+        video: saveChanges,
         content: 'no image',
     },
 ];
@@ -32,7 +70,7 @@ const InstructionPopups = ({ open, onClose }: { open: boolean; onClose: () => vo
         }
     };
 
-    const { title, image, video, content } = instructionSteps[step];
+    const { title, video, content } = instructionSteps[step];
 
     return (
         <Dialog
@@ -48,7 +86,7 @@ const InstructionPopups = ({ open, onClose }: { open: boolean; onClose: () => vo
                     {instructionSteps[step].title}
                 </div>
 
-                <div className="w-80 h-80 rounded-full overflow-hidden shadow-xl flex items-center justify-center bg-white">
+                <div className="w-80 h-80 overflow-hidden shadow-xl flex items-center justify-center bg-white">
                     {video ? (
                         <video
                             src={video}
