@@ -22,7 +22,7 @@ const ImportExportCard: () => JSX.Element = () => {
 
     return (
         <div>
-            <Card className="w-[700px]">
+            <Card className="w-[700px] h-166">
                 <CardHeader>
                     <CardTitle>Import/Export Directory</CardTitle>
                     <CardDescription>
