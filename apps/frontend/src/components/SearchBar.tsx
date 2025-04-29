@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Mic } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import SpeechToText from '@/components/SpeechToText.tsx';
+import { useSpeechText } from '@/components/contexts/context.ts';
 
 interface Route {
     path: string;
@@ -8,30 +9,45 @@ interface Route {
 }
 
 const SearchBar = () => {
-    const [searchTerm, setSearchTerm] = useState<string>('');
+    // const [searchTerm, setSearchTerm] = useState<string>('');
+    const textContext = useSpeechText();
     const [searchResults, setSearchResults] = useState<Route[]>([]);
 
     const routes: Route[] = [
         { path: '/home', title: 'Home Page', content: 'Welcome to the home page!' },
         { path: '/about-us', title: 'About Us', content: 'Learn about our company' },
-        { path: '/service-request', title: 'Our Services', content: 'We offer a variety of services' },
+        {
+            path: '/service-request',
+            title: 'Our Services',
+            content: 'We offer a variety of services',
+        },
         { path: '/directory', title: 'Contact Us', content: 'Get in touch with us here' },
     ];
 
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const term = e.target.value;
-        setSearchTerm(term);
+        // setSearchTerm(term);
+        textContext.setText(term);
         setSearchResults(
-            routes.filter(r =>
-                r.title.toLowerCase().includes(term.toLowerCase()) ||
-                r.content.toLowerCase().includes(term.toLowerCase())
+            routes.filter(
+                (r) =>
+                    r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
+                    r.content.toLowerCase().includes(textContext.text.toLowerCase())
             )
         );
     };
 
-    const startVoiceRecognition = () => {
-        alert('This is the start of voice recognition');
-    };
+    useEffect(() => {
+        if (textContext.text) {
+            setSearchResults(
+                routes.filter(
+                    (r) =>
+                        r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
+                        r.content.toLowerCase().includes(textContext.text.toLowerCase())
+                )
+            );
+        }
+    }, [textContext.text]);
 
     return (
         <div className="max-w-md mx-auto">
@@ -51,19 +67,20 @@ const SearchBar = () => {
                     type="text"
                     placeholder="Search the Website"
                     className="w-full outline-none bg-transparent text-[#122140] text-sm"
-                    value={searchTerm}
+                    value={textContext.text}
                     onChange={handleSearchChange}
                 />
 
                 {/* mic button */}
-                <button
-                    type="button"
-                    onClick={startVoiceRecognition}
-                    className="ml-3 p-1 rounded-full hover:bg-gray-200"
-                    aria-label="Start voice search"
-                >
-                    <Mic className="w-5 h-5 text-[#122140]" />
-                </button>
+                {/*<button*/}
+                {/*    type="button"*/}
+                {/*    onClick={startVoiceRecognition}*/}
+                {/*    className="ml-3 p-1 rounded-full hover:bg-gray-200"*/}
+                {/*    aria-label="Start voice search"*/}
+                {/*>*/}
+                {/*    <Mic className="w-5 h-5 text-[#122140]" />*/}
+                {/*</button>*/}
+                <SpeechToText />
             </div>
 
             {/* results from searh */}
@@ -80,11 +97,10 @@ const SearchBar = () => {
                     ))}
                 </div>
             ) : (
-                searchTerm && <div className="mt-4 text-gray-500">No results found.</div>
+                textContext.text && <div className="mt-4 text-gray-500">No results found.</div>
             )}
         </div>
     );
 };
 
 export default SearchBar;
-

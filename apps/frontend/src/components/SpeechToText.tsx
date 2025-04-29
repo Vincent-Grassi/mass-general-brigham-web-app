@@ -63,16 +63,13 @@ export default function SpeechToText() {
     }
 
     return (
-        <>
-            <div
-                className={`rounded-full p-3  border-[#033F73] border-2 hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition ${listening ? 'bg-[#033F73]' : ''}`}
-                onClick={listening ? stopListening : listen}
-            >
-                <Mic className="h-7 w-7 text-[#F2C063]" />
-            </div>
-            <p style={{ marginTop: '20px', fontSize: '1.2em' }}>
-                <strong>Transcript:</strong> {speechContext.text}
-            </p>
-        </>
+        <button
+            type="button"
+            onClick={listening ? stopListening : listen}
+            className="ml-3 p-1 rounded-full hover:bg-gray-200"
+            aria-label="Start voice search"
+        >
+            <Mic className="w-5 h-5 text-[#122140]" />
+        </button>
     );
 }
