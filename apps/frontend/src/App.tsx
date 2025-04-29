@@ -12,34 +12,37 @@ import { Outlet, useNavigate } from 'react-router-dom';
 import NavBar from './components/NavBarComponent.tsx';
 import PageFooter from '@/components/PageFooter.tsx';
 import { Auth0Provider } from '@auth0/auth0-react';
-import { AlgoContext } from '@/components/contexts/context.ts';
-import NotificationComponent from "@/components/NotificationComponent.tsx";
+import { AlgoContext, SpeechTextContext } from '@/components/contexts/context.ts';
+import NotificationComponent from '@/components/NotificationComponent.tsx';
 
 function App() {
     const navigate = useNavigate();
     const [algo, setAlgo] = useState<string>('Dijkstra');
+    const [text, setText] = useState<string>('');
 
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
-            <Auth0Provider
-                useRefreshTokens
-                cacheLocation="localstorage"
-                domain="dev-v7f72xspedgptxsi.us.auth0.com"
-                clientId="QpZtSivVQS6lwjkJ46UGgaAe1p7pXNPN"
-                onRedirectCallback={(appState) => {
-                    navigate(appState?.returnTo || window.location.pathname);
-                }}
-                authorizationParams={{
-                    redirectUri: window.location.origin,
-                    audience: '/api',
-                    scope: 'openid profile email offline_access',
-                }}
-            >
-                <NotificationComponent />
-                <NavBar />
-                <Outlet />
-                <PageFooter />
-            </Auth0Provider>
+            <SpeechTextContext.Provider value={{ text, setText }}>
+                <Auth0Provider
+                    useRefreshTokens
+                    cacheLocation="localstorage"
+                    domain="dev-v7f72xspedgptxsi.us.auth0.com"
+                    clientId="QpZtSivVQS6lwjkJ46UGgaAe1p7pXNPN"
+                    onRedirectCallback={(appState) => {
+                        navigate(appState?.returnTo || window.location.pathname);
+                    }}
+                    authorizationParams={{
+                        redirectUri: window.location.origin,
+                        audience: '/api',
+                        scope: 'openid profile email offline_access',
+                    }}
+                >
+                    <NotificationComponent />
+                    <NavBar />
+                    <Outlet />
+                    <PageFooter />
+                </Auth0Provider>
+            </SpeechTextContext.Provider>
         </AlgoContext.Provider>
     );
 }
