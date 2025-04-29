@@ -63,7 +63,7 @@ model ServiceReq {
 
 model AudioVisualRequest {
   id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id],onDelete: Cascade, onUpdate: Cascade)
+  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
   type       String
 }
 
@@ -84,7 +84,7 @@ model MedicalEquipmentDelivery {
 model Maintenance {
   id         Int        @id
   serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  category  String
+  category   String
   reason     String
 }
 
@@ -119,7 +119,7 @@ model Directory {
   address        String
   hospital       String
 
-  @@unique([physicianGroup,hospital,floor])
+  @@unique([physicianGroup, hospital, floor])
 }
 
 model Nodes {
@@ -128,10 +128,11 @@ model Nodes {
   latitude  Float
   longitude Float
   floor     Int
-  outside   Boolean @default(false)
-  type      String  @default("untyped")
-  EdgesTo   Edges[] @relation("originEdges")
-  EdgesFrom Edges[] @relation("destinationEdges")
+  outside   Boolean  @default(false)
+  type      String   @default("untyped")
+  aliases   String[] @default([])
+  EdgesTo   Edges[]  @relation("originEdges")
+  EdgesFrom Edges[]  @relation("destinationEdges")
 
   @@id([id, building])
 }

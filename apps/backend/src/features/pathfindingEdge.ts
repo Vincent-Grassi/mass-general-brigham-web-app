@@ -1,4 +1,4 @@
-import { PathfindingNode } from './pathfindingNode';
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
 
 export class PathfindingEdge {
     private m_node_a: PathfindingNode;

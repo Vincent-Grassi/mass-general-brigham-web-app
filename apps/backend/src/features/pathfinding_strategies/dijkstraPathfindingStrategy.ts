@@ -1,5 +1,5 @@
 import { IPathfindingStrategy } from '../IPathfindingStrategy.ts';
-import { PathfindingNode, premade_nodes } from '../pathfindingNode.ts';
+import { PathfindingNode, premade_nodes } from 'common/src/pathfindingNode.ts';
 import { PathfindingEdge } from '../pathfindingEdge.ts';
 
 export class DijkstraPathfindingStrategy implements IPathfindingStrategy {

@@ -1406,6 +1406,21 @@ async function main() {
                 latitude: 42.3260487,
                 floor: 1,
                 type: 'reception desk',
+                aliases: [
+                    'Osher Clinical Center for Integrative Health',
+                    'Patient Financial Services',
+                    'Pharmacy',
+                    'Radiology',
+                    'Rehabilitation Services',
+                    "Gretchen S. and Edward A. Fish Center for Women's Health",
+                    'Endoscopy Center',
+                    "Crohn's and Colitis Center",
+                    'Center for Pain Medicine',
+                    'Brigham Psychiatric Specialities',
+                    'Brigham Physicians Group',
+                    'Backup Child Care Center',
+                    'Allergy and Clinical Immunology',
+                ],
             },
             {
                 id: 'Multi-Speciality Clinic',
@@ -1414,6 +1429,7 @@ async function main() {
                 latitude: 42.32602372,
                 floor: 1,
                 type: 'clinic',
+                aliases: ['Multi-Speciality Clinic'],
             },
             {
                 id: '5',
@@ -1446,6 +1462,7 @@ async function main() {
                 latitude: 42.32578594,
                 floor: 1,
                 type: 'hall',
+                aliases: ['Brigham Obstetrics and Gynecology Group'],
             },
             {
                 id: '9',
@@ -1478,6 +1495,7 @@ async function main() {
                 latitude: 42.32583451,
                 floor: 1,
                 type: 'entrance',
+                aliases: ['Laboratory'],
             },
             {
                 id: '13',
@@ -1502,6 +1520,7 @@ async function main() {
                 latitude: 42.32550968,
                 floor: 1,
                 type: 'hall',
+                aliases: ['Radiology, MRI/CT scan'],
             },
             {
                 id: '16',
@@ -2157,6 +2176,19 @@ async function main() {
                 latitude: 42.09212571989909,
                 longitude: -71.26635139380474,
                 floor: 1,
+                aliases: [
+                    'Nutrition',
+                    'Pain Management',
+                    'Physiatry',
+                    'Electromyography',
+                    'Pulmonary Function Testing',
+                    'Day Surgery Center',
+                    'Sports Medicine Center',
+                    'Surgical Specialities',
+                    'Orthopaedics',
+                    'Rehabilitation Services',
+                    '',
+                ],
             },
             {
                 id: '2',
@@ -2178,6 +2210,7 @@ async function main() {
                 latitude: 42.0923926115971,
                 longitude: -71.2656332944553,
                 floor: 1,
+                aliases: ['Urgent Care'],
             },
             {
                 id: '5',
@@ -2185,6 +2218,7 @@ async function main() {
                 latitude: 42.09242643978627,
                 longitude: -71.26547509156347,
                 floor: 1,
+                aliases: ['Cardiovascular Services', 'Urology'],
             },
             {
                 id: '6',
@@ -2235,6 +2269,7 @@ async function main() {
                 latitude: 42.09247403604776,
                 longitude: -71.26611139961932,
                 floor: 1,
+                aliases: ['Blood Draw/Phlebotomy'],
             },
             {
                 id: '13',
@@ -2242,6 +2277,7 @@ async function main() {
                 latitude: 42.09262479649242,
                 longitude: -71.26616637867258,
                 floor: 1,
+                aliases: ['Pharmacy'],
             },
             {
                 id: '14',
@@ -2249,6 +2285,7 @@ async function main() {
                 latitude: 42.09260390267833,
                 longitude: -71.26628905294888,
                 floor: 1,
+                aliases: ['Radiology'],
             },
             {
                 id: '15',
@@ -2540,6 +2577,22 @@ async function main() {
                 latitude: 42.09222218011663,
                 longitude: -71.26726105360422,
                 floor: 3,
+                aliases: [
+                    'Allergy/Immunology',
+                    'Cardiac Arrhythmia',
+                    'Dermatology',
+                    'Endocrinology',
+                    'Gastroenterology',
+                    'Kidney Medicine',
+                    'Neurology',
+                    'Neurosurgery',
+                    'Ophthalmology',
+                    'Optometry',
+                    'Pulmonology',
+                    'Rheumatology',
+                    'Vein Care',
+                    'Womens Health',
+                ],
             },
         ],
         skipDuplicates: true,
@@ -2548,6 +2601,13 @@ async function main() {
     //patriot floor 3 edges
     await prismaClient.edges.createMany({
         data: [
+            // elevator from 1st floor to third floor
+            {
+                originID: '7',
+                originBuilding: 'patriot',
+                destinationID: '22',
+                destinationBuilding: 'patriot',
+            },
             {
                 originID: '22',
                 originBuilding: 'patriot',
@@ -2652,6 +2712,7 @@ async function main() {
                 latitude: 42.09213765665017,
                 longitude: -71.26716717664137,
                 floor: 4,
+                aliases: ['Blood Draw/Phlebotomy'],
             },
             {
                 id: '38',
@@ -2659,6 +2720,7 @@ async function main() {
                 latitude: 42.09190717543373,
                 longitude: -71.26753600489012,
                 floor: 4,
+                aliases: ['Community Room'],
             },
             {
                 id: '39',
@@ -2666,6 +2728,7 @@ async function main() {
                 latitude: 42.0919544356779,
                 longitude: -71.26760642213384,
                 floor: 4,
+                aliases: ['Primary Care'],
             },
         ],
         skipDuplicates: true,
@@ -2674,6 +2737,13 @@ async function main() {
     //patriot 4th floor edges
     await prismaClient.edges.createMany({
         data: [
+            // elevator from third floor to fourth floor
+            {
+                originID: '22',
+                originBuilding: 'patriot',
+                destinationID: '30',
+                destinationBuilding: 'patriot',
+            },
             {
                 originID: '30',
                 originBuilding: 'patriot',
@@ -2742,6 +2812,7 @@ async function main() {
                 longitude: -71.127919,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Atrium Café'],
             },
             {
                 id: '2',
@@ -2758,6 +2829,7 @@ async function main() {
                 longitude: -71.12835297897631,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Emergency Department'],
             },
             {
                 id: '13',
@@ -2782,6 +2854,7 @@ async function main() {
                 longitude: -71.1290577131126,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Radiology Admin'],
             },
             {
                 id: '25',
@@ -2798,6 +2871,7 @@ async function main() {
                 longitude: -71.127749599543,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['MRI/CT'],
             },
             {
                 id: '4',
@@ -2814,6 +2888,7 @@ async function main() {
                 longitude: -71.12762423642411,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Radiology'],
             },
             {
                 id: '8',
@@ -2830,6 +2905,7 @@ async function main() {
                 longitude: -71.12807207869122,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Audiology', 'Blood Drawing Lab', 'Cardiac Rehab', 'Special Testing'],
             },
             {
                 id: '3',
@@ -2838,6 +2914,7 @@ async function main() {
                 longitude: -71.12817324242789,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Admitting/Registration', 'Information', 'Patient Finances'],
             },
             {
                 id: '10',
@@ -2846,6 +2923,7 @@ async function main() {
                 longitude: -71.12835433797134,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Emergency Entrance'],
             },
             {
                 id: '14',
@@ -2854,6 +2932,7 @@ async function main() {
                 longitude: -71.12791179077135,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Pre-Admittance Screening', 'Pulmonary Lab'],
             },
             {
                 id: '11',
@@ -2878,6 +2957,7 @@ async function main() {
                 longitude: -71.1279160659389,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Taiclet Family Center'],
             },
             {
                 id: '19',
@@ -2886,6 +2966,7 @@ async function main() {
                 longitude: -71.12774890728089,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Vascular Lab'],
             },
             {
                 id: '15',
@@ -2926,6 +3007,7 @@ async function main() {
                 longitude: -71.12827614998643,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Endoscopy'],
             },
             {
                 id: '30',
@@ -2974,6 +3056,7 @@ async function main() {
                 longitude: -71.12933730948134,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Common Health Marketing Philanthropy'],
             },
             {
                 id: '35',
@@ -2990,6 +3073,7 @@ async function main() {
                 longitude: -71.12693757242272,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Valet Parking'],
             },
             {
                 id: '26',
@@ -3014,6 +3098,7 @@ async function main() {
                 longitude: -71.12891492347478,
                 floor: 1,
                 type: 'untyped',
+                aliases: ['Dialysis'],
             },
         ],
         skipDuplicates: true,

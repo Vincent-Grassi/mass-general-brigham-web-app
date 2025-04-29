@@ -1,5 +1,7 @@
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
+
 export interface path {
-    path: [number, number][];
+    path: PathfindingNode[];
     direction: [string, number, string][];
 }
 

@@ -1,4 +1,4 @@
-import { PathfindingNode, premade_nodes } from './pathfindingNode';
+import { PathfindingNode, premade_nodes } from 'common/src/pathfindingNode.ts';
 import { PathfindingEdge } from './pathfindingEdge';
 import { IPathfindingStrategy } from './IPathfindingStrategy.ts';
 import { NoPathfindingStrategy } from './pathfinding_strategies/noPathfindingStrategy.ts';
@@ -113,17 +113,12 @@ export class Graph {
      * @return A two-dimensional array of coordinates, representing the location of each node along the path from start to end.
      */
     public find_path(start_node_id: string, end_node_id: string) {
-        const path_nodes = this.m_i_pathfinding_strategy.generate_path(
+        return this.m_i_pathfinding_strategy.generate_path(
             start_node_id,
             end_node_id,
             this.m_nodes,
             this.m_edges
         );
-        const path_positions: number[][] = [];
-        for (let i = 0; i < path_nodes.length; i++) {
-            path_positions.push([path_nodes[i].getLatitude(), path_nodes[i].getLongitude()]);
-        }
-        return path_positions;
     }
 
     /**
@@ -131,6 +126,7 @@ export class Graph {
      * @param new_strategy Either the name of the strategy or the IPathfindingStrategy object itself
      */
     public setPathfindingStrategy(new_strategy: string | IPathfindingStrategy): void {
+        console.log('the strat i recieved is ', new_strategy);
         if (typeof new_strategy == 'string') {
             switch (new_strategy) {
                 case 'none':
