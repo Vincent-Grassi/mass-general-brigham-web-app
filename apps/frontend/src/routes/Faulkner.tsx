@@ -3,6 +3,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage';
 import { FlickeringGrid } from '@/components/ui/flickering-grid';
+import FaulknerLocationCard from "@/components/ui/PlanAVisitCards/faulkner-location-card.tsx";
 
 const Faulkner: () => JSX.Element = () => {
     const location = 'faulkner'; // Hardcoded
@@ -63,14 +64,6 @@ const Faulkner: () => JSX.Element = () => {
                         </div>
                     ) : (
                         <div className="relative rounded-lg w-full min-h-[800px] bg-background">
-                            {/*<FlickeringGrid*/}
-                            {/*    className="z-0 absolute inset-0 size-full"*/}
-                            {/*    squareSize={10}*/}
-                            {/*    gridGap={6}*/}
-                            {/*    color="#033F73"*/}
-                            {/*    maxOpacity={0.5}*/}
-                            {/*    flickerChance={0.1}*/}
-                            {/*/>*/}
                             <div className="p-6">
                                 <div className="text-xl text-primary">
                                     <h1 className="text-5xl font-bold text-[#122140] mb-5">
@@ -81,28 +74,7 @@ const Faulkner: () => JSX.Element = () => {
                                         alt="Faulkner Photo"
                                         className="w-full h-100 object-cover mb-3"
                                     />
-                                    <p>
-                                        <strong>Address:</strong><br />
-                                        850 Boylston Street<br />
-                                        Chestnut Hill, MA 02467 <br />
-                                    </p>
-                                    <p>
-                                        <strong>Phone:</strong><br />
-                                        800-294-9999 <br />
-                                    </p>
-                                    <p>
-                                        <strong>Hours of Operation:</strong><br />
-                                        Monday–Friday: 8:00 AM – 5:30 PM <br />
-                                        Saturday–Sunday: CLOSED <br />
-                                    </p>
-                                    <p>
-                                        <strong>Parking Information:</strong> <br />
-                                        Free on-site parking. Valet service available weekdays. <br />
-                                    </p>
-                                    <p>
-                                        <strong>Directions:</strong> <br />
-                                        Use our Navigation Page to help find your way there! <br />
-                                    </p>
+                                    <FaulknerLocationCard />
                                 </div>
                             </div>
                         </div>
