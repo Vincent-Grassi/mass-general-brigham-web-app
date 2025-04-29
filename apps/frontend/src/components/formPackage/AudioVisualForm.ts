@@ -9,5 +9,11 @@ import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 
 export const audioVisualSchema = commonSchema.extend({
-    type: z.string.min(1),
+    type: z.string().min(1),
 });
+
+export type AudioVisualFormValues = z.infer<typeof audioVisualSchema>;
+export const audieVisualDefaults: Partial<AudioVisualFormValues> = {
+    ...commonDefaults,
+    type: '',
+};
