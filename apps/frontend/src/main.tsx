@@ -16,17 +16,17 @@ import ServiceRequestPage from './routes/ServiceRequestPage.tsx';
 import LangFormPage from './routes/LangFormPage.tsx';
 import SecurityFormPage from './routes/SecurityFormPage.tsx';
 import SanitationFormPage from './routes/SanitationFormPage.tsx';
+import EquipmentFormPage from './routes/EquipmentFormPage.tsx';
 import LoginPage from './routes/LoginPage.tsx';
 import MapEditor from './routes/MapEditor.tsx';
 import ServiceRequestTable from '@/components/ServiceRequestTable.tsx';
 import { GoogleMapsProvider } from './components/GoogleMapsProvider.tsx';
 import MaintenanceFormPage from '@/routes/MaintenanceFormPage.tsx';
-import ProtectedRoute from "@/components/ProtectedRoutes.tsx";
+import ProtectedRoute from '@/components/ProtectedRoutes.tsx';
 import AboutUs from './routes/AboutUs.tsx';
 import ChestnutHill from './routes/ChestnutHill';
 import Patriot from './routes/Patriot.tsx';
 import Faulkner from './routes/Faulkner';
-import {AuthProvider} from "@/components/AuthContext.tsx";
 
 
 const router = createBrowserRouter([
@@ -49,6 +49,9 @@ const router = createBrowserRouter([
             { path: 'lang-form', element: <LangFormPage /> },
             { path: 'security-form', element: <SecurityFormPage /> },
             { path: 'sanitation-form', element: <SanitationFormPage /> },
+            { path: 'equipment-form', element: <EquipmentFormPage /> },
+            { path: 'transport-form', element: <TransportFormPage /> },
+            { path: 'audio-visual-form', element: <AudioVisualFormPage /> },
             { path: 'assigned', element: <AssignedPage /> },
             { path: 'employee', element: <EmployeePage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },
@@ -66,9 +69,7 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
-        <AuthProvider>
-            <Toaster richColors position="top-right" visibleToasts={20} />
-            <RouterProvider router={router} />
-        </AuthProvider>
+        <Toaster richColors position="top-right" visibleToasts={20} />
+        <RouterProvider router={router} />
     </React.StrictMode>
 );

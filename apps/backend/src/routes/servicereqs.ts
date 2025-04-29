@@ -13,11 +13,15 @@ router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
     const requests = await PrismaClient.serviceReq.findMany({
         include: {
-            employee: true,
+            assignee: true,
+            creator: true,
             languageInterpreter: true,
             security: true,
             sanitation: true,
             maintenance: true,
+            medicalEquipmentDelivery: true,
+            patientTransport: true,
+            audioVisualRequest: true,
         },
     });
 
@@ -80,6 +84,9 @@ router.put('/:id', async (req: Request, res: Response) => {
             maintenance,
             security,
             sanitation,
+            equipment,
+            transport,
+            audioVisualRequest,
             comments,
         } = req.body;
         const data: any = {
@@ -121,6 +128,30 @@ router.put('/:id', async (req: Request, res: Response) => {
                 update: {
                     needMHP: security.needMHP,
                     asstNeeded: security.asstNeeded,
+                },
+            };
+        }
+        if (transport) {
+            data.transport = {
+                update: {
+                    patient: transport.patient,
+                    vehicle: transport.vehicle,
+                },
+            };
+        }
+        if (equipment) {
+            data.equipment = {
+                update: {
+                    equipment: equipment.equipment,
+                    quantity: equipment.quantity,
+                },
+            };
+        }
+
+        if (audioVisualRequest) {
+            data.audioVisualRequest = {
+                update: {
+                    type: audioVisualRequest.type,
                 },
             };
         }
