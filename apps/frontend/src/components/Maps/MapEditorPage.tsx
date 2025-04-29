@@ -123,45 +123,53 @@ export default function MapEditorPage({
 
     return isReady ? (
         <>
-            <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg w-[25%]">
+            <Card className="absolute top-50 left-5 z-50 p-1 shadow-lg w-[25%]">
                 <CardContent>
-                    <Label>Enter Node ID (New or Existing)</Label>
+                    <Label className="block w-full text-center p-4">Node Editor</Label>
+                    <hr />
+                    <Label className="p-2 pb-2">Enter Node ID (New or Existing)</Label>
                     <Input
                         id="NodeID"
-                        placeholder="Enter Node ID"
+                        placeholder="New or Existing Node ID"
                         value={newNodeID}
                         onChange={(e) => setNewNodeID(e.target.value)}
                     />
-                    <Label>Enter IDs of Connected Nodes</Label>
+                    <Label className="p-2 pb-2">Enter IDs of Connected Nodes</Label>
                     <Input
                         id="EdgeIDs"
-                        placeholder="Enter IDs of Connected Nodes"
+                        placeholder="IDs of Connected Nodes"
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
-                    <Label>Is this Node Outside?</Label>
-                    <Switch
-                        id="Outside"
-                        checked={outside}
-                        onCheckedChange={(checked) => setOutside(checked)}
-                    />
+                    <div className="flex flex-row p-2 pb-2">
+                        <Label>Outside</Label>
+                        <Switch
+                            id="Outside"
+                            checked={outside}
+                            onCheckedChange={(checked) => setOutside(checked)}
+                        />
+                    </div>
+                    <Label className="p-2 pb-2">Enter the type of this node</Label>
                     <Input
                         id="Type"
-                        placeholder="Enter Type of Node"
+                        placeholder="Type of Node"
                         value={type}
                         onChange={(e) => setType(e.target.value)}
                     />
-                    <Button onClick={addNode}>Add Node</Button>
+                    <Button onClick={addNode}>Add/Update Node</Button>
                 </CardContent>
+                {/*<hr />*/}
                 <CardContent>
+                    <Label className="p-2 pb-2">Enter Node ID to Delete</Label>
                     <Input
                         id="DeleteID"
-                        placeholder="Enter Node ID to Delete"
+                        placeholder="ID to Delete"
                         value={deleteNodeID}
                         onChange={(e) => setDeleteNodeID(e.target.value)}
                     />
                     <Button onClick={deleteNode}>Delete Node</Button>
                 </CardContent>
+                {/*<hr />*/}
                 <Button onClick={save}>Save</Button>
             </Card>
             <MapEditorContainer
