@@ -23,6 +23,7 @@ export interface ServiceReq {
     maintenance?: Maintenance;
     equipment?: MedicalEquipmentDelivery;
     transport?: PatientTransport;
+    audioVisual?: AudioVisualRequest;
 }
 
 // Employee Interface

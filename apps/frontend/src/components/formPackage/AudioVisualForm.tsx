@@ -7,12 +7,6 @@ import { commonSchema, commonDefaults } from '@/components/formPackage/CommonFor
 import ConfirmDialog from '@/components/formPackage/ConfirmDialog.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
-import {
-    securityDefaults,
-    securityFields,
-    SecurityFormValues,
-    securitySchema,
-} from '@/components/formPackage/SecurityForm.tsx';
 
 export const audioVisualSchema = commonSchema.extend({
     type: z.string().min(1),
@@ -49,12 +43,11 @@ export async function submitAudioVisualRequest(request: AudioVisualRequest) {
     await axios.post(API_ROUTES.AUDIO_VISUAL_REQUESTS, request);
 }
 
-export async function AudioVisualRequestPage() {
+export default function AudioVisualRequestPage() {
     const onSubmit = useCallback((values: AudioVisualFormValues) => {
         const payload = buildAudioVisualPayload(values);
         submitAudioVisualRequest(payload);
     }, []);
-
     return (
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
             <h1 className="text-2xl font-bold pt-3">Audio Visual Request</h1>
