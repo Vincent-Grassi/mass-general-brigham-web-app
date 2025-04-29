@@ -93,10 +93,10 @@ export type InterpreterRow = {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
-    equipment?: MedicalEquipmentDelivery;
+    medicalEquipmentDelivery?: MedicalEquipmentDelivery;
     assignee?: Employee;
     patientTransport?: PatientTransport;
-    audioVisual?: AudioVisualRequest;
+    audioVisualRequest?: AudioVisualRequest;
 };
 
 // status button filtering functionality
@@ -139,15 +139,8 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: 'requestType',
         header: 'Request Type',
         cell: ({ row }) => {
-            const {
-                languageInterpreter,
-                security,
-                sanitation,
-                maintenance,
-                equipment,
-                patientTransport,
-                audioVisual,
-            } = row.original;
+            const { languageInterpreter, security, sanitation, maintenance, medicalEquipmentDelivery, patientTransport, audioVisualRequest } =
+                row.original;
 
             if (languageInterpreter != null) {
                 return <span>Language Interpreter</span>;
@@ -157,11 +150,11 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Maintenance</span>;
             } else if (sanitation != null) {
                 return <span>Sanitation</span>;
-            } else if (equipment != null) {
-                return <span>MedicalEquipmentDelivery</span>;
+            } else if (medicalEquipmentDelivery!= null) {
+                return <span>Medical Equipment Delivery</span>;
             } else if (patientTransport != null) {
                 return <span>PatientTransport</span>;
-            } else if (audioVisual != null) {
+            } else if (audioVisualRequest != null) {
                 return <span>AudioVisualRequest</span>;
             } else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
@@ -267,9 +260,9 @@ export default function InterpreterDataTable() {
                     security: item.security,
                     sanitation: item.sanitation,
                     maintenance: item.maintenance,
-                    equipment: item.equipment,
-                    transport: item.transport,
-                    audioVisual: item.audioVisual,
+                    medicalEquipmentDelivery: item.medicalEquipmentDelivery,
+                    patientTransport: item.patientTransport,
+                    audioVisualRequest: item.audioVisualRequest,
                     assignee: item.assignee,
                 }));
                 setData(formatted);
@@ -400,9 +393,9 @@ export default function InterpreterDataTable() {
             sanitation,
             languageInterpreter,
             security,
-            equipment,
+            medicalEquipmentDelivery,
             patientTransport,
-            audioVisual,
+            audioVisualRequest,
         } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map((r) => r.original.key);
@@ -419,9 +412,9 @@ export default function InterpreterDataTable() {
                         maintenance: maintenance,
                         sanitation: sanitation,
                         security: security,
-                        equipment: equipment,
+                        medicalEquipmentDelivery: medicalEquipmentDelivery,
                         patientTransport: patientTransport,
-                        audioVisual: audioVisual,
+                        audioVisualRequest: audioVisualRequest,
                     })
                 )
             );
@@ -437,9 +430,9 @@ export default function InterpreterDataTable() {
                               maintenance,
                               sanitation,
                               security,
-                              equipment,
+                              medicalEquipmentDelivery,
                               patientTransport,
-                              audioVisual,
+                              audioVisualRequest
                           }
                         : item
                 )
@@ -918,18 +911,18 @@ export default function InterpreterDataTable() {
                                             </div>
                                         )}
 
-                                        {popupData.equipment && (
+                                        {popupData.medicalEquipmentDelivery && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">
                                                     Request: Equipment
                                                 </h4>
                                                 <p>
                                                     <span className="font-medium">Reason:</span>{' '}
-                                                    {popupData.equipment.equipment}
+                                                    {popupData.medicalEquipmentDelivery.equipment}
                                                 </p>
                                                 <p>
                                                     <span className="font-medium">Category:</span>{' '}
-                                                    {popupData.equipment.quantity}
+                                                    {popupData.medicalEquipmentDelivery.quantity}
                                                 </p>
                                             </div>
                                         )}
@@ -949,14 +942,14 @@ export default function InterpreterDataTable() {
                                                 </p>
                                             </div>
                                         )}
-                                        {popupData.audioVisual && (
+                                        {popupData.audioVisualRequest && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">
                                                     Request: Audio Visual
                                                 </h4>
                                                 <p>
                                                     <span className="font-medium">Type:</span>{' '}
-                                                    {popupData.audioVisual.type}
+                                                    {popupData.audioVisualRequest.type}
                                                 </p>
                                             </div>
                                         )}
@@ -1227,17 +1220,17 @@ export default function InterpreterDataTable() {
                                                 </div>
                                             </>
                                         )}
-                                        {editingRow.equipment && (
+                                        {editingRow.medicalEquipmentDelivery && (
                                             <>
                                                 <div>
                                                     <Label>Equipment Type</Label>
                                                     <Input
-                                                        value={editingRow.equipment?.equipment}
+                                                        value={editingRow.medicalEquipmentDelivery?.equipment}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 equipment: {
-                                                                    ...prev!.equipment!,
+                                                                    ...prev!.medicalEquipmentDelivery!,
                                                                     equipment: e.target.value,
                                                                 },
                                                             }))
@@ -1247,12 +1240,12 @@ export default function InterpreterDataTable() {
                                                 <div>
                                                     <Label>Quantity</Label>
                                                     <Input
-                                                        value={editingRow.equipment?.equipment}
+                                                        value={editingRow.medicalEquipmentDelivery?.equipment}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 equipment: {
-                                                                    ...prev!.equipment!,
+                                                                    ...prev!.medicalEquipmentDelivery!,
                                                                     quantity: e.target.value,
                                                                 },
                                                             }))
@@ -1296,17 +1289,17 @@ export default function InterpreterDataTable() {
                                                 </div>
                                             </>
                                         )}
-                                        {editingRow.audioVisual && (
+                                        {editingRow.audioVisualRequest && (
                                             <>
                                                 <div>
                                                     <Label>Type</Label>
                                                     <Input
-                                                        value={editingRow.audioVisual?.type}
+                                                        value={editingRow.audioVisualRequest?.type}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 audioVisual: {
-                                                                    ...prev!.audioVisual!,
+                                                                    ...prev!.audioVisualRequest!,
                                                                     type: e.target.value,
                                                                 },
                                                             }))

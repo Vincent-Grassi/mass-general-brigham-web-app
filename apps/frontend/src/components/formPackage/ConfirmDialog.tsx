@@ -78,9 +78,9 @@ export function ConfirmDialog({
         const isEquipment = (req: RequestUnion): req is MedicalEquipmentDelivery =>
             'equipment' in req;
         const isTransport = (req: RequestUnion): req is PatientTransport =>
-            'patientTransport' in req;
+            'patient' in req;
         const isAudioVisual = (req: RequestUnion): req is AudioVisualRequest =>
-            'audiovisual' in req;
+            'type' in req;
 
         return (
             <div className="space-y-2">
