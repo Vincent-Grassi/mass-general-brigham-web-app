@@ -48,11 +48,11 @@ export default function MapEditorPage({
     const [deleteNodeID, setDeleteNodeID] = useState<string>('');
 
     useEffect(() => {
-        // console.log('Buiding:', building, 'Floor:', floor);
+        console.log('Buiding:', building, 'Floor:', floor);
         getNodesByFloor(building, floor).then(setNodes);
-        // console.log('SETNODES', nodes);
+        console.log('SETNODES', nodes);
         getEdges(building).then(setEdges);
-        // console.log('SETEDGES', edges);
+        console.log('SETEDGES', edges);
     }, [building, floor]);
 
     const save = () => {

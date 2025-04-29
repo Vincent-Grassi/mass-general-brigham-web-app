@@ -83,7 +83,7 @@ export default function MaintenanceRequestPage() {
     }, []);
 
     return (
-        <div className="p-8 bg-white rounded max-w-xl mx-auto">
+        <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto">
             <h1 className="text-2xl font-bold pt-3">Maintenance Request</h1>
             <FormBuilder<MaintenanceFormValues>
                 schema={maintenanceSchema}
