@@ -67,6 +67,13 @@ async function main() {
                 department: 'Department',
                 language: 'Language',
             },
+            {
+                id: 'staffd25a@gmail.com',
+                firstName: 'Staff',
+                lastName: 'Staff',
+                department: 'Department',
+                language: 'Language',
+            },
         ],
         skipDuplicates: true,
     });

@@ -14,7 +14,7 @@ export function EmployeeIDField() {
         if (email !== '') {
             setValue('employeeID', email);
         }
-    }, [user, setValue]);
+    }, [email, setValue]);
 
     return (
         <FormField
