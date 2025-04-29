@@ -69,7 +69,7 @@ export const mapConfigs: Record<string, Record<number, MapConfigProps>> = {
     main: {
         1: {
             overlayImage: MainCampus as string,
-            center: [42.3354, -71.1062],
+            center: [42.335215509719, -71.10610967617883],
             bounds: [
                 [42.33728, -71.109502],
                 [42.334092, -71.103792],
@@ -78,7 +78,7 @@ export const mapConfigs: Record<string, Record<number, MapConfigProps>> = {
         },
         2: {
             overlayImage: MainCampus as string,
-            center: [42.3354, -71.1062],
+            center: [42.335215509719, -71.10610967617883],
             bounds: [
                 [42.33728, -71.109502],
                 [42.334092, -71.103792],
