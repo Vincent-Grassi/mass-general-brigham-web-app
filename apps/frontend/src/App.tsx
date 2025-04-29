@@ -15,10 +15,13 @@ import { Auth0Provider } from '@auth0/auth0-react';
 import { AlgoContext } from '@/components/contexts/context.ts';
 import NotificationComponent from '@/components/NotificationComponent.tsx';
 import WebsiteInstructions from '@/components/WebsiteInstructions';
+import { Button } from '@/components/ui/button.tsx';
+import { Lightbulb } from 'lucide-react';
 
 function App() {
     const navigate = useNavigate();
     const [algo, setAlgo] = useState<string>('Dijkstra');
+    const [dialogOpen, setDialogOpen] = useState(false);
 
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
@@ -36,10 +39,20 @@ function App() {
                     scope: 'openid profile email offline_access',
                 }}
             >
-                <WebsiteInstructions />
+                <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
                 <NotificationComponent />
                 <NavBar />
                 <Outlet />
+                <Button
+                    onClick={() => setDialogOpen(true)}
+                    className="
+          fixed bottom-4 right-4
+
+        "
+                >
+                    <Lightbulb />
+                    Show Tips
+                </Button>
                 <PageFooter />
             </Auth0Provider>
         </AlgoContext.Provider>

@@ -13,6 +13,7 @@ import {
     NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
 import { useAuth0 } from '@auth0/auth0-react';
+import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
 
 const NavBar: () => JSX.Element = () => {
     const navigate: NavigateFunction = useNavigate();
