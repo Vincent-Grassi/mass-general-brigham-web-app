@@ -21,11 +21,13 @@ export function Directions() {
     const [direction, setDirection] = useState<[string, number, string][]>([]);
     const path = usePathContext();
     const point = usePointContext();
+    const [instruction, setInstruction] = useState<string>('');
 
     useEffect(() => {
         if (path.currentPath) {
             setDirection(path.currentPath.direction);
             setStep(0);
+            setInstruction(path.currentPath.direction[0][0].split('')[0]);
         }
     }, [path.currentPath]);
 
@@ -36,6 +38,7 @@ export function Directions() {
                 path.currentPath!.path[step].m_latitude,
                 path.currentPath!.path[step].m_longitude
             );
+            setInstruction(direction[step][0].split('')[0]);
         }
     }, [step]);
 
