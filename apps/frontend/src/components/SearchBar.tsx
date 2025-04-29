@@ -19,7 +19,7 @@ export default function SearchBar() {
     const routes: Route[] = pageRoutes.map(r => ({
         path:    r.path,
         title:   r.Title,
-        content: r.Title,
+        content: r.tags.join(" "),
     }));
 
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
