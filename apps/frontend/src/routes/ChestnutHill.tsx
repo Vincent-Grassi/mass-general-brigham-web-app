@@ -4,16 +4,16 @@ import { Button } from '@/components/ui/button';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage';
 import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
-const ChestnutHill = () => {
+const ChestnutHill: () => JSX.Element = () => {
     const location = 'Chestnut Hill'; // Hardcoded
 
     const [departments, setDepartments] = useState<string[]>([]);
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
 
-    useEffect(() => {
-        const fetchDepartments = async () => {
+    useEffect((): void => {
+        const fetchDepartments: () => Promise<void> = async () => {
             try {
-                const response = await fetch(
+                const response: Response = await fetch(
                     `/api/directory/by-location/${encodeURIComponent(location)}`
                 );
                 const data = await response.json();
@@ -32,7 +32,7 @@ const ChestnutHill = () => {
             <div className="flex flex-col w-[20%] h-screen">
                 <ScrollArea className="bg-sky-50 p-4 flex justify-center h-screen overflow-auto mt-3">
                     <div>
-                        {departments.map((dept) => (
+                        {departments.map((dept: string) => (
                             <div
                                 key={dept}
                                 className="flex items-center justify-center w-full py-1"
@@ -40,7 +40,7 @@ const ChestnutHill = () => {
                                 <Button
                                     variant="ghost"
                                     className="text-sm w-full text-center whitespace-break-spaces"
-                                    onClick={() => setSelectedDepartment(dept)}
+                                    onClick={(): void => setSelectedDepartment(dept)}
                                 >
                                     {dept}
                                 </Button>

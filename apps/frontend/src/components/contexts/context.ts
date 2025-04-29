@@ -55,6 +55,8 @@ type AlgoContextType = {
     setAlgo: (algo: string) => void;
 };
 
+export default AlgoContextType;
+
 export const AlgoContext = createContext<AlgoContextType | null>(null);
 
 export function useAlgoContext() {

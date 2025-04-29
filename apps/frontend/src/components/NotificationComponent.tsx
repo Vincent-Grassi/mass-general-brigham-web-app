@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const NotificationComponent = () => {
+const NotificationComponent: () => false | JSX.Element = () => {
     const [showBanner, setShowBanner] = useState(true);
     const location = useLocation(); // makes sure to reappear everytime we nav back to home page
 
-    useEffect(() => {
+    useEffect((): void => {
         // will always recheck if its on homepage (will need to do for autho login
         if (location.pathname === '/') {
             setShowBanner(true);
@@ -14,7 +14,7 @@ const NotificationComponent = () => {
         }
     }, [location.pathname]);
 
-    const handleClose = () => {
+    const handleClose: () => void = () => {
         setShowBanner(false);
     };
 
@@ -43,9 +43,10 @@ const NotificationComponent = () => {
                         padding: '0 40px',
                     }}
                 >
-        <span>
-          This web application is strictly a CS3733-D25 Software Engineering class project for Prof. Wilson Wong at WPI.
-        </span>
+                    <span>
+                        This web application is strictly a CS3733-D25 Software Engineering class
+                        project for Prof. Wilson Wong at WPI.
+                    </span>
                     <button
                         onClick={handleClose}
                         style={{
@@ -61,12 +62,8 @@ const NotificationComponent = () => {
                     </button>
                 </div>
             </div>
-
         )
-
     );
 };
 
 export default NotificationComponent;
-
-
