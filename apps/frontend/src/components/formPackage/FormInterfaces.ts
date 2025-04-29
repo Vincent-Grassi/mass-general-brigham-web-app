@@ -21,8 +21,8 @@ export interface ServiceReq {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
-    equipment?: MedicalEquipmentDelivery;
-    transport?: PatientTransport;
+    medicalEquipmentDelivery?: MedicalEquipmentDelivery;
+    patientTransport?: PatientTransport;
 }
 
 // Employee Interface

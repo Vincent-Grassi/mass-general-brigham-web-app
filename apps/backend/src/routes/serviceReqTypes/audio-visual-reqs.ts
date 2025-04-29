@@ -13,29 +13,31 @@ router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
     const requests = await PrismaClient.audioVisualRequest.findMany({
         include: {
-            select: {
-                roomNum: true,
-                hospital: true,
-                department: true,
-                requestTime: true,
-                employeeID: true,
-                comments: true,
-                status: true,
-                priority: true,
-                creator: {
-                    select: {
-                        id: true,
-                        firstName: true,
-                        lastName: true,
-                        department: true,
+            serviceReq: {
+                select: {
+                    roomNum: true,
+                    hospital: true,
+                    department: true,
+                    requestTime: true,
+                    employeeID: true,
+                    comments: true,
+                    status: true,
+                    priority: true,
+                    creator: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            department: true,
+                        },
                     },
-                },
-                assignee: {
-                    select: {
-                        id: true,
-                        firstName: true,
-                        lastName: true,
-                        department: true,
+                    assignee: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            department: true,
+                        },
                     },
                 },
             },

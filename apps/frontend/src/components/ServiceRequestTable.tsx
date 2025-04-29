@@ -92,7 +92,7 @@ export type InterpreterRow = {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
-    equipment?: MedicalEquipmentDelivery;
+    medicalEquipmentDelivery?: MedicalEquipmentDelivery;
     assignee?: Employee;
     patientTransport?: PatientTransport;
 };
@@ -137,7 +137,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: 'requestType',
         header: 'Request Type',
         cell: ({ row }) => {
-            const { languageInterpreter, security, sanitation, maintenance, equipment, patientTransport } =
+            const { languageInterpreter, security, sanitation, maintenance, medicalEquipmentDelivery, patientTransport } =
                 row.original;
 
             if (languageInterpreter != null) {
@@ -148,7 +148,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Maintenance</span>;
             } else if (sanitation != null) {
                 return <span>Sanitation</span>;
-            } else if (equipment != null) {
+            } else if (medicalEquipmentDelivery!= null) {
                 return <span>Medical Equipment Delivery</span>;
             } else if (patientTransport != null) {
                 return <span>Patient Transport</span>;
@@ -256,8 +256,8 @@ export default function InterpreterDataTable() {
                     security: item.security,
                     sanitation: item.sanitation,
                     maintenance: item.maintenance,
-                    equipment: item.equipment,
-                    transport: item.transport,
+                    medicalEquipmentDelivery: item.medicalEquipmentDelivery,
+                    patientTransport: item.patientTransport,
                     assignee: item.assignee,
                 }));
                 setData(formatted);
@@ -388,7 +388,7 @@ export default function InterpreterDataTable() {
             sanitation,
             languageInterpreter,
             security,
-            equipment,
+            medicalEquipmentDelivery,
             patientTransport,
         } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
@@ -406,7 +406,7 @@ export default function InterpreterDataTable() {
                         maintenance: maintenance,
                         sanitation: sanitation,
                         security: security,
-                        equipment: equipment,
+                        medicalEquipmentDelivery: medicalEquipmentDelivery,
                         patientTransport: patientTransport,
                     })
                 )
@@ -423,7 +423,7 @@ export default function InterpreterDataTable() {
                               maintenance,
                               sanitation,
                               security,
-                              equipment,
+                              medicalEquipmentDelivery,
                             patientTransport,
                           }
                         : item
@@ -896,18 +896,18 @@ export default function InterpreterDataTable() {
                                             </div>
                                         )}
 
-                                        {popupData.equipment && (
+                                        {popupData.medicalEquipmentDelivery && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">
                                                     Request: Equipment
                                                 </h4>
                                                 <p>
                                                     <span className="font-medium">Reason:</span>{' '}
-                                                    {popupData.equipment.equipment}
+                                                    {popupData.medicalEquipmentDelivery.equipment}
                                                 </p>
                                                 <p>
                                                     <span className="font-medium">Category:</span>{' '}
-                                                    {popupData.equipment.quantity}
+                                                    {popupData.medicalEquipmentDelivery.quantity}
                                                 </p>
                                             </div>
                                         )}
@@ -1194,17 +1194,17 @@ export default function InterpreterDataTable() {
                                                 </div>
                                             </>
                                         )}
-                                        {editingRow.equipment && (
+                                        {editingRow.medicalEquipmentDelivery && (
                                             <>
                                                 <div>
                                                     <Label>Equipment Type</Label>
                                                     <Input
-                                                        value={editingRow.equipment?.equipment}
+                                                        value={editingRow.medicalEquipmentDelivery?.equipment}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 equipment: {
-                                                                    ...prev!.equipment!,
+                                                                    ...prev!.medicalEquipmentDelivery!,
                                                                     equipment: e.target.value,
                                                                 },
                                                             }))
@@ -1214,12 +1214,12 @@ export default function InterpreterDataTable() {
                                                 <div>
                                                     <Label>Quantity</Label>
                                                     <Input
-                                                        value={editingRow.equipment?.equipment}
+                                                        value={editingRow.medicalEquipmentDelivery?.equipment}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 equipment: {
-                                                                    ...prev!.equipment!,
+                                                                    ...prev!.medicalEquipmentDelivery!,
                                                                     quantity: e.target.value,
                                                                 },
                                                             }))
