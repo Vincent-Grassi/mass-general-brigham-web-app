@@ -1,30 +1,36 @@
 import * as React from "react";
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import {InterpreterRow} from "@/components/ServiceRequestTable.tsx";
-
+import { InterpreterRow } from "@/components/ServiceRequestTable.tsx";
 
 export default function PriorityPieChart({ data }: { data: InterpreterRow[] }) {
-    const [chartData, setChartData] = React.useState<{ name: string, value: number }[]>([]);
+    const [chartData, setChartData] = React.useState<
+        { name: string; value: number; color: string }[]
+    >([]);
 
-    // counts the processed data based off of priority
+    // color labeling
+    const PRIORITY_COLORS: Record<string, string> = {
+        Low:       "#22c55e",
+        Medium:    "#fbbf24",
+        High:      "#f97316",
+        Emergency: "#ef4444",
+    };
+
+    // counts and maps to chartData with color
     React.useEffect(() => {
-        const priorityCounts = data.reduce((acc: { [key: string]: number }, request: InterpreterRow) => {
-            acc[request.priority] = (acc[request.priority] || 0) + 1;
+        const counts = data.reduce<Record<string, number>>((acc, req) => {
+            acc[req.priority] = (acc[req.priority] || 0) + 1;
             return acc;
         }, {});
 
-        const chartData = [
-            { name: "Low", value: priorityCounts["Low"] || 0 },
-            { name: "Medium", value: priorityCounts["Medium"] || 0 },
-            { name: "High", value: priorityCounts["High"] || 0 },
-            { name: "Emergency", value: priorityCounts["Emergency"] || 0 },
-        ];
+        const priorities = ["Low", "Medium", "High", "Emergency"];
+        const newData = priorities.map((name) => ({
+            name,
+            value: counts[name] || 0,
+            color: PRIORITY_COLORS[name] || "#ccc",
+        }));
 
-        setChartData(chartData);
+        setChartData(newData);
     }, [data]);
-
-    // color labeling
-    const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
     return (
         <div>
@@ -38,11 +44,10 @@ export default function PriorityPieChart({ data }: { data: InterpreterRow[] }) {
                         cx="50%"
                         cy="50%"
                         outerRadius={100}
-                        fill="#8884d8"
                         label
                     >
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        {chartData.map((entry, i) => (
+                            <Cell key={i} fill={entry.color} />
                         ))}
                     </Pie>
                     <Tooltip />
@@ -52,3 +57,4 @@ export default function PriorityPieChart({ data }: { data: InterpreterRow[] }) {
         </div>
     );
 }
+
