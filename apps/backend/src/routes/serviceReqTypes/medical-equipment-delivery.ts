@@ -22,12 +22,21 @@ router.get('/', async function (req: Request, res: Response) {
                     comments: true,
                     status: true,
                     priority: true,
-                    employee: {
+                    creator: {
                         select: {
+                            id: true,
                             firstName: true,
                             lastName: true,
                             department: true,
                             // add additional fields if needed
+                        },
+                    },
+                    assignee: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            department: true,
                         },
                     },
                 },

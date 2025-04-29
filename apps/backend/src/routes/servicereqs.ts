@@ -20,6 +20,7 @@ router.get('/', async function (req: Request, res: Response) {
             sanitation: true,
             maintenance: true,
             medicalEquipmentDelivery: true,
+            patientTransport: true,
         },
     });
 
@@ -83,6 +84,7 @@ router.put('/:id', async (req: Request, res: Response) => {
             security,
             sanitation,
             equipment,
+            transport,
             comments,
         } = req.body;
         const data: any = {
@@ -124,6 +126,14 @@ router.put('/:id', async (req: Request, res: Response) => {
                 update: {
                     needMHP: security.needMHP,
                     asstNeeded: security.asstNeeded,
+                },
+            };
+        }
+        if (transport) {
+            data.transport = {
+                update: {
+                    patient: transport.patient,
+                    vehicle: transport.vehicle,
                 },
             };
         }

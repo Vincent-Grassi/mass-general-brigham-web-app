@@ -27,6 +27,7 @@ import AboutUs from './routes/AboutUs.tsx';
 import ChestnutHill from './routes/ChestnutHill';
 import Patriot from './routes/Patriot.tsx';
 import Faulkner from './routes/Faulkner';
+import TransportFormPage from '@/routes/TransportFormPage.tsx';
 
 const router = createBrowserRouter([
     {
@@ -49,6 +50,7 @@ const router = createBrowserRouter([
             { path: 'security-form', element: <SecurityFormPage /> },
             { path: 'sanitation-form', element: <SanitationFormPage /> },
             { path: 'equipment-form', element: <EquipmentFormPage /> },
+            { path: 'transport-form', element: <TransportFormPage /> },
             { path: 'assigned', element: <AssignedPage /> },
             { path: 'employee', element: <EmployeePage /> },
             { path: 'service-request', element: <ServiceRequestPage /> },

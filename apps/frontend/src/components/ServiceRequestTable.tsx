@@ -69,7 +69,8 @@ import {
     Sanitation,
     Maintenance,
     MedicalEquipmentDelivery,
-    Employee
+    Employee,
+    PatientTransport,
 } from '@/components/formPackage/FormInterfaces.ts';
 import axios from 'axios';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -92,7 +93,8 @@ export type InterpreterRow = {
     sanitation?: Sanitation;
     maintenance?: Maintenance;
     equipment?: MedicalEquipmentDelivery;
-    assignee?: Employee
+    assignee?: Employee;
+    transport?: PatientTransport;
 };
 
 // status button filtering functionality
@@ -135,7 +137,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: 'requestType',
         header: 'Request Type',
         cell: ({ row }) => {
-            const { languageInterpreter, security, sanitation, maintenance, equipment } =
+            const { languageInterpreter, security, sanitation, maintenance, equipment, transport } =
                 row.original;
 
             if (languageInterpreter != null) {
@@ -148,6 +150,8 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Sanitation</span>;
             } else if (equipment != null) {
                 return <span>MedicalEquipmentDelivery</span>;
+            } else if (transport != null) {
+                return <span>PatientTransport</span>;
             } else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
             }
@@ -240,7 +244,7 @@ export default function InterpreterDataTable() {
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
                     id: String(index),
                     key: String(item.id),
-                    employeeName: item.creator?.firstName || "Unknown",
+                    employeeName: item.creator?.firstName || 'Unknown',
                     roomNumber: String(item.roomNum),
                     department: item.department,
                     comments: item.comments,
@@ -253,6 +257,7 @@ export default function InterpreterDataTable() {
                     sanitation: item.sanitation,
                     maintenance: item.maintenance,
                     equipment: item.equipment,
+                    transport: item.transport,
                     assignee: item.assignee,
                 }));
                 setData(formatted);
@@ -384,6 +389,7 @@ export default function InterpreterDataTable() {
             languageInterpreter,
             security,
             equipment,
+            transport,
         } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map((r) => r.original.key);
@@ -401,6 +407,7 @@ export default function InterpreterDataTable() {
                         sanitation: sanitation,
                         security: security,
                         equipment: equipment,
+                        transport: transport,
                     })
                 )
             );
@@ -417,6 +424,7 @@ export default function InterpreterDataTable() {
                               sanitation,
                               security,
                               equipment,
+                              transport,
                           }
                         : item
                 )
@@ -649,6 +657,13 @@ export default function InterpreterDataTable() {
                                         className="inline-flex flex-col items-center"
                                     >
                                         <DropdownMenuItem>Equipment</DropdownMenuItem>
+                                    </Link>
+                                    <br />
+                                    <Link
+                                        to="/transport-form"
+                                        className="inline-flex flex-col items-center"
+                                    >
+                                        <DropdownMenuItem>Transport</DropdownMenuItem>
                                     </Link>
                                 </DropdownMenuContent>
                             </DropdownMenu>
@@ -893,6 +908,22 @@ export default function InterpreterDataTable() {
                                                 <p>
                                                     <span className="font-medium">Category:</span>{' '}
                                                     {popupData.equipment.quantity}
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {popupData.transport && (
+                                            <div>
+                                                <h4 className="font-semibold text-lg">
+                                                    Request: Patient Transport
+                                                </h4>
+                                                <p>
+                                                    <span className="font-medium">Patient:</span>{' '}
+                                                    {popupData.transport.patient}
+                                                </p>
+                                                <p>
+                                                    <span className="font-medium">Vehicle:</span>{' '}
+                                                    {popupData.transport.vehicle}
                                                 </p>
                                             </div>
                                         )}
@@ -1190,6 +1221,41 @@ export default function InterpreterDataTable() {
                                                                 equipment: {
                                                                     ...prev!.equipment!,
                                                                     quantity: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {editingRow.transport && (
+                                            <>
+                                                <div>
+                                                    <Label>Transport</Label>
+                                                    <Input
+                                                        value={editingRow.transport?.patient}
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                transport: {
+                                                                    ...prev!.transport!,
+                                                                    patient: e.target.value,
+                                                                },
+                                                            }))
+                                                        }
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <Label>Vehicle</Label>
+                                                    <Input
+                                                        value={editingRow.transport?.vehicle}
+                                                        onChange={(e) =>
+                                                            setEditingRow((prev) => ({
+                                                                ...prev!,
+                                                                transport: {
+                                                                    ...prev!.transport!,
+                                                                    vehicle: e.target.value,
                                                                 },
                                                             }))
                                                         }

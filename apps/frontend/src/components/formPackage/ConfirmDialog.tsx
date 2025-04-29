@@ -18,6 +18,7 @@ import {
     MedicalEquipmentDelivery,
     Sanitation,
     Security,
+    PatientTransport,
 } from './FormInterfaces';
 
 interface ConfirmDialogProps {
@@ -30,6 +31,7 @@ interface ConfirmDialogProps {
         | Sanitation
         | Maintenance
         | MedicalEquipmentDelivery
+        | PatientTransport
         | null;
 }
 
@@ -63,7 +65,8 @@ export function ConfirmDialog({
             | Security
             | Sanitation
             | Maintenance
-            | MedicalEquipmentDelivery;
+            | MedicalEquipmentDelivery
+            | PatientTransport;
 
         const isLanguage = (req: RequestUnion): req is LanguageInterpreter => 'language' in req;
         const isSecurity = (req: RequestUnion): req is Security => 'needMHP' in req;
@@ -71,6 +74,8 @@ export function ConfirmDialog({
         const isMaintenance = (req: RequestUnion): req is Maintenance => 'reason' in req;
         const isEquipment = (req: RequestUnion): req is MedicalEquipmentDelivery =>
             'equipment' in req;
+        const isTransport = (req: RequestUnion): req is PatientTransport =>
+            'patientTransport' in req;
 
         return (
             <div className="space-y-2">
@@ -81,6 +86,7 @@ export function ConfirmDialog({
                 <div>{`Hospital: ${selectedInterpreter.serviceReq.hospital}`}</div>
                 <div>{`Request Time: ${selectedInterpreter.serviceReq.requestTime.toString() ?? ''}`}</div>
                 <div>{`Comments: ${selectedInterpreter.serviceReq.comments ?? ''}`}</div>
+                <div>{`Assigned Employee: ${selectedInterpreter.serviceReq.assignee ?? ''}`}</div>
 
                 {isLanguage(selectedInterpreter) && (
                     <>
@@ -114,6 +120,13 @@ export function ConfirmDialog({
                     <>
                         <div>{`Equipment: ${selectedInterpreter.equipment}`}</div>
                         <div>{`Quantity: ${selectedInterpreter.quantity}`}</div>
+                    </>
+                )}
+
+                {isTransport(selectedInterpreter) && (
+                    <>
+                        <div>{`Patient: ${selectedInterpreter.patient}`}</div>
+                        <div>{`Vehicle: ${selectedInterpreter.vehicle}`}</div>
                     </>
                 )}
             </div>

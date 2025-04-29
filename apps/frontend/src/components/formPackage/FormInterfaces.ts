@@ -22,6 +22,7 @@ export interface ServiceReq {
     sanitation?: Sanitation;
     maintenance?: Maintenance;
     equipment?: MedicalEquipmentDelivery;
+    transport?: PatientTransport;
 }
 
 // Employee Interface
@@ -42,7 +43,6 @@ export interface AudioVisualRequest {
 export interface PatientTransport {
     serviceReq: ServiceReq;
     patient: string;
-    building: string;
     vehicle: string;
 }
 
