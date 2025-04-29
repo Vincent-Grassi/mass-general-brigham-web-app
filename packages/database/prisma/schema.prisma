@@ -32,7 +32,7 @@ model Employee {
 model ServiceReq {
   id          Int       @id @default(autoincrement())
   department  String
-  roomNum     Int
+  roomNum     String
   requestTime DateTime
   comments    String?
   status      String

@@ -24,7 +24,7 @@ import { API_ROUTES } from "common/src/constants.ts";
 import axios from "axios";
 
 interface EmployeeDropDownProps {
-    value?: string;
+    value: string | null;
     onChange?: (employeeID: string | null) => void;
 }
 

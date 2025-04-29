@@ -49,7 +49,7 @@ export const maintenanceFields: FieldConfig<MaintenanceFormValues>[] = [
 function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance {
     return {
         serviceReq: {
-            roomNum: Number(values.roomNum),
+            roomNum: values.roomNum,
             employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
             comments: values.comments,

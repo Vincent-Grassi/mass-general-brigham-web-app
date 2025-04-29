@@ -9,7 +9,7 @@ export interface ServiceReq {
     roomNum: string;
     employeeID?: string;
     creator?: Employee;
-    assigneeID?: string;
+    assigneeID: string | null;
     assignee?: Employee;
     requestTime: Date;
     comments?: string;

@@ -261,6 +261,7 @@ export default function InterpreterDataTable() {
                 console.error('Error fetching data:', err);
             }
         }
+
         load();
     }, []);
     // manages use state
@@ -378,7 +379,16 @@ export default function InterpreterDataTable() {
             return;
         }
 
-        const { roomNumber, status, priority, comments, maintenance, sanitation, languageInterpreter, security} = editingRow;
+        const {
+            roomNumber,
+            status,
+            priority,
+            comments,
+            maintenance,
+            sanitation,
+            languageInterpreter,
+            security
+        } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map((r) => r.original.key);
 
@@ -401,15 +411,15 @@ export default function InterpreterDataTable() {
                 prev.map((item) =>
                     selectedDBIDs.includes(item.key)
                         ? {
-                              ...item,
-                              roomNumber,
-                              status,
-                              priority,
-                              languageInterpreter,
-                              maintenance,
-                              sanitation,
-                              security,
-                          }
+                            ...item,
+                            roomNumber,
+                            status,
+                            priority,
+                            languageInterpreter,
+                            maintenance,
+                            sanitation,
+                            security,
+                        }
                         : item
                 )
             );
@@ -468,7 +478,7 @@ export default function InterpreterDataTable() {
                                         variant="outline"
                                         className="bg-primary flex items-center"
                                     >
-                                        <Columns3 className="ml-2" />
+                                        <Columns3 className="ml-2"/>
                                         View
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -495,10 +505,11 @@ export default function InterpreterDataTable() {
                                         variant="outline"
                                         className="bg-primary flex items-center"
                                     >
-                                        <Filter className="ml-2" />
+                                        <Filter className="ml-2"/>
                                         Status
                                         {selectedStatuses.length > 0 && (
-                                            <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
+                                            <span
+                                                className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
                                                 {selectedStatuses.length}
                                             </span>
                                         )}
@@ -551,16 +562,18 @@ export default function InterpreterDataTable() {
                                             variant="outline"
                                             className="bg-primary flex items-center"
                                         >
-                                            <Trash size={16} className="mr-2 opacity-60" />
+                                            <Trash size={16} className="mr-2 opacity-60"/>
                                             Delete
-                                            <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
+                                            <span
+                                                className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
                                                 {Object.keys(rowSelection).length}
                                             </span>
                                         </Button>
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
-                                            <div className="flex size-9 items-center justify-center rounded-full border border-border">
+                                            <div
+                                                className="flex size-9 items-center justify-center rounded-full border border-border">
                                                 <Trash
                                                     className="opacity-80"
                                                     size={16}
@@ -580,7 +593,8 @@ export default function InterpreterDataTable() {
                                             </div>
                                         </div>
                                         <AlertDialogFooter>
-                                            <AlertDialogCancel onClick={() => setShowDeleteConfirm(false)}>Cancel</AlertDialogCancel>
+                                            <AlertDialogCancel
+                                                onClick={() => setShowDeleteConfirm(false)}>Cancel</AlertDialogCancel>
                                             <AlertDialogAction onClick={handleDeleteRows}>Delete</AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>
@@ -589,7 +603,8 @@ export default function InterpreterDataTable() {
                             <DropdownMenu>
                                 <DropdownMenuTrigger>
                                     <Button variant="outline" className="bg-primary flex items-center">
-                                        <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+                                        <Plus className="-ms-1 me-2 opacity-60" size={16} strokeWidth={2}
+                                              aria-hidden="true"/>
                                         Create Request
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -597,15 +612,15 @@ export default function InterpreterDataTable() {
                                     <Link to="/lang-form" className="inline-flex flex-col items-center">
                                         <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
                                     </Link>
-                                    <br />
+                                    <br/>
                                     <Link to="/maintenance-form" className="inline-flex flex-col items-center">
                                         <DropdownMenuItem>Maintenance</DropdownMenuItem>
                                     </Link>
-                                    <br />
+                                    <br/>
                                     <Link to="/security-form" className="inline-flex flex-col items-center">
                                         <DropdownMenuItem>Security</DropdownMenuItem>
                                     </Link>
-                                    <br />
+                                    <br/>
                                     <Link to="/sanitation-form" className="inline-flex flex-col items-center">
                                         <DropdownMenuItem>Sanitation</DropdownMenuItem>
                                     </Link>
@@ -625,14 +640,14 @@ export default function InterpreterDataTable() {
                                         {headerGroup.headers.map((header) => (
                                             <TableHead
                                                 key={header.id}
-                                                style={{ width: `${header.getSize()}px` }}
+                                                style={{width: `${header.getSize()}px`}}
                                                 className="h-11"
                                             >
                                                 {header.isPlaceholder ? null : header.column.getCanSort() ? (
                                                     <div
                                                         className={cn(
                                                             header.column.getCanSort() &&
-                                                                'flex h-full cursor-pointer select-none items-center justify-between gap-2'
+                                                            'flex h-full cursor-pointer select-none items-center justify-between gap-2'
                                                         )}
                                                         onClick={header.column.getToggleSortingHandler()}
                                                         onKeyDown={(e) => {
@@ -710,7 +725,7 @@ export default function InterpreterDataTable() {
                                                     className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                                                     onClick={() => handleEditClick(row)}
                                                 >
-                                                    <Pencil size={16} strokeWidth={1} />
+                                                    <Pencil size={16} strokeWidth={1}/>
                                                 </Button>
                                             </TableCell>
 
@@ -747,7 +762,7 @@ export default function InterpreterDataTable() {
                                         Request Information
                                     </CardTitle>
                                 </CardHeader>
-                                <hr className="border-t-2 border-primary my-2" />
+                                <hr className="border-t-2 border-primary my-2"/>
 
                                 {/* Shared Fields Section */}
                                 <CardContent className="space-y-4">
@@ -776,7 +791,7 @@ export default function InterpreterDataTable() {
                                         )}
                                     </div>
 
-                                    <hr className="border-t-2 border-primary my-2" />
+                                    <hr className="border-t-2 border-primary my-2"/>
 
                                     {/* Form Fields Based on Request Type */}
                                     <div className="space-y-4">
@@ -799,29 +814,41 @@ export default function InterpreterDataTable() {
                                         {popupData.security && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">Request: Security</h4>
-                                                <p><span className="font-medium">Assistance Needed:</span> {popupData.security.asstNeeded}</p>
-                                                <p><span className="font-medium">Need MHP:</span> {popupData.security.needMHP ? 'Yes' : 'No'}</p>
+                                                <p><span
+                                                    className="font-medium">Assistance Needed:</span> {popupData.security.asstNeeded}
+                                                </p>
+                                                <p><span
+                                                    className="font-medium">Need MHP:</span> {popupData.security.needMHP ? 'Yes' : 'No'}
+                                                </p>
                                             </div>
                                         )}
 
                                         {popupData.sanitation && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">Request: Sanitation</h4>
-                                                <p><span className="font-medium">Sanitation Type:</span> {popupData.sanitation.sanitationType}</p>
-                                                <p><span className="font-medium">Description:</span> {popupData.sanitation.description}</p>
+                                                <p><span
+                                                    className="font-medium">Sanitation Type:</span> {popupData.sanitation.sanitationType}
+                                                </p>
+                                                <p><span
+                                                    className="font-medium">Description:</span> {popupData.sanitation.description}
+                                                </p>
                                             </div>
                                         )}
 
                                         {popupData.maintenance && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">Request: Maintenance</h4>
-                                                <p><span className="font-medium">Reason:</span> {popupData.maintenance.reason}</p>
-                                                <p><span className="font-medium">Category:</span> {popupData.maintenance.category}</p>
+                                                <p><span
+                                                    className="font-medium">Reason:</span> {popupData.maintenance.reason}
+                                                </p>
+                                                <p><span
+                                                    className="font-medium">Category:</span> {popupData.maintenance.category}
+                                                </p>
                                             </div>
                                         )}
                                     </div>
 
-                                    <hr className="border-t-2 border-primary my-2" />
+                                    <hr className="border-t-2 border-primary my-2"/>
 
                                     {/* Status and Priority Section */}
                                     <div className="space-y-4">
@@ -832,12 +859,12 @@ export default function InterpreterDataTable() {
                                                     popupData.status === 'Assigned'
                                                         ? 'bg-blue-400 text-white'
                                                         : popupData.status === 'Unassigned'
-                                                          ? 'bg-blue-300 text-white'
-                                                          : popupData.status === 'Done'
-                                                            ? 'bg-blue-900 text-white'
-                                                            : popupData.status === 'Working'
-                                                              ? 'bg-blue-600 text-white'
-                                                              : 'bg-neutral-500 text-white',
+                                                            ? 'bg-blue-300 text-white'
+                                                            : popupData.status === 'Done'
+                                                                ? 'bg-blue-900 text-white'
+                                                                : popupData.status === 'Working'
+                                                                    ? 'bg-blue-600 text-white'
+                                                                    : 'bg-neutral-500 text-white',
                                                     'px-3 py-1 rounded-md'
                                                 )}
                                             >
@@ -852,12 +879,12 @@ export default function InterpreterDataTable() {
                                                     popupData.priority === 'Low'
                                                         ? 'bg-green-500 text-white'
                                                         : popupData.priority === 'Medium'
-                                                          ? 'bg-amber-400 text-white'
-                                                          : popupData.priority === 'High'
-                                                            ? 'bg-orange-500 text-white'
-                                                            : popupData.priority === 'Emergency'
-                                                              ? 'bg-red-500 text-white'
-                                                              : 'bg-neutral-500 text-white',
+                                                            ? 'bg-amber-400 text-white'
+                                                            : popupData.priority === 'High'
+                                                                ? 'bg-orange-500 text-white'
+                                                                : popupData.priority === 'Emergency'
+                                                                    ? 'bg-red-500 text-white'
+                                                                    : 'bg-neutral-500 text-white',
                                                     'px-3 py-1 rounded-md'
                                                 )}
                                             >
@@ -880,35 +907,50 @@ export default function InterpreterDataTable() {
                                             <Label>Employee Name</Label>
                                             <Input
                                                 value={editingRow.employeeName}
-                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, employeeName: e.target.value }))}
+                                                onChange={(e) => setEditingRow((prev) => ({
+                                                    ...prev!,
+                                                    employeeName: e.target.value
+                                                }))}
                                             />
                                         </div>
                                         <div>
                                             <Label>Room Number</Label>
                                             <Input
                                                 value={editingRow.roomNumber}
-                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, roomNumber: e.target.value }))}
+                                                onChange={(e) => setEditingRow((prev) => ({
+                                                    ...prev!,
+                                                    roomNumber: e.target.value
+                                                }))}
                                             />
                                         </div>
                                         <div>
                                             <Label>Status</Label>
                                             <Input
                                                 value={editingRow.status}
-                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, status: e.target.value }))}
+                                                onChange={(e) => setEditingRow((prev) => ({
+                                                    ...prev!,
+                                                    status: e.target.value
+                                                }))}
                                             />
                                         </div>
                                         <div>
                                             <Label>Priority</Label>
                                             <Input
                                                 value={editingRow.priority}
-                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, priority: e.target.value }))}
+                                                onChange={(e) => setEditingRow((prev) => ({
+                                                    ...prev!,
+                                                    priority: e.target.value
+                                                }))}
                                             />
                                         </div>
                                         <div>
                                             <Label>Comments</Label>
                                             <Input
                                                 value={editingRow.comments}
-                                                onChange={(e) => setEditingRow((prev) => ({ ...prev!, comments: e.target.value }))}
+                                                onChange={(e) => setEditingRow((prev) => ({
+                                                    ...prev!,
+                                                    comments: e.target.value
+                                                }))}
                                             />
                                         </div>
                                         {editingRow.languageInterpreter && (
@@ -917,14 +959,26 @@ export default function InterpreterDataTable() {
                                                     <Label>Language</Label>
                                                     <Input
                                                         value={editingRow.languageInterpreter?.language}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, language: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            languageInterpreter: {
+                                                                ...prev!.languageInterpreter!,
+                                                                language: e.target.value,
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                                 <div>
                                                     <Label>Patient</Label>
                                                     <Input
                                                         value={editingRow.languageInterpreter?.patient}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, languageInterpreter: {...prev!.languageInterpreter!, patient: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            languageInterpreter: {
+                                                                ...prev!.languageInterpreter!,
+                                                                patient: e.target.value,
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                             </>
@@ -936,14 +990,26 @@ export default function InterpreterDataTable() {
                                                     <Label>Category</Label>
                                                     <Input
                                                         value={editingRow.maintenance?.category}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, category: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            maintenance: {
+                                                                ...prev!.maintenance!,
+                                                                category: e.target.value,
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                                 <div>
                                                     <Label>Reason</Label>
                                                     <Input
                                                         value={editingRow.maintenance?.reason}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, maintenance: {...prev!.maintenance!, reason: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            maintenance: {
+                                                                ...prev!.maintenance!,
+                                                                reason: e.target.value,
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                             </>
@@ -955,14 +1021,23 @@ export default function InterpreterDataTable() {
                                                     <Label>Need More Help</Label>
                                                     <Input
                                                         value={editingRow.security?.needMHP ? 'Yes' : 'No'}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, needMHP: e.target.value === 'Yes',},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            security: {
+                                                                ...prev!.security!,
+                                                                needMHP: e.target.value === 'Yes',
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                                 <div>
                                                     <Label>Level of Assistance</Label>
                                                     <Input
                                                         value={editingRow.security?.asstNeeded}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, security: {...prev!.security!, asstNeeded: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            security: {...prev!.security!, asstNeeded: e.target.value,},
+                                                        }))}
                                                     />
                                                 </div>
                                             </>
@@ -974,14 +1049,26 @@ export default function InterpreterDataTable() {
                                                     <Label>Sanitation Type</Label>
                                                     <Input
                                                         value={editingRow.sanitation?.sanitationType}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, sanitationType: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            sanitation: {
+                                                                ...prev!.sanitation!,
+                                                                sanitationType: e.target.value,
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                                 <div>
                                                     <Label>Description</Label>
                                                     <Input
                                                         value={editingRow.sanitation?.description}
-                                                        onChange={e => setEditingRow(prev => ({...prev!, sanitation: {...prev!.sanitation!, description: e.target.value,},}))}
+                                                        onChange={e => setEditingRow(prev => ({
+                                                            ...prev!,
+                                                            sanitation: {
+                                                                ...prev!.sanitation!,
+                                                                description: e.target.value,
+                                                            },
+                                                        }))}
                                                     />
                                                 </div>
                                             </>
@@ -1083,4 +1170,4 @@ export default function InterpreterDataTable() {
             </div>
         </ProtectedRoute>
     );
-
+}
