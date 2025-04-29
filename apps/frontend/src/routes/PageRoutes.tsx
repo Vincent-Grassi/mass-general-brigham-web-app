@@ -1,4 +1,3 @@
-// src/routes/mainRoutes.tsx
 import React from "react";
 import ExamplePage         from "./ExamplePage";
 import AssignedPage        from "./AssignedPage";
@@ -32,7 +31,7 @@ export const pageRoutes: PageRoute[] = [
         path:   "/",
         Page:   ExamplePage,
         Title:  "Home",
-        tags:   ["welcome", "carousel", "locations", "learn", "homepage", "welcome to brigham and women's hospital", "seek help from our staff", "find your way to brigham and women's hospital", "learn more about our locations"],
+        tags:   ["welcome", "carousel", "locations", "learn", "home page", "homepage", "welcome to brigham and women's hospital", "seek help from our staff", "find your way to brigham and women's hospital", "learn more about our locations"],
     },
     {
         path:   "/assigned",

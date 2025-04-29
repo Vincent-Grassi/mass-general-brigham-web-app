@@ -13,7 +13,7 @@ const router = createBrowserRouter([
         path: '/',
         element: <App />,
         children: pageRoutes.map(r => ({
-            path: r.path.replace(/^\//, ''),  // strip leading slash
+            path: r.path.replace(/^\//, ''),
             element: <r.Page/>
         }))
     },
