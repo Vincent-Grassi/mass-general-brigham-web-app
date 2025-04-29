@@ -54,6 +54,9 @@ const NavBar: () => JSX.Element = () => {
                                     <NavigationMenuLink onClick={() => navigate('/faulkner')}>
                                         Faulkner
                                     </NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/main-campus')}>
+                                        Main Campus
+                                    </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 
