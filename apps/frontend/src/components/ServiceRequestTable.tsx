@@ -94,7 +94,7 @@ export type InterpreterRow = {
     maintenance?: Maintenance;
     equipment?: MedicalEquipmentDelivery;
     assignee?: Employee;
-    transport?: PatientTransport;
+    patientTransport?: PatientTransport;
 };
 
 // status button filtering functionality
@@ -137,7 +137,7 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         accessorKey: 'requestType',
         header: 'Request Type',
         cell: ({ row }) => {
-            const { languageInterpreter, security, sanitation, maintenance, equipment, transport } =
+            const { languageInterpreter, security, sanitation, maintenance, equipment, patientTransport } =
                 row.original;
 
             if (languageInterpreter != null) {
@@ -149,9 +149,9 @@ export const columns: ColumnDef<InterpreterRow>[] = [
             } else if (sanitation != null) {
                 return <span>Sanitation</span>;
             } else if (equipment != null) {
-                return <span>MedicalEquipmentDelivery</span>;
-            } else if (transport != null) {
-                return <span>PatientTransport</span>;
+                return <span>Medical Equipment Delivery</span>;
+            } else if (patientTransport != null) {
+                return <span>Patient Transport</span>;
             } else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
             }
@@ -389,7 +389,7 @@ export default function InterpreterDataTable() {
             languageInterpreter,
             security,
             equipment,
-            transport,
+            patientTransport,
         } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map((r) => r.original.key);
@@ -407,7 +407,7 @@ export default function InterpreterDataTable() {
                         sanitation: sanitation,
                         security: security,
                         equipment: equipment,
-                        transport: transport,
+                        patientTransport: patientTransport,
                     })
                 )
             );
@@ -424,7 +424,7 @@ export default function InterpreterDataTable() {
                               sanitation,
                               security,
                               equipment,
-                              transport,
+                            patientTransport,
                           }
                         : item
                 )
@@ -912,18 +912,18 @@ export default function InterpreterDataTable() {
                                             </div>
                                         )}
 
-                                        {popupData.transport && (
+                                        {popupData.patientTransport && (
                                             <div>
                                                 <h4 className="font-semibold text-lg">
                                                     Request: Patient Transport
                                                 </h4>
                                                 <p>
                                                     <span className="font-medium">Patient:</span>{' '}
-                                                    {popupData.transport.patient}
+                                                    {popupData.patientTransport.patient}
                                                 </p>
                                                 <p>
                                                     <span className="font-medium">Vehicle:</span>{' '}
-                                                    {popupData.transport.vehicle}
+                                                    {popupData.patientTransport.vehicle}
                                                 </p>
                                             </div>
                                         )}
@@ -1229,17 +1229,17 @@ export default function InterpreterDataTable() {
                                             </>
                                         )}
 
-                                        {editingRow.transport && (
+                                        {editingRow.patientTransport && (
                                             <>
                                                 <div>
                                                     <Label>Transport</Label>
                                                     <Input
-                                                        value={editingRow.transport?.patient}
+                                                        value={editingRow.patientTransport?.patient}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 transport: {
-                                                                    ...prev!.transport!,
+                                                                    ...prev!.patientTransport!,
                                                                     patient: e.target.value,
                                                                 },
                                                             }))
@@ -1249,12 +1249,12 @@ export default function InterpreterDataTable() {
                                                 <div>
                                                     <Label>Vehicle</Label>
                                                     <Input
-                                                        value={editingRow.transport?.vehicle}
+                                                        value={editingRow.patientTransport?.vehicle}
                                                         onChange={(e) =>
                                                             setEditingRow((prev) => ({
                                                                 ...prev!,
                                                                 transport: {
-                                                                    ...prev!.transport!,
+                                                                    ...prev!.patientTransport!,
                                                                     vehicle: e.target.value,
                                                                 },
                                                             }))
