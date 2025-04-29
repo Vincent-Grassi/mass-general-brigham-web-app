@@ -18,6 +18,10 @@ const ChestnutHill: () => JSX.Element = () => {
                 );
                 const data = await response.json();
                 setDepartments(data);
+                //makes the landing page automatically on the first department in the scroll area
+                if (data.length > 0) {
+                    setSelectedDepartment(data[0]);
+                }
             } catch (err) {
                 console.error(err);
                 setDepartments([]);
