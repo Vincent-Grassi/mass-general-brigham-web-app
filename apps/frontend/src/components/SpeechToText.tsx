@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Mic } from 'lucide-react';
 export default function SpeechToText() {
     if (!('webkitSpeechRecognition' in window)) {
         alert('Speech Recognition was not supported');
@@ -42,6 +43,7 @@ export default function SpeechToText() {
 
     function listen() {
         recognitionReference.current?.start();
+        setText('');
         setListening(true);
     }
 
@@ -51,14 +53,16 @@ export default function SpeechToText() {
     }
 
     return (
-        <div style={{ padding: '20px' }}>
-            <h1>Voice Recognition Demo </h1>
-            <button onClick={listening ? stopListening : listen}>
-                {listening ? 'Stop Listening' : 'Start Listening'}
-            </button>
+        <>
+            <div
+                className={`rounded-full p-3  border-[#033F73] border-2 hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition${listening ? 'bg-[#033F73]' : ''}`}
+                onClick={listening ? stopListening : listen}
+            >
+                <Mic className="h-7 w-7 text-[#F2C063]" />
+            </div>
             <p style={{ marginTop: '20px', fontSize: '1.2em' }}>
                 <strong>Transcript:</strong> {text}
             </p>
-        </div>
+        </>
     );
 }
