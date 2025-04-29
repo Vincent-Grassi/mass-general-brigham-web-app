@@ -7,18 +7,22 @@ import ProtectedRoute from '@/components/ProtectedRoutes.tsx';
 const LangFormPage: () => JSX.Element = () => {
     return (
         <ProtectedRoute>
-            <div className="p-10 bg-gradient-to-t from-secondary via-white to-secondary">
+            <div
+                style={{ backgroundImage: "url('/formBackground.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+                className="min-h-screen"
+            >
                 <div className="relative z-10 p-10">
                     <LanguageInterpreterRequestPage></LanguageInterpreterRequestPage>
                     <Link to="/">
-                        <Button className="inline-flex items-center text-md font-bold border-1 border-black bg-white text-black">
+                        <Button>
                             ← Go Back
                         </Button>
                     </Link>
                 </div>
             </div>
         </ProtectedRoute>
-    );
+    )
+        ;
 };
 
 export default LangFormPage;
