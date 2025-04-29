@@ -22,30 +22,31 @@ import {GoogleMapsProvider} from "@/components/GoogleMapsProvider.tsx";
 export interface PageRoute {
     path: string;
     Page: React.FC;
+    Title: string
 }
 
 export const pageRoutes: PageRoute[] = [
-    { path: '/',                        Page: ExamplePage },
-    { path: '/assigned',                Page: AssignedPage },
-    { path: '/employee',                Page: EmployeePage },
+    { path: '/',                        Page: ExamplePage, Title: "Home"},
+    { path: '/assigned',                Page: AssignedPage, Title: "Assigned" },
+    { path: '/employee',                Page: EmployeePage, Title: "Employee" },
     { path: '/directory',               Page: () => (
                                         <GoogleMapsProvider>
                                             <Directory />
                                         </GoogleMapsProvider>
-                                                        ), },
-    { path: '/directory-info',          Page: DirectoryInfo },
-    { path: '/directory-admin',         Page: DirectoryAdmin },
-    { path: '/login',                   Page: LoginPage },
-    { path: '/lang-form',               Page: LangFormPage },
-    { path: '/security-form',           Page: SecurityFormPage },
-    { path: '/sanitation-form',         Page: SanitationFormPage },
-    { path: '/service-request',         Page: ServiceRequestPage },
-    { path: '/service-request-table',   Page: ServiceRequestTable },
-    { path: '/maintenance-form',        Page: MaintenanceFormPage },
-    { path: '/map-editor',              Page: MapEditor },
-    { path: '/about-us',                Page: AboutUs },
-    { path: '/chestnut-hill',           Page: ChestnutHill },
-    { path: '/patriot',                 Page: Patriot },
-    { path: '/faulkner',                Page: Faulkner },
+                                                        ),  Title: "Directory"},
+    { path: '/directory-info',          Page: DirectoryInfo, Title: "Directory Info" },
+    { path: '/directory-admin',         Page: DirectoryAdmin, Title: "Directory Admin" },
+    { path: '/login',                   Page: LoginPage, Title: "Login" },
+    { path: '/lang-form',               Page: LangFormPage, Title: "Language Interpreter Request Form" },
+    { path: '/security-form',           Page: SecurityFormPage, Title: "Security Request Form" },
+    { path: '/sanitation-form',         Page: SanitationFormPage, Title: "Sanitation Request Form" },
+    { path: '/service-request',         Page: ServiceRequestPage, Title: "Service Requests" },
+    { path: '/service-request-table',   Page: ServiceRequestTable, Title: "Service Request Table" },
+    { path: '/maintenance-form',        Page: MaintenanceFormPage, Title: "Maintenance Request Form" },
+    { path: '/map-editor',              Page: MapEditor, Title: "Map Editor" },
+    { path: '/about-us',                Page: AboutUs, Title: "About Us" },
+    { path: '/chestnut-hill',           Page: ChestnutHill, Title: "Chestnut Hill Location" },
+    { path: '/patriot',                 Page: Patriot, Title: "Patriot Location" },
+    { path: '/faulkner',                Page: Faulkner, Title: "Faulkner Location" },
 ];
 
