@@ -76,19 +76,19 @@ export const pageRoutes: PageRoute[] = [
     {
         path:   "/lang-form",
         Page:   LangFormPage,
-        Title:  "Language Interpreter Request Form",
+        Title:  "Language Interpreter Request",
         tags:   ["language", "services", "interpreter", "translation", "form", "requests", "language interpreter request form", "request form", "employee request", "submit", "submission"],
     },
     {
         path:   "/security-form",
         Page:   SecurityFormPage,
-        Title:  "Security Request Form",
+        Title:  "Security Request",
         tags:   ["security", "services", "guard", "patrol", "safety", "form", "request", "mhp", "assistance needed?", "submit", "submission"],
     },
     {
         path:   "/sanitation-form",
         Page:   SanitationFormPage,
-        Title:  "Sanitation Request Form",
+        Title:  "Sanitation Request",
         tags:   ["sanitation", "cleaning", "hygiene", "facility", "form", "services"],
     },
     {
@@ -101,13 +101,13 @@ export const pageRoutes: PageRoute[] = [
         path:   "/service-request-table",
         Page:   ServiceRequestTable,
         Title:  "Service Request Table",
-        tags:   ["table", "overview", "entries", "logs", "requests", "status", "records", "stats", "statistics", "graphs", "entries", "editing", "delete", "deleting", "service request log", "request type", "priority", "employee", "location", "request time", "status", "results", "create request"],
+        tags:   ["table", "overview", "entries", "logs", "requests", "status", "entries", "editing", "delete", "deleting", "service request log", "request type", "priority", "employee", "location", "request time", "status", "results", "create request"],
     },
     {
         path:   "/maintenance-form",
         Page:   MaintenanceFormPage,
         Title:  "Maintenance Request Form",
-        tags:   ["maintenance", "repair", "fix", "form", "request", "clean up", "custodial services"],
+        tags:   ["maintenance", "repair", "fix", "form", "request", "clean up", "cleaning", "custodial services"],
     },
     {
         path:   "/map-editor",
@@ -138,6 +138,36 @@ export const pageRoutes: PageRoute[] = [
         Page:   Faulkner,
         Title:  "Faulkner Location",
         tags:   ["faulkner", "campus", "location", "site", "building", "plan a visit"],
+    },
+    {
+        path:   "/equipment-form",
+        Page:   Faulkner, //change it to equipment
+        Title:  "Medical Equipment Request",
+        tags:   ["medical equipment requests", "devices", "requests", "submit", "submission", "requests", "services", "request form", "employee request", "submit", "submission"],
+    },
+    {
+        path:   "/transport-form",
+        Page:   Faulkner, //change
+        Title:  "Patient Transport Request",
+        tags:   ["patient transportation requests", "location", "vehicle type", "vehicles", "car", "ambulances", "assistance", "services", "request form", "employee request", "submit", "submission"],
+    },
+    {
+        path:   "/audio-visual-form",
+        Page:   Faulkner, //change
+        Title:  "Audio Visual Request",
+        tags:   ["audio visual requests", "interpreters", "blind", "deaf", "asl", "sign language", "assistance", "services", "request form", "employee request", "submit", "submission"],
+    },
+    {
+        path:   "/credits",
+        Page:   Faulkner, //change
+        Title:  "Credits",
+        tags:   ["credits", "thank you", "pern", "stack"],
+    },
+    {
+        path:   "/statistics",
+        Page:   Faulkner, //change
+        Title:  "Statistics",
+        tags:   ["records", "stats", "statistics", "graphs", "pie charts", "bar charts", "data analysis"],
     },
 ];
 
