@@ -119,7 +119,7 @@ export const pageRoutes: PageRoute[] = [
         path:   "/about-us",
         Page:   AboutUs,
         Title:  "About Us",
-        tags:   ["about", "company", "mission", "history", "team", "meet the team", "computer science", "software engineering", "cs3733"],
+        tags:   ["about", "company", "mission", "history", "team", "meet the team", "computer science", "software engineering", "cs3733", "learn more"],
     },
     {
         path:   "/chestnut-hill",
@@ -161,7 +161,7 @@ export const pageRoutes: PageRoute[] = [
         path:   "/credits",
         Page:   Faulkner, //change
         Title:  "Credits",
-        tags:   ["credits", "thank you", "pern", "stack"],
+        tags:   ["credits", "thank you", "pern", "stack", "learn more"],
     },
     {
         path:   "/statistics",
