@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -20,7 +19,7 @@ export function ZahraCard() {
                 </div>
             </CardHeader>
             <CardContent>
-                <p> Hi</p>
+                <p>Arrays are like clothes: they only fit in the right order.</p>
             </CardContent>
         </Card>
     )

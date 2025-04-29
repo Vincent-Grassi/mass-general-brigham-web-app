@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -20,7 +19,7 @@ export function CraigCard() {
                 </div>
             </CardHeader>
             <CardContent>
-                <p> Hi</p>
+                <p>I’m not a great coder, but I’m pretty good at Java — I mean, I always Java lot of fun!</p>
             </CardContent>
         </Card>
     )

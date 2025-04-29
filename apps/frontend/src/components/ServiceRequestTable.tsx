@@ -1,7 +1,7 @@
-"use client";
+'use client';
 import { Link } from 'react-router-dom';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -9,21 +9,21 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+} from '@/components/ui/alert-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+} from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Pagination, PaginationContent, PaginationItem } from '@/components/ui/pagination';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
     Table,
     TableBody,
@@ -58,19 +58,21 @@ import {
     Filter,
     Plus,
     Trash,
-    Pencil
-} from "lucide-react";
-import { useEffect, useId, useMemo, useState } from "react";
+    Pencil,
+} from 'lucide-react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import {
     fetchServiceReq,
     LanguageInterpreter,
     Security,
     Sanitation,
-    Maintenance, Employee
-} from "@/components/formPackage/FormInterfaces.ts"
-import axios from "axios";
+    Maintenance,
+    Employee
+} from '@/components/formPackage/FormInterfaces.ts';
+import axios from 'axios';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import ProtectedRoute from './ProtectedRoutes.tsx'
+import ProtectedRoute from './ProtectedRoutes.tsx';
+import { CheckedState } from '@radix-ui/react-checkbox';
 
 // fields to access for table
 export type InterpreterRow = {
@@ -92,40 +94,41 @@ export type InterpreterRow = {
 }
 
 // status button filtering functionality
-const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: string[]) => {
+const statusFilterFn: FilterFn<InterpreterRow> = (
+    row: Row<InterpreterRow>,
+    columnId: string,
+    filterValue: string[]
+): boolean => {
     if (!filterValue?.length) return true;
     const status = row.getValue(columnId) as string;
     return filterValue.includes(status);
 };
 
-
 // for organizing all the columns
 export const columns: ColumnDef<InterpreterRow>[] = [
     {
         // checkbox cell on the side for selecting rows (used for editing and deleting)
-        id: "select",
+        id: 'select',
         header: ({ table }) => (
-
             <Checkbox
                 checked={
                     table.getIsAllPageRowsSelected() ||
-                    (table.getIsSomePageRowsSelected() && "indeterminate")
+                    (table.getIsSomePageRowsSelected() && 'indeterminate')
                 }
-                onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+                onCheckedChange={(value: CheckedState): void =>
+                    table.toggleAllPageRowsSelected(!!value)
+                }
                 aria-label="Select all"
                 className="translate-y-[2px]"
-
             />
         ),
         cell: ({ row }) => (
             <Checkbox
-
                 checked={row.getIsSelected()}
-                onCheckedChange={(value) => row.toggleSelected(!!value)}
+                onCheckedChange={(value: CheckedState): void => row.toggleSelected(!!value)}
                 aria-label="Select row"
                 className="translate-y-[2px]"
             />
-
         ),
         size: 10,
         enableSorting: false,
@@ -133,8 +136,8 @@ export const columns: ColumnDef<InterpreterRow>[] = [
     },
     // type of request form
     {
-        accessorKey: "requestType",
-        header: "Request Type",
+        accessorKey: 'requestType',
+        header: 'Request Type',
         cell: ({ row }) => {
             const { languageInterpreter, security, sanitation, maintenance} = row.original;
 
@@ -146,81 +149,70 @@ export const columns: ColumnDef<InterpreterRow>[] = [
                 return <span>Maintenance</span>;
             } else if (sanitation != null) {
                 return <span>Sanitation</span>;
-            }
-            else {
+            } else {
                 return <span className="italic text-muted-foreground">Unknown</span>;
             }
-        }
+        },
     },
     // priority and ui functionality
     {
-        accessorKey: "priority",
-        header: "Priority",
+        accessorKey: 'priority',
+        header: 'Priority',
         cell: ({ row }) => {
-            const status = String(row.getValue("priority"));
+            const status: string = String(row.getValue('priority'));
             const bgClass =
-                status === "Low"
-                    ? "bg-green-500 text-white"
-                    : status === "Emergency"
-                        ? "bg-red-500 text-white"
-                        : status === "Medium"
-                            ? "bg-amber-400 text-white"
-                            : status === "High"
-                                ? "bg-orange-500 text-white"
-                                : "bg-neutral-500 text-white";
-            return (
-                <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
-                    {status}
-                </Badge>
-            );
+                status === 'Low'
+                    ? 'bg-green-500 text-white'
+                    : status === 'Emergency'
+                      ? 'bg-red-500 text-white'
+                      : status === 'Medium'
+                        ? 'bg-amber-400 text-white'
+                        : status === 'High'
+                          ? 'bg-orange-500 text-white'
+                          : 'bg-neutral-500 text-white';
+            return <Badge className={cn(bgClass, 'px-2 py-1 rounded')}>{status}</Badge>;
         },
-
     },
     // employee name (pulls name from employee id)
     {
-        accessorKey: "employeeName",
-        header: "Employee",
-        cell: ({ row }) => row.getValue("employeeName"),
+        accessorKey: 'employeeName',
+        header: 'Employee',
+        cell: ({ row }) => row.getValue('employeeName'),
     },
     // room number
     {
-        accessorKey: "roomNumber",
-        header: "Location",
-        cell: ({ row }) => row.getValue("roomNumber"),
+        accessorKey: 'roomNumber',
+        header: 'Location',
+        cell: ({ row }) => row.getValue('roomNumber'),
     },
     // time request should be fulfilled
     {
-        accessorKey: "requestTime",
-        header: "Request Time",
-        cell: ({ row }) => row.getValue("requestTime"),
+        accessorKey: 'requestTime',
+        header: 'Request Time',
+        cell: ({ row }) => row.getValue('requestTime'),
     },
     // status with ui badge functionality
     {
-        header: "Status",
-        accessorKey: "status",
+        header: 'Status',
+        accessorKey: 'status',
         cell: ({ row }) => {
-            const status = String(row.getValue("status"));
+            const status: string = String(row.getValue('status'));
             const bgClass =
-                status === "Assigned"
-                    ? "bg-blue-400 text-white"
-                    : status === "Unassigned"
-                        ? "bg-blue-300 text-white"
-                        : status === "Done"
-                            ? "bg-blue-900 text-white"
-                            : status === "Working"
-                                ? "bg-blue-600 text-white"
-                                : "bg-neutral-500 text-white";
-            return (
-                <Badge className={cn(bgClass, "px-2 py-1 rounded")}>
-                    {status}
-                </Badge>
-            );
+                status === 'Assigned'
+                    ? 'bg-blue-400 text-white'
+                    : status === 'Unassigned'
+                      ? 'bg-blue-300 text-white'
+                      : status === 'Done'
+                        ? 'bg-blue-900 text-white'
+                        : status === 'Working'
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-neutral-500 text-white';
+            return <Badge className={cn(bgClass, 'px-2 py-1 rounded')}>{status}</Badge>;
         },
         size: 100,
         filterFn: statusFilterFn,
     },
-
-]
+];
 
 /**
  *
@@ -229,21 +221,21 @@ export const columns: ColumnDef<InterpreterRow>[] = [
 export default function InterpreterDataTable() {
     const [showEditDialog, setShowEditDialog] = useState(false); // edit popup
     const [editingRow, setEditingRow] = useState<InterpreterRow | null>(null); // selects row for editing
-    const id = useId(); //used to switch from database id to table id
-    const [data, setData] = useState<InterpreterRow[]>([]) // sets data in the table from db
+    const id: string = useId(); //used to switch from database id to table id
+    const [data, setData] = useState<InterpreterRow[]>([]); // sets data in the table from db
     // loading data gradually from db on several pages
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: 10,
     });
-    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({}) // used in view button for filtering rows
-    const [rowSelection, setRowSelection] = useState({}) // selecting the rows
+    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({}); // used in view button for filtering rows
+    const [rowSelection, setRowSelection] = useState({}); // selecting the rows
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false); // delete popup
     const [sorting, setSorting] = useState<SortingState>([]); // sorts in ascending/descending order based on column
 
     // handles loading data from service request into the table
-    useEffect(() => {
-        async function load() {
+    useEffect((): void => {
+        async function load(): Promise<void> {
             try {
                 const rawData = await fetchServiceReq()
                 const formatted: InterpreterRow[] = rawData.map((item, index) => ({
@@ -266,12 +258,12 @@ export default function InterpreterDataTable() {
                 }))
                 setData(formatted)
             } catch (err) {
-                console.error("Error fetching data:", err)
+                console.error('Error fetching data:', err);
             }
         }
-        load()
-    }, [])
-// manages use state
+        load();
+    }, []);
+    // manages use state
     const table = useReactTable({
         data,
         columns,
@@ -291,23 +283,26 @@ export default function InterpreterDataTable() {
             rowSelection,
             pagination,
         },
-    })
+    });
 
     const [showPopup, setShowPopup] = useState(false); // To control popup visibility
     const [popupData, setPopupData] = useState<InterpreterRow | null>(null); // The data to display in the popup
-    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({ top: 0, left: 0 }); // so it does not go off the screen and changes side when it is necessary
+    const [popupPosition, setPopupPosition] = useState<{ top: number; left: number }>({
+        top: 0,
+        left: 0,
+    }); // so it does not go off the screen and changes side when it is necessary
 
     // allows popup when hovering over table entry and fixes orientation
-    const handleHover = (e: React.MouseEvent, row: InterpreterRow) => {
-        const rect = (e.target as HTMLElement).getBoundingClientRect();
-        const screenWidth = window.innerWidth;
+    const handleHover = (e: React.MouseEvent, row: InterpreterRow): void => {
+        const rect: DOMRect = (e.target as HTMLElement).getBoundingClientRect();
+        const screenWidth: number = window.innerWidth;
 
         // where tje end of right edge of cell is
-        const rightEdge = rect.right;
+        const rightEdge: number = rect.right;
 
         // positioning popup, and then seeing if its too close to edge of screen (hardcoded thresholds)
-        const leftPosition = rightEdge + 10;
-        const isCloseToRight = rightEdge + 300 > screenWidth;
+        const leftPosition: number = rightEdge + 10;
+        const isCloseToRight: boolean = rightEdge + 300 > screenWidth;
         setPopupPosition({
             top: rect.top - 100,
             left: isCloseToRight ? rect.left - 500 : leftPosition,
@@ -317,50 +312,54 @@ export default function InterpreterDataTable() {
     };
 
     // closing popup
-    const handleClosePopup = () => {
+    const handleClosePopup: () => void = () => {
         setShowPopup(false);
     };
 
-
     // Get unique status values
     const uniqueStatusValues = useMemo(() => {
-        const statusColumn = table.getColumn("status");
+        const statusColumn = table.getColumn('status');
 
         if (!statusColumn) return [];
 
         const values = Array.from(statusColumn.getFacetedUniqueValues().keys());
 
         return values.sort();
-    }, [table.getColumn("status")?.getFacetedUniqueValues()]);
+    }, [table.getColumn('status')?.getFacetedUniqueValues()]);
 
     //numbering next to status type
     const statusCounts = useMemo(() => {
-        const statusColumn = table.getColumn("status");
+        const statusColumn = table.getColumn('status');
         if (!statusColumn) return new Map();
         return statusColumn.getFacetedUniqueValues();
-    }, [table.getColumn("status")?.getFacetedUniqueValues()]);
+    }, [table.getColumn('status')?.getFacetedUniqueValues()]);
 
     // filters by status
-    const selectedStatuses = useMemo(() => {
-        const filterValue = table.getColumn("status")?.getFilterValue() as string[];
+    const selectedStatuses: string[] = useMemo((): string[] => {
+        const filterValue = table.getColumn('status')?.getFilterValue() as string[];
         return filterValue ?? [];
-    }, [table.getColumn("status")?.getFilterValue()]);
+    }, [table.getColumn('status')?.getFilterValue()]);
 
     // updates table when status type is selected
-    const handleStatusChange = (checked: boolean, value: string) => {
-        const filterValue = table.getColumn("status")?.getFilterValue() as string[];
-        const newFilterValue = filterValue ? [...filterValue] : [];
+    const handleStatusChange: (checked: boolean, value: string) => void = (
+        checked: boolean,
+        value: string
+    ) => {
+        const filterValue = table.getColumn('status')?.getFilterValue() as string[];
+        const newFilterValue: string[] = filterValue ? [...filterValue] : [];
 
         if (checked) {
             newFilterValue.push(value);
         } else {
-            const index = newFilterValue.indexOf(value);
+            const index: number = newFilterValue.indexOf(value);
             if (index > -1) {
                 newFilterValue.splice(index, 1);
             }
         }
 
-        table.getColumn("status")?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
+        table
+            .getColumn('status')
+            ?.setFilterValue(newFilterValue.length ? newFilterValue : undefined);
     };
 
     // actions that proceed once edit option is selected
@@ -370,19 +369,18 @@ export default function InterpreterDataTable() {
         row.toggleSelected(true);
     };
 
-
     /**
      * Function that handles editing a row from frontend to database
      */
     const handleSaveEdit = async (): Promise<void> => {
         if (!editingRow) {
-            console.error("Nothing to edit.");
+            console.error('Nothing to edit.');
             return;
         }
 
         const { roomNumber, status, priority, comments, maintenance, sanitation, languageInterpreter, security} = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
-        const selectedDBIDs = selectedRows.map(r => r.original.key);
+        const selectedDBIDs = selectedRows.map((r) => r.original.key);
 
         try {
             await Promise.all(
@@ -399,48 +397,47 @@ export default function InterpreterDataTable() {
                     })
                 )
             );
-            setData(prev =>
-                prev.map(item =>
+            setData((prev) =>
+                prev.map((item) =>
                     selectedDBIDs.includes(item.key)
                         ? {
-                            ...item,
-                            roomNumber,
-                            status,
-                            priority,
-                            languageInterpreter,
-                            maintenance,
-                            sanitation,
-                            security,
-                        }
+                              ...item,
+                              roomNumber,
+                              status,
+                              priority,
+                              languageInterpreter,
+                              maintenance,
+                              sanitation,
+                              security,
+                          }
                         : item
                 )
             );
             setRowSelection({});
             setShowEditDialog(false);
         } catch (error) {
-            console.error("Error updating record(s):", error);
+            console.error('Error updating record(s):', error);
         }
     };
-
 
     /**
      * Function that handles deleting row(s) from frontend to database
      */
     const handleDeleteRows = async () => {
         const selectedRows = table.getSelectedRowModel().flatRows;
-        const selectedDBIDs = selectedRows.map(r => r.original.key);
+        const selectedDBIDs = selectedRows.map((r) => r.original.key);
 
         if (selectedDBIDs.length > 0) {
             try {
                 await Promise.all(
                     selectedDBIDs.map((DBID) => axios.delete(`/api/servicereqs/${DBID}`))
                 );
-                const updatedData = data.filter(item => !selectedDBIDs.includes(item.key));
+                const updatedData = data.filter((item) => !selectedDBIDs.includes(item.key));
                 setData(updatedData);
                 setRowSelection({});
                 setShowDeleteConfirm(false);
             } catch (error) {
-                console.error("Error deleting rows:", error);
+                console.error('Error deleting rows:', error);
             }
         }
     };
@@ -454,16 +451,25 @@ export default function InterpreterDataTable() {
                         <div className="flex items-center space-x-3">
                             <Input
                                 placeholder="Filter by employee..."
-                                value={(table.getColumn("employeeName")?.getFilterValue() as string) ?? ""}
+                                value={
+                                    (table.getColumn('employeeName')?.getFilterValue() as string) ??
+                                    ''
+                                }
                                 onChange={(event) =>
-                                    table.getColumn("employeeName")?.setFilterValue(event.target.value)
+                                    table
+                                        .getColumn('employeeName')
+                                        ?.setFilterValue(event.target.value)
                                 }
                                 className="max-w-sm"
                             />
                             <DropdownMenu>
                                 <DropdownMenuTrigger>
-                                    <Button variant="outline" className="bg-primary flex items-center">
-                                        <Columns3 className="ml-2" />View
+                                    <Button
+                                        variant="outline"
+                                        className="bg-primary flex items-center"
+                                    >
+                                        <Columns3 className="ml-2" />
+                                        View
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
@@ -474,7 +480,9 @@ export default function InterpreterDataTable() {
                                             <DropdownMenuCheckboxItem
                                                 key={column.id}
                                                 checked={column.getIsVisible()}
-                                                onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                                                onCheckedChange={(value) =>
+                                                    column.toggleVisibility(!!value)
+                                                }
                                             >
                                                 {column.columnDef.header as string}
                                             </DropdownMenuCheckboxItem>
@@ -483,33 +491,45 @@ export default function InterpreterDataTable() {
                             </DropdownMenu>
                             <Popover>
                                 <PopoverTrigger asChild>
-                                    <Button variant="outline" className="bg-primary flex items-center">
-                                        <Filter
-                                            className="ml-2"
-                                        />
+                                    <Button
+                                        variant="outline"
+                                        className="bg-primary flex items-center"
+                                    >
+                                        <Filter className="ml-2" />
                                         Status
                                         {selectedStatuses.length > 0 && (
-                                            <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">{selectedStatuses.length}</span>
+                                            <span className="-me-1 ms-3 inline-flex h-5 max-h-full items-center rounded border border-border bg-background px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
+                                                {selectedStatuses.length}
+                                            </span>
                                         )}
                                     </Button>
                                 </PopoverTrigger>
                                 <PopoverContent className="min-w-36 p-3" align="start">
                                     <div className="space-y-3">
-                                        <div className="text-xs font-medium text-muted-foreground">Filters</div>
+                                        <div className="text-xs font-medium text-muted-foreground">
+                                            Filters
+                                        </div>
                                         <div className="space-y-3">
                                             {uniqueStatusValues.map((value, i) => (
-                                                <div key={value} className="flex items-center gap-2">
+                                                <div
+                                                    key={value}
+                                                    className="flex items-center gap-2"
+                                                >
                                                     <Checkbox
                                                         id={`${id}-${i}`}
                                                         checked={selectedStatuses.includes(value)}
-                                                        onCheckedChange={(checked: boolean) => handleStatusChange(checked, value)}
+                                                        onCheckedChange={(checked: boolean) =>
+                                                            handleStatusChange(checked, value)
+                                                        }
                                                     />
                                                     <Label
                                                         htmlFor={`${id}-${i}`}
                                                         className="flex grow justify-between gap-2 font-normal"
                                                     >
-                                                        {value}{" "}
-                                                        <span className="ms-2 text-xs text-muted-foreground">{statusCounts.get(value)}</span>
+                                                        {value}{' '}
+                                                        <span className="ms-2 text-xs text-muted-foreground">
+                                                            {statusCounts.get(value)}
+                                                        </span>
                                                     </Label>
                                                 </div>
                                             ))}
@@ -522,24 +542,41 @@ export default function InterpreterDataTable() {
                         {/* create request and delete button aligned to table on right */}
                         <div className="flex justify-end items-center gap-4">
                             {Object.keys(rowSelection).length > 0 && (
-                                <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+                                <AlertDialog
+                                    open={showDeleteConfirm}
+                                    onOpenChange={setShowDeleteConfirm}
+                                >
                                     <AlertDialogTrigger asChild>
-                                        <Button variant="outline" className="bg-primary flex items-center">
+                                        <Button
+                                            variant="outline"
+                                            className="bg-primary flex items-center"
+                                        >
                                             <Trash size={16} className="mr-2 opacity-60" />
                                             Delete
                                             <span className="-me-1 ms-3 inline-flex h-5 items-center rounded border border-border bg-background px-1 font-medium text-muted-foreground/70">
-                                            {Object.keys(rowSelection).length}
-                                        </span>
+                                                {Object.keys(rowSelection).length}
+                                            </span>
                                         </Button>
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <div className="flex flex-col gap-2 max-sm:items-center sm:flex-row sm:gap-4">
                                             <div className="flex size-9 items-center justify-center rounded-full border border-border">
-                                                <Trash className="opacity-80" size={16} strokeWidth={2} aria-hidden="true" />
+                                                <Trash
+                                                    className="opacity-80"
+                                                    size={16}
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                />
                                             </div>
                                             <div className="flex flex-col gap-2">
-                                                <h3 className="font-semibold">Are you sure you want to delete {Object.keys(rowSelection).length} rows?</h3>
-                                                <p>This action cannot be undone. This will permanently delete the selected rows.</p>
+                                                <h3 className="font-semibold">
+                                                    Are you sure you want to delete{' '}
+                                                    {Object.keys(rowSelection).length} rows?
+                                                </h3>
+                                                <p>
+                                                    This action cannot be undone. This will
+                                                    permanently delete the selected rows.
+                                                </p>
                                             </div>
                                         </div>
                                         <AlertDialogFooter>
@@ -581,7 +618,10 @@ export default function InterpreterDataTable() {
                         <Table className="bg-white">
                             <TableHeader>
                                 {table.getHeaderGroups().map((headerGroup) => (
-                                    <TableRow className="border-b-4 border-primary" key={headerGroup.id}>
+                                    <TableRow
+                                        className="border-b-4 border-primary"
+                                        key={headerGroup.id}
+                                    >
                                         {headerGroup.headers.map((header) => (
                                             <TableHead
                                                 key={header.id}
@@ -592,21 +632,30 @@ export default function InterpreterDataTable() {
                                                     <div
                                                         className={cn(
                                                             header.column.getCanSort() &&
-                                                            "flex h-full cursor-pointer select-none items-center justify-between gap-2",
+                                                                'flex h-full cursor-pointer select-none items-center justify-between gap-2'
                                                         )}
                                                         onClick={header.column.getToggleSortingHandler()}
                                                         onKeyDown={(e) => {
                                                             if (
                                                                 header.column.getCanSort() &&
-                                                                (e.key === "Enter" || e.key === " ")
+                                                                (e.key === 'Enter' || e.key === ' ')
                                                             ) {
                                                                 e.preventDefault();
-                                                                header.column.getToggleSortingHandler()?.(e);
+                                                                header.column.getToggleSortingHandler()?.(
+                                                                    e
+                                                                );
                                                             }
                                                         }}
-                                                        tabIndex={header.column.getCanSort() ? 0 : undefined}
+                                                        tabIndex={
+                                                            header.column.getCanSort()
+                                                                ? 0
+                                                                : undefined
+                                                        }
                                                     >
-                                                        {flexRender(header.column.columnDef.header, header.getContext())}
+                                                        {flexRender(
+                                                            header.column.columnDef.header,
+                                                            header.getContext()
+                                                        )}
                                                         {{
                                                             asc: (
                                                                 <ChevronUp
@@ -638,11 +687,12 @@ export default function InterpreterDataTable() {
                             <TableBody>
                                 {table.getRowModel().rows?.length ? (
                                     table.getRowModel().rows.map((row) => (
-                                        <TableRow className="relative group"
-                                                  key={row.id}
-                                                  data-state={row.getIsSelected() && "selected"}
-                                                  onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
-                                                  onMouseLeave={handleClosePopup} // Hide popup on mouse leave
+                                        <TableRow
+                                            className="relative group"
+                                            key={row.id}
+                                            data-state={row.getIsSelected() && 'selected'}
+                                            onMouseEnter={(e) => handleHover(e, row.original)} // access original row data
+                                            onMouseLeave={handleClosePopup} // Hide popup on mouse leave
                                         >
                                             {row.getVisibleCells().map((cell) => (
                                                 <TableCell key={cell.id}>
@@ -655,8 +705,11 @@ export default function InterpreterDataTable() {
                                             ))}
 
                                             <TableCell className="relative p-0 w-12">
-                                                <Button variant="outline"
-                                                    className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200" onClick={() => handleEditClick(row)}>
+                                                <Button
+                                                    variant="outline"
+                                                    className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                                    onClick={() => handleEditClick(row)}
+                                                >
                                                     <Pencil size={16} strokeWidth={1} />
                                                 </Button>
                                             </TableCell>
@@ -665,7 +718,10 @@ export default function InterpreterDataTable() {
                                     ))
                                 ) : (
                                     <TableRow>
-                                        <TableCell colSpan={columns.length} className="h-24 text-center">
+                                        <TableCell
+                                            colSpan={columns.length}
+                                            className="h-24 text-center"
+                                        >
                                             No results.
                                         </TableCell>
                                     </TableRow>
@@ -687,7 +743,9 @@ export default function InterpreterDataTable() {
                         >
                             <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
                                 <CardHeader className="text-center">
-                                    <CardTitle className="text-2xl font-semibold">Request Information</CardTitle>
+                                    <CardTitle className="text-2xl font-semibold">
+                                        Request Information
+                                    </CardTitle>
                                 </CardHeader>
                                 <hr className="border-t-2 border-primary my-2" />
 
@@ -719,13 +777,22 @@ export default function InterpreterDataTable() {
                                     </div>
 
                                     <hr className="border-t-2 border-primary my-2" />
+
                                     {/* Form Fields Based on Request Type */}
                                     <div className="space-y-4">
                                         {popupData.languageInterpreter && (
                                             <div>
-                                                <h4 className="font-semibold text-lg">Request: Language Interpreter</h4>
-                                                <p><span className="font-medium">Patient:</span> {popupData.languageInterpreter.patient}</p>
-                                                <p><span className="font-medium">Language:</span> {popupData.languageInterpreter.language}</p>
+                                                <h4 className="font-semibold text-lg">
+                                                    Request: Language Interpreter
+                                                </h4>
+                                                <p>
+                                                    <span className="font-medium">Patient:</span>{' '}
+                                                    {popupData.languageInterpreter.patient}
+                                                </p>
+                                                <p>
+                                                    <span className="font-medium">Language:</span>{' '}
+                                                    {popupData.languageInterpreter.language}
+                                                </p>
                                             </div>
                                         )}
 
@@ -765,12 +832,12 @@ export default function InterpreterDataTable() {
                                                     popupData.status === 'Assigned'
                                                         ? 'bg-blue-400 text-white'
                                                         : popupData.status === 'Unassigned'
-                                                            ? 'bg-blue-300 text-white'
-                                                            : popupData.status === 'Done'
-                                                                ? 'bg-blue-900 text-white'
-                                                                : popupData.status === 'Working'
-                                                                    ? 'bg-blue-600 text-white'
-                                                                    : 'bg-neutral-500 text-white',
+                                                          ? 'bg-blue-300 text-white'
+                                                          : popupData.status === 'Done'
+                                                            ? 'bg-blue-900 text-white'
+                                                            : popupData.status === 'Working'
+                                                              ? 'bg-blue-600 text-white'
+                                                              : 'bg-neutral-500 text-white',
                                                     'px-3 py-1 rounded-md'
                                                 )}
                                             >
@@ -785,12 +852,12 @@ export default function InterpreterDataTable() {
                                                     popupData.priority === 'Low'
                                                         ? 'bg-green-500 text-white'
                                                         : popupData.priority === 'Medium'
-                                                            ? 'bg-amber-400 text-white'
-                                                            : popupData.priority === 'High'
-                                                                ? 'bg-orange-500 text-white'
-                                                                : popupData.priority === 'Emergency'
-                                                                    ? 'bg-red-500 text-white'
-                                                                    : 'bg-neutral-500 text-white',
+                                                          ? 'bg-amber-400 text-white'
+                                                          : popupData.priority === 'High'
+                                                            ? 'bg-orange-500 text-white'
+                                                            : popupData.priority === 'Emergency'
+                                                              ? 'bg-red-500 text-white'
+                                                              : 'bg-neutral-500 text-white',
                                                     'px-3 py-1 rounded-md'
                                                 )}
                                             >
@@ -802,7 +869,6 @@ export default function InterpreterDataTable() {
                             </Card>
                         </div>
                     )}
-
 
                     <AlertDialog open={showEditDialog} onOpenChange={setShowEditDialog}>
                         <AlertDialogContent>
@@ -930,12 +996,9 @@ export default function InterpreterDataTable() {
                         </AlertDialogContent>
                     </AlertDialog>
 
-
-
-
                     <div className="flex items-center justify-end space-x-2 py-4">
                         <div className="flex-1 text-sm text-muted-foreground">
-                            {table.getFilteredSelectedRowModel().rows.length} of {" "}
+                            {table.getFilteredSelectedRowModel().rows.length} of{' '}
                             {table.getFilteredRowModel().rows.length} row(s) selected.
                         </div>
                         <div className="space-x-2">
@@ -1021,5 +1084,3 @@ export default function InterpreterDataTable() {
         </ProtectedRoute>
     );
 
-
-}

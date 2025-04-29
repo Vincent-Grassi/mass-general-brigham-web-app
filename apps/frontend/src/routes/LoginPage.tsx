@@ -6,25 +6,25 @@ import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
 import { toast } from 'sonner';
-import NotificationComponent from "@/components/NotificationComponent.tsx";
+
 //admin username and password
 const adminUsername: string = 'admin';
 const adminPassword: string = 'admin';
 
-const LoginPage = () => {
+const LoginPage: () => JSX.Element = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
 
-    function storeInformation(username: string, password: string) {
+    function storeInformation(username: string, password: string): void {
         localStorage.setItem(username, password);
     }
 
-    function isValidUser(username: string, password: string) {
+    function isValidUser(username: string, password: string): boolean {
         return localStorage.getItem(username) === password;
     }
 
-    async function successfullyLogIn(username: string) {
+    async function successfullyLogIn(username: string): Promise<void> {
         localStorage.setItem('username', username);
         alert('Logged In as ' + username);
         try {
@@ -40,12 +40,12 @@ const LoginPage = () => {
         navigate('/');
     }
 
-    function loginFailed() {
+    function loginFailed(): void {
         setPassword('');
         alert('Incorrect Password');
     }
 
-    function adminLogin(username: string) {
+    function adminLogin(username: string): void {
         localStorage.setItem('username', username);
         localStorage.setItem('isAdminLoggedIn', 'true');
         alert('Logged In as Administrator');
@@ -54,7 +54,7 @@ const LoginPage = () => {
         navigate('/directory');
     }
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    function handleSubmit(e: FormEvent<HTMLFormElement>): void {
         e.preventDefault();
         if (!username || !password) {
             alert('Please fill out the fields.');
@@ -73,7 +73,7 @@ const LoginPage = () => {
         }
     }
 
-    function loginCanceled() {
+    function loginCanceled(): void {
         navigate('/');
     }
 
@@ -104,7 +104,9 @@ const LoginPage = () => {
                                                 type={'text'}
                                                 placeholder={'Employee ID'}
                                                 value={username}
-                                                onChange={(e) => setUsername(e.target.value)}
+                                                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                                                    setUsername(e.target.value)
+                                                }
                                                 required
                                             />
                                             <br />
@@ -116,7 +118,9 @@ const LoginPage = () => {
                                                 type={'password'}
                                                 placeholder={'Password'}
                                                 value={password}
-                                                onChange={(e) => setPassword(e.target.value)}
+                                                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                                                    setPassword(e.target.value)
+                                                }
                                                 required
                                             />
                                         </div>
