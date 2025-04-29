@@ -4,23 +4,6 @@ import Patriot1 from '../../../public/patriotfloor1andparkinglot.svg';
 import Patriot3 from '../../../public/patriotfloor3.svg';
 import Patriot4 from '../../../public/patriotfloor1andparkinglot.svg';
 
-interface Node {
-    id: string;
-    latitude: number;
-    longitude: number;
-    floor: number;
-    building: string;
-    is_outside: boolean;
-    node_type?: string;
-}
-
-interface Edge {
-    originID: string;
-    originBuilding: string;
-    destinationID: string;
-    destinationBuilding: string;
-}
-
 interface MapConfigProps {
     overlayImage: string;
     center: [number, number];
