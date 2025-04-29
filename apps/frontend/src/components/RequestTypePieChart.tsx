@@ -9,7 +9,7 @@ export default function RequestTypePieChart({ data }: { data: InterpreterRow[] }
 
     // color labeling
     const PRIORITY_COLORS: Record<string, string> = {
-        Low: "#22c55e",
+        Low: "#22c56e",
         Medium:  "#fbbf24",
         High:    "#f97316",
         Emergency: "#ef4444",
