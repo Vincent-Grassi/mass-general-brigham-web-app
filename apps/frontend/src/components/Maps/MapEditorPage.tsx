@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { updateEdges, updateNodes } from '@/components/backend/mapeditor.ts';
 import { getEdges, getNodes, getNodesByFloor } from '@/components/backend/graph.ts';
 import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 interface Node {
     id: string;
@@ -124,19 +125,21 @@ export default function MapEditorPage({
         <>
             <Card className="absolute top-50 left-5 z-50 bg-white p-4 shadow-lg w-[25%]">
                 <CardContent>
+                    <Label>Enter Node ID (New or Existing)</Label>
                     <Input
                         id="NodeID"
                         placeholder="Enter Node ID"
                         value={newNodeID}
                         onChange={(e) => setNewNodeID(e.target.value)}
                     />
+                    <Label>Enter IDs of Connected Nodes</Label>
                     <Input
                         id="EdgeIDs"
                         placeholder="Enter IDs of Connected Nodes"
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
-                    Outside?
+                    <Label>Is this Node Outside?</Label>
                     <Switch
                         id="Outside"
                         checked={outside}
