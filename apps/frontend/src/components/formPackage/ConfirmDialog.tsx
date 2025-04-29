@@ -19,6 +19,7 @@ import {
     Sanitation,
     Security,
     PatientTransport,
+    AudioVisualRequest,
 } from './FormInterfaces';
 
 interface ConfirmDialogProps {
@@ -32,6 +33,7 @@ interface ConfirmDialogProps {
         | Maintenance
         | MedicalEquipmentDelivery
         | PatientTransport
+        | AudioVisualRequest
         | null;
 }
 
@@ -66,7 +68,8 @@ export function ConfirmDialog({
             | Sanitation
             | Maintenance
             | MedicalEquipmentDelivery
-            | PatientTransport;
+            | PatientTransport
+            | AudioVisualRequest;
 
         const isLanguage = (req: RequestUnion): req is LanguageInterpreter => 'language' in req;
         const isSecurity = (req: RequestUnion): req is Security => 'needMHP' in req;
@@ -76,6 +79,8 @@ export function ConfirmDialog({
             'equipment' in req;
         const isTransport = (req: RequestUnion): req is PatientTransport =>
             'patientTransport' in req;
+        const isAudioVisual = (req: RequestUnion): req is AudioVisualRequest =>
+            'audiovisual' in req;
 
         return (
             <div className="space-y-2">
@@ -127,6 +132,12 @@ export function ConfirmDialog({
                     <>
                         <div>{`Patient: ${selectedInterpreter.patient}`}</div>
                         <div>{`Vehicle: ${selectedInterpreter.vehicle}`}</div>
+                    </>
+                )}
+
+                {isAudioVisual(selectedInterpreter) && (
+                    <>
+                        <div>{`Type: ${selectedInterpreter.type}`}</div>
                     </>
                 )}
             </div>
