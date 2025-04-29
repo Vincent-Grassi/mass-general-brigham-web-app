@@ -17,23 +17,24 @@ const CreditsCard:() => JSX.Element = () => {
         <Card className="w-70">
             <CardHeader>
                 <CardTitle>Visit Our Credits Page</CardTitle>
-                <CardDescription>Interested about of website? Learn more and view all of the software tools, libraries, and frameworks that our website has incorporated.</CardDescription>
+                <CardDescription>Interested about the website? <br/>
+                    Learn more about how it was built and what was used.</CardDescription>
             </CardHeader>
             <CardContent>
                 <img
                     src="/shadcn-logo.png"
                     alt="Shadcn Logo"
-                    className="w-70 h-20 object-cover"
+                    className="w-50 h-25 object-cover"
                 />
             </CardContent>
             <CardContent>
                 <img
                     src="/tailwindcss-logo.png"
                     alt="Tailwindcss Logo"
-                    className="w-full h-10 object-cover"
+                    className="w-50 h-20 object-cover"
                 />
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex justify-end">
                 <Button onClick={() => navigate('/about-us')}>View Credits</Button>
             </CardFooter>
         </Card>

@@ -28,8 +28,8 @@ const AboutUsCard:() => JSX.Element = () => {
                     />
                 </CardContent>
             </CardContent>
-            <CardFooter>
-                <Button className="flex justify-items-end" onClick={() => navigate('/about-us')}>Contact Us </Button>
+            <CardFooter className="flex justify-end">
+                <Button onClick={() => navigate('/about-us')}>Contact Us </Button>
             </CardFooter>
         </Card>
     )
