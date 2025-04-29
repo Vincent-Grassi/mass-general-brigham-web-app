@@ -19,6 +19,10 @@ import WebsiteInstructions from '@/components/WebsiteInstructions';
 function App() {
     const navigate = useNavigate();
     const [algo, setAlgo] = useState<string>('Dijkstra');
+    const [tipBorders, setTipBorders] = useState<Record<string, number>>([
+        { name: 'login', width: 0 },
+        {},
+    ]);
 
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
