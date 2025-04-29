@@ -61,6 +61,7 @@ export function ConfirmDialog({
                 <div>{`Department: ${selectedInterpreter.serviceReq.department}`}</div>
                 <div>{`Hospital: ${selectedInterpreter.serviceReq.hospital}`}</div>
                 <div>{`Request Time: ${selectedInterpreter.serviceReq.requestTime.toString() ?? ''}`}</div>
+                <div>{`Assignee: ${selectedInterpreter.serviceReq.assigneeID ?? ''}`}</div>
                 <div>{`Comments: ${selectedInterpreter.serviceReq.comments ?? ''}`}</div>
 
                 {isLanguage(selectedInterpreter) && (

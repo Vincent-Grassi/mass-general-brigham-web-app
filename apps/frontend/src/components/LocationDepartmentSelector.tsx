@@ -131,7 +131,11 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
                                                     (d) => d.physicianGroup === currentValue
                                                 );
                                                 if (selectedDept) {
-                                                    const formattedRooms = (selectedDept.roomNumber || "").split('\n').map(r => r.trim());
+                                                    const removeNull = selectedDept.roomNumber ?? '';
+                                                    const formattedRooms = removeNull
+                                                        .split('\n')
+                                                        .map(r => r.trim())
+                                                        .filter(r => r.length > 0);
                                                     setRoomOptions(formattedRooms);
                                                     setRoomNum(''); // clear previously selected room
                                                     if (onChange) {
@@ -169,7 +173,7 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
                     <SelectContent>
                         {roomOptions.map((num, index) => (
                             <SelectItem key={index} value={num}>
-                                {num.charAt(0).toUpperCase() + num.slice(1)}
+                                {num ? (num.charAt(0).toUpperCase() + num.slice(1)) : "None"}
                             </SelectItem>
                         ))}
                     </SelectContent>
