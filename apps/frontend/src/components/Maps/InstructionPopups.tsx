@@ -13,6 +13,11 @@ const instructionSteps = [
         image: image,
         content: 'no image',
     },
+    {
+        title: 'Welcome to Map Editor',
+        video: image,
+        content: 'no image',
+    },
 ];
 
 const InstructionPopups = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
@@ -26,6 +31,8 @@ const InstructionPopups = ({ open, onClose }: { open: boolean; onClose: () => vo
             setStep(0);
         }
     };
+
+    const { title, image, video, content } = instructionSteps[step];
 
     return (
         <Dialog
@@ -42,14 +49,18 @@ const InstructionPopups = ({ open, onClose }: { open: boolean; onClose: () => vo
                 </div>
 
                 <div className="w-80 h-80 rounded-full overflow-hidden shadow-xl flex items-center justify-center bg-white">
-                    {instructionSteps[step].image ? (
-                        <img
-                            src={instructionSteps[step].image}
-                            alt={instructionSteps[step].content}
-                            className="w-full h-full"
+                    {video ? (
+                        <video
+                            src={video}
+                            loop
+                            autoPlay
+                            muted
+                            className="w-full h-full object-cover"
                         />
+                    ) : image ? (
+                        <img src={image} alt={content} className="w-full h-full object-cover" />
                     ) : (
-                        <div className="text-center text-lg">{instructionSteps[step].content}</div>
+                        <div className="text-center text-lg">{content}</div>
                     )}
                 </div>
 
