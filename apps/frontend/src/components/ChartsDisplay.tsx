@@ -1,89 +1,114 @@
-import * as React from "react";
-import { TabsList, Tabs, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import StatusPieChart from './StatusPieChart';
-import StatusBarChart from './StatusBarChart';
-import RequestTypePieChart from './RequestTypePieChart';
-import RequestTypeBarChart from './RequestTypeBarChart';
-import PriorityPieChart from "@/components/PriorityPieChart.tsx";
-import PriorityBarChart from "@/components/PriorityBarChart.tsx";
-import { Switch } from "@/components/ui/switch.tsx";
-import {InterpreterRow} from "@/components/ServiceRequestTable.tsx";
-import {useState} from "react";
+"use client";
+import React, { useState, useEffect } from "react";
+import {
+    PieChart,
+    Pie,
+    Cell,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+} from "recharts";
+import { fetchServiceReq, LanguageInterpreter, Security, Sanitation, Maintenance } from "@/components/formPackage/FormInterfaces.ts";
 
-
-type ChartsDisplayProps = {
-    // getting data from interpreter row (does not go through backend)
-    data: InterpreterRow[];
+type ChartRow = {
+    status: string;
+    priority: string;
+    languageInterpreter?: LanguageInterpreter;
+    security?: Security;
+    sanitation?: Sanitation;
+    maintenance?: Maintenance;
 };
 
-export default function ChartsDisplay({ data }: ChartsDisplayProps) {
-    const [chartType, setChartType] = React.useState("pie"); // defaulting to pie chart for now
+export default function ChartsDisplay() {
+    const [rows, setRows] = useState<ChartRow[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
-    // switch for changing chart type
-    const handleSwitchChange = (checked: boolean) => {
-        setChartType(checked ? "bar" : "pie");
-    };
+    useEffect(() => {
+        async function load() {
+            try {
+                const raw = await fetchServiceReq();
+                setRows(raw);
+            } catch (err) {
+                // err is implicitly unknown, so we have to narrow before using .message
+                let message: string;
+                if (err instanceof Error) {
+                    message = err.message;
+                } else {
+                    message = String(err);
+                }
+                setError(message);
+            } finally {
+                setLoading(false);
+            }
+        }
+        load();
+    }, []);
 
-    // filtering data so i can send it to the respective components
-    const statusData = data.filter((item) => item.status);
-    const requestTypeData = data.filter((item) => item.languageInterpreter || item.security || item.sanitation || item.maintenance);
-    const priorityData = data.filter((item) => item.priority);
+    if (loading) return <div>Loading charts…</div>;
+    if (error)   return <div>Error loading charts: {error}</div>;
+
+    // STATUS PIE
+    const statusCounts = rows.reduce<Record<string, number>>((acc, r) => {
+        acc[r.status] = (acc[r.status] || 0) + 1;
+        return acc;
+    }, {});
+    const statusData = Object.entries(statusCounts).map(([name, value]) => ({ name, value }));
+
+    // REQUEST-TYPE PIE
+    const typeCounts = rows.reduce<Record<string, number>>((acc, r) => {
+        if (r.languageInterpreter) acc["Interpreter"] = (acc["Interpreter"] || 0) + 1;
+        if (r.security)           acc["Security"]    = (acc["Security"]    || 0) + 1;
+        if (r.sanitation)         acc["Sanitation"]  = (acc["Sanitation"]  || 0) + 1;
+        if (r.maintenance)        acc["Maintenance"] = (acc["Maintenance"] || 0) + 1;
+        return acc;
+    }, {});
+    const typeData = Object.entries(typeCounts).map(([name, value]) => ({ name, value }));
+
+    // PRIORITY BAR
+    const priorityCounts = rows.reduce<Record<string, number>>((acc, r) => {
+        acc[r.priority] = (acc[r.priority] || 0) + 1;
+        return acc;
+    }, {});
+    const priorityData = Object.entries(priorityCounts).map(([priority, value]) => ({ priority, value }));
 
     return (
-        <div className="w-full flex flex-col rounded-md bg-white p-4 border-4 border-primary">
-            <div className="w-full max-w-6xl mt-4">
-                {/* tabs for the three types of stats we want to display */}
-                <h1 className="flex justify-center text-2xl font-bold text-[#122140] mb-6">Service Requests Stats</h1>
-                <Tabs defaultValue="status"
-                      className="w-full">
-                    <TabsList className="flex justify-items-start">
-                        <TabsTrigger className="border-2 border-secondary hover:bg-secondary hover:text-primary"
-                                     value="status">Status Stats</TabsTrigger>
-                        <TabsTrigger className="border-2 border-secondary hover:bg-secondary hover:text-primary"
-                                     value="requestType">Request Type Stats</TabsTrigger>
-                        <TabsTrigger className="border-2 border-secondary hover:bg-secondary hover:text-primary"
-                                     value="priority">Priority Stats</TabsTrigger>
-                    </TabsList>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* STATUS PIE */}
+            <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                    <Pie data={statusData} dataKey="value" nameKey="name" label />
+                    <Tooltip />
+                    <Legend verticalAlign="bottom" />
+                </PieChart>
+            </ResponsiveContainer>
 
-                    <div className="mt-4">
-                        {/* switch for changing chart type to display */}
-                        <div className="flex justify-end mb-4">
-                            <div className="flex items-center gap-2">
-                                <span>Pie Chart</span>
-                                <Switch
-                                    checked={chartType === "bar"}
-                                    onCheckedChange={handleSwitchChange}
-                                />
-                                <span>Bar Chart</span>
-                            </div>
-                        </div>
+            {/* REQUEST TYPE PIE */}
+            <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                    <Pie data={typeData} dataKey="value" nameKey="name" label />
+                    <Tooltip />
+                    <Legend verticalAlign="bottom" />
+                </PieChart>
+            </ResponsiveContainer>
 
-                        <TabsContent value="status">
-                            {chartType === "pie" ? (
-                                <StatusPieChart data={statusData} />
-                                ) : (
-                                <StatusBarChart data={statusData} />
-                            )}
-                         </TabsContent>
-
-                        <TabsContent value="requestType">
-                            {chartType === "pie" ? (
-                                <RequestTypePieChart data={requestTypeData} />
-                            ) : (
-                                <RequestTypeBarChart data={requestTypeData} />
-                            )}
-                        </TabsContent>
-
-                        <TabsContent value="priority">
-                            {chartType === "pie" ? (
-                                <PriorityPieChart data={priorityData} />
-                            ) : (
-                                <PriorityBarChart data={priorityData} />
-                            )}
-                        </TabsContent>
-                    </div>
-                </Tabs>
-            </div>
+            {/* PRIORITY BAR */}
+            <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={priorityData}>
+                    <XAxis dataKey="priority" />
+                    <YAxis allowDecimals={false} />
+                    <Tooltip />
+                    <Bar dataKey="value">
+                        {priorityData.map((_, i) => (
+                            <Cell key={i} />
+                        ))}
+                    </Bar>
+                </BarChart>
+            </ResponsiveContainer>
         </div>
     );
 }

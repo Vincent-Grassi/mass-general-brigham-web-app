@@ -1,13 +1,27 @@
-import * as React from "react";
-import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import {InterpreterRow} from "@/components/ServiceRequestTable.tsx";
+"use client";
+import React, { useState, useEffect } from "react";
+import {
+    PieChart,
+    Pie,
+    Cell,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+} from "recharts";
+import { InterpreterRow } from "@/components/ServiceRequestTable.tsx";
+
+const STATUS_COLORS: Record<string, string> = {
+    Unassigned: "#93c5fd",
+    Assigned:   "#60a5fa",
+    Working:    "#2563eb",
+    Done:       "#1e3a8a",
+};
 
 export default function StatusPieChart({ data }: { data: InterpreterRow[] }) {
-    const [chartData, setChartData] = React.useState<{ name: string; value: number; color: string }[]>([]);
+    const [chartData, setChartData] = useState<{ name: string; value: number }[]>([]);
 
-    // counts the processed data based off of status
-    React.useEffect(() => {
-        const statusCounts = data.reduce((acc: Record<string, number>, req) => {
+    useEffect(() => {
+        const counts = data.reduce<Record<string, number>>((acc, req) => {
             acc[req.status] = (acc[req.status] || 0) + 1;
             return acc;
         }, {});
@@ -15,32 +29,7 @@ export default function StatusPieChart({ data }: { data: InterpreterRow[] }) {
         const statuses = ["Unassigned", "Assigned", "Working", "Done"];
         const newData = statuses.map((name) => ({
             name,
-            value: statusCounts[name] || 0,
-            color: STATUS_COLORS[name] || "#0000",
-        }));
-
-        setChartData(newData);
-    }, [data]);
-
-    // color labeling
-    const STATUS_COLORS: Record<string, string> = {
-        Unassigned: "#93c5fd",
-        Assigned:   "#60a5fa",
-        Working:    "#2563eb",
-        Done:       "#1e3a8a",
-    };
-
-    React.useEffect(() => {
-        const statusCounts = data.reduce((acc: Record<string, number>, req) => {
-            acc[req.status] = (acc[req.status] || 0) + 1;
-            return acc;
-        }, {});
-
-        const statuses = ["Unassigned", "Assigned", "Working", "Done"];
-        const newData = statuses.map((name) => ({
-            name,
-            value: statusCounts[name] || 0,
-            color: STATUS_COLORS[name] || "#ccc",
+            value: counts[name] || 0,
         }));
 
         setChartData(newData);
@@ -58,11 +47,13 @@ export default function StatusPieChart({ data }: { data: InterpreterRow[] }) {
                         cx="50%"
                         cy="50%"
                         outerRadius={100}
-                        fill="#8884d8"
                         label
                     >
-                        {chartData.map((entry, i) => (
-                            <Cell key={i} fill={entry.color} />
+                        {chartData.map((entry) => (
+                            <Cell
+                                key={entry.name}
+                                fill={STATUS_COLORS[entry.name] ?? "#ccc"}
+                            />
                         ))}
                     </Pie>
                     <Tooltip />
@@ -72,3 +63,4 @@ export default function StatusPieChart({ data }: { data: InterpreterRow[] }) {
         </div>
     );
 }
+

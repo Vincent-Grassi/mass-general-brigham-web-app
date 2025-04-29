@@ -1007,9 +1007,6 @@ export default function InterpreterDataTable() {
                         </div>
                     </div>
                 </div>
-                <div className="p-8" >
-                    <ChartsDisplay data={data} />
-                </div>
             </div>
         </ProtectedRoute>
     );
