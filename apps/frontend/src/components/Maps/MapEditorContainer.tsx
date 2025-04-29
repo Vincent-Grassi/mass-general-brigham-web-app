@@ -144,7 +144,7 @@ export default function MapEditorContainer({
 
         leaflet
             .imageOverlay(overlayImage, bounds, {
-                opacity: 0.9,
+                opacity: 1,
                 interactive: true,
             })
             .addTo(map);
