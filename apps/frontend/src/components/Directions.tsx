@@ -12,6 +12,15 @@ import {
     IconVolume,
 } from '@tabler/icons-react';
 import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
+import {
+    Menubar,
+    MenubarContent,
+    MenubarItem,
+    MenubarMenu,
+    MenubarSeparator,
+    MenubarShortcut,
+    MenubarTrigger,
+} from '@/components/ui/menubar';
 
 //This makes sure voices are all loaded in, dont comment out
 speechSynthesis.getVoices();
@@ -31,6 +40,20 @@ export function Directions() {
     const path = usePathContext();
     const point = usePointContext();
     const [instruction, setInstruction] = useState<string>('');
+    const [unit, setUnit] = useState<string>('feet');
+
+    function convert(value: number) {
+        switch (unit) {
+            case 'meters':
+                return value;
+            case 'feet':
+                return Math.round(value * 3.28084);
+            case 'smoots':
+                return Math.round(value * 0.587613);
+            default:
+                return value;
+        }
+    }
 
     useEffect(() => {
         if (path.currentPath) {
@@ -98,11 +121,46 @@ export function Directions() {
     return (
         <Card className="border-3 border-accent bg-primary text-white">
             <CardContent className="w-full ">
-                <span className="text-lg">Directions</span>
+                <span className="text-lg">
+                    Directions
+                    <div className="flex space-x-2">
+                        <Button
+                            variant="ghost"
+                            className={`px-4 py-1 rounded-lg text-white ${
+                                unit === 'meters'
+                                    ? 'bg-accent'
+                                    : 'hover:bg-primary hover:text-black'
+                            }`}
+                            onClick={() => setUnit('meters')}
+                        >
+                            Meters
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={`px-4 py-1 rounded-lg text-white ${
+                                unit === 'feet' ? 'bg-accent' : 'hover:bg-primary hover:text-black'
+                            }`}
+                            onClick={() => setUnit('feet')}
+                        >
+                            Feet
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={`px-4 py-1 rounded-lg text-white ${
+                                unit === 'smoots'
+                                    ? 'bg-accent'
+                                    : 'hover:bg-primary hover:text-black'
+                            }`}
+                            onClick={() => setUnit('smoots')}
+                        >
+                            Smoots
+                        </Button>
+                    </div>
+                </span>
                 <span className="block w-full h-[3px] bg-[#F2C063] align-middle m "></span>
                 <div className=" flex flex-col">
                     {directionIcon}
-                    {direction[step][0]} {direction[step][1]} meters
+                    {direction[step][0]} {convert(direction[step][1])} {unit}
                 </div>
                 <div className="flex flex-row items-center justify-between pt-3">
                     <Button
@@ -130,7 +188,7 @@ export function Directions() {
                         className={`rounded-full p-3  border-[#F2C063] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                       `}
                         onClick={() => {
-                            textToSpeech(direction[step][0] + direction[step][1] + 'meters');
+                            textToSpeech(direction[step][0] + direction[step][1] + unit);
                         }}
                     >
                         <IconVolume className="h-5 w-5 text-[#F2C063]"></IconVolume>
