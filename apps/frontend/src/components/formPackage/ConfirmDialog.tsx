@@ -77,10 +77,8 @@ export function ConfirmDialog({
         const isMaintenance = (req: RequestUnion): req is Maintenance => 'reason' in req;
         const isEquipment = (req: RequestUnion): req is MedicalEquipmentDelivery =>
             'equipment' in req;
-        const isTransport = (req: RequestUnion): req is PatientTransport =>
-            'patient' in req;
-        const isAudioVisual = (req: RequestUnion): req is AudioVisualRequest =>
-            'type' in req;
+        const isTransport = (req: RequestUnion): req is PatientTransport => 'patient' in req;
+        const isAudioVisual = (req: RequestUnion): req is AudioVisualRequest => 'type' in req;
 
         return (
             <div className="space-y-2">
@@ -91,7 +89,6 @@ export function ConfirmDialog({
                 <div>{`Hospital: ${selectedInterpreter.serviceReq.hospital}`}</div>
                 <div>{`Request Time: ${selectedInterpreter.serviceReq.requestTime.toString() ?? ''}`}</div>
                 <div>{`Assignee: ${selectedInterpreter.serviceReq.assigneeID ?? ''}`}</div>
-                <div>{`Comments: ${selectedInterpreter.serviceReq.comments ?? ''}`}</div>
 
                 {isLanguage(selectedInterpreter) && (
                     <>
@@ -140,6 +137,7 @@ export function ConfirmDialog({
                         <div>{`Type: ${selectedInterpreter.type}`}</div>
                     </>
                 )}
+                <div>{`Comments: ${selectedInterpreter.serviceReq.comments ?? ''}`}</div>
             </div>
         );
     };
