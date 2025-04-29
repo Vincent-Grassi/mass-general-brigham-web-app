@@ -46,7 +46,7 @@ export const sanitationFields: FieldConfig<SanitationFormValues>[] = [
 function buildSanitationPayload(values: SanitationFormValues): Sanitation {
     return {
         serviceReq: {
-            roomNum: Number(values.roomNum),
+            roomNum: values.roomNum,
             employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
             comments: values.comments,
@@ -54,6 +54,7 @@ function buildSanitationPayload(values: SanitationFormValues): Sanitation {
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         sanitationType: values.sanitationType,
         description: values.description,

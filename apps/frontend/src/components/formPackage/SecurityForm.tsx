@@ -43,7 +43,7 @@ export const securityFields: FieldConfig<SecurityFormValues>[] = [
 function buildSecurityPayload(values: SecurityFormValues): Security {
     return {
         serviceReq: {
-            roomNum: Number(values.roomNum),
+            roomNum: values.roomNum,
             employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
             comments: values.comments,
@@ -51,6 +51,7 @@ function buildSecurityPayload(values: SecurityFormValues): Security {
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         asstNeeded: values.asstNeeded,
         needMHP: values.needMHP,
