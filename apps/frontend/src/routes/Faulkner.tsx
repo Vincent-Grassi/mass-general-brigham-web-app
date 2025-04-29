@@ -29,53 +29,50 @@ const Faulkner: () => JSX.Element = () => {
     }, []);
 
     return (
-        <div className="bg-background flex flex-row p-4 gap-4">
-            {/*//left side of screen with list of departments*/}
-            <div className="flex flex-col w-[20%] min-h-screen">
-                <ScrollArea className="bg-white p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[85vh]">
-                    <h2 className="text-lg font-bold text-center text-primary mb-4">Departments</h2>
-                    <div className="flex flex-col gap-2">
-                        {departments.map((dept: string) => (
-                            <div
-                                key={dept}
-                                className="flex items-center justify-center w-full py-1"
-                            >
+        <div className="flex flex-col min-h-screen w-full bg-background">
+            <div className="w-full">
+                <img
+                    src="/faulknerPic.jpg"
+                    alt="Faulkner Photo"
+                    className="w-full h-130 object-cover"
+                />
+                <h1 className="text-5xl font-bold text-center text-[#122140] my-8">
+                    Mass General Brigham Healthcare Center (Faulkner)
+                </h1>
+            </div>
+
+            <div className="flex flex-row flex-grow p-4 gap-4">
+                <div className="flex flex-col w-[20%]">
+                    <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mb-3">
+                        Departments
+                    </h2>
+                    <ScrollArea className="bg-white border-3 border-primary p-2 rounded-lg overflow-auto max-h-[80vh]">
+                        <div className="flex flex-col gap-2 w-full">
+                            {departments.map((dept: string) => (
                                 <Button
+                                    key={dept}
                                     variant="ghost"
-                                    className="text-sm w-full text-center whitespace-break-spaces"
-                                    onClick={(): void => setSelectedDepartment(dept)}
+                                    className="hover:rounded-none text-sm w-full text-center whitespace-break-spaces py-2"
+                                    onClick={() => setSelectedDepartment(dept)}
                                 >
                                     {dept}
                                 </Button>
-                            </div>
-                        ))}
-                    </div>
-                </ScrollArea>
-            </div>
-
-            <div className="flex flex-col w-full">
-                <div className="flex justify-start max-w-full max-h-full">
-                    {selectedDepartment ? (
-                        <div className="max-w-full">
-                            <DefaultDirectoryPage
-                                location={location}
-                                department={selectedDepartment}
-                            />
+                            ))}
                         </div>
+                    </ScrollArea>
+                </div>
+
+
+                <div className="flex flex-col w-full">
+                    {selectedDepartment ? (
+                        <DefaultDirectoryPage
+                            location={location}
+                            department={selectedDepartment}
+                        />
                     ) : (
                         <div className="relative rounded-lg w-full min-h-[800px] bg-background">
                             <div className="p-6">
-                                <div className="text-xl text-primary">
-                                    <h1 className="text-5xl font-bold text-[#122140] mb-5">
-                                        Mass General Brigham Healthcare Center (Faulkner)
-                                    </h1>
-                                    <img
-                                        src="/faulknerPic.jpg"
-                                        alt="Faulkner Photo"
-                                        className="w-full h-100 object-cover mb-3"
-                                    />
-                                    <FaulknerLocationCard />
-                                </div>
+                                <FaulknerLocationCard />
                             </div>
                         </div>
                     )}

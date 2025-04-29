@@ -3,10 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const FaulknerLocationCard: React.FC = () => {
     return (
-        <Card className="border-primary border-2 shadow-md bg-white">
-            <CardHeader>
-                <CardTitle className="text-2xl text-primary">Visitor Information</CardTitle>
-            </CardHeader>
+        <Card className="border-primary border-2 shadow-md bg-white w-fit max-w-md">
             <CardContent className="space-y-4 text-base text-[#122140]">
                 <div>
                     <strong>Address:</strong><br />
@@ -14,21 +11,18 @@ const FaulknerLocationCard: React.FC = () => {
                     Chestnut Hill, MA 02467
                 </div>
                 <div>
-                    <strong>Phone:</strong><br />
+                    <strong>Phone Number:</strong><br />
                     800-294-9999
                 </div>
-                <div>
+                <div className="mt-2">
                     <strong>Hours of Operation:</strong><br />
-                    Monday–Friday: 8:00 AM – 5:30 PM <br />
-                    Saturday–Sunday: CLOSED
-                </div>
-                <div>
-                    <strong>Parking Information:</strong><br />
-                    Free on-site parking. Valet service available weekdays.
-                </div>
-                <div>
-                    <strong>Directions:</strong><br />
-                    Use our Navigation Page to help find your way there!
+                    Monday: 8:00 AM – 5:30 PM <br />
+                    Tuesday: 8:00 AM – 5:30 PM <br />
+                    Wednesday: 8:00 AM – 5:30 PM <br />
+                    Thursday: 8:00 AM – 5:30 PM <br />
+                    Friday: 8:00 AM – 5:30 PM <br />
+                    Saturday: CLOSED <br />
+                    Sunday: CLOSED
                 </div>
             </CardContent>
         </Card>

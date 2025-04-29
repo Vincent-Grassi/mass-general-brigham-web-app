@@ -3,6 +3,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage';
 import { FlickeringGrid } from '@/components/ui/flickering-grid';
+import FaulknerLocationCard from "@/components/ui/PlanAVisitCards/faulkner-location-card.tsx";
 
 const Patriot: () => JSX.Element = () => {
     const location = 'patriot'; // Hardcoded
@@ -28,76 +29,51 @@ const Patriot: () => JSX.Element = () => {
     }, []);
 
     return (
-        <div className="bg-background flex flex-row mt-5 p-4 gap-4">
-            {/*//left side of screen with list of departments*/}
-            <div className="bg-white p-4 rounded-lg border-2 border-primary flex flex-col items-center">
-                <div className="bg-primary text-white font-semibold text-md px-6 py-2 rounded-full mb-4">
-                    Departments
-                </div>
-                <ScrollArea className="p-4 flex justify-center rounded-lg overflow-auto mt-3 h-[120vh] border-primary border-2 bg-white">
-                    <div className="flex flex-col gap-2">
-                        {departments.map((dept: string) => (
-                            <div
-                                key={dept}
-                                className="flex items-center justify-center w-full py-1"
-                            >
+        <div className="flex flex-col min-h-screen w-full bg-background">
+            <div className="w-full">
+                <img
+                    src="/patriot-place.png"
+                    alt="Patriot Place Photo"
+                    className="w-full h-150 object-cover"
+                />
+                <h1 className="text-5xl font-bold text-center text-[#122140] my-8">
+                    Mass General Brigham Healthcare Center (Patriot Place)
+                </h1>
+            </div>
+
+            <div className="flex flex-row flex-grow p-4 gap-4">
+                <div className="flex flex-col w-[20%]">
+                    <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mt-6 mb-3">
+                        Departments
+                    </h2>
+                    <ScrollArea className="bg-white border-3 border-primary p-2 rounded-lg overflow-auto max-h-[80vh]">
+                        <div className="flex flex-col gap-2 w-full">
+                            {departments.map((dept: string) => (
                                 <Button
+                                    key={dept}
                                     variant="ghost"
-                                    className="text-sm w-full text-center whitespace-break-spaces"
-                                    onClick={(): void => setSelectedDepartment(dept)}
+                                    className="hover:rounded-none text-sm w-full text-center whitespace-break-spaces py-2"
+                                    onClick={() => setSelectedDepartment(dept)}
                                 >
                                     {dept}
                                 </Button>
-                            </div>
-                        ))}
-                    </div>
-                </ScrollArea>
-            </div>
-
-            <div className="flex flex-col w-full">
-                <div className="flex justify-start max-w-full max-h-full">
-                    {selectedDepartment ? (
-                        <div className="max-w-full">
-                            <DefaultDirectoryPage
-                                location={location}
-                                department={selectedDepartment}
-                            />
+                            ))}
                         </div>
+                    </ScrollArea>
+                </div>
+
+
+                <div className="flex flex-col w-full">
+                    {selectedDepartment ? (
+                        <DefaultDirectoryPage
+                            location={location}
+                            department={selectedDepartment}
+                        />
                     ) : (
                         <div className="relative rounded-lg w-full min-h-[800px] bg-background">
                             <div className="p-6">
-                                <div className="text-xl text-primary">
-                                    <h1 className="text-5xl font-bold text-[#122140] mb-5">
-                                        Mass General Brigham Healthcare Center (Patriot Place)
-                                    </h1>
-                                    <img
-                                        src="/2022PatriotPlacePic.jpg"
-                                        alt="Patriot Place Phot"
-                                        className="w-full h-100 object-cover mb-3"
-                                    />
-                                    <p>
-                                        <strong>Address:</strong><br />
-                                        850 Boylston Street<br />
-                                        Chestnut Hill, MA 02467
-                                    </p>
-                                    <p>
-                                        <strong>Phone:</strong><br />
-                                        800-294-9999
-                                    </p>
-                                    <p>
-                                        <strong>Hours of Operation:</strong><br />
-                                        Monday–Friday: 8:00 AM – 5:30 PM<br />
-                                        Saturday–Sunday: CLOSED
-                                    </p>
-                                    <p>
-                                        <strong>Parking Information:</strong><br />
-                                        Free on-site parking. Valet service available weekdays.
-                                    </p>
-                                    <p>
-                                        <strong>Directions:</strong><br />
-                                        Accessible via MBTA Bus 60 or driving via Route 9.
-                                    </p>
-                                </div>
+                                <h2 className="font-bold text-primary text-3xl mt-2">Visitor Information</h2>
+                                <FaulknerLocationCard />
                             </div>
                         </div>
                     )}

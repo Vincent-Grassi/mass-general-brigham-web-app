@@ -75,7 +75,7 @@ const ChestnutHill: () => JSX.Element = () => {
                                     alt="Chestnut Hill"
                                     className="border-5 border-primary w-full h-auto object-cover mb-3"
                                 />
-                                <h2 className="font-bold text-primary text-3xl mt-4">Visitor Information</h2>
+                                <h2 className="font-bold text-primary text-3xl mt-7 mb-4">Visitor Information</h2>
                                     <ChestnutHillLocationCard />
                             </div>
                         </div>
