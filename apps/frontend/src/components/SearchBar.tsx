@@ -14,7 +14,7 @@ const SearchBar = () => {
     const [searchResults, setSearchResults] = useState<Route[]>([]);
 
     const routes: Route[] = [
-        { path: '/home', title: 'Home Page', content: 'Welcome to the home page!' },
+        { path: '/', title: 'Home Page', content: 'Welcome to the home page!' },
         { path: '/about-us', title: 'About Us', content: 'Learn about our company' },
         {
             path: '/service-request',
@@ -71,15 +71,6 @@ const SearchBar = () => {
                     onChange={handleSearchChange}
                 />
 
-                {/* mic button */}
-                {/*<button*/}
-                {/*    type="button"*/}
-                {/*    onClick={startVoiceRecognition}*/}
-                {/*    className="ml-3 p-1 rounded-full hover:bg-gray-200"*/}
-                {/*    aria-label="Start voice search"*/}
-                {/*>*/}
-                {/*    <Mic className="w-5 h-5 text-[#122140]" />*/}
-                {/*</button>*/}
                 <SpeechToText />
             </div>
 
