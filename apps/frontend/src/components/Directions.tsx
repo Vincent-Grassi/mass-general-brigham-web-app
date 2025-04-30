@@ -96,25 +96,25 @@ export function Directions() {
     console.log('instruction', instruction);
     switch (instruction) {
         case 'Moveforward':
-            directionIcon = <IconArrowUp />;
+            directionIcon = <IconArrowUp className="h-10 w-10" />;
             break;
         case 'Turnright':
-            directionIcon = <IconCornerUpRight />;
+            directionIcon = <IconCornerUpRight className="h-10 w-10" />;
             break;
         case 'Turnleft':
-            directionIcon = <IconCornerUpLeft />;
+            directionIcon = <IconCornerUpLeft className="h-10 w-10" />;
             break;
         case 'Turnbehind':
-            directionIcon = <IconArrowDown />;
+            directionIcon = <IconArrowDown className="h-10 w-10" />;
             break;
         case 'Takeelevator':
-            directionIcon = <IconElevator />;
+            directionIcon = <IconElevator className="h-10 w-10" />;
             break;
         case 'Destination':
-            directionIcon = <IconMapPin />;
+            directionIcon = <IconMapPin className="h-10 w-10" />;
             break;
         default:
-            directionIcon = <IconQuestionMark />;
+            directionIcon = <IconQuestionMark className="h-10 w-10" />;
             break;
     }
 
@@ -123,7 +123,7 @@ export function Directions() {
             <CardContent className="w-full ">
                 <span className="text-lg">
                     Directions
-                    <div className="flex space-x-2">
+                    <div className="flex space-x-2  pb-2">
                         <Button
                             variant="ghost"
                             className={`px-4 py-1 rounded-lg text-white ${
@@ -158,7 +158,7 @@ export function Directions() {
                     </div>
                 </span>
                 <span className="block w-full h-[3px] bg-[#F2C063] align-middle m "></span>
-                <div className=" flex flex-col">
+                <div className=" flex flex-row items-center">
                     {directionIcon}
                     {direction[step][0]} {convert(direction[step][1])} {unit}
                 </div>
