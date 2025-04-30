@@ -30,7 +30,7 @@ const LoginPage = () => {
         }
         try {
             await login(username, password);
-            navigate('/about-us');
+            navigate('/');
         } catch (err) {
             console.log(err);
             alert('Failed to login');
