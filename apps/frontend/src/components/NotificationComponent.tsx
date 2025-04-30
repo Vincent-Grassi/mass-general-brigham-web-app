@@ -36,16 +36,16 @@ const NotificationComponent: () => false | JSX.Element = () => {
                 <div
                     style={{
                         display: 'flex',
+                        fontSize: '21px',
                         justifyContent: 'space-between',
-                        alignItems: 'center',
+                        alignItems: 'left',
                         maxWidth: '100%',
                         margin: '0 auto',
                         padding: '0 40px',
                     }}
                 >
                     <span>
-                        This web application is strictly a CS3733-D25 Software Engineering class
-                        project for Prof. Wilson Wong at WPI.
+                        This website is a term project exercise for WPI CS 3733 Software Engineering (Prof. Wong) and is not to be confused with the actual Brigham & Women’s Hospital website.
                     </span>
                     <button
                         onClick={handleClose}

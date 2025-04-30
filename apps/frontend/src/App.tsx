@@ -17,6 +17,7 @@ import NotificationComponent from '@/components/NotificationComponent.tsx';
 import WebsiteInstructions from '@/components/WebsiteInstructions';
 import { Button } from '@/components/ui/button.tsx';
 import { Lightbulb } from 'lucide-react';
+import { useAuth, AuthProvider } from '@/components/AuthContext.tsx';
 
 function App() {
     const navigate = useNavigate();
@@ -39,21 +40,23 @@ function App() {
                     scope: 'openid profile email offline_access',
                 }}
             >
-                <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
-                <NotificationComponent />
-                <NavBar />
-                <Outlet />
-                <Button
-                    onClick={() => setDialogOpen(true)}
-                    className="
+                <AuthProvider>
+                    <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
+                    <NotificationComponent />
+                    <NavBar />
+                    <Outlet />
+                    <Button
+                        onClick={() => setDialogOpen(true)}
+                        className="
           fixed bottom-4 right-4
 
         "
-                >
-                    <Lightbulb />
-                    Show Tips
-                </Button>
-                <PageFooter />
+                    >
+                        <Lightbulb />
+                        Show Tips
+                    </Button>
+                    <PageFooter />
+                </AuthProvider>
             </Auth0Provider>
         </AlgoContext.Provider>
     );
