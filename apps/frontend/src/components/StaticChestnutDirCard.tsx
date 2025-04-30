@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 export function StaticChestnutDirCard() {
     return (
-        <Card className="group w-[375px] hover:w-[450px] transition-all duration-300 shadow-md rounded-2xl overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1">
+        <Card className="group w-[350px] transition-all duration-300 shadow-md rounded-2xl overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1">
             <img
                 src="/chestnuthillPic.jpg"
                 alt="Chestnut Hill"

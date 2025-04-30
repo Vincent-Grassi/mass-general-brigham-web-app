@@ -17,6 +17,7 @@ import AboutUs             from "./AboutUs";
 import ChestnutHill        from "./ChestnutHill";
 import Patriot             from "./Patriot";
 import Faulkner            from "./Faulkner";
+import MainCampus          from "./MainCampus";
 import { GoogleMapsProvider } from "@/components/GoogleMapsProvider";
 import StatisticsPage from "@/routes/StatisticsPage.tsx";
 
@@ -139,6 +140,11 @@ export const pageRoutes: PageRoute[] = [
         Page:   Faulkner,
         Title:  "Faulkner Location",
         tags:   ["faulkner", "campus", "location", "site", "building", "plan a visit"],
+    },
+    {    path:   "/main-campus",
+        Page:   MainCampus,
+        Title:  "Main Campus Location",
+        tags:   ["main", "campus", "location", "site", "building", "plan a visit"],
     },
     {
         path:   "/equipment-form",
