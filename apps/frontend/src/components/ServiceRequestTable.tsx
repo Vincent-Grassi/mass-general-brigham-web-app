@@ -18,6 +18,10 @@ import {
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
@@ -76,16 +80,26 @@ import {
 import axios from 'axios';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import ProtectedRoute from './ProtectedRoutes.tsx';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select.tsx';
+import { DateTimePicker } from '@/components/formPackage/DateTimePicker.tsx';
+import { format } from 'date-fns';
 
 // fields to access for table
 export type InterpreterRow = {
     key: string;
     id: string;
     employeeName: string;
+    creatorID: string;
     roomNumber: string;
     department: string;
     hospital: string;
-    requestTime: string;
+    requestTime: Date;
     status: string;
     priority: string;
     comments?: string;
@@ -95,6 +109,7 @@ export type InterpreterRow = {
     maintenance?: Maintenance;
     medicalEquipmentDelivery?: MedicalEquipmentDelivery;
     assignee?: Employee;
+    assigneeID?: string;
     patientTransport?: PatientTransport;
     audioVisualRequest?: AudioVisualRequest;
 };
@@ -188,23 +203,32 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         },
     },
     // employee name (pulls name from employee id)
-    {
+    /*{
         accessorKey: 'employeeName',
         header: 'Employee',
         cell: ({ row }) => row.getValue('employeeName'),
+    },*/
+    {
+        accessorKey: 'creatorID',
+        header: 'Employee ID',
+        cell: ({ row }) => row.getValue('creatorID'),
     },
     // room number
     {
-        accessorKey: 'roomNumber',
+        accessorKey: 'department',
         header: 'Location',
-        cell: ({ row }) => row.getValue('roomNumber'),
+        cell: ({ row }) => row.getValue('department'),
     },
     // time request should be fulfilled
     {
         accessorKey: 'requestTime',
         header: 'Request Time',
-        cell: ({ row }) => row.getValue('requestTime'),
+        cell: ({ row }) => {
+            const raw = row.getValue<Date>('requestTime');
+            return format(raw, 'MM/dd/yyyy HH:mm');
+        },
     },
+
     // status with ui badge functionality
     {
         header: 'Status',
@@ -256,10 +280,11 @@ export default function InterpreterDataTable() {
                     id: String(index),
                     key: String(item.id),
                     employeeName: item.creator?.firstName || 'Unknown',
+                    creatorID: item.creator?.id || 'No Employee ID',
                     roomNumber: String(item.roomNum),
                     department: item.department,
                     comments: item.comments,
-                    requestTime: new Date(item.requestTime).toLocaleString(),
+                    requestTime: item.requestTime,
                     status: item.status,
                     priority: item.priority,
                     hospital: item.hospital,
@@ -271,6 +296,7 @@ export default function InterpreterDataTable() {
                     patientTransport: item.patientTransport,
                     audioVisualRequest: item.audioVisualRequest,
                     assignee: item.assignee,
+                    assigneeID: item.assigneeID ?? 'Not Assigned',
                 }));
                 setData(formatted);
             } catch (err) {
@@ -398,6 +424,7 @@ export default function InterpreterDataTable() {
             comments,
             maintenance,
             sanitation,
+            requestTime,
             languageInterpreter,
             security,
             medicalEquipmentDelivery,
@@ -415,6 +442,7 @@ export default function InterpreterDataTable() {
                         status: status,
                         priority: priority,
                         comments: comments,
+                        requestTime: requestTime,
                         languageInterpreter: languageInterpreter,
                         maintenance: maintenance,
                         sanitation: sanitation,
@@ -433,6 +461,7 @@ export default function InterpreterDataTable() {
                               roomNumber,
                               status,
                               priority,
+                              requestTime,
                               languageInterpreter,
                               maintenance,
                               sanitation,
@@ -820,18 +849,15 @@ export default function InterpreterDataTable() {
                             onMouseLeave={handleClosePopup}
                         >
                             <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
-                                <CardHeader className="text-center">
-                                    <CardTitle className="text-2xl font-semibold">
-                                        Request Information
-                                    </CardTitle>
-                                </CardHeader>
-                                <hr className="border-t-2 border-primary my-2" />
-
                                 {/* Shared Fields Section */}
-                                <CardContent className="space-y-4">
-                                    <div className="space-y-2">
+                                <CardContent className="space-y-4 py-0">
+                                    <CardContent className="text-2xl font-semibold text-center">
+                                        Request Information
+                                    </CardContent>
+                                    <hr className="border-t-2 border-primary my-2" />
+                                    <div className="space-y-2 py-0.5">
                                         <p className="font-medium text-lg">
-                                            <span>Employee:</span> {popupData.employeeName}
+                                            <span>Employee ID:</span> {popupData.creatorID}
                                         </p>
                                         <p className="font-medium text-lg">
                                             <span>Room:</span> {popupData.roomNumber}
@@ -840,7 +866,11 @@ export default function InterpreterDataTable() {
                                             <span>Department:</span> {popupData.department}
                                         </p>
                                         <p className="font-medium text-lg">
-                                            <span>Time:</span> {popupData.requestTime}
+                                            <span>Time: </span>
+                                            {format(
+                                                new Date(popupData.requestTime),
+                                                'MM/dd/yy HH:mm'
+                                            )}
                                         </p>
                                     </div>
 
@@ -1029,6 +1059,22 @@ export default function InterpreterDataTable() {
                                                 }
                                             />
                                         </div>
+                                        <div className="flex flex-col space-y-1">
+                                            <Label>Request Time</Label>
+                                            <DateTimePicker
+                                                value={
+                                                    editingRow.requestTime instanceof Date
+                                                        ? editingRow.requestTime
+                                                        : new Date(editingRow.requestTime)
+                                                }
+                                                onChange={(newDate) =>
+                                                    setEditingRow((prev) => ({
+                                                        ...prev!,
+                                                        requestTime: newDate,
+                                                    }))
+                                                }
+                                            />
+                                        </div>
                                         <div>
                                             <Label>Room Number</Label>
                                             <Input
@@ -1043,27 +1089,55 @@ export default function InterpreterDataTable() {
                                         </div>
                                         <div>
                                             <Label>Status</Label>
-                                            <Input
+                                            <Select
                                                 value={editingRow.status}
-                                                onChange={(e) =>
+                                                onValueChange={(newPri) =>
                                                     setEditingRow((prev) => ({
                                                         ...prev!,
-                                                        status: e.target.value,
+                                                        status: newPri,
                                                     }))
                                                 }
-                                            />
+                                            >
+                                                <SelectTrigger className="border border-gray-300 rounded p-2">
+                                                    <SelectValue placeholder="Select priority" />
+                                                </SelectTrigger>
+
+                                                <SelectContent>
+                                                    <SelectItem value="Assigned">
+                                                        Assigned
+                                                    </SelectItem>
+                                                    <SelectItem value="Unassigned">
+                                                        Unassigned
+                                                    </SelectItem>
+                                                    <SelectItem value="Working">Working</SelectItem>
+                                                    <SelectItem value="Done">Done</SelectItem>
+                                                </SelectContent>
+                                            </Select>
                                         </div>
                                         <div>
                                             <Label>Priority</Label>
-                                            <Input
+                                            <Select
                                                 value={editingRow.priority}
-                                                onChange={(e) =>
+                                                onValueChange={(newPri) =>
                                                     setEditingRow((prev) => ({
                                                         ...prev!,
-                                                        priority: e.target.value,
+                                                        priority: newPri,
                                                     }))
                                                 }
-                                            />
+                                            >
+                                                <SelectTrigger className="border border-gray-300 rounded p-2">
+                                                    <SelectValue placeholder="Select priority" />
+                                                </SelectTrigger>
+
+                                                <SelectContent>
+                                                    <SelectItem value="Low">Low</SelectItem>
+                                                    <SelectItem value="Medium">Medium</SelectItem>
+                                                    <SelectItem value="High">High</SelectItem>
+                                                    <SelectItem value="Emergency">
+                                                        Emergency
+                                                    </SelectItem>
+                                                </SelectContent>
+                                            </Select>
                                         </div>
                                         <div>
                                             <Label>Comments</Label>
@@ -1327,7 +1401,12 @@ export default function InterpreterDataTable() {
                                 )}
                             </div>
                             <AlertDialogFooter>
-                                <AlertDialogCancel onClick={() => setShowEditDialog(false)}>
+                                <AlertDialogCancel
+                                    onClick={() => {
+                                        setShowEditDialog(false);
+                                        setRowSelection(false);
+                                    }}
+                                >
                                     Cancel
                                 </AlertDialogCancel>
                                 <AlertDialogAction onClick={handleSaveEdit}>Save</AlertDialogAction>

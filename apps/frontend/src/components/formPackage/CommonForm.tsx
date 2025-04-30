@@ -210,27 +210,7 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
         )
     },
 
-    // {type: 'custom',       name: 'assigneeID',   render: (form) => (
-    //         <FormField
-    //             control={form.control}
-    //             name="assigneeID"
-    //             render={({ field }) => (
-    //                 <FormItem>
-    //                     <FormLabel className="pb-1">Assigned Employee</FormLabel>
-    //                     <FormControl>
-    //                         <EmployeeDropDown
-    //                             value={field.value}
-    //                             defaultValue={""}
-    //                             onChange={(employeeID) => {
-    //                                 console.log("Selected EmployeeID:", employeeID);
-    //                                 field.onChange(employeeID ?? "");
-    //                             }}
-    //                         />
-    //                     </FormControl>
-    //                 </FormItem>
-    //             )}
-    //         />
-    //     )},
+
 
     {
         type: "custom",

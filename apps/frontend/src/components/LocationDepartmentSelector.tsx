@@ -25,15 +25,22 @@ import {
 } from "@/components/ui/popover";
 import { Check, ChevronsUpDown } from "lucide-react";
 
+// Prop passed onto the form used to set the location, department, room number
 interface LocationDepartmentSelectorsProps {
     onChange?: (location: string, department: string, roomNum: string) => void;
 }
 
+// Type used to store the department and room number from backend
 type DepartmentInfo = {
     physicianGroup: string;
     roomNumber: string;
 };
 
+/**
+ * Controls for the Location, Department, and room number selections
+ * @param onChange event passed onto the form to update the location, department selectors
+ * @constructor creates Location selector, Department searchable dropdown, and room number selector
+ */
 export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelectorsProps) {
     const [locations, setLocations] = useState<string[]>([]);
     const [location, setLocation] = useState<string>('');
@@ -130,6 +137,7 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
                                                 const selectedDept = departments.find(
                                                     (d) => d.physicianGroup === currentValue
                                                 );
+                                                // Maps the room numbers to the department
                                                 if (selectedDept) {
                                                     const removeNull = selectedDept.roomNumber ?? '';
                                                     const formattedRooms = removeNull
@@ -167,13 +175,15 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
                         onChange(location, department, num);
                     }
                 }}>
-                    <SelectTrigger className="border border-gray-300 rounded p-2 text-sm bg-white text-left">
+                    <SelectTrigger
+                        disabled={!location || !department}
+                        className="border border-gray-300 rounded p-2 text-sm bg-white text-left">
                         <SelectValue placeholder="Select a room" />
                     </SelectTrigger>
                     <SelectContent>
                         {roomOptions.map((num, index) => (
                             <SelectItem key={index} value={num}>
-                                {num ? (num.charAt(0).toUpperCase() + num.slice(1)) : "None"}
+                                {num ? (num.charAt(0).toUpperCase() + num.slice(1))  : "None"}
                             </SelectItem>
                         ))}
                     </SelectContent>

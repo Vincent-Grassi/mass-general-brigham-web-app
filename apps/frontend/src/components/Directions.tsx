@@ -1,8 +1,26 @@
 import { Card, CardContent } from '@/components/ui/card.tsx';
 import { Button } from '@/components/ui/button.tsx';
 import { useEffect, useState } from 'react';
-import { IconVolume } from '@tabler/icons-react';
+import {
+    IconArrowDown,
+    IconArrowUp,
+    IconCornerUpLeft,
+    IconCornerUpRight,
+    IconElevator,
+    IconMapPin,
+    IconQuestionMark,
+    IconVolume,
+} from '@tabler/icons-react';
 import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
+import {
+    Menubar,
+    MenubarContent,
+    MenubarItem,
+    MenubarMenu,
+    MenubarSeparator,
+    MenubarShortcut,
+    MenubarTrigger,
+} from '@/components/ui/menubar';
 
 //This makes sure voices are all loaded in, dont comment out
 speechSynthesis.getVoices();
@@ -21,11 +39,30 @@ export function Directions() {
     const [direction, setDirection] = useState<[string, number, string][]>([]);
     const path = usePathContext();
     const point = usePointContext();
+    const [instruction, setInstruction] = useState<string>('');
+    const [unit, setUnit] = useState<string>('feet');
+
+    function convert(value: number) {
+        switch (unit) {
+            case 'meters':
+                return value;
+            case 'feet':
+                return Math.round(value * 3.28084);
+            case 'smoots':
+                return Math.round(value * 0.587613);
+            default:
+                return value;
+        }
+    }
 
     useEffect(() => {
         if (path.currentPath) {
             setDirection(path.currentPath.direction);
             setStep(0);
+            const splitup = path.currentPath.direction[0][0].split(' ');
+            if (splitup.length > 1) {
+                setInstruction(splitup[0] + splitup[1]);
+            } else setInstruction(splitup[0]);
         }
     }, [path.currentPath]);
 
@@ -36,6 +73,10 @@ export function Directions() {
                 path.currentPath!.path[step].m_latitude,
                 path.currentPath!.path[step].m_longitude
             );
+            const splitup = path.currentPath.direction[step][0].split(' ');
+            if (splitup.length > 1) {
+                setInstruction(splitup[0] + splitup[1]);
+            } else setInstruction(splitup[0]);
         }
     }, [step]);
 
@@ -51,13 +92,75 @@ export function Directions() {
         return;
     }
 
+    let directionIcon;
+    console.log('instruction', instruction);
+    switch (instruction) {
+        case 'Moveforward':
+            directionIcon = <IconArrowUp className="h-10 w-10" />;
+            break;
+        case 'Turnright':
+            directionIcon = <IconCornerUpRight className="h-10 w-10" />;
+            break;
+        case 'Turnleft':
+            directionIcon = <IconCornerUpLeft className="h-10 w-10" />;
+            break;
+        case 'Turnbehind':
+            directionIcon = <IconArrowDown className="h-10 w-10" />;
+            break;
+        case 'Takeelevator':
+            directionIcon = <IconElevator className="h-10 w-10" />;
+            break;
+        case 'Destination':
+            directionIcon = <IconMapPin className="h-10 w-10" />;
+            break;
+        default:
+            directionIcon = <IconQuestionMark className="h-10 w-10" />;
+            break;
+    }
+
     return (
         <Card className="border-3 border-accent bg-primary text-white">
             <CardContent className="w-full ">
-                <span className="text-lg">Directions</span>
+                <span className="text-lg">
+                    Directions
+                    <div className="flex space-x-2  pb-2">
+                        <Button
+                            variant="ghost"
+                            className={`px-4 py-1 rounded-lg text-white ${
+                                unit === 'meters'
+                                    ? 'bg-accent'
+                                    : 'hover:bg-primary hover:text-black'
+                            }`}
+                            onClick={() => setUnit('meters')}
+                        >
+                            Meters
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={`px-4 py-1 rounded-lg text-white ${
+                                unit === 'feet' ? 'bg-accent' : 'hover:bg-primary hover:text-black'
+                            }`}
+                            onClick={() => setUnit('feet')}
+                        >
+                            Feet
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={`px-4 py-1 rounded-lg text-white ${
+                                unit === 'smoots'
+                                    ? 'bg-accent'
+                                    : 'hover:bg-primary hover:text-black'
+                            }`}
+                            onClick={() => setUnit('smoots')}
+                        >
+                            Smoots
+                        </Button>
+                    </div>
+                </span>
                 <span className="block w-full h-[3px] bg-[#F2C063] align-middle m "></span>
-                <div className=" flex flex-col">
-                    {direction[step][0]} {direction[step][1]} meters
+                <div className=" flex flex-row items-center">
+                    {directionIcon}
+                    {direction[step][0]} {convert(direction[step][1])} {unit}
                 </div>
                 <div className="flex flex-row items-center justify-between pt-3">
                     <Button
@@ -85,7 +188,7 @@ export function Directions() {
                         className={`rounded-full p-3  border-[#F2C063] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                       `}
                         onClick={() => {
-                            textToSpeech(direction[step][0] + direction[step][1] + 'meters');
+                            textToSpeech(direction[step][0] + direction[step][1] + unit);
                         }}
                     >
                         <IconVolume className="h-5 w-5 text-[#F2C063]"></IconVolume>

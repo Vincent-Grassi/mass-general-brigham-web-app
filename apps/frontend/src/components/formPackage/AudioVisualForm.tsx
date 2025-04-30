@@ -48,9 +48,10 @@ export default function AudioVisualRequestPage() {
         const payload = buildAudioVisualPayload(values);
         submitAudioVisualRequest(payload);
     }, []);
+
     return (
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold pt-3">Audio Visual Request</h1>
+            <h1 className="text-2xl font-bold pt-3 text-primary text-center">Audio Visual Request</h1>
             <FormBuilder<AudioVisualFormValues>
                 schema={audioVisualSchema}
                 defaultValues={audioVisualDefaults}

@@ -3,16 +3,6 @@ import { useLocation } from 'react-router-dom';
 
 const NotificationComponent: () => false | JSX.Element = () => {
     const [showBanner, setShowBanner] = useState(true);
-    const location = useLocation(); // makes sure to reappear everytime we nav back to home page
-
-    useEffect((): void => {
-        // will always recheck if its on homepage (will need to do for autho login
-        if (location.pathname === '/') {
-            setShowBanner(true);
-        } else {
-            setShowBanner(false);
-        }
-    }, [location.pathname]);
 
     const handleClose: () => void = () => {
         setShowBanner(false);
@@ -36,9 +26,9 @@ const NotificationComponent: () => false | JSX.Element = () => {
                 <div
                     style={{
                         display: 'flex',
-                        fontSize: '21px',
                         justifyContent: 'space-between',
                         alignItems: 'left',
+                        fontSize: '21px',
                         maxWidth: '100%',
                         margin: '0 auto',
                         padding: '0 40px',
