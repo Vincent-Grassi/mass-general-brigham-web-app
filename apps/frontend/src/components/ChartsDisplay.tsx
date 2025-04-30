@@ -57,7 +57,7 @@ export default function ChartsDisplay() {
     if (error)
         return (
             <div className="flex justify-center items-center h-screen bg-gray-100 text-red-600">
-                Error loading charts: {error}
+                No charts to display! Please submit a request and try again.
             </div>
         );
 
