@@ -268,7 +268,13 @@ router.get('/by-location-all/:location', async (req: Request, res: Response) => 
             where: {
                 hospital: location,
             },
-            distinct: ['physicianGroup'], // ensure no duplicates
+            orderBy: { physicianGroup: 'asc' },
+            // select: {
+            //     id: true,
+            //     physicianGroup: true,
+            //     roomNumber: true,
+            // },
+            distinct: ['physicianGroup'],
         });
         // console.log('all', all);
         res.json(all);
