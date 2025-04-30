@@ -81,9 +81,7 @@ export default function SanitationRequestPage() {
 
     return (
         <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto">
-            <div className="flex items-center space-x-4">
-                <h1 className="text-2xl font-bold pt-3">Sanitation Request</h1>
-            </div>
+            <h1 className="text-2xl font-bold pt-3 text-primary text-center">Sanitation Request</h1>
 
             <FormBuilder<SanitationFormValues>
                 schema={sanitationSchema}
