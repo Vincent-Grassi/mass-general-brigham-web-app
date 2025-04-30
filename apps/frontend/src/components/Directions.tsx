@@ -107,7 +107,7 @@ export function Directions() {
         case 'Turnbehind':
             directionIcon = <IconArrowDown className="h-10 w-10" />;
             break;
-        case 'Takeelevator':
+        case 'Usethe':
             directionIcon = <IconElevator className="h-10 w-10" />;
             break;
         case 'Destination':
@@ -160,7 +160,13 @@ export function Directions() {
                 <span className="block w-full h-[3px] bg-[#F2C063] align-middle m "></span>
                 <div className=" flex flex-row items-center">
                     {directionIcon}
-                    {direction[step][0]} {convert(direction[step][1])} {unit}
+                    {instruction == 'Usethe' ? (
+                        <span>{direction[step][0]}</span>
+                    ) : (
+                        <span>
+                            {direction[step][0]} {convert(direction[step][1])} {unit}
+                        </span>
+                    )}
                 </div>
                 <div className="flex flex-row items-center justify-between pt-3">
                     <Button
