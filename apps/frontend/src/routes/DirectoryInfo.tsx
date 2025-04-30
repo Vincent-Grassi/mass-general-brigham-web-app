@@ -3,6 +3,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage.tsx';
+import {AppointmentCard} from "@/components/AppointmentCard.tsx";
 
 const DirectoryInfo: () => JSX.Element = () => {
     const [departments, setDepartments] = useState<string[]>([]);
@@ -97,7 +98,8 @@ const DirectoryInfo: () => JSX.Element = () => {
                         />
                     ) : (
                         <div
-                            className="rounded-lg w-full min-h-[400px] bg-background border flex items-center justify-center text-center text-gray-500">
+                            className="w-full min-h-[400px] bg-background border flex items-center justify-center text-center text-gray-500">
+                            <p>Check out our different locations and their departments!</p>
                         </div>
                     )}
                 </div>
