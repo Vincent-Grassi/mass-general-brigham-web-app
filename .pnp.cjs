@@ -67,6 +67,7 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-popover", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:1.1.7"],\
           ["@react-google-maps/api", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:2.20.6"],\
           ["@shadcn/ui", "npm:0.0.4"],\
+          ["@types/jwt-decode", "npm:3.1.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -82,6 +83,7 @@ const RAW_RUNTIME_STATE =
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
+          ["jwt-decode", "npm:4.0.0"],\
           ["leaflet", "npm:1.9.4"],\
           ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
           ["multer", "npm:1.4.5-lts.2"],\
@@ -4931,11 +4933,30 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/google-maps", [\
+      ["npm:4.0.0", {\
+        "packageLocation": "./.yarn/cache/@types-google-maps-npm-4.0.0-be082562af-f0cbfd59a1.zip/node_modules/@types/google-maps/",\
+        "packageDependencies": [\
+          ["@types/google-maps", "npm:4.0.0"],\
+          ["google-maps", "npm:4.3.3"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/google.maps", [\
       ["npm:3.58.1", {\
         "packageLocation": "./.yarn/cache/@types-google.maps-npm-3.58.1-df719add21-0247c61d2a.zip/node_modules/@types/google.maps/",\
         "packageDependencies": [\
           ["@types/google.maps", "npm:3.58.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/googlemaps", [\
+      ["npm:3.43.3", {\
+        "packageLocation": "./.yarn/cache/@types-googlemaps-npm-3.43.3-939f03d9ce-7ad03a8107.zip/node_modules/@types/googlemaps/",\
+        "packageDependencies": [\
+          ["@types/googlemaps", "npm:3.43.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -4972,6 +4993,16 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/cache/@types-json-schema-npm-7.0.15-fd16381786-a996a745e6.zip/node_modules/@types/json-schema/",\
         "packageDependencies": [\
           ["@types/json-schema", "npm:7.0.15"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@types/jwt-decode", [\
+      ["npm:3.1.0", {\
+        "packageLocation": "./.yarn/cache/@types-jwt-decode-npm-3.1.0-7f93d5cb7a-3757ac7fdd.zip/node_modules/@types/jwt-decode/",\
+        "packageDependencies": [\
+          ["@types/jwt-decode", "npm:3.1.0"],\
+          ["jwt-decode", "npm:4.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -6081,6 +6112,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.13"],\
           ["@types/pg", "npm:8.11.11"],\
           ["@types/supertest", "npm:6.0.3"],\
+          ["axios", "npm:1.8.4"],\
           ["common", "workspace:packages/common"],\
           ["cookie-parser", "npm:1.4.7"],\
           ["cors", "npm:2.8.5"],\
@@ -8440,6 +8472,7 @@ const RAW_RUNTIME_STATE =
           ["@tsparticles/engine", "npm:3.8.1"],\
           ["@tsparticles/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:3.0.0"],\
           ["@tsparticles/slim", "npm:3.8.1"],\
+          ["@types/google-maps", "npm:4.0.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -8686,6 +8719,16 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/cache/globals-npm-14.0.0-5fc3d8d5da-b96ff42620.zip/node_modules/globals/",\
         "packageDependencies": [\
           ["globals", "npm:14.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["google-maps", [\
+      ["npm:4.3.3", {\
+        "packageLocation": "./.yarn/cache/google-maps-npm-4.3.3-2c068ee7fe-f1d41e97a3.zip/node_modules/google-maps/",\
+        "packageDependencies": [\
+          ["google-maps", "npm:4.3.3"],\
+          ["@types/googlemaps", "npm:3.43.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -9354,6 +9397,15 @@ const RAW_RUNTIME_STATE =
           ["jsonfile", "npm:6.1.0"],\
           ["graceful-fs", "npm:4.2.11"],\
           ["universalify", "npm:2.0.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["jwt-decode", [\
+      ["npm:4.0.0", {\
+        "packageLocation": "./.yarn/cache/jwt-decode-npm-4.0.0-4cd8e89909-de75bbf892.zip/node_modules/jwt-decode/",\
+        "packageDependencies": [\
+          ["jwt-decode", "npm:4.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -12314,6 +12366,7 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-popover", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:1.1.7"],\
           ["@react-google-maps/api", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:2.20.6"],\
           ["@shadcn/ui", "npm:0.0.4"],\
+          ["@types/jwt-decode", "npm:3.1.0"],\
           ["@types/leaflet", "npm:1.9.17"],\
           ["@types/leaflet-imageoverlay-rotated", "npm:0.1.7"],\
           ["@types/leaflet-routing-machine", "npm:3.2.8"],\
@@ -12329,6 +12382,7 @@ const RAW_RUNTIME_STATE =
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
           ["husky", "npm:9.1.7"],\
+          ["jwt-decode", "npm:4.0.0"],\
           ["leaflet", "npm:1.9.4"],\
           ["leaflet-imageoverlay-rotated", "npm:0.2.1"],\
           ["multer", "npm:1.4.5-lts.2"],\

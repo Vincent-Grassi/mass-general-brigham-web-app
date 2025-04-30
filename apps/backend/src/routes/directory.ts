@@ -246,9 +246,9 @@ router.get('/by-location/:location', async (req: Request, res: Response) => {
             where: {
                 hospital: location,
             },
-            select: {
-                physicianGroup: true,
-            },
+            // select: {
+            //     physicianGroup: true,
+            // },
             distinct: ['physicianGroup'], //Ensure no duplicates
         });
 
@@ -268,14 +268,14 @@ router.get('/by-location-all/:location', async (req: Request, res: Response) => 
             where: {
                 hospital: location,
             },
-            orderBy: { physicianGroup: 'asc' },
-            select: {
-                id: true,
-                physicianGroup: true,
-                roomNumber: true,
-            },
+            // select: {
+            //     id: true,
+            //     physicianGroup: true,
+            //     roomNumber: true,
+            // },
             distinct: ['physicianGroup'],
         });
+        // console.log('all', all);
         res.json(all);
     } catch (error) {
         console.error('Failed to fetch departments:', error);

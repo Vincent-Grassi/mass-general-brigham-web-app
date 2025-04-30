@@ -1,5 +1,6 @@
 import React from 'react';
-
+import { useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button.tsx';
 import { useNavigate } from 'react-router-dom';
@@ -12,12 +13,21 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useAuth0 } from '@auth0/auth0-react';
 import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
+import {useAuth} from "@/components/AuthContext.tsx";
 
-const NavBar: () => JSX.Element = () => {
-    const navigate: NavigateFunction = useNavigate();
-    const { loginWithRedirect, logout, isAuthenticated, user } = useAuth0();
+const NavBar = () => {
+    const navigate = useNavigate();
+    const {isAuthenticated, logout} = useAuth();
 
     return (
         <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
@@ -141,29 +151,6 @@ const NavBar: () => JSX.Element = () => {
                                     Service Request Log
                                 </NavigationMenuTrigger>
                             </NavigationMenuItem>
-
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer text-base"
-                                    onClick={() => navigate('/about-us')}
-                                >
-                                    Learn More
-                                </NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/about-us')}
-                                    >
-                                        About Us
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/credits')}
-                                    >
-                                        Credits
-                                    </NavigationMenuLink>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
                         </NavigationMenuList>
                     </NavigationMenu>
                 </div>
@@ -193,7 +180,8 @@ const NavBar: () => JSX.Element = () => {
                         <Button
                             className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
                             onClick={() =>
-                                logout({ logoutParams: { returnTo: window.location.origin } })
+                                // logout({ logoutParams: { returnTo: window.location.origin } })
+                                logout() // Uses JWT authentication now from AuthContext, resets token to null
                             }
                         >
                             Log Out
@@ -202,12 +190,13 @@ const NavBar: () => JSX.Element = () => {
                         <Button
                             className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
                             onClick={() =>
-                                loginWithRedirect({
-                                    appState: {
-                                        returnTo: location.pathname,
-                                    },
-                                })
-                            }
+                            //     loginWithRedirect({
+                            //         appState: {
+                            //             returnTo: location.pathname,
+                            //         },
+                            //     })
+                            // }
+                                navigate("./login")} // Goes to login page
                         >
                             Log In
                         </Button>
