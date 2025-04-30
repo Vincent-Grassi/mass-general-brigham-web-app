@@ -22,8 +22,6 @@ const ExamplePage: () => JSX.Element = () => {
                     <StaticPatriotDirCard />
                 </div>
             </div>
-
-            <SpeechToText></SpeechToText>
         </div>
     );
 };
