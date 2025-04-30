@@ -1,5 +1,12 @@
 import { IconMapPin, IconPhone } from '@tabler/icons-react';
 
+const locationNames: Record<string, string> = {
+    faulkner: 'Faulkner Hospital',
+    patriot: 'Patriot Place',
+    chestnut: 'Chestnut Hill',
+    main: 'Main Campus',
+};
+
 export function DirectoryPageHeader({
     location,
     department,
@@ -13,11 +20,13 @@ export function DirectoryPageHeader({
     phoneNumber: string;
     floor: string | undefined;
 }) {
+    const readableLocation = locationNames[location.toLowerCase()] || location;
+
     return (
         <div className="text-4xl text-[#033F73]  font-bold">
-            <div className="relative flex items-center justify-left">Mass Brigham Hospital</div>
+            <div className="relative flex items-center justify-left">Brigham and Women's Hospital</div>
             <div>
-                {location}: {department}
+                {readableLocation}: {department}
                 <span className="block w-full h-[6px] bg-[#F2C063] align-middle mt-3 "></span>
             </div>
             <span className="flex justify-between items-center w-full mt-0">

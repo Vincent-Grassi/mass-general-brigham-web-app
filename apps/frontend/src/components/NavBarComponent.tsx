@@ -12,6 +12,7 @@ import {
     NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
+    navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import {
     DropdownMenu,
@@ -37,7 +38,7 @@ const NavBar = () => {
                 <div className="flex items-center justify-between">
                     <Link to="/">
                         <img
-                            src="/logo.png"
+                            src="/logo-symbol.png"
                             alt="Hosital Logo"
                             className="h-20 w-auto cursor-pointer"
                         />
@@ -160,6 +161,22 @@ const NavBar = () => {
                                     </NavigationMenuLink>
                                     <NavigationMenuLink onClick={() => navigate('/statistics')}>
                                         Statistics
+                                    </NavigationMenuLink>
+                                </NavigationMenuContent>
+                            </NavigationMenuItem>
+                            <NavigationMenuItem>
+                                <NavigationMenuTrigger
+                                    className="cursor-pointer text-base"
+                                    onClick={() => navigate('/about-us')}
+                                >
+                                    Learn More
+                                </NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                    <NavigationMenuLink onClick={() => navigate('/about-us')}>
+                                        About Us
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/credits')}>
+                                        Credits
                                     </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
