@@ -1,9 +1,10 @@
 import { FormEvent, useState } from 'react';
-
+import { API_ROUTES } from 'common/src/constants.ts';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/components/AuthContext.tsx';
 import { getAllAssignedTasks } from '@/components/backend/assigned.ts';
 import { toast } from 'sonner';
 
@@ -11,69 +12,35 @@ import { toast } from 'sonner';
 const adminUsername: string = 'admin';
 const adminPassword: string = 'admin';
 
-const LoginPage: () => JSX.Element = () => {
+const LoginPage = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
+    const { login } = useAuth();
 
-    function storeInformation(username: string, password: string): void {
-        localStorage.setItem(username, password);
-    }
-
-    function isValidUser(username: string, password: string): boolean {
-        return localStorage.getItem(username) === password;
-    }
-
-    async function successfullyLogIn(username: string): Promise<void> {
-        localStorage.setItem('username', username);
-        alert('Logged In as ' + username);
-        try {
-            const tasks = await getAllAssignedTasks();
-            console.log(tasks);
-            for (const task of tasks.data) {
-                toast.success(`Task ${task.id}`);
-            }
-        } catch (error) {
-            toast.error('Failed to locate task');
-            console.log(error);
-        }
-        navigate('/');
-    }
-
-    function loginFailed(): void {
-        setPassword('');
-        alert('Incorrect Password');
-    }
-
-    function adminLogin(username: string): void {
-        localStorage.setItem('username', username);
-        localStorage.setItem('isAdminLoggedIn', 'true');
-        alert('Logged In as Administrator');
-        window.location.href = '/';
-        alert('Logged In as Administrator.');
-        navigate('/directory');
-    }
-
-    function handleSubmit(e: FormEvent<HTMLFormElement>): void {
+    /**
+     * Submits the login to authenticator to be approved
+     * @param e takes the inputs from the username and password inputs
+     */
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (!username || !password) {
             alert('Please fill out the fields.');
             return;
         }
-        if (!localStorage.getItem(username)) {
-            storeInformation(username, password);
-        }
-        if (username === adminUsername && password === adminPassword) {
-            adminLogin(username);
-        } else if (isValidUser(username, password)) {
-            successfullyLogIn(username);
-        } else {
-            /*Incorrect Password*/
-            loginFailed();
+        try {
+            await login(username, password);
+            navigate('/');
+        } catch (err) {
+            console.log(err);
+            alert('Failed to login');
         }
     }
 
-    function loginCanceled(): void {
+    /**
+     * function to cancel login and go to home page
+     */
+    function loginCanceled() {
         navigate('/');
     }
 
@@ -104,9 +71,7 @@ const LoginPage: () => JSX.Element = () => {
                                                 type={'text'}
                                                 placeholder={'Employee ID'}
                                                 value={username}
-                                                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                                                    setUsername(e.target.value)
-                                                }
+                                                onChange={(e) => setUsername(e.target.value)}
                                                 required
                                             />
                                             <br />
@@ -118,9 +83,7 @@ const LoginPage: () => JSX.Element = () => {
                                                 type={'password'}
                                                 placeholder={'Password'}
                                                 value={password}
-                                                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                                                    setPassword(e.target.value)
-                                                }
+                                                onChange={(e) => setPassword(e.target.value)}
                                                 required
                                             />
                                         </div>

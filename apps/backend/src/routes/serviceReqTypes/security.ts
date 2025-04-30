@@ -22,12 +22,21 @@ router.get('/', async function (req: Request, res: Response) {
                     comments: true,
                     status: true,
                     priority: true,
-                    employee: {
+                    creator: {
                         select: {
+                            id: true,
                             firstName: true,
                             lastName: true,
                             department: true,
                             // add additional fields if needed
+                        },
+                    },
+                    assignee: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            department: true,
                         },
                     },
                 },
@@ -53,13 +62,22 @@ router.post('/', async function (req: Request, res: Response) {
     // Expecting req.body to have a nested serviceReq object along with patient and language
     const { serviceReq, needMHP, asstNeeded } = req.body;
     // Destructure fields from serviceReq
-    const { employeeID, roomNum, requestTime, status, priority, department, hospital, comments } =
-        serviceReq;
+    const {
+        employeeID,
+        roomNum,
+        requestTime,
+        status,
+        priority,
+        department,
+        hospital,
+        comments,
+        assigneeID,
+    } = serviceReq;
 
     try {
         const createdRecord = await PrismaClient.serviceReq.create({
             data: {
-                employeeID,
+                employeeID: employeeID ?? null,
                 roomNum,
                 requestTime,
                 status,
@@ -67,6 +85,7 @@ router.post('/', async function (req: Request, res: Response) {
                 department,
                 hospital,
                 comments,
+                assigneeID,
 
                 security: {
                     create: { asstNeeded, needMHP },
