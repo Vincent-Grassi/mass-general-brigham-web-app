@@ -1,11 +1,54 @@
 import React from 'react';
 import { MagicBentoCard, MagicBentoGrid } from '@/components/ui/magic-bento-grid.tsx';
-import { Layers, MapPinned, Paintbrush } from 'lucide-react';
+import {
+    Layers,
+    MapPinned,
+    Paintbrush,
+    MapPlus,
+    Sparkles,
+    ListChecks,
+    SpellCheck,
+    Images,
+    Github,
+    Palette,
+    ShieldCheck,
+    ArrowDownUp,
+} from 'lucide-react';
 import { Marquee } from '@/components/magicui/marquee.tsx';
 import { cn } from '@/lib/utils.ts';
-import { Card, CardContent } from '@/components/ui/card.tsx';
+import { Button } from '@/components/ui/button';
+import { RetroGrid } from '@/components/ui/retro-grid.tsx';
+import { Card, CardContent, CardHeader } from '@/components/ui/card.tsx';
+import { MorphingText } from '@/components/ui/morphing-text.tsx';
+import { IconCloud } from '@/components/ui/icon-cloud.tsx';
 
 const Credits = () => {
+    const icons = [
+        {
+            icon: <Layers />,
+        },
+        {
+            icon: <MapPinned />,
+        },
+        {
+            icon: <Paintbrush />,
+        },
+        {
+            icon: <MapPlus />,
+        },
+        {
+            icon: <Sparkles />,
+        },
+        {
+            icon: <ListChecks />,
+        },
+        {
+            icon: <SpellCheck />,
+        },
+        {
+            icon: <Images />,
+        },
+    ];
     const tools = [
         {
             logo: <img src="/Postgresql_elephant.png" alt="PostgreSQL logo" />,
@@ -20,6 +63,8 @@ const Credits = () => {
             logo: <img src="/Node.js_logo.svg" alt="Node.js_logo" />,
         },
     ];
+
+    const texts = ['MagicUI', 'Moving', 'Components', 'On', 'This', 'Site', 'Make', 'It', 'Pop'];
     const features = [
         {
             Icon: Layers,
@@ -32,7 +77,7 @@ const Credits = () => {
             background: (
                 <Marquee
                     pauseOnHover
-                    className="absolute top-10 [--duration:20s] [mask-image:linear-gradient(to_top,transparent_40%,#000_100%)] "
+                    className="absolute top-10 [--duration:20s] [mask-image:linear-gradient(to_top,transparent_20%,#000_100%)] "
                 >
                     {tools.map((f, idx) => (
                         <figure
@@ -57,7 +102,7 @@ const Credits = () => {
                 "This site utilizes Shadcn for the main bulk of it's component styling and functionality",
             href: 'https://ui.shadcn.com/',
             cta: 'Click for more info',
-            className: 'col-span-1 lg:col-span1',
+            className: 'col-span-1 lg:col-span-1',
             background: (
                 <div className=" absolute top-10 w-full h-full justify-items-center">
                     <img
@@ -87,18 +132,158 @@ const Credits = () => {
             ),
         },
         {
-            Icon: MapPinned,
-            name: 'Google Maps API',
+            Icon: MapPlus,
+            name: 'Leaflet',
             description:
-                'The comprehensive Google Maps API is used on our navigation page for routing to and from hospital locations. This API also provides information used within location search tools and directions output.',
-            href: 'https://developers.google.com/maps',
+                'Leaflet is an open-source javascript library used to build mapping software, and enables this site to route users through our interactive interior hospital maps!',
+            href: 'https://leafletjs.com/',
             cta: 'Click for more info',
             className: 'col-span-1 lg:col-span1',
             background: (
                 <div className=" absolute w-full h-full justify-items-center">
                     <img
-                        src="/google maps api logo.png"
+                        src="/Leaflet%20Logo.png"
                         alt="shadcn/ui Components"
+                        className="h-70 w-80 object-contain"
+                    />
+                </div>
+            ),
+        },
+        {
+            Icon: Sparkles,
+            name: 'MagicUI',
+            description:
+                'MagicUI is a component library that extends off of Shadcn, Motion, React and Tailwind to provide fluid and engaging components for frontend UI features that make our site pop!',
+            href: 'https://magicui.design/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="absolute w-full h-full top-15 justify-items-center">
+                    <MorphingText texts={texts} />
+                </div>
+            ),
+        },
+        {
+            Icon: ListChecks,
+            name: 'Vitest',
+            description:
+                'This site utilizes the open-source Vitest Testing Framework to more easily test backend features, so that theres no bugs when they reach you',
+            href: 'https://vitest.dev/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="scale-90 absolute w-full h-full justify-items-center">
+                    <img
+                        src="/vitest-logo-shadow.svg"
+                        alt="vitest-logo"
+                        className="h-70 w-80 object-contain"
+                    />
+                </div>
+            ),
+        },
+        {
+            Icon: SpellCheck,
+            name: 'Prettier',
+            description:
+                'Throughout the creation of this site, Prettier was used to ensure that all code was clean and easy to read',
+            href: 'https://prettier.io/docs/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="scale-60 absolute w-full h-full justify-items-center">
+                    <img
+                        src="/prettier-logo.svg"
+                        alt="prettier-logo"
+                        className="h-70 w-80 object-contain"
+                    />
+                </div>
+            ),
+        },
+        {
+            Icon: Images,
+            name: 'Lucide',
+            description:
+                'Lucide is an open-source library of icons that were used throughout this site for graphical design purposes',
+            href: 'https://lucide.dev/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <Marquee pauseOnHover className="absolute top-8 [--duration:20s]] ">
+                    {icons.map((f, idx) => (
+                        <Button variant="ghost" className="w-35 h-35" key={idx}>
+                            <div className="scale-350">{f.icon}</div>
+                        </Button>
+                    ))}
+                </Marquee>
+            ),
+        },
+        {
+            Icon: Github,
+            name: 'Github',
+            description:
+                'Github was extensively utilized throughout the creation of this site in order to maintain critical workflows across our team',
+            href: 'https://github.com/cs3733-d25/team-a',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="scale-50 absolute w-full h-full justify-items-center">
+                    <img
+                        src="/github-logo.svg"
+                        alt="github-logo"
+                        className="h-70 w-80 object-contain"
+                    />
+                </div>
+            ),
+        },
+        {
+            Icon: Palette,
+            name: 'Radix UI',
+            description:
+                'Radix UI was used throughout the frontend of this site in order to maintain a consistent and pleasing aesthetic across all pages',
+            href: 'https://www.radix-ui.com/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="scale-50 absolute w-full h-full justify-items-center">
+                    <img
+                        src="/radix-logo.png"
+                        alt="radix-logo"
+                        className="h-70 w-80 object-contain"
+                    />
+                </div>
+            ),
+        },
+        {
+            Icon: ShieldCheck,
+            name: 'Auth0',
+            description:
+                'Auth0 is a security and authorization service provided by Okta Inc. that is used on our site for secure logins and routing',
+            href: 'https://auth0.com/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="absolute w-full h-full justify-items-center">
+                    <img
+                        src="/auth0 logo.png"
+                        alt="autho0 logo"
+                        className="h-70 w-80 object-contain"
+                    />
+                </div>
+            ),
+        },
+        {
+            Icon: ArrowDownUp,
+            name: 'Auth0',
+            description:
+                'Axios is a promise-based HTTP client used on our site to communicate between frontend and backend components',
+            href: 'https://axios-http.com/',
+            cta: 'Click for more info',
+            className: 'col-span-1 lg:col-span1',
+            background: (
+                <div className="absolute w-full h-full justify-items-center">
+                    <img
+                        src="/axios logo.png"
+                        alt="axios logo"
                         className="h-70 w-80 object-contain"
                     />
                 </div>
