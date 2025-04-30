@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage';
-import { FlickeringGrid } from '@/components/ui/flickering-grid';
-import FaulknerLocationCard from "@/components/ui/PlanAVisitCards/faulkner-location-card.tsx";
 
 const Patriot: () => JSX.Element = () => {
     const location = 'patriot'; // Hardcoded
@@ -19,6 +17,10 @@ const Patriot: () => JSX.Element = () => {
                 );
                 const data = await response.json();
                 setDepartments(data);
+                //makes the landing page automatically on the first department in the scroll area
+                if (data.length > 0) {
+                    setSelectedDepartment(data[0]);
+                }
             } catch (err) {
                 console.error(err);
                 setDepartments([]);
@@ -29,54 +31,42 @@ const Patriot: () => JSX.Element = () => {
     }, []);
 
     return (
-        <div className="flex flex-col min-h-screen w-full bg-background">
-            <div className="w-full">
-                <img
-                    src="/patriot-place.png"
-                    alt="Patriot Place Photo"
-                    className="w-full h-150 object-cover"
-                />
-                <h1 className="text-5xl font-bold text-center text-[#122140] my-8">
-                    Mass General Brigham Healthcare Center (Patriot Place)
-                </h1>
-            </div>
-
-            <div className="flex flex-row flex-grow p-4 gap-4">
-                <div className="flex flex-col w-[20%]">
-                    <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mt-6 mb-3">
-                        Departments
-                    </h2>
-                    <ScrollArea className="bg-white border-3 border-primary p-2 rounded-lg overflow-auto max-h-[80vh]">
-                        <div className="flex flex-col gap-2 w-full">
+        <div className="flex flex-row min-h-screen w-full">
+            <div className="bg-background flex flex-row p-4 gap-4">
+                {/*//left side of screen with list of departments*/}
+                <div className="flex flex-col pt-5 w-[20%] min-h-screen">
+                    <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mb-3">Departments</h2>
+                    <ScrollArea className="bg-white border-3 border-primary p-4 flex justify-center mt-3 max-h-screen overflow-auto">
+                        <div className="flex flex-col gap-2">
                             {departments.map((dept: string) => (
-                                <Button
+                                <div
                                     key={dept}
-                                    variant="ghost"
-                                    className="hover:rounded-none text-sm w-full text-center whitespace-break-spaces py-2"
-                                    onClick={() => setSelectedDepartment(dept)}
+                                    className="flex items-center justify-center w-full py-1"
                                 >
-                                    {dept}
-                                </Button>
+                                    <Button
+                                        variant="ghost"
+                                        className="hover:rounded-none text-sm w-full text-center whitespace-break-spaces"
+                                        onClick={(): void => setSelectedDepartment(dept)}
+                                    >
+                                        {dept}
+                                    </Button>
+                                </div>
                             ))}
                         </div>
                     </ScrollArea>
                 </div>
 
-
                 <div className="flex flex-col w-full">
-                    {selectedDepartment ? (
-                        <DefaultDirectoryPage
-                            location={location}
-                            department={selectedDepartment}
-                        />
-                    ) : (
-                        <div className="relative rounded-lg w-full min-h-[800px] bg-background">
-                            <div className="p-6">
-                                <h2 className="font-bold text-primary text-3xl mt-2">Visitor Information</h2>
-                                <FaulknerLocationCard />
+                    <div className="flex justify-start max-w-full max-h-full">
+                        {selectedDepartment && (
+                            <div className="max-w-full">
+                                <DefaultDirectoryPage
+                                    location={location}
+                                    department={selectedDepartment}
+                                />
                             </div>
-                        </div>
-                    )}
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

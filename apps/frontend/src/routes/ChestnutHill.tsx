@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage';
-import ChestnutHillLocationCard from "@/components/ui/PlanAVisitCards/chestunut-hill-location-card.tsx";
 
 const ChestnutHill: () => JSX.Element = () => {
     const location = 'chestnut'; // Hardcoded
@@ -33,11 +32,11 @@ const ChestnutHill: () => JSX.Element = () => {
 
     return (
         <div className="flex flex-row min-h-screen w-full">
-        <div className="bg-background flex flex-row p-4 gap-4">
+            <div className="bg-background flex flex-row p-4 gap-4">
             {/*//left side of screen with list of departments*/}
-            <div className="flex flex-col pt-2 w-[20%] min-h-screen">
-                <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mb-3">Departments</h2>
-                <ScrollArea className="bg-white border-3 border-primary p-4 flex justify-center mt-3 max-h-screen overflow-auto">
+                <div className="flex flex-col pt-5 w-[20%] min-h-screen">
+                    <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mb-3">Departments</h2>
+                    <ScrollArea className="bg-white border-3 border-primary p-4 flex justify-center mt-3 max-h-screen overflow-auto">
                     <div className="flex flex-col gap-2">
                         {departments.map((dept: string) => (
                             <div
@@ -59,26 +58,14 @@ const ChestnutHill: () => JSX.Element = () => {
 
             <div className="flex flex-col w-full">
                 <div className="flex justify-start max-w-full max-h-full">
-                    {selectedDepartment ? (
+                    {selectedDepartment && (
                         <div className="max-w-full">
                             <DefaultDirectoryPage
                                 location={location}
                                 department={selectedDepartment}
                             />
                         </div>
-                    ) :
-                        //right side of the screen with hospital info
-                        (
-                        <div className="relative rounded-lg w-full">
-                            <div className="p-6">
-                                <img
-                                    src="/chestnuthillPic.jpg"
-                                    alt="Chestnut Hill"
-                                    className="border-5 border-primary w-full h-auto object-cover mb-3"
-                                />
-                            </div>
-                        </div>
-                        )}
+                    )}
                 </div>
             </div>
         </div>

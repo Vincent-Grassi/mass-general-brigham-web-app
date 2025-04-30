@@ -3,7 +3,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import LocationDropdown from '@/components/LocationDropdown.tsx';
 import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/exampleDirectoryPage.tsx';
-import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
 const DirectoryInfo: () => JSX.Element = () => {
     const [departments, setDepartments] = useState<string[]>([]);
