@@ -36,7 +36,7 @@ function buildLanguageInterpreterPayload(
 ): LanguageInterpreter {
     return {
         serviceReq: {
-            roomNum: Number(values.roomNum),
+            roomNum: values.roomNum,
             employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
             comments: values.comments,
@@ -44,6 +44,7 @@ function buildLanguageInterpreterPayload(
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         patient: values.patient,
         language: values.language,
@@ -69,8 +70,8 @@ export default function LanguageInterpreterRequestPage() {
     }, []);
 
     return (
-        <div className="p-8 bg-white rounded max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold pt-3">Language Interpreter Request</h1>
+        <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto">
+            <h1 className="text-2xl font-bold pt-3 text-primary text-center">Language Interpreter Request</h1>
             <FormBuilder<LanguageInterpreterFormValues>
                 schema={languageInterpreterSchema}
                 defaultValues={languageInterpreterDefaults}

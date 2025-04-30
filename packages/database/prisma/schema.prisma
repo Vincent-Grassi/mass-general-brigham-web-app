@@ -25,20 +25,26 @@ model Employee {
   department String
   language   String
 
-  ServiceReq ServiceReq[]
+  createdServiceReqs  ServiceReq[] @relation("Creator")
+  assignedServiceReqs ServiceReq[] @relation("Assignee")
 }
 
 model ServiceReq {
   id          Int       @id @default(autoincrement())
   department  String
-  roomNum     Int
+  roomNum     String
   requestTime DateTime
-  employeeID  String?
-  employee    Employee? @relation(fields: [employeeID], references: [id])
   comments    String?
   status      String
   priority    String
   hospital    String
+
+  employeeID   String?
+  creator     Employee? @relation("Creator", fields: [employeeID], references: [id])
+
+  assigneeID  String?
+  assignee    Employee? @relation("Assignee", fields: [assigneeID], references: [id])
+
 
   audioVisualRequest AudioVisualRequest?
 
@@ -65,7 +71,6 @@ model PatientTransport {
   id         Int        @id
   serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
   patient    String
-  building   String
   vehicle    String
 }
 
@@ -73,8 +78,7 @@ model MedicalEquipmentDelivery {
   id         Int        @id
   serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
   equipment  String
-  quantity   Int
-  roomNum    Int
+  quantity   String
 }
 
 model Maintenance {
