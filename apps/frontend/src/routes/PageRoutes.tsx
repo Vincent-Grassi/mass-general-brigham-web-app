@@ -18,6 +18,7 @@ import ChestnutHill        from "./ChestnutHill";
 import Patriot             from "./Patriot";
 import Faulkner            from "./Faulkner";
 import { GoogleMapsProvider } from "@/components/GoogleMapsProvider";
+import StatisticsPage from "@/routes/StatisticsPage.tsx";
 
 export interface PageRoute {
     path:   string;
@@ -165,7 +166,7 @@ export const pageRoutes: PageRoute[] = [
     },
     {
         path:   "/statistics",
-        Page:   Faulkner, //change
+        Page:   StatisticsPage, //change
         Title:  "Statistics",
         tags:   ["records", "stats", "statistics", "graphs", "pie charts", "bar charts", "data analysis"],
     },
