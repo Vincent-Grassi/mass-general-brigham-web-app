@@ -8,17 +8,19 @@ import {
     CardHeader,
     CardFooter,
     CardTitle,
-} from "@/components/ui/card"
-import {Button} from "@/components/ui/button";
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
-const CreditsCard:() => JSX.Element = () => {
+const CreditsCard: () => JSX.Element = () => {
     const navigate: NavigateFunction = useNavigate();
-    return(
+    return (
         <Card className="w-70 h-92">
             <CardHeader>
                 <CardTitle>Visit Our Credits Page</CardTitle>
-                <CardDescription>Interested about the website? <br/>
-                    Learn more about how it was built and what was used.</CardDescription>
+                <CardDescription>
+                    Interested about the website? <br />
+                    Learn more about how it was built and what was used.
+                </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col">
                 <img
@@ -33,12 +35,10 @@ const CreditsCard:() => JSX.Element = () => {
                 />
             </CardContent>
             <CardFooter className="flex justify-end ml-33 -mt-6">
-                <Button onClick={() => navigate('/about-us')}>View Credits</Button>
+                <Button onClick={() => navigate('/credits')}>View Credits</Button>
             </CardFooter>
         </Card>
-    )
-}
+    );
+};
 
 export default CreditsCard;
-
-
