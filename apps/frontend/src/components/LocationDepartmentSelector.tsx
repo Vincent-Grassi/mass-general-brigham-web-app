@@ -175,7 +175,9 @@ export function LocationDepartmentSelector({ onChange }: LocationDepartmentSelec
                         onChange(location, department, num);
                     }
                 }}>
-                    <SelectTrigger className="border border-gray-300 rounded p-2 text-sm bg-white text-left">
+                    <SelectTrigger
+                        disabled={!location || !department}
+                        className="border border-gray-300 rounded p-2 text-sm bg-white text-left">
                         <SelectValue placeholder="Select a room" />
                     </SelectTrigger>
                     <SelectContent>
