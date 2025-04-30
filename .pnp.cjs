@@ -82,6 +82,7 @@ const RAW_RUNTIME_STATE =
           ["embla-carousel-autoplay", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:8.6.0"],\
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
+          ["fuse.js", "npm:7.1.0"],\
           ["husky", "npm:9.1.7"],\
           ["jwt-decode", "npm:4.0.0"],\
           ["leaflet", "npm:1.9.4"],\
@@ -8589,6 +8590,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["fuse.js", [\
+      ["npm:7.1.0", {\
+        "packageLocation": "./.yarn/cache/fuse.js-npm-7.1.0-5dcae892a6-c0d1b1d192.zip/node_modules/fuse.js/",\
+        "packageDependencies": [\
+          ["fuse.js", "npm:7.1.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["gensync", [\
       ["npm:1.0.0-beta.2", {\
         "packageLocation": "./.yarn/cache/gensync-npm-1.0.0-beta.2-224666d72f-782aba6cba.zip/node_modules/gensync/",\
@@ -12381,6 +12391,7 @@ const RAW_RUNTIME_STATE =
           ["embla-carousel-autoplay", "virtual:3154e7e2502d6821f7eea9434c4cdb00a42b4ad928bf283b9f5a1183af99307a4f66aca3e46a37d196a6c6b81c948321e804193e2cbecf9304b80a7023c19290#npm:8.6.0"],\
           ["eslint", "virtual:19a1bbfd66c0a8b6e4e9b4eb3053d58c46601ff49b62144208f9d27690e7d3dafa1ec4b1cf3db192de427911ae217357531df59f991426daf174c7b5b2cfb34e#npm:9.23.0"],\
           ["eslint-config-custom", "workspace:configs/eslint-config-custom"],\
+          ["fuse.js", "npm:7.1.0"],\
           ["husky", "npm:9.1.7"],\
           ["jwt-decode", "npm:4.0.0"],\
           ["leaflet", "npm:1.9.4"],\

@@ -68,7 +68,7 @@ export default function EquipmentRequestPage() {
     }, []);
     return (
         <div className="p-8 bg-white rounded max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold pt-3">Medical Equipment Request</h1>
+            <h1 className="text-2xl font-bold pt-3 text-primary text-center">Medical Equipment Request</h1>
             <FormBuilder<EquipmentFormValues>
                 schema={equipmentSchema}
                 defaultValues={equipmentDefaults}

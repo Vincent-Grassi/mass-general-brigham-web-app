@@ -67,3 +67,19 @@ export function useAlgoContext() {
     }
     return context;
 }
+
+type SpeechTextType = {
+    text: string;
+    setText: (text: string) => void;
+};
+
+export const SpeechTextContext = createContext<SpeechTextType | null>(null);
+
+export function useSpeechText() {
+    const context = useContext(SpeechTextContext);
+    if (!context) {
+        console.log('speechText is undefined');
+        throw new Error('speechText is undefined');
+    }
+    return context;
+}

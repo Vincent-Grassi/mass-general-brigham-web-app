@@ -78,7 +78,7 @@ export default function SecurityRequestPage() {
 
     return (
         <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold pt-3">Security Request</h1>
+            <h1 className="text-2xl font-bold pt-3 text-primary text-center">Security Request</h1>
             <FormBuilder<SecurityFormValues>
                 schema={securitySchema}
                 defaultValues={securityDefaults}
