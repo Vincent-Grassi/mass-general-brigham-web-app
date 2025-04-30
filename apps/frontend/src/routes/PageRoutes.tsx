@@ -21,6 +21,9 @@ import MainCampus from './MainCampus';
 import Credits from './Credits';
 import { GoogleMapsProvider } from '@/components/GoogleMapsProvider';
 import StatisticsPage from '@/routes/StatisticsPage.tsx';
+import AudioVisualFormPage from "@/routes/AudioVisualFormPage.tsx";
+import TransportFormPage from "@/routes/TransportFormPage.tsx";
+import EquipmentFormPage from "@/routes/EquipmentFormPage.tsx";
 
 export interface PageRoute {
     path: string;
@@ -296,7 +299,7 @@ export const pageRoutes: PageRoute[] = [
     },
     {
         path: '/equipment-form',
-        Page: Faulkner, //change it to equipment
+        Page: EquipmentFormPage, //change it to equipment
         Title: 'Medical Equipment Request',
         tags: [
             'medical equipment requests',
@@ -314,7 +317,7 @@ export const pageRoutes: PageRoute[] = [
     },
     {
         path: '/transport-form',
-        Page: Faulkner, //change
+        Page: TransportFormPage, //change
         Title: 'Patient Transport Request',
         tags: [
             'patient transportation requests',
@@ -333,7 +336,7 @@ export const pageRoutes: PageRoute[] = [
     },
     {
         path: '/audio-visual-form',
-        Page: Faulkner, //change
+        Page: AudioVisualFormPage, //change
         Title: 'Audio Visual Request',
         tags: [
             'audio visual requests',
