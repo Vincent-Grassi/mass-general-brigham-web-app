@@ -6,6 +6,9 @@ import {
     Security,
     Sanitation,
     Maintenance,
+    MedicalEquipmentDelivery,
+    PatientTransport,
+    AudioVisualRequest
 } from "@/components/formPackage/FormInterfaces.ts";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
@@ -23,6 +26,9 @@ type Row = {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
+    medicalEquipmentDelivery?: MedicalEquipmentDelivery;
+    patientTransport?: PatientTransport;
+    audioVisualRequest?: AudioVisualRequest;
 };
 
 type ChartData = { name: string; value: number };
@@ -76,6 +82,9 @@ export default function ChartsDisplay() {
             if (r.security)           acc["Security"]               = (acc["Security"]               || 0) + 1;
             if (r.sanitation)         acc["Sanitation"]             = (acc["Sanitation"]             || 0) + 1;
             if (r.maintenance)        acc["Maintenance"]            = (acc["Maintenance"]            || 0) + 1;
+            if (r.medicalEquipmentDelivery)        acc["Medical Equipment Delivery"]            = (acc["Medical Equipment Delivery"]            || 0) + 1;
+            if (r.patientTransport)        acc["Patient Transport"]            = (acc["Patient Transport"]            || 0) + 1;
+            if (r.audioVisualRequest)        acc["Audio Visual"]            = (acc["Audio Visual"]            || 0) + 1;
             return acc;
         }, {})
     ).map(([name, value]) => ({ name, value }));

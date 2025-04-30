@@ -11,17 +11,22 @@ import {
     Legend,
     ResponsiveContainer,
 } from "recharts";
+import {MedicalEquipmentDelivery} from "@/components/formPackage/FormInterfaces.ts";
 
 //prop passed in from chartsdisplay
 export type ChartData = { name: string; value: number };
 
 
 const REQUEST_TYPE_COLORS: Record<string, string> = {
-    "Language Interpreter": "#f97316",
-    Security:                  "#ef4444",
-    Sanitation:                "#22c55e",
-    Maintenance:               "#2563eb",
+    "Language Interpreter": "#f7a5b2",
+    Security: "#f29c7f",
+    Sanitation: "#e0db6d",
+    Maintenance: "#92d1b4",
+    "Medical Equipment Delivery": "#7ab7e6",
+    "Patient Transport": "#b48cf3",
+    "Audio Visual": "#e68ab9"
 };
+
 
 export default function RequestTypeBarChart({ data }: { data: ChartData[] }) {
     return (

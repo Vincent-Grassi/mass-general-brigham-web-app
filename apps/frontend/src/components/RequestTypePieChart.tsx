@@ -14,12 +14,15 @@ export type ChartData = { name: string; value: number };
 
 // color scheme for now will change once other forms are added in
 const REQUEST_TYPE_COLORS: Record<string, string> = {
-    "Language Interpreter": "#f97316",
-    Security:    "#ef4444",
-    Sanitation:  "#22c55e",
-    Maintenance: "#2563eb",
-    // nened to do for three extra forms and choose colors for them
+    "Language Interpreter": "#f7a5b2",  // Darker Pink
+    Security: "#f29c7f",               // Darker Peach
+    Sanitation: "#e0db6d",             // Darker Yellow
+    Maintenance: "#92d1b4",            // Darker Mint
+    "Medical Equipment Delivery": "#7ab7e6", // Darker Light Blue
+    "Patient Transport": "#b48cf3",    // Darker Lavender
+    "Audio Visual": "#e68ab9"          // Darker Orchid
 };
+
 
 export default function RequestTypePieChart({ data }: { data: ChartData[] }) {
     return (
