@@ -1,20 +1,22 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import {
-    PieChart,
-    Pie,
-    Cell,
-    Tooltip,
-    Legend,
-    ResponsiveContainer,
-    BarChart,
-    Bar,
-    XAxis,
-    YAxis,
-} from "recharts";
-import { fetchServiceReq, LanguageInterpreter, Security, Sanitation, Maintenance } from "@/components/formPackage/FormInterfaces.ts";
+    fetchServiceReq,
+    LanguageInterpreter,
+    Security,
+    Sanitation,
+    Maintenance,
+} from "@/components/formPackage/FormInterfaces.ts";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
+import StatusPieChart from "./StatusPieChart";
+import StatusBarChart from "./StatusBarChart";
+import RequestTypePieChart from "./RequestTypePieChart";
+import RequestTypeBarChart from "./RequestTypeBarChart";
+import PriorityPieChart from "./PriorityPieChart";
+import PriorityBarChart from "./PriorityBarChart";
 
-type ChartRow = {
+type Row = {
     status: string;
     priority: string;
     languageInterpreter?: LanguageInterpreter;
@@ -23,10 +25,16 @@ type ChartRow = {
     maintenance?: Maintenance;
 };
 
+type ChartData = {
+    name: string;
+    value: number;
+};
+
 export default function ChartsDisplay() {
-    const [rows, setRows] = useState<ChartRow[]>([]);
+    const [rows, setRows] = useState<Row[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [chartType, setChartType] = useState<"pie" | "bar">("pie");
 
     useEffect(() => {
         async function load() {
@@ -34,14 +42,8 @@ export default function ChartsDisplay() {
                 const raw = await fetchServiceReq();
                 setRows(raw);
             } catch (err) {
-                // err is implicitly unknown, so we have to narrow before using .message
-                let message: string;
-                if (err instanceof Error) {
-                    message = err.message;
-                } else {
-                    message = String(err);
-                }
-                setError(message);
+                const msg = err instanceof Error ? err.message : String(err);
+                setError(msg);
             } finally {
                 setLoading(false);
             }
@@ -50,16 +52,17 @@ export default function ChartsDisplay() {
     }, []);
 
     if (loading) return <div>Loading charts…</div>;
-    if (error)   return <div>Error loading charts: {error}</div>;
+    if (error) return <div className="text-red-600">Error loading charts: {error}</div>;
 
-    // STATUS PIE
-    const statusCounts = rows.reduce<Record<string, number>>((acc, r) => {
-        acc[r.status] = (acc[r.status] || 0) + 1;
-        return acc;
-    }, {});
-    const statusData = Object.entries(statusCounts).map(([name, value]) => ({ name, value }));
+    // 1) STATUS
+    const statusData: ChartData[] = Object.entries(
+        rows.reduce<Record<string, number>>((acc, r) => {
+            acc[r.status] = (acc[r.status] || 0) + 1;
+            return acc;
+        }, {})
+    ).map(([name, value]) => ({ name, value }));
 
-    // REQUEST-TYPE PIE
+    // 2) REQUEST TYPE
     const typeCounts = rows.reduce<Record<string, number>>((acc, r) => {
         if (r.languageInterpreter) acc["Interpreter"] = (acc["Interpreter"] || 0) + 1;
         if (r.security)           acc["Security"]    = (acc["Security"]    || 0) + 1;
@@ -67,48 +70,65 @@ export default function ChartsDisplay() {
         if (r.maintenance)        acc["Maintenance"] = (acc["Maintenance"] || 0) + 1;
         return acc;
     }, {});
-    const typeData = Object.entries(typeCounts).map(([name, value]) => ({ name, value }));
+    const typeData: ChartData[] = Object.entries(typeCounts).map(
+        ([name, value]) => ({ name, value })
+    );
 
-    // PRIORITY BAR
-    const priorityCounts = rows.reduce<Record<string, number>>((acc, r) => {
-        acc[r.priority] = (acc[r.priority] || 0) + 1;
-        return acc;
-    }, {});
-    const priorityData = Object.entries(priorityCounts).map(([priority, value]) => ({ priority, value }));
+    // 3) PRIORITY
+    const priorityData: ChartData[] = Object.entries(
+        rows.reduce<Record<string, number>>((acc, r) => {
+            acc[r.priority] = (acc[r.priority] || 0) + 1;
+            return acc;
+        }, {})
+    ).map(([name, value]) => ({ name, value }));
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* STATUS PIE */}
-            <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                    <Pie data={statusData} dataKey="value" nameKey="name" label />
-                    <Tooltip />
-                    <Legend verticalAlign="bottom" />
-                </PieChart>
-            </ResponsiveContainer>
+        <div className="w-full bg-white p-4 border-4 border-primary rounded-md space-y-6">
+            <h1 className="text-2xl font-bold text-center text-[#122140]">
+                Service Requests Stats
+            </h1>
 
-            {/* REQUEST TYPE PIE */}
-            <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                    <Pie data={typeData} dataKey="value" nameKey="name" label />
-                    <Tooltip />
-                    <Legend verticalAlign="bottom" />
-                </PieChart>
-            </ResponsiveContainer>
+            <Tabs defaultValue="status" className="space-y-4">
+                <TabsList className="flex space-x-2">
+                    <TabsTrigger value="status">Status</TabsTrigger>
+                    <TabsTrigger value="requestType">Request Type</TabsTrigger>
+                    <TabsTrigger value="priority">Priority</TabsTrigger>
+                </TabsList>
 
-            {/* PRIORITY BAR */}
-            <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={priorityData}>
-                    <XAxis dataKey="priority" />
-                    <YAxis allowDecimals={false} />
-                    <Tooltip />
-                    <Bar dataKey="value">
-                        {priorityData.map((_, i) => (
-                            <Cell key={i} />
-                        ))}
-                    </Bar>
-                </BarChart>
-            </ResponsiveContainer>
+                <div className="flex justify-end">
+                    <span className="mr-2">Pie</span>
+                    <Switch
+                        checked={chartType === "bar"}
+                        onCheckedChange={(v) => setChartType(v ? "bar" : "pie")}
+                    />
+                    <span className="ml-2">Bar</span>
+                </div>
+
+                <TabsContent value="status">
+                    {chartType === "pie" ? (
+                        <StatusPieChart data={statusData} />
+                    ) : (
+                        <StatusBarChart data={statusData} />
+                    )}
+                </TabsContent>
+
+                <TabsContent value="requestType">
+                    {chartType === "pie" ? (
+                        <RequestTypePieChart data={typeData} />
+                    ) : (
+                        <RequestTypeBarChart data={typeData} />
+                    )}
+                </TabsContent>
+
+                <TabsContent value="priority">
+                    {chartType === "pie" ? (
+                        <PriorityPieChart data={priorityData} />
+                    ) : (
+                        <PriorityBarChart data={priorityData} />
+                    )}
+                </TabsContent>
+            </Tabs>
         </div>
     );
 }
+
