@@ -62,8 +62,17 @@ router.post('/', async function (req: Request, res: Response) {
     // Expecting req.body to have a nested serviceReq object along with patient and language
     const { serviceReq, equipment, quantity } = req.body;
     // Destructure fields from serviceReq
-    const { employeeID, roomNum, requestTime, status, priority, department, hospital, comments } =
-        serviceReq;
+    const {
+        employeeID,
+        roomNum,
+        requestTime,
+        status,
+        priority,
+        department,
+        hospital,
+        comments,
+        assigneeID,
+    } = serviceReq;
     try {
         const createdRecord = await PrismaClient.serviceReq.create({
             data: {
@@ -75,6 +84,7 @@ router.post('/', async function (req: Request, res: Response) {
                 department,
                 hospital,
                 comments,
+                assigneeID,
 
                 medicalEquipmentDelivery: {
                     create: { equipment, quantity },
