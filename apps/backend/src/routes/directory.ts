@@ -268,6 +268,7 @@ router.get('/by-location-all/:location', async (req: Request, res: Response) => 
             where: {
                 hospital: location,
             },
+            orderBy: { physicianGroup: 'asc' },
             select: {
                 id: true,
                 physicianGroup: true,
