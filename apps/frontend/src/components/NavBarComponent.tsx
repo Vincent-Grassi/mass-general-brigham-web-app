@@ -118,6 +118,22 @@ const NavBar: () => JSX.Element = () => {
                                     </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
+                            <NavigationMenuItem>
+                                <NavigationMenuTrigger
+                                    className="cursor-pointer text-base"
+                                    onClick={() => navigate('/about-us')}
+                                >
+                                    Learn More
+                                </NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                    <NavigationMenuLink onClick={() => navigate('/about-us')}>
+                                        About Us
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink onClick={() => navigate('/credits')}>
+                                        Credits
+                                    </NavigationMenuLink>
+                                </NavigationMenuContent>
+                            </NavigationMenuItem>
 
                             <NavigationMenuItem>
                                 <Link to="/service-request-table" className={navigationMenuTriggerStyle()}>
