@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import ExampleButton from './ExampleButton.tsx';
 
 // Component definition
 const AssignedComponent = () => {
-
     const [data, setData] = useState(null);
 
     useEffect(() => {
@@ -22,22 +20,19 @@ const AssignedComponent = () => {
             // HTTP 200 = OK (the request was successful)
 
             return res;
-        }
-        catch (e) {
-            console.error("Error",e);
+        } catch (e) {
+            console.error('Error', e);
         }
     }
-
 
     return (
         <div>
             <h2>Hello world assigned</h2>
-            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}  {/* ✅ Show data if available */}
+            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
         </div>
     );
 };
 
-
-    // Sends a post request to update the score
+// Sends a post request to update the score
 
 export default AssignedComponent;

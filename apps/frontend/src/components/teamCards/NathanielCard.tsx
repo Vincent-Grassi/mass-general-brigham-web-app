@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -20,7 +19,7 @@ export function NathanielCard() {
                 </div>
             </CardHeader>
             <CardContent>
-                <p> Hi</p>
+                <p>I wrote a book on recursion… but you can’t put it down!</p>
             </CardContent>
         </Card>
     )

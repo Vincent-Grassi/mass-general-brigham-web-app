@@ -13,11 +13,16 @@ import NavBar from './components/NavBarComponent.tsx';
 import PageFooter from '@/components/PageFooter.tsx';
 import { Auth0Provider } from '@auth0/auth0-react';
 import { AlgoContext } from '@/components/contexts/context.ts';
-import NotificationComponent from "@/components/NotificationComponent.tsx";
+import NotificationComponent from '@/components/NotificationComponent.tsx';
+import WebsiteInstructions from '@/components/WebsiteInstructions';
+import { Button } from '@/components/ui/button.tsx';
+import { Lightbulb } from 'lucide-react';
+import { useAuth, AuthProvider } from '@/components/AuthContext.tsx';
 
 function App() {
     const navigate = useNavigate();
     const [algo, setAlgo] = useState<string>('Dijkstra');
+    const [dialogOpen, setDialogOpen] = useState(false);
 
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
@@ -35,10 +40,23 @@ function App() {
                     scope: 'openid profile email offline_access',
                 }}
             >
-                <NotificationComponent />
-                <NavBar />
-                <Outlet />
-                <PageFooter />
+                <AuthProvider>
+                    <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
+                    <NotificationComponent />
+                    <NavBar />
+                    <Outlet />
+                    <Button
+                        onClick={() => setDialogOpen(true)}
+                        className="
+          fixed bottom-4 right-4
+
+        "
+                    >
+                        <Lightbulb />
+                        Show Tips
+                    </Button>
+                    <PageFooter />
+                </AuthProvider>
             </Auth0Provider>
         </AlgoContext.Provider>
     );

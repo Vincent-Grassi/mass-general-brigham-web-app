@@ -1,13 +1,7 @@
-import * as React from "react"
+import * as React from 'react';
 
-import {
-    Card,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card"
-import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
 export function StaticFaulknerDirCard() {
     return (
@@ -34,6 +28,5 @@ export function StaticFaulknerDirCard() {
                 </CardFooter>
             </div>
         </Card>
-
-    )
+    );
 }

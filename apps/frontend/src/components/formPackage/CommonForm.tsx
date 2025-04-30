@@ -12,6 +12,9 @@ import { z } from 'zod';
 import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {EmployeeIDField} from "@/components/formPackage/EmployeeID.tsx";
+import { EmployeeDropDown} from "@/components/formPackage/EmployeeDropDown.tsx";
+import React from "react";
+import {UseFormReturn} from "react-hook-form";
 
 // Common schema using shared values from service request to populate the form
 export const commonSchema = z.object({
@@ -21,6 +24,7 @@ export const commonSchema = z.object({
     roomNum:      z.string(),
     requestTime:  z.date(),
     status:       z.string(),
+    assigneeID:     z.string().nullable(),
     comments:     z.string().optional(),
     hospital:     z.string().min(1),
 });
@@ -34,9 +38,38 @@ export const commonDefaults: Partial<CommonFormValues> = {
     roomNum:     '',
     requestTime: new Date(),
     status:      '',
+    assigneeID:   null,
     comments:    '',
     hospital:    '',
 };
+
+function AssigneeField({ form }: { form: UseFormReturn<ServiceReq> }) {
+    const status = form.watch("status")
+
+    React.useEffect(() => {
+        if (status === "Unassigned") {
+            form.setValue("assigneeID", null)
+        }
+    }, [status, form])
+
+    if (status === "Unassigned" || status === "") return null
+
+    return (
+        <FormField control={form.control} name="assigneeID"
+                   render={({ field }) => (
+                       <FormItem>
+                           <FormLabel>Assigned Employee</FormLabel>
+                           <FormControl>
+                               <EmployeeDropDown
+                                   value={field.value}
+                                   onChange={(id) => field.onChange(id ?? "")}
+                               />
+                           </FormControl>
+                       </FormItem>
+                   )}
+        />
+    )
+}
 
 // Creates the different FieldConfigs based on the type of form field, name, and label
 export const CommonFields: FieldConfig<ServiceReq>[] = [
@@ -57,9 +90,10 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
                         <FormLabel className="pb-1">Directory</FormLabel>
                         <FormControl>
                             <LocationDepartmentSelector
-                                onChange={(hosp, dept) => {
+                                onChange={(hosp, dept, roomNum) => {
                                     form.setValue('hospital', hosp);
                                     form.setValue('department', dept);
+                                    form.setValue('roomNum', roomNum);
                                 }}
                             />
                         </FormControl>
@@ -83,7 +117,14 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
     },
 
     // Room Number Field
-    { type: 'input',    name: 'roomNum',      label: 'Room Number' },
+    { type: 'custom',    name: 'roomNum',      render: (form) => (
+            <FormField
+                control={form.control}
+                name="roomNum"
+                render={({ field }) => <input type="hidden" {...field} />}
+            />
+        ),
+    },
 
     // Request Time Field
     {
@@ -168,5 +209,14 @@ export const CommonFields: FieldConfig<ServiceReq>[] = [
             </div>
         )
     },
+
+
+
+    {
+        type: "custom",
+        name: "assigneeID",
+        render: (form) => <AssigneeField form={form} />
+    },
+
     { type: 'textarea',    name: 'comments',      label: 'Comments' }
 ];

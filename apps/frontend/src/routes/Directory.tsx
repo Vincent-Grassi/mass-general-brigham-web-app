@@ -9,11 +9,8 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import ChestnutMap1 from '@/components/Maps/ChestnutMap1'; // Chestnut
-import PatriotMap1 from '@/components/Maps/PatriotMap1'; // Partiot 1
-import PatriotMap3 from '@/components/Maps/PatriotMap3'; // Patriot 3
-import PatriotMap4 from '@/components/Maps/PatriotMap4'; // Patriot 4
-import FaulknerMap1 from '@/components/Maps/FaulknerMap1'; // Faulkner
+import { mapConfigs } from '@/components/Maps/MapEditConfig';
+import MapContainer from '@/components/Maps/MapContainer';
 import { MapDisplay } from '@/components/GoogleMapsDisplay';
 import AutocompleteLocationSearch from '@/components/AutocompleteLocationSearch';
 import LocationDropdown from '@/components/LocationDropdown';
@@ -25,6 +22,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import Directions from '@/components/Directions';
 import { PathContext, PointContext } from '@/components/contexts/context';
 import { path } from '@/components/contexts/context.type';
+import { getDepartmentOfBuilding } from '@/components/backend/graph.ts';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -34,13 +32,11 @@ const Directory = () => {
     const [floor, setFloor] = useState<number>(1);
     const [startLocation, setStartLocation] = useState<google.maps.LatLng>();
     const [travelMode, setTravelMode] = useState<string>('DRIVING');
-    const [departmentID, setDepartmentID] = useState<string>('3');
+
+    const [startID, setStartID] = useState<string>('20');
     const [parkingID, setParkingID] = useState<string>('22');
-    const [endFloor1, setEndFloor1] = useState<string>('1');
-    const [endFloor2, setEndFloor2] = useState<string>('22');
-    const [endFloor3, setEndFloor3] = useState<string>('1');
-    const [departmentFID, setDepartmentFID] = useState<string>('1');
-    const [parkingFID, setParkingFID] = useState<string>('29');
+    const [checkInID, setCheckInID] = useState<string>('3');
+    const [endFloor, setEndFloor] = useState<string>('1');
 
     const handleLocation = async (location: string) => {
         try {
@@ -53,8 +49,8 @@ const Directory = () => {
             if (!response.ok) throw new Error('Failed to fetch departments');
             const full = await fullresponse.json();
             const data = await response.json();
-            console.log(location, data);
-            console.log(full);
+            // console.log(location, data);
+            // console.log(full);
             setDepartments(data);
             setDestination(full[0].address); // Set the address for the destination
         } catch (err) {
@@ -74,119 +70,42 @@ const Directory = () => {
         }
     }, [selectedLocation]); // Trigger API call whenever selectedLocation changes
 
-    const lookup3 = [
-        { name: 'Admitting/Registration', id: '3', parking: '29' },
-        { name: 'Atrium Café', id: '1', parking: '29' },
-        { name: 'Audiology', id: '7', parking: '29' },
-        { name: 'Blood Drawing Lab', id: '7', parking: '29' },
-        { name: 'Cardiac Rehab', id: '7', parking: '29' },
-        { name: 'Emergency Department', id: '9', parking: '29' },
-        { name: 'Emergency Entrance', id: '10', parking: '29' },
-        { name: 'GI Endoscopy', id: '16', parking: '29' },
-        { name: 'Information', id: '3', parking: '29' },
-        { name: 'MRI/CT', id: '5', parking: '29' },
-        { name: 'Patient Finances', id: '3', parking: '29' },
-        { name: 'Pre-Admittance Screening', id: '14', parking: '29' },
-        { name: 'Pulmonary Lab', id: '14', parking: '29' },
-        { name: 'Radiology', id: '6', parking: '29' },
-        { name: 'Special Testing', id: '7', parking: '29' },
-        { name: 'Taiclet Family Center', id: '17', parking: '29' },
-        { name: 'Valet Parking', id: '12', parking: '29' },
-        { name: 'Vascular Lab', id: '19', parking: '29' },
-        { name: 'Dialysis Clinic', id: '27', parking: '29' },
-        { name: 'Common Health Marketing Philanthropy', id: '34', parking: '29' },
-        { name: 'Radiology Admin', id: '32', parking: '29' },
-    ];
+    const handlePath = async (location: string) => {
+        // const depID = combinedLookup.find(
+        //     (e) => e.name === location && e.building === selectedLocation
+        // );
+        const node = await getDepartmentOfBuilding(selectedLocation, location);
+        const depID = node.id;
 
-    const lookup1 = [
-        { name: 'Nutrition', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Pain Management', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Physiatry', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Electromyography', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Pulmonary Function Testing', endfloor1: '22', endfloor2: '1', endfloor3: '30' },
-        { name: 'Day Surgery Center', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Sports Medicine Center', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Surgical Specialities', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Orthopaedics', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Rehabilitation Services', endfloor1: '1', endfloor2: '22', endfloor3: '30' },
-        { name: 'Blood Draw/Phlebotomy', endfloor1: '12', endfloor2: '22', endfloor3: '30' },
-        { name: 'Pharmacy', endfloor1: '13', endfloor2: '1', endfloor3: '22' },
-        { name: 'Radiology', endfloor1: '14', endfloor2: '1', endfloor3: '22' },
-        { name: 'Cardiovascular Services', endfloor1: '5', endfloor2: '22', endfloor3: '30' },
-        { name: 'Urology', endfloor1: '5', endfloor2: '22', endfloor3: '1' },
-        { name: 'Urgent Care', endfloor1: '4', endfloor2: '22', endfloor3: '1' },
-        { name: 'Blood Draw/Phlebotomy', endfloor1: '7', endfloor2: '22', endfloor3: '37' },
-        { name: 'Community Room', endfloor1: '7', endfloor2: '22', endfloor3: '38' },
-        { name: 'Primary Care', endfloor1: '7', endfloor2: '22', endfloor3: '39' },
-        { name: 'Allergy/Immunology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Cardiac Arrhythmia', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Dermatology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Endocrinology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Gastroenterology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Kidney Medicine', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Neurology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Neurosurgery', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Ophthalmology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Optometry', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Pulmonology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Rheumatology', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-        { name: 'Vein Care', endfloor1: '21', endfloor2: '29', endfloor3: '30' },
-        { name: 'Womens Health', endfloor1: '7', endfloor2: '29', endfloor3: '30' },
-    ];
-
-    const lookup = [
-        { name: 'Allergy and Clinical Immunology', id: '3', parking: '22' },
-        { name: 'Backup Child Care Center', id: '3', parking: '22' },
-        {
-            name: 'Brigham Obstetrics and Gynecology Group',
-            id: 'Brigham Obstetrics and Gynecology Group',
-            parking: '22',
-        },
-        { name: 'Brigham Physicians Group', id: '3', parking: '22' },
-        { name: 'Brigham Psychiatric Specialities', id: '3', parking: '22' },
-        { name: 'Center for Pain Medicine', id: '3', parking: '22' },
-        { name: "Crohn's and Colitis Center", id: '3', parking: '22' },
-        { name: 'Endoscopy Center', id: '3', parking: '22' },
-        {
-            name: "Gretchen S. and Edward A. Fish Center for Women's Health",
-            id: '3',
-            parking: '22',
-        },
-        { name: 'Laboratory', id: 'Laboratory', parking: '22' },
-        { name: 'Multi-Speciality Clinic', id: 'Multi-Speciality Clinic', parking: '22' },
-        { name: 'Osher Clinical Center for Integrative Health', id: '3', parking: '22' },
-        { name: 'Patient Financial Services', id: '3', parking: '22' },
-        { name: 'Pharmacy', id: '3', parking: '22' },
-        { name: 'Radiology', id: '3', parking: '22' },
-        { name: 'Radiology, MRI/CT scan', id: 'Radiology, MRI/CT scan', parking: '22' },
-        { name: 'Rehabilitation Services', id: '3', parking: '22' },
-    ];
-
-    const handlePath = (location: string) => {
-        if (selectedLocation === 'patriot') {
-            const depID = lookup1.find((e) => e.name === location);
-            if (depID) {
-                // setDepartmentID(depID.id);
-                // setParkingID(depID.parking);
-                setEndFloor1(depID.endfloor1);
-                setEndFloor2(depID.endfloor2);
-                setEndFloor3(depID.endfloor3);
-            }
+        if (selectedLocation === 'patriot' && depID) {
+            setStartID('1');
+            setParkingID('41');
+            setCheckInID('3');
+            setEndFloor(depID);
         }
-        if (selectedLocation === 'chestnut') {
-            const depID = lookup.find((e) => e.name === location);
-            if (depID) {
-                setDepartmentID(depID.id);
-                setParkingID(depID.parking);
-            }
+        if (selectedLocation === 'chestnut' && depID) {
+            setFloor(1);
+
+            setStartID('20');
+            setParkingID('22');
+            setCheckInID('3');
+            setEndFloor(depID);
         }
-        if (selectedLocation === 'faulkner') {
-            const depID = lookup3.find((e) => e.name === location);
-            console.log('HIIII IM IN FAULKNER', depID);
-            if (depID) {
-                setDepartmentFID(depID.id);
-                setParkingFID(depID.parking);
-            }
+        if (selectedLocation === 'faulkner' && depID) {
+            setFloor(1);
+
+            setStartID('24');
+            setParkingID('29');
+            setCheckInID('2');
+            setEndFloor(depID);
+        }
+        if (selectedLocation === 'main' && depID) {
+            setFloor(1);
+
+            setStartID('1');
+            setParkingID('4');
+            setCheckInID('58');
+            setEndFloor(depID);
         }
     };
 
@@ -228,6 +147,13 @@ const Directory = () => {
                                         onSelect={(value) => {
                                             setSelectedLocation(value);
                                             setDepartmentLabel('Select Department');
+
+                                            // so prev paths are drawn on new maps
+                                            setFloor(1);
+                                            setStartID('');
+                                            setParkingID('');
+                                            setCheckInID('');
+                                            setEndFloor('');
                                         }}
                                     />
                                 </div>
@@ -339,6 +265,12 @@ const Directory = () => {
                             <Button onClick={() => setFloor(4)}>Floor 4</Button>
                         </div>
                     )}
+                    {selectedLocation === 'main' && (
+                        <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <Button onClick={() => setFloor(1)}>Floor 1</Button>
+                            <Button onClick={() => setFloor(2)}>Floor 2</Button>
+                        </div>
+                    )}
                     <div className="h-screen flex flex-col w-full rounded-lg">
                         <div className="bg-[#033F73] flex align-top justify-center text-white text-center items-center text-[24px]">
                             <p>{depLabel}</p>
@@ -352,38 +284,17 @@ const Directory = () => {
                                     useUser={false}
                                     mode={travelMode}
                                 />
-                            ) : selectedLocation === 'faulkner' ? (
-                                <FaulknerMap1
-                                    parkingID={parkingFID}
-                                    departmentID={departmentFID}
-                                    algorithm="dijkstra"
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 1 ? (
-                                <PatriotMap1
-                                    parkingID={'1'}
-                                    departmentID={endFloor1}
-                                    algorithm="dijkstra"
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 3 ? (
-                                <PatriotMap3
-                                    // 22 for sky bridge, 27 for 20 ele
-                                    parkingID={'22'}
-                                    departmentID={endFloor2}
-                                    algorithm="dijkstra"
-                                />
-                            ) : selectedLocation === 'patriot' && floor === 4 ? (
-                                <PatriotMap4
-                                    parkingID={'30'}
-                                    departmentID={endFloor3}
-                                    algorithm="dijkstra"
+                            ) : selectedLocation && mapConfigs[selectedLocation]?.[floor] ? (
+                                <MapContainer
+                                    overlayImage={mapConfigs[selectedLocation][floor].overlayImage}
+                                    center={mapConfigs[selectedLocation][floor].center}
+                                    bounds={mapConfigs[selectedLocation][floor].bounds}
+                                    pathParams={[startID, parkingID, checkInID, endFloor]}
+                                    floor={floor}
+                                    building={selectedLocation}
                                 />
                             ) : (
-                                // default
-                                <ChestnutMap1
-                                    parkingID={parkingID}
-                                    departmentID={departmentID}
-                                    algorithm="dijkstra"
-                                />
+                                <div>Waiting for more info...</div>
                             )}
                         </div>
                     </div>

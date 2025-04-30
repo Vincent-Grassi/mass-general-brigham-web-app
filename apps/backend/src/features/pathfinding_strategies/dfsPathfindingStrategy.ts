@@ -1,5 +1,5 @@
 import { IPathfindingStrategy } from '../IPathfindingStrategy.ts';
-import { PathfindingNode } from '../pathfindingNode.ts';
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
 import { PathfindingEdge } from '../pathfindingEdge.ts';
 
 export class dfsPathfindingStrategy implements IPathfindingStrategy {

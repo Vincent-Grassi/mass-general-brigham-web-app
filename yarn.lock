@@ -3701,10 +3701,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/google-maps@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "@types/google-maps@npm:4.0.0"
+  dependencies:
+    google-maps: "npm:*"
+  checksum: 10c0/f0cbfd59a19e3fd850bf767e0409161881e3b658aec77500e6ae90a0135f44843bdb5956f517aeecd7131f27becc83529635426f5a6599569f561344d2571003
+  languageName: node
+  linkType: hard
+
 "@types/google.maps@npm:3.58.1, @types/google.maps@npm:^3.54.10":
   version: 3.58.1
   resolution: "@types/google.maps@npm:3.58.1"
   checksum: 10c0/0247c61d2aeb216d04ab9392602ef41d58328c6336ed4e9a4e9e69834002e82c116a34def2bf4ceb31c4292f14899815058da4bb8d803147295c6b47c1162621
+  languageName: node
+  linkType: hard
+
+"@types/googlemaps@npm:^3.39.1":
+  version: 3.43.3
+  resolution: "@types/googlemaps@npm:3.43.3"
+  checksum: 10c0/7ad03a8107de0bbfa73d5a96708a3eb52a88cc7ef80d877d018ee16696cab2893614756f430d3ae0ea895e8d40e112f6de658aa3623497b088243fe24d3feb21
   languageName: node
   linkType: hard
 
@@ -3733,6 +3749,15 @@ __metadata:
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
   checksum: 10c0/a996a745e6c5d60292f36731dd41341339d4eeed8180bb09226e5c8d23759067692b1d88e5d91d72ee83dfc00d3aca8e7bd43ea120516c17922cbcb7c3e252db
+  languageName: node
+  linkType: hard
+
+"@types/jwt-decode@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "@types/jwt-decode@npm:3.1.0"
+  dependencies:
+    jwt-decode: "npm:*"
+  checksum: 10c0/3757ac7fdd09ae74c47f6aea815f08f4ca9890b8a09a75be0947f6ff7bc9e2206ed619e3db4ebb414adee37888dc55d260705530b5a43b79a029f45469bbff92
   languageName: node
   linkType: hard
 
@@ -4558,7 +4583,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.7.4":
+"axios@npm:^1.7.4, axios@npm:^1.8.4":
   version: 1.8.4
   resolution: "axios@npm:1.8.4"
   dependencies:
@@ -4584,6 +4609,7 @@ __metadata:
     "@types/node": "npm:*"
     "@types/pg": "npm:^8.10.1"
     "@types/supertest": "npm:^6.0.3"
+    axios: "npm:^1.8.4"
     common: "npm:*"
     cookie-parser: "npm:~1.4.4"
     cors: "npm:^2.8.5"
@@ -6592,6 +6618,7 @@ __metadata:
     "@tsparticles/engine": "npm:^3.8.1"
     "@tsparticles/react": "npm:^3.0.0"
     "@tsparticles/slim": "npm:^3.8.1"
+    "@types/google-maps": "npm:^4.0.0"
     "@types/leaflet": "npm:^1.9.4"
     "@types/leaflet-imageoverlay-rotated": "npm:^0.1.4"
     "@types/leaflet-routing-machine": "npm:^3"
@@ -6834,6 +6861,15 @@ __metadata:
   version: 14.0.0
   resolution: "globals@npm:14.0.0"
   checksum: 10c0/b96ff42620c9231ad468d4c58ff42afee7777ee1c963013ff8aabe095a451d0ceeb8dcd8ef4cbd64d2538cef45f787a78ba3a9574f4a634438963e334471302d
+  languageName: node
+  linkType: hard
+
+"google-maps@npm:*":
+  version: 4.3.3
+  resolution: "google-maps@npm:4.3.3"
+  dependencies:
+    "@types/googlemaps": "npm:^3.39.1"
+  checksum: 10c0/f1d41e97a368d91a7852a127dab28ddc1e2195a992cc085dca4cf65f5472344d1525883de9e0ef93835831655d150791fec4a9e824ba3b26a2cdfbd55742bd50
   languageName: node
   linkType: hard
 
@@ -7412,6 +7448,13 @@ __metadata:
     graceful-fs:
       optional: true
   checksum: 10c0/4f95b5e8a5622b1e9e8f33c96b7ef3158122f595998114d1e7f03985649ea99cb3cd99ce1ed1831ae94c8c8543ab45ebd044207612f31a56fd08462140e46865
+  languageName: node
+  linkType: hard
+
+"jwt-decode@npm:*, jwt-decode@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "jwt-decode@npm:4.0.0"
+  checksum: 10c0/de75bbf89220746c388cf6a7b71e56080437b77d2edb29bae1c2155048b02c6b8c59a3e5e8d6ccdfd54f0b8bda25226e491a4f1b55ac5f8da04cfbadec4e546c
   languageName: node
   linkType: hard
 
@@ -9841,6 +9884,7 @@ __metadata:
     "@radix-ui/react-popover": "npm:^1.1.7"
     "@react-google-maps/api": "npm:^2.20.6"
     "@shadcn/ui": "npm:^0.0.4"
+    "@types/jwt-decode": "npm:^3.1.0"
     "@types/leaflet": "npm:^1.9.17"
     "@types/leaflet-imageoverlay-rotated": "npm:^0"
     "@types/leaflet-routing-machine": "npm:^3.2.8"
@@ -9856,6 +9900,7 @@ __metadata:
     eslint: "npm:^9.23.0"
     eslint-config-custom: "workspace:*"
     husky: "npm:^9.1.7"
+    jwt-decode: "npm:^4.0.0"
     leaflet: "npm:^1.9.4"
     leaflet-imageoverlay-rotated: "npm:^0.2.1"
     multer: "npm:^1.4.5-lts.2"

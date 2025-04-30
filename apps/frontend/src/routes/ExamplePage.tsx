@@ -1,10 +1,10 @@
 import React from 'react';
 import { HomePageCarousel } from '@/components/WholeScreenCarousel.tsx';
-import { StaticChestnutDirCard} from "@/components/StaticChestnutDirCard.tsx";
-import { StaticFaulknerDirCard} from "@/components/StaticFaulknerDirCard.tsx";
-import { StaticPatriotDirCard} from "@/components/StaticPatriotDirCard.tsx";
+import { StaticChestnutDirCard } from '@/components/StaticChestnutDirCard.tsx';
+import { StaticFaulknerDirCard } from '@/components/StaticFaulknerDirCard.tsx';
+import { StaticPatriotDirCard } from '@/components/StaticPatriotDirCard.tsx';
 
-const ExamplePage = () => {
+const ExamplePage: () => JSX.Element = () => {
     return (
         <div className="min-h-screen bg-gradient-to-r from-[#F2F2F2] via-[#d9e4f5] to-[#B8C6D9]">
             <HomePageCarousel />

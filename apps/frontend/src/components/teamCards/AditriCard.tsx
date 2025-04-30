@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -20,7 +19,7 @@ export function AditriCard() {
                 </div>
             </CardHeader>
             <CardContent>
-                <p> Hi</p>
+                <p>Why do programmers prefer dark mode? Because the light attracts bugs!</p>
             </CardContent>
         </Card>
     )

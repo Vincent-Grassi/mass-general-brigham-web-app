@@ -49,7 +49,7 @@ export const maintenanceFields: FieldConfig<MaintenanceFormValues>[] = [
 function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance {
     return {
         serviceReq: {
-            roomNum: Number(values.roomNum),
+            roomNum: values.roomNum,
             employeeID: values.employeeID,
             requestTime: new Date(values.requestTime),
             comments: values.comments,
@@ -57,6 +57,7 @@ function buildMaintenancePayload(values: MaintenanceFormValues): Maintenance {
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         reason: values.reason,
         category: values.category,
@@ -82,7 +83,7 @@ export default function MaintenanceRequestPage() {
     }, []);
 
     return (
-        <div className="p-8 bg-white rounded max-w-xl mx-auto">
+        <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto">
             <h1 className="text-2xl font-bold pt-3">Maintenance Request</h1>
             <FormBuilder<MaintenanceFormValues>
                 schema={maintenanceSchema}

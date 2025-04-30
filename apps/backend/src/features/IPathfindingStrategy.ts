@@ -1,4 +1,4 @@
-import { PathfindingNode } from './pathfindingNode.ts';
+import { PathfindingNode } from 'common/src/pathfindingNode.ts';
 import { PathfindingEdge } from './pathfindingEdge.ts';
 
 export interface IPathfindingStrategy {

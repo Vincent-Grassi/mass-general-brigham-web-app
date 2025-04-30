@@ -8,8 +8,8 @@ interface Node {
     longitude: number;
     floor: number;
     building: string;
-    is_outside: boolean;
-    node_type?: string;
+    outside: boolean;
+    type?: string;
 }
 
 interface Edge {
@@ -132,17 +132,17 @@ export default function MapEditorContainer({
 
         const map = leaflet.map(mapRef.current).setView(center, 19);
 
-        leaflet
-            .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 25,
-                attribution:
-                    "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
-            })
-            .addTo(map);
+        // leaflet
+        //     .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        //         maxZoom: 25,
+        //         attribution:
+        //             "&copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
+        //     })
+        //     .addTo(map);
 
         leaflet
             .imageOverlay(overlayImage, bounds, {
-                opacity: 0.9,
+                opacity: 1,
                 interactive: true,
             })
             .addTo(map);

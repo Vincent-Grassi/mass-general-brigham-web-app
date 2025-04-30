@@ -12,21 +12,37 @@ import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import {LanguageInterpreter, Maintenance, Sanitation, Security} from './FormInterfaces';
+import {
+    LanguageInterpreter,
+    Maintenance,
+    MedicalEquipmentDelivery,
+    Sanitation,
+    Security,
+    PatientTransport,
+    AudioVisualRequest,
+} from './FormInterfaces';
 
 interface ConfirmDialogProps {
     open: boolean;
     onConfirm: () => void;
     onCancel: () => void;
-    selectedInterpreter: LanguageInterpreter | Security | Sanitation | Maintenance | null;
+    selectedInterpreter:
+        | LanguageInterpreter
+        | Security
+        | Sanitation
+        | Maintenance
+        | MedicalEquipmentDelivery
+        | PatientTransport
+        | AudioVisualRequest
+        | null;
 }
 
 export function ConfirmDialog({
-                                  open,
-                                  onConfirm,
-                                  onCancel,
-                                  selectedInterpreter,
-                              }: ConfirmDialogProps) {
+    open,
+    onConfirm,
+    onCancel,
+    selectedInterpreter,
+}: ConfirmDialogProps) {
     const navigate = useNavigate();
     const [languageInterpreter, setLanguageInterpreter] = useState<LanguageInterpreter[]>([]);
 
@@ -46,12 +62,23 @@ export function ConfirmDialog({
         if (!selectedInterpreter) return <div>No data available</div>;
 
         // Define the union type for the parameter
-        type RequestUnion = LanguageInterpreter | Security | Sanitation | Maintenance;
+        type RequestUnion =
+            | LanguageInterpreter
+            | Security
+            | Sanitation
+            | Maintenance
+            | MedicalEquipmentDelivery
+            | PatientTransport
+            | AudioVisualRequest;
 
         const isLanguage = (req: RequestUnion): req is LanguageInterpreter => 'language' in req;
         const isSecurity = (req: RequestUnion): req is Security => 'needMHP' in req;
         const isSanitation = (req: RequestUnion): req is Sanitation => 'sanitationType' in req;
         const isMaintenance = (req: RequestUnion): req is Maintenance => 'reason' in req;
+        const isEquipment = (req: RequestUnion): req is MedicalEquipmentDelivery =>
+            'equipment' in req;
+        const isTransport = (req: RequestUnion): req is PatientTransport => 'patient' in req;
+        const isAudioVisual = (req: RequestUnion): req is AudioVisualRequest => 'type' in req;
 
         return (
             <div className="space-y-2">
@@ -61,7 +88,7 @@ export function ConfirmDialog({
                 <div>{`Department: ${selectedInterpreter.serviceReq.department}`}</div>
                 <div>{`Hospital: ${selectedInterpreter.serviceReq.hospital}`}</div>
                 <div>{`Request Time: ${selectedInterpreter.serviceReq.requestTime.toString() ?? ''}`}</div>
-                <div>{`Comments: ${selectedInterpreter.serviceReq.comments ?? ''}`}</div>
+                <div>{`Assignee: ${selectedInterpreter.serviceReq.assigneeID ?? ''}`}</div>
 
                 {isLanguage(selectedInterpreter) && (
                     <>
@@ -90,26 +117,46 @@ export function ConfirmDialog({
                         <div>{`Category: ${selectedInterpreter.category}`}</div>
                     </>
                 )}
+
+                {isEquipment(selectedInterpreter) && (
+                    <>
+                        <div>{`Equipment: ${selectedInterpreter.equipment}`}</div>
+                        <div>{`Quantity: ${selectedInterpreter.quantity}`}</div>
+                    </>
+                )}
+
+                {isTransport(selectedInterpreter) && (
+                    <>
+                        <div>{`Patient: ${selectedInterpreter.patient}`}</div>
+                        <div>{`Vehicle: ${selectedInterpreter.vehicle}`}</div>
+                    </>
+                )}
+
+                {isAudioVisual(selectedInterpreter) && (
+                    <>
+                        <div>{`Type: ${selectedInterpreter.type}`}</div>
+                    </>
+                )}
+                <div>{`Comments: ${selectedInterpreter.serviceReq.comments ?? ''}`}</div>
             </div>
         );
     };
-
 
     return (
         <AlertDialog open={open} onOpenChange={(state) => !state && onCancel()}>
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Submission Confirmation</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        {renderDetails()}
-                    </AlertDialogDescription>
+                    <AlertDialogDescription>{renderDetails()}</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => {
-                        onConfirm();
-                        navigate('/service-request-table');
-                    }}>
+                    <AlertDialogAction
+                        onClick={() => {
+                            onConfirm();
+                            navigate('/service-request-table');
+                        }}
+                    >
                         Submit
                     </AlertDialogAction>
                 </AlertDialogFooter>
@@ -119,4 +166,3 @@ export function ConfirmDialog({
 }
 
 export default ConfirmDialog;
-
