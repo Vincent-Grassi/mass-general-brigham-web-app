@@ -80,6 +80,7 @@ router.put('/:id', async (req: Request, res: Response) => {
             department,
             hospital,
             roomNum,
+            requestTime,
             languageInterpreter,
             maintenance,
             security,
@@ -90,10 +91,11 @@ router.put('/:id', async (req: Request, res: Response) => {
             comments,
         } = req.body;
         const data: any = {
-            roomNum: parseInt(roomNum, 10),
+            roomNum,
             status,
             priority,
             comments,
+            requestTime,
         };
 
         if (languageInterpreter) {

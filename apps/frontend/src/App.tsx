@@ -43,20 +43,21 @@ function App() {
                     }}
                 >
                     <AuthProvider>
-                        <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
-                        <NotificationComponent />
-                        <NavBar />
-                        <Outlet />
-                        <Button
-                            onClick={() => setDialogOpen(true)}
-                            className="
-          fixed bottom-4 right-4
-
-        "
-                        >
-                            <Lightbulb />
-                            Show Tips
-                        </Button>
+                        <div className="flex flex-col min-h-screen">
+                            <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
+                            <NotificationComponent />
+                            <NavBar />
+                            <main className="flex-grow">
+                                <Outlet />
+                            </main>
+                            <Button
+                                onClick={() => setDialogOpen(true)}
+                                className="fixed bottom-4 right-4"
+                            >
+                                <Lightbulb />
+                                Show Tips
+                            </Button>
+                        </div>
                         <PageFooter />
                     </AuthProvider>
                 </Auth0Provider>
