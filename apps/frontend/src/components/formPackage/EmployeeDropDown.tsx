@@ -24,14 +24,21 @@ import { API_ROUTES } from "common/src/constants.ts";
 import axios from "axios";
 
 interface EmployeeDropDownProps {
-    value: string | null;
-    onChange?: (employeeID: string | null) => void;
+    value: string | null; // assigneeID
+    onChange?: (employeeID: string | null) => void; // OnChange storing employeeID
 }
 
+/**
+ * When pressed shows a searchable dropdown of employees used in the form
+ * @param value employeeID of the person assigned
+ * @param onChange stores the data based on the event for the form to use
+ * @constructor EmployeeDropDownProps to create the data passed to the form
+ */
 export function EmployeeDropDown({ value, onChange }: EmployeeDropDownProps) {
-    const [open, setOpen] = React.useState(false);
-    const [employeeList, setEmployeeList] = useState<Employee[]>([]);
+    const [open, setOpen] = React.useState(false); // Dropdown open/close
+    const [employeeList, setEmployeeList] = useState<Employee[]>([]); // Sets dropdown to employee list from database
 
+    // Gets the list of employees and sets it as the dropdown list
     useEffect(() => {
         axios.get(API_ROUTES.EMPLOYEE).then((res) => {
             setEmployeeList(res.data); // <-- no map needed
@@ -40,8 +47,10 @@ export function EmployeeDropDown({ value, onChange }: EmployeeDropDownProps) {
         });
     }, []);
 
+    // Finds the selected employeeID from the employeeList
     const selectedEmployee = employeeList.find((e) => e.id === value);
 
+    // Dropdown HTML elements
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
             <Popover open={open} onOpenChange={setOpen}>

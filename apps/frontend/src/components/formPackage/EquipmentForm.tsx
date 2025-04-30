@@ -50,6 +50,7 @@ function buildEquipmentPayload(values: EquipmentFormValues): MedicalEquipmentDel
             status: values.status,
             department: values.department,
             hospital: values.hospital,
+            assigneeID: values.assigneeID,
         },
         equipment: values.equipment,
         quantity: values.quantity,
