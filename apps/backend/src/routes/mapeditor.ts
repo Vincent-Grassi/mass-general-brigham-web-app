@@ -71,6 +71,7 @@ router.post('/nodes', async function (req: Request, res: Response) {
                     floor: number;
                     outside: boolean;
                     type: string;
+                    aliases?: string[];
                 }) =>
                     PrismaClient.nodes.upsert({
                         where: {
@@ -85,6 +86,7 @@ router.post('/nodes', async function (req: Request, res: Response) {
                             floor: node.floor,
                             outside: node.outside,
                             type: node.type,
+                            aliases: node.aliases,
                         },
                         create: {
                             id: node.id,
@@ -94,6 +96,7 @@ router.post('/nodes', async function (req: Request, res: Response) {
                             floor: node.floor,
                             outside: node.outside,
                             type: node.type,
+                            aliases: node.aliases,
                         },
                     })
             )

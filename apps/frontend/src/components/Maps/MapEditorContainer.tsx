@@ -10,6 +10,7 @@ interface Node {
     building: string;
     outside: boolean;
     type?: string;
+    aliases?: string[];
 }
 
 interface Edge {
@@ -48,7 +49,8 @@ function draw_nodes(map: leaflet.Map, nodes: Node[], onNodeMove?: () => void) {
                 <strong>Floor:</strong> ${node.floor}<br>
                 <strong>Building:</strong> ${node.building}<br>
                 <strong>Outside:</strong> ${node.outside}<br>
-                <strong>Type:</strong> ${node.type}
+                <strong>Type:</strong> ${node.type}<br>
+                <strong>Aliases:</strong> ${node.aliases}
             `;
         };
 

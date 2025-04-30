@@ -9,6 +9,7 @@ interface Node {
     building: string;
     outside: boolean;
     type?: string;
+    aliases?: string[];
 }
 
 interface Edge {
