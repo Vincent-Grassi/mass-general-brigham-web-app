@@ -101,7 +101,7 @@ function getRelativeDirection(current: string, before: string): string {
         case diff === 0:
             return 'Move forward';
         case diff <= 3:
-            return `Turn right ${45 * diff}degrees and walk`;
+            return `Turn right ${45 * diff} degrees and walk`;
         case diff === 4:
             return 'Turn behind and walk';
         case diff >= 5:
@@ -111,7 +111,7 @@ function getRelativeDirection(current: string, before: string): string {
     }
 }
 
-function pathToDirections(paths: PathfindingNode[], initialDirection: string) {
+function pathToDirections(paths: PathfindingNode[], initialDirection: string, floor: number) {
     const directions: [string, number, string][] = [];
     directions.push([
         initialDirection,
@@ -131,8 +131,8 @@ function pathToDirections(paths: PathfindingNode[], initialDirection: string) {
     for (let i = 1; i < paths.length - 1; i++) {
         const changeLat = paths[i].getLatitude() - paths[i + 1].getLatitude();
         const changeLng = paths[i].getLongitude() - paths[i + 1].getLongitude();
-        if (changeLat == 0 && changeLng == 0) {
-            directions.push(['Use the elevator', 0, directions[i - 1][2]]);
+        if (check_stair_elevator(paths[i])) {
+            directions.push([`Use the elevator to get to floor ${floor}`, 0, directions[i - 1][2]]);
             continue;
         }
 
@@ -157,24 +157,8 @@ function pathToDirections(paths: PathfindingNode[], initialDirection: string) {
     return directions;
 }
 
-async function check_stair_elevator(point: string, building: string) {
-    const node = await PrismaClient.nodes.findUnique({
-        where: {
-            id_building: {
-                id: point,
-                building: building,
-            },
-        },
-    });
-    if (!node) {
-        return false;
-    }
-    if (node.type == 'elevator' || node.type == 'stairs') {
-        console.log('elevator', node);
-        return true;
-    } else {
-        return false;
-    }
+function check_stair_elevator(node: PathfindingNode) {
+    return node.getNodeType() === 'elevator';
 }
 
 router.get('/path', async (req: Request, res: Response) => {
@@ -186,8 +170,8 @@ router.get('/path', async (req: Request, res: Response) => {
         graph.setPathfindingStrategy(algo);
         let path = graph.find_path(points[0], points[1]);
         for (let i = 1; i < points.length - 1; i++) {
-            if (await check_stair_elevator(points[i], building)) {
-                console.log('did not pop', points[i]);
+            if (check_stair_elevator(path[i])) {
+                console.log('did not pop', path[i]);
             } else {
                 path.pop();
             }
@@ -195,7 +179,7 @@ router.get('/path', async (req: Request, res: Response) => {
         }
         console.log('path params', points);
         console.log(path);
-        const direction = pathToDirections(path, 'Move forward');
+        const direction = pathToDirections(path, 'Move forward', path[path.length - 1].getFloor());
         res.send({ path: path, direction: direction });
     } catch (error) {
         console.error('Error fetching finding path:', error);
