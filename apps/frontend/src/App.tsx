@@ -12,7 +12,7 @@ import { Outlet, useNavigate } from 'react-router-dom';
 import NavBar from './components/NavBarComponent.tsx';
 import PageFooter from '@/components/PageFooter.tsx';
 import { Auth0Provider } from '@auth0/auth0-react';
-import { AlgoContext } from '@/components/contexts/context.ts';
+import { AlgoContext, SpeechTextContext } from '@/components/contexts/context.ts';
 import NotificationComponent from '@/components/NotificationComponent.tsx';
 import WebsiteInstructions from '@/components/WebsiteInstructions';
 import { Button } from '@/components/ui/button.tsx';
@@ -23,41 +23,44 @@ function App() {
     const navigate = useNavigate();
     const [algo, setAlgo] = useState<string>('Dijkstra');
     const [dialogOpen, setDialogOpen] = useState(false);
+    const [text, setText] = useState<string>('');
 
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
-            <Auth0Provider
-                useRefreshTokens
-                cacheLocation="localstorage"
-                domain="dev-v7f72xspedgptxsi.us.auth0.com"
-                clientId="QpZtSivVQS6lwjkJ46UGgaAe1p7pXNPN"
-                onRedirectCallback={(appState) => {
-                    navigate(appState?.returnTo || window.location.pathname);
-                }}
-                authorizationParams={{
-                    redirectUri: window.location.origin,
-                    audience: '/api',
-                    scope: 'openid profile email offline_access',
-                }}
-            >
-                <AuthProvider>
-                    <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
-                    <NotificationComponent />
-                    <NavBar />
-                    <Outlet />
-                    <Button
-                        onClick={() => setDialogOpen(true)}
-                        className="
+            <SpeechTextContext.Provider value={{ text, setText }}>
+                <Auth0Provider
+                    useRefreshTokens
+                    cacheLocation="localstorage"
+                    domain="dev-v7f72xspedgptxsi.us.auth0.com"
+                    clientId="QpZtSivVQS6lwjkJ46UGgaAe1p7pXNPN"
+                    onRedirectCallback={(appState) => {
+                        navigate(appState?.returnTo || window.location.pathname);
+                    }}
+                    authorizationParams={{
+                        redirectUri: window.location.origin,
+                        audience: '/api',
+                        scope: 'openid profile email offline_access',
+                    }}
+                >
+                    <AuthProvider>
+                        <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
+                        <NotificationComponent />
+                        <NavBar />
+                        <Outlet />
+                        <Button
+                            onClick={() => setDialogOpen(true)}
+                            className="
           fixed bottom-4 right-4
 
         "
-                    >
-                        <Lightbulb />
-                        Show Tips
-                    </Button>
-                    <PageFooter />
-                </AuthProvider>
-            </Auth0Provider>
+                        >
+                            <Lightbulb />
+                            Show Tips
+                        </Button>
+                        <PageFooter />
+                    </AuthProvider>
+                </Auth0Provider>
+            </SpeechTextContext.Provider>
         </AlgoContext.Provider>
     );
 }
