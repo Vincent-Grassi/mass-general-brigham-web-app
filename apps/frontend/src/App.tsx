@@ -22,7 +22,6 @@ import { useAuth, AuthProvider } from '@/components/AuthContext.tsx';
 function App() {
     const navigate = useNavigate();
     const [algo, setAlgo] = useState<string>('Dijkstra');
-    const [dialogOpen, setDialogOpen] = useState(false);
 
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
