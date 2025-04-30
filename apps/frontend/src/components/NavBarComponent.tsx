@@ -149,17 +149,11 @@ const NavBar = () => {
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <Link to="/service-request-table" className={navigationMenuTriggerStyle()}>
-                                    Service Request Log
-                                </Link>
-                            </NavigationMenuItem>
-
-                            <NavigationMenuItem>
                                 <NavigationMenuTrigger
                                     className="cursor-pointer text-base"
-                                    onClick={() => navigate('/about-us')}
+                                    onClick={() => navigate('/service-request-table')}
                                 >
-                                    Learn More
+                                    Service Request Log
                                 </NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink onClick={() => navigate('/service-request-table')}>
