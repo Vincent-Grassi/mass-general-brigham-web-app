@@ -7,7 +7,7 @@ import InstructionPopups from '@/components/Maps/InstructionPopups';
 import MapConfigProps from '@/components/Maps/MapEditConfig';
 
 const MapEditor: () => JSX.Element = () => {
-    const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
+    const [selectedLocation, setSelectedLocation] = useState<string | null>('chestnut');
     const [floor, setFloor] = useState<number>(1);
     const [instructionsOpen, setInstructionsOpen] = useState(false);
 
@@ -16,29 +16,34 @@ const MapEditor: () => JSX.Element = () => {
 
     return (
         <>
-            <div className="pb-2 flex flex-col w-full">
-                <LocationDropdown
-                    onSelect={(value: string) => {
-                        setSelectedLocation(value);
-                        setFloor(1);
-                    }}
-                />
-            </div>
             <div className="h-screen flex flex-col w-full">
+                <div className="absolute top-35 right-5 z-50">
+                    <LocationDropdown
+                        className="w-[350px]"
+                        onSelect={(value: string) => {
+                            setSelectedLocation(value);
+                            setFloor(1);
+                        }}
+                    />
+                </div>
                 {selectedLocation && config && (
                     <>
-                        <div className="absolute bottom-10 left-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                        <div className="absolute bottom-10 left-5 flex flex-col gap-2 p-2 z-10">
                             <Button onClick={() => setInstructionsOpen(true)}>Instructions</Button>
                         </div>
+                        <InstructionPopups
+                            open={instructionsOpen}
+                            onClose={() => setInstructionsOpen(false)}
+                        />
                         {selectedLocation === 'patriot' && (
-                            <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <div className="absolute top-55 right-5 flex flex-col gap-2 p-2 z-10">
                                 <Button onClick={(): void => setFloor(1)}>Floor 1</Button>
                                 <Button onClick={(): void => setFloor(3)}>Floor 3</Button>
                                 <Button onClick={(): void => setFloor(4)}>Floor 4</Button>
                             </div>
                         )}
                         {selectedLocation === 'main' && (
-                            <div className="absolute top-50 right-5 flex flex-col gap-2 shadow-md p-2 z-10">
+                            <div className="absolute top-55 right-5 flex flex-col gap-2 p-2 z-10">
                                 <Button onClick={(): void => setFloor(1)}>Floor 1</Button>
                                 <Button onClick={(): void => setFloor(2)}>Floor 2</Button>
                             </div>
@@ -53,7 +58,6 @@ const MapEditor: () => JSX.Element = () => {
                     </>
                 )}
             </div>
-            <InstructionPopups open={instructionsOpen} onClose={() => setInstructionsOpen(false)} />
         </>
     );
 };
