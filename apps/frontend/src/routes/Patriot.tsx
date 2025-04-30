@@ -5,7 +5,7 @@ import DefaultDirectoryPage from '@/components/directoryPages/chestnutDirectory/
 import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
 const Patriot: () => JSX.Element = () => {
-    const location = 'Patriot Place'; // Hardcoded
+    const location = 'patriot'; // Hardcoded
 
     const [departments, setDepartments] = useState<string[]>([]);
     const [selectedDepartment, setSelectedDepartment] = useState<string>('');
