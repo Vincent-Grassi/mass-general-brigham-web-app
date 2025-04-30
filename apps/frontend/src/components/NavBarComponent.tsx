@@ -11,6 +11,7 @@ import {
     NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
+    navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { useAuth0 } from '@auth0/auth0-react';
 import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
@@ -119,12 +120,9 @@ const NavBar: () => JSX.Element = () => {
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer text-base"
-                                    onClick={() => navigate('/service-request-table')}
-                                >
+                                <Link to="/service-request-table" className={navigationMenuTriggerStyle()}>
                                     Service Request Log
-                                </NavigationMenuTrigger>
+                                </Link>
                             </NavigationMenuItem>
 
                             <NavigationMenuItem>
