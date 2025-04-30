@@ -18,5 +18,7 @@ export const API_ROUTES = {
     GRAPH: '/api/graph',
     PATHFINDING: '/api/pathfinding',
     MAPEDITOR: '/api/mapeditor',
+    AUTHENTICATOR: '/api/authenticator',
+    CHECKJWT: '/api/checkJwt',
 
 };

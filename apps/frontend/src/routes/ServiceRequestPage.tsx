@@ -5,20 +5,17 @@ import ProtectedRoute from '@/components/ProtectedRoutes.tsx';
 
 const ServiceRequestPage: () => JSX.Element = () => {
     return (
+        <div
+            style={{ backgroundImage: "url('/formBackground.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+            className="min-h-screen"
+        >
         <ProtectedRoute>
             <div className="p-10">
-                <Card className="border-4 border-[#033F73]">
-                    <CardHeader>
-                        <h1 className="font-bold text-center text-5xl pt-3 pb-3 text-[#122140] ">
-                            Service Requests
-                        </h1>
-                    </CardHeader>
-                    <CardContent>
-                        <ServiceRequestGrid></ServiceRequestGrid>
-                    </CardContent>
-                </Card>
+                <h1 className="font-bold text-center text-6xl pt-3 pb-3 mb-12 text-[#033f73] ">Service Request</h1>
+                <ServiceRequestGrid></ServiceRequestGrid>
             </div>
         </ProtectedRoute>
+        </div>
     );
 };
 

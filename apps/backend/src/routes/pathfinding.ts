@@ -195,7 +195,7 @@ router.get('/path', async (req: Request, res: Response) => {
         }
         console.log('path params', points);
         console.log(path);
-        const direction = pathToDirections(path, 'forward');
+        const direction = pathToDirections(path, 'Move forward');
         res.send({ path: path, direction: direction });
     } catch (error) {
         console.error('Error fetching finding path:', error);

@@ -6,9 +6,11 @@ import axios from 'axios';
 // Service Request Interface
 export interface ServiceReq {
     id?: number;
-    roomNum: number;
+    roomNum: string;
     employeeID?: string;
-    employee?: Employee;
+    creator?: Employee;
+    assigneeID: string | null;
+    assignee?: Employee;
     requestTime: Date;
     comments?: string;
     priority: string;
@@ -19,10 +21,14 @@ export interface ServiceReq {
     security?: Security;
     sanitation?: Sanitation;
     maintenance?: Maintenance;
+    medicalEquipmentDelivery?: MedicalEquipmentDelivery;
+    patientTransport?: PatientTransport;
+    audioVisualRequest?: AudioVisualRequest;
 }
 
 // Employee Interface
 export interface Employee {
+    id: string;
     firstName: string;
     lastName: string;
     department: string;
@@ -38,7 +44,6 @@ export interface AudioVisualRequest {
 export interface PatientTransport {
     serviceReq: ServiceReq;
     patient: string;
-    building: string;
     vehicle: string;
 }
 
@@ -46,8 +51,7 @@ export interface PatientTransport {
 export interface MedicalEquipmentDelivery {
     serviceReq: ServiceReq;
     equipment: string;
-    quantity: number;
-    roomNum: number;
+    quantity: string;
 }
 
 // Maintenance Interface
