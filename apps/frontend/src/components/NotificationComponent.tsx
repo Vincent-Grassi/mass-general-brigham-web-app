@@ -1,24 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import NavBar from "@/components/NavBarComponent.tsx";
+import NavBarComponent from "@/components/NavBarComponent.tsx";
 
 const NotificationComponent: () => false | JSX.Element = () => {
     const [showBanner, setShowBanner] = useState(true);
-    const location = useLocation(); // makes sure to reappear everytime we nav back to home page
-
-    useEffect((): void => {
-        // will always recheck if its on homepage (will need to do for autho login
-        if (location.pathname === '/') {
-            setShowBanner(true);
-        } else {
-            setShowBanner(false);
-        }
-    }, [location.pathname]);
 
     const handleClose: () => void = () => {
         setShowBanner(false);
     };
 
+
     return (
+
         showBanner && (
             <div
                 style={{
@@ -37,15 +31,15 @@ const NotificationComponent: () => false | JSX.Element = () => {
                     style={{
                         display: 'flex',
                         justifyContent: 'space-between',
-                        alignItems: 'center',
+                        alignItems: 'left',
+                        fontSize: '21px',
                         maxWidth: '100%',
                         margin: '0 auto',
                         padding: '0 40px',
                     }}
                 >
                     <span>
-                        This web application is strictly a CS3733-D25 Software Engineering class
-                        project for Prof. Wilson Wong at WPI.
+                        This website is a term project exercise for WPI CS 3733 Software Engineering (Prof. Wong) and is not to be confused with the actual Brigham & Women’s Hospital website.
                     </span>
                     <button
                         onClick={handleClose}

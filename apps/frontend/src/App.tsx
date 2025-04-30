@@ -21,6 +21,7 @@ function App() {
     const [algo, setAlgo] = useState<string>('Dijkstra');
     const [text, setText] = useState<string>('');
 
+
     return (
         <AlgoContext.Provider value={{ algo, setAlgo }}>
             <SpeechTextContext.Provider value={{ text, setText }}>
