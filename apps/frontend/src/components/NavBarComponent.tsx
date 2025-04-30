@@ -25,7 +25,7 @@ const NavBar: () => JSX.Element = () => {
                 <div className="flex items-center justify-between">
                     <Link to="/">
                         <img
-                            src="/logo.png"
+                            src="/logo-symbol.png"
                             alt="Hosital Logo"
                             className="h-20 w-auto cursor-pointer"
                         />
