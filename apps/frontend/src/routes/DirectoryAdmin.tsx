@@ -1,16 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import DirectoryComponent from '@/components/DirectoryComponent.tsx';
-import LocationDropdown from '@/components/LocationDropdown.tsx';
+import React, { useEffect } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group.tsx';
-import { Label } from '@/components/ui/label';
-import { useAlgoContext } from '@/components/contexts/context.ts';
-import AlgoContextType from '@/components/contexts/context.ts';
+import ImportExportCard from '@/components/ImportExportCard.tsx';
+import AlgoCard from "@/components/AlgoCard.tsx";
+import AboutUsCard from '@/components/AboutUsCard.tsx';
+import CreditsCard from '@/components/ui/CreditsCard.tsx';
 
 const DirectoryAdmin: () => JSX.Element = () => {
-    const [selectedLocation, setSelectedLocation] = useState<string>('');
     const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
-    const algoCont: AlgoContextType = useAlgoContext();
 
     useEffect((): void => {
         if (!isLoading && !isAuthenticated) {
@@ -20,46 +16,23 @@ const DirectoryAdmin: () => JSX.Element = () => {
 
     return (
         <div className="w-full min-h-screen bg-background pt-12 pb-12">
-            <div className="flex justify-center">
-                <LocationDropdown
-                    onSelect={(value: string): void => {
-                        setSelectedLocation(value);
-                    }}
-                />
+            <h1 className="ml-12 mb-10 text-4xl font-bold text-[#122140]">
+                Directory Admin Settings
+            </h1>
+            <div className="flex items-start gap-6 px-10">
+                <div className="h-full">
+                    <ImportExportCard />
+                </div>
+                <div className="flex flex-col gap-4">
+                    <AlgoCard />
+
+                    <div className="flex flex-row gap-4 w-full">
+                            <AboutUsCard />
+                            <CreditsCard />
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div className="flex justify-center"></div>
-            <div className="w-full flex justify-center mt-12">
-                <DirectoryComponent location={selectedLocation} />
-            </div>
-            <div className="flex justify-center mt-12">
-                <RadioGroup>
-                    <RadioGroupItem
-                        value="Dijkstra"
-                        id="Dijkstra"
-                        onClick={(): void => {
-                            algoCont.setAlgo('Dijkstra');
-                        }}
-                    />
-                    <Label htmlFor="Dijkstra">Dijkstra</Label>
-                    <RadioGroupItem
-                        value="BFS"
-                        id="BFS"
-                        onClick={(): void => {
-                            algoCont.setAlgo('BFS');
-                        }}
-                    />
-                    <Label htmlFor="BFS">BFS</Label>
-                    <RadioGroupItem
-                        value="DFS"
-                        id="DFS"
-                        onClick={(): void => {
-                            algoCont.setAlgo('DFS');
-                        }}
-                    />
-                    <Label htmlFor="DFS">DFS</Label>
-                </RadioGroup>
-            </div>
-        </div>
     );
 };
 
