@@ -35,9 +35,9 @@ const ChestnutHill: () => JSX.Element = () => {
         <div className="flex flex-row min-h-screen w-full">
         <div className="bg-background flex flex-row p-4 gap-4">
             {/*//left side of screen with list of departments*/}
-            <div className="flex flex-col w-[20%] min-h-screen">
-                <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mt-26 mb-3">Departments</h2>
-                <ScrollArea className="bg-white border-3 border-primary p-4 flex justify-center mt-3 max-h-[80vh] overflow-auto">
+            <div className="flex flex-col pt-2 w-[20%] min-h-screen">
+                <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mb-3">Departments</h2>
+                <ScrollArea className="bg-white border-3 border-primary p-4 flex justify-center mt-3 max-h-screen overflow-auto">
                     <div className="flex flex-col gap-2">
                         {departments.map((dept: string) => (
                             <div
@@ -71,16 +71,11 @@ const ChestnutHill: () => JSX.Element = () => {
                         (
                         <div className="relative rounded-lg w-full">
                             <div className="p-6">
-                                <h1 className="text-5xl font-bold text-[#122140] -ml-45 mb-7">
-                                    Mass General Brigham Healthcare Center (Chestnut Hill)
-                                </h1>
                                 <img
                                     src="/chestnuthillPic.jpg"
                                     alt="Chestnut Hill"
                                     className="border-5 border-primary w-full h-auto object-cover mb-3"
                                 />
-                                <h2 className="font-bold text-primary text-3xl mt-7 mb-4">Visitor Information</h2>
-                                    <ChestnutHillLocationCard />
                             </div>
                         </div>
                         )}
