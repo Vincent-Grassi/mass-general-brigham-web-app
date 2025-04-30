@@ -82,6 +82,7 @@ export type InterpreterRow = {
     key: string;
     id: string;
     employeeName: string;
+    creatorID: string;
     roomNumber: string;
     department: string;
     hospital: string;
@@ -95,6 +96,7 @@ export type InterpreterRow = {
     maintenance?: Maintenance;
     medicalEquipmentDelivery?: MedicalEquipmentDelivery;
     assignee?: Employee;
+    assigneeID?: string;
     patientTransport?: PatientTransport;
     audioVisualRequest?: AudioVisualRequest;
 };
@@ -188,10 +190,15 @@ export const columns: ColumnDef<InterpreterRow>[] = [
         },
     },
     // employee name (pulls name from employee id)
-    {
+    /*{
         accessorKey: 'employeeName',
         header: 'Employee',
         cell: ({ row }) => row.getValue('employeeName'),
+    },*/
+    {
+        accessorKey: 'creatorID',
+        header: 'Employee ID',
+        cell: ({ row }) => row.getValue('creatorID'),
     },
     // room number
     {
@@ -256,6 +263,7 @@ export default function InterpreterDataTable() {
                     id: String(index),
                     key: String(item.id),
                     employeeName: item.creator?.firstName || 'Unknown',
+                    creatorID: item.creator?.id || 'No Employee ID',
                     roomNumber: String(item.roomNum),
                     department: item.department,
                     comments: item.comments,
@@ -271,6 +279,7 @@ export default function InterpreterDataTable() {
                     patientTransport: item.patientTransport,
                     audioVisualRequest: item.audioVisualRequest,
                     assignee: item.assignee,
+                    assigneeID: item.assigneeID ?? 'Not Assigned',
                 }));
                 setData(formatted);
             } catch (err) {
@@ -820,18 +829,15 @@ export default function InterpreterDataTable() {
                             onMouseLeave={handleClosePopup}
                         >
                             <Card className="w-[380px] shadow-lg rounded-md bg-white p-4 border-2 border-primary">
-                                <CardHeader className="text-center">
-                                    <CardTitle className="text-2xl font-semibold">
-                                        Request Information
-                                    </CardTitle>
-                                </CardHeader>
-                                <hr className="border-t-2 border-primary my-2" />
-
                                 {/* Shared Fields Section */}
-                                <CardContent className="space-y-4">
-                                    <div className="space-y-2">
+                                <CardContent className="space-y-4 py-0">
+                                    <CardContent className="text-2xl font-semibold text-center">
+                                        Request Information
+                                    </CardContent>
+                                    <hr className="border-t-2 border-primary my-2" />
+                                    <div className="space-y-2 py-0.5">
                                         <p className="font-medium text-lg">
-                                            <span>Employee:</span> {popupData.employeeName}
+                                            <span>Employee ID:</span> {popupData.creatorID}
                                         </p>
                                         <p className="font-medium text-lg">
                                             <span>Room:</span> {popupData.roomNumber}
