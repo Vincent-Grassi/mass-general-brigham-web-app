@@ -20,23 +20,19 @@ const DirectoryAdmin: () => JSX.Element = () => {
                 Directory Admin Settings
             </h1>
             <div className="flex items-start gap-6 px-10">
-                <div className="w-1/2 h-full">
+                <div className="h-full">
                     <ImportExportCard />
                 </div>
-                <div className="w-1/2 flex flex-col gap-4">
+                <div className="flex flex-col gap-4">
                     <AlgoCard />
 
-                    <div className="flex flex-col md:flex-row gap-4">
-                        <div className="w-full md:w-1/2">
+                    <div className="flex flex-row gap-4 w-full">
                             <AboutUsCard />
-                        </div>
-                        <div className="w-50 md:w-1/2">
                             <CreditsCard />
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
     );
 };
 

@@ -26,7 +26,7 @@ const AlgoCard: () => JSX.Element = () => {
     }, [isLoading, isAuthenticated, loginWithRedirect]);
 
     return (
-            <Card className="w-148 ml-5">
+            <Card className="ml-5">
                 <CardHeader>
                     <CardTitle>Pathfinding Algorithm Settings</CardTitle>
                     <CardDescription>
