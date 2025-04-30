@@ -17,7 +17,11 @@ import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
-    DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
@@ -76,9 +80,15 @@ import {
 import axios from 'axios';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import ProtectedRoute from './ProtectedRoutes.tsx';
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select.tsx';
-import {DateTimePicker} from "@/components/formPackage/DateTimePicker.tsx";
-import {format} from "date-fns";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select.tsx';
+import { DateTimePicker } from '@/components/formPackage/DateTimePicker.tsx';
+import { format } from 'date-fns';
 
 // fields to access for table
 export type InterpreterRow = {
@@ -205,19 +215,20 @@ export const columns: ColumnDef<InterpreterRow>[] = [
     },
     // room number
     {
-        accessorKey: 'roomNumber',
+        accessorKey: 'department',
         header: 'Location',
-        cell: ({ row }) => row.getValue('roomNumber'),
+        cell: ({ row }) => row.getValue('department'),
     },
     // time request should be fulfilled
     {
         accessorKey: 'requestTime',
         header: 'Request Time',
         cell: ({ row }) => {
-            const raw = row.getValue<Date>('requestTime')
+            const raw = row.getValue<Date>('requestTime');
             return format(raw, 'MM/dd/yyyy HH:mm');
         },
     },
+
     // status with ui badge functionality
     {
         header: 'Status',
@@ -855,7 +866,11 @@ export default function InterpreterDataTable() {
                                             <span>Department:</span> {popupData.department}
                                         </p>
                                         <p className="font-medium text-lg">
-                                            <span>Time:</span> {popupData.requestTime.toLocaleString()}
+                                            <span>Time: </span>
+                                            {format(
+                                                new Date(popupData.requestTime),
+                                                'MM/dd/yy HH:mm'
+                                            )}
                                         </p>
                                     </div>
 
@@ -1053,7 +1068,7 @@ export default function InterpreterDataTable() {
                                                         : new Date(editingRow.requestTime)
                                                 }
                                                 onChange={(newDate) =>
-                                                    setEditingRow(prev => ({
+                                                    setEditingRow((prev) => ({
                                                         ...prev!,
                                                         requestTime: newDate,
                                                     }))
@@ -1077,7 +1092,10 @@ export default function InterpreterDataTable() {
                                             <Select
                                                 value={editingRow.status}
                                                 onValueChange={(newPri) =>
-                                                    setEditingRow(prev => ({ ...prev!, status: newPri }))
+                                                    setEditingRow((prev) => ({
+                                                        ...prev!,
+                                                        status: newPri,
+                                                    }))
                                                 }
                                             >
                                                 <SelectTrigger className="border border-gray-300 rounded p-2">
@@ -1085,8 +1103,12 @@ export default function InterpreterDataTable() {
                                                 </SelectTrigger>
 
                                                 <SelectContent>
-                                                    <SelectItem value="Assigned">Assigned</SelectItem>
-                                                    <SelectItem value="Unassigned">Unassigned</SelectItem>
+                                                    <SelectItem value="Assigned">
+                                                        Assigned
+                                                    </SelectItem>
+                                                    <SelectItem value="Unassigned">
+                                                        Unassigned
+                                                    </SelectItem>
                                                     <SelectItem value="Working">Working</SelectItem>
                                                     <SelectItem value="Done">Done</SelectItem>
                                                 </SelectContent>
@@ -1097,7 +1119,10 @@ export default function InterpreterDataTable() {
                                             <Select
                                                 value={editingRow.priority}
                                                 onValueChange={(newPri) =>
-                                                    setEditingRow(prev => ({ ...prev!, priority: newPri }))
+                                                    setEditingRow((prev) => ({
+                                                        ...prev!,
+                                                        priority: newPri,
+                                                    }))
                                                 }
                                             >
                                                 <SelectTrigger className="border border-gray-300 rounded p-2">
@@ -1108,7 +1133,9 @@ export default function InterpreterDataTable() {
                                                     <SelectItem value="Low">Low</SelectItem>
                                                     <SelectItem value="Medium">Medium</SelectItem>
                                                     <SelectItem value="High">High</SelectItem>
-                                                    <SelectItem value="Emergency">Emergency</SelectItem>
+                                                    <SelectItem value="Emergency">
+                                                        Emergency
+                                                    </SelectItem>
                                                 </SelectContent>
                                             </Select>
                                         </div>
@@ -1374,10 +1401,12 @@ export default function InterpreterDataTable() {
                                 )}
                             </div>
                             <AlertDialogFooter>
-                                <AlertDialogCancel onClick={() => {
-                                    setShowEditDialog(false)
-                                    setRowSelection(false)
-                                }}>
+                                <AlertDialogCancel
+                                    onClick={() => {
+                                        setShowEditDialog(false);
+                                        setRowSelection(false);
+                                    }}
+                                >
                                     Cancel
                                 </AlertDialogCancel>
                                 <AlertDialogAction onClick={handleSaveEdit}>Save</AlertDialogAction>
