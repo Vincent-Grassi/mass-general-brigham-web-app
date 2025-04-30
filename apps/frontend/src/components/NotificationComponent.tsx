@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import NavBar from "@/components/NavBarComponent.tsx";
-import NavBarComponent from "@/components/NavBarComponent.tsx";
 
 const NotificationComponent: () => false | JSX.Element = () => {
     const [showBanner, setShowBanner] = useState(true);
@@ -10,9 +8,7 @@ const NotificationComponent: () => false | JSX.Element = () => {
         setShowBanner(false);
     };
 
-
     return (
-
         showBanner && (
             <div
                 style={{
