@@ -1,39 +1,46 @@
-import * as React from "react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import {InterpreterRow} from "@/components/ServiceRequestTable.tsx";
+"use client";
+import React from "react";
+import {
+    BarChart,
+    Bar,
+    Cell,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+} from "recharts";
 
+//prop fdrom chartsdisplay
+export type ChartData = { name: string; value: number };
 
-export default function StatusBarChart({ data }: { data: InterpreterRow[] }) {
-    const [chartData, setChartData] = React.useState<{ name: string, value: number }[]>([]);
+//color has to match badges on table
+const STATUS_COLORS: Record<string, string> = {
+    Unassigned: "#93c5fd",
+    Assigned:   "#60a5fa",
+    Working:    "#2563eb",
+    Done:       "#1e3a8a",
+};
 
-    // counts the processed data based off of status
-    React.useEffect(() => {
-        const statusCounts = data.reduce((acc: { [key: string]: number }, request: InterpreterRow) => {
-            acc[request.status] = (acc[request.status] || 0) + 1;
-            return acc;
-        }, {});
-
-        const chartData = [
-            { name: "Unassigned", value: statusCounts["Unassigned"] || 0 },
-            { name: "Assigned", value: statusCounts["Assigned"] || 0 },
-            { name: "Working", value: statusCounts["Working"] || 0 },
-            { name: "Done", value: statusCounts["Done"] || 0 },
-        ];
-
-        setChartData(chartData);
-    }, [data]);
-
+export default function StatusBarChart({ data }: { data: ChartData[] }) {
     return (
         <div>
             <h2>Status Breakdown</h2>
             <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={chartData}>
+                <BarChart data={data}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="name" />
-                    <YAxis />
+                    <YAxis allowDecimals={false} />
                     <Tooltip />
-                    <Legend />
-                    <Bar dataKey="value" fill="#8884d8" />
+                    <Bar dataKey="value">
+                        {data.map((entry) => (
+                            <Cell
+                                key={entry.name}
+                                fill={STATUS_COLORS[entry.name] ?? "#8884d8"}
+                            />
+                        ))}
+                    </Bar>
                 </BarChart>
             </ResponsiveContainer>
         </div>

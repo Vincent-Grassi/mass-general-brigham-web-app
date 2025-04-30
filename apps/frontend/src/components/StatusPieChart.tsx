@@ -9,9 +9,11 @@ import {
     ResponsiveContainer,
 } from "recharts";
 
-// the shape you’re actually passing in
+// prop being passed in charts display
 export type ChartData = { name: string; value: number };
 
+
+//matching these to shadcn tailwind colors because those are not accessible here
 const STATUS_COLORS: Record<string, string> = {
     Unassigned: "#93c5fd",
     Assigned:   "#60a5fa",

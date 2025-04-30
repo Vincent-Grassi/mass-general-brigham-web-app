@@ -1,40 +1,48 @@
-import * as React from "react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import {InterpreterRow} from "@/components/ServiceRequestTable.tsx";
+"use client";
+import React from "react";
+import {
+    BarChart,
+    Bar,
+    Cell,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+} from "recharts";
 
-export default function PriorityBarChart({ data }: { data: InterpreterRow[] }) {
-    const [chartData, setChartData] = React.useState<{ name: string, value: number }[]>([]);
+// make this resuble
+export type ChartData = { name: string; value: number };
+const PRIORITY_COLORS: Record<string, string> = {
+    Low:       "#22c55e",
+    Medium:    "#fbbf24",
+    High:      "#f97316",
+    Emergency: "#ef4444",
+};
 
-    // counts the processed data based off of prioirty
-    React.useEffect(() => {
-        const priorityCounts = data.reduce((acc: { [key: string]: number }, request: InterpreterRow) => {
-            acc[request.priority] = (acc[request.priority] || 0) + 1;
-            return acc;
-        }, {});
-
-        const chartData = [
-            { name: "Low", value: priorityCounts["Low"] || 0 },
-            { name: "Medium", value: priorityCounts["Medium"] || 0 },
-            { name: "High", value: priorityCounts["High"] || 0 },
-            { name: "Emergency", value: priorityCounts["Emergency"] || 0 },
-        ];
-
-        setChartData(chartData);
-    }, [data]);
-
+export default function PriorityBarChart({ data }: { data: ChartData[] }) {
     return (
         <div>
             <h2>Priority Breakdown</h2>
             <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={chartData}>
+                <BarChart data={data}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="name" />
-                    <YAxis />
+                    <YAxis allowDecimals={false} />
                     <Tooltip />
-                    <Legend />
-                    <Bar dataKey="value" fill="#8884d8" />
+
+                    <Bar dataKey="value">
+                        {data.map((entry) => (
+                            <Cell
+                                key={entry.name}
+                                fill={PRIORITY_COLORS[entry.name] ?? "#8884d8"}
+                            />
+                        ))}
+                    </Bar>
                 </BarChart>
             </ResponsiveContainer>
         </div>
     );
 }
+

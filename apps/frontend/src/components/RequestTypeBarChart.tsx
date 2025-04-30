@@ -1,46 +1,50 @@
-import * as React from "react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import {InterpreterRow} from "@/components/ServiceRequestTable.tsx";
+"use client";
+import React from "react";
+import {
+    BarChart,
+    Bar,
+    Cell,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+} from "recharts";
+
+//prop passed in from chartsdisplay
+export type ChartData = { name: string; value: number };
 
 
-export default function RequestTypeBarChart({ data }: { data: InterpreterRow[] }) {
-    const [chartData, setChartData] = React.useState<{ name: string, value: number }[]>([]);
+const REQUEST_TYPE_COLORS: Record<string, string> = {
+    "Language Interpreter": "#f97316",
+    Security:                  "#ef4444",
+    Sanitation:                "#22c55e",
+    Maintenance:               "#2563eb",
+};
 
-    // counts the processed data based off of req type
-    React.useEffect(() => {
-        const requestTypeCounts = data.reduce((acc: { [key: string]: number }, request: InterpreterRow) => {
-            const requestType = request.languageInterpreter ? "Language Interpreter" :
-                request.security ? "Security" :
-                    request.sanitation ? "Sanitation" :
-                        request.maintenance ? "Maintenance" : "Unknown";
-            acc[requestType] = (acc[requestType] || 0) + 1;
-            return acc;
-        }, {});
-
-        const chartData = [
-            { name: "Language Interpreter", value: requestTypeCounts["Language Interpreter"] || 0 },
-            { name: "Security", value: requestTypeCounts["Security"] || 0 },
-            { name: "Sanitation", value: requestTypeCounts["Sanitation"] || 0 },
-            { name: "Maintenance", value: requestTypeCounts["Maintenance"] || 0 },
-        ];
-
-        setChartData(chartData);
-    }, [data]);
-
+export default function RequestTypeBarChart({ data }: { data: ChartData[] }) {
     return (
         <div>
             <h2>Request Type Breakdown</h2>
             <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={chartData}>
+                <BarChart data={data}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="name" />
-                    <YAxis />
+                    <YAxis allowDecimals={false} />
                     <Tooltip />
-                    <Legend />
-                    <Bar dataKey="value" fill="#8884d8" />
+                    <Bar dataKey="value">
+                        {data.map((entry) => (
+                            <Cell
+                                key={entry.name}
+                                fill={REQUEST_TYPE_COLORS[entry.name] ?? "#8884d8"}
+                            />
+                        ))}
+                    </Bar>
                 </BarChart>
             </ResponsiveContainer>
         </div>
     );
 }
+
 
