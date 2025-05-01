@@ -123,7 +123,7 @@ export default function MapEditorPage({
 
     return isReady ? (
         <>
-            <Card className="absolute top-35 left-5 z-50 p-1 shadow-lg w-[350px]">
+            <Card className="absolute top-10 left-5 z-50 p-1 shadow-lg w-[350px]">
                 <CardContent>
                     <Label className="block w-full text-center p-4">Node Editor</Label>
                     <hr />
