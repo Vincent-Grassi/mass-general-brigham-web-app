@@ -48,7 +48,7 @@ const DirectoryInfo: () => JSX.Element = () => {
                     />
                     <div className="absolute inset-0 flex items-center justify-end pr-15 text-[#122140]">
                         <div className="max-w-md">
-                            <h1 className="text-4xl font-bold mb-4">Plan a Visit With Us</h1>
+                            <h1 className="text-5xl font-bold mb-4">Plan a Visit With Us</h1>
                             <p className="text-xl">
                                 Learn more about our hospital locations and services available to support you
                                 and your loved ones.
