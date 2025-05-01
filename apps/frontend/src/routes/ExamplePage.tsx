@@ -16,8 +16,8 @@ const ExamplePage: () => JSX.Element = () => {
                     Learn More About Our Locations
                 </h1>
             </div>
-            <div className="container mx-auto px-4 py-8">
-                <div className="flex flex-wrap justify-center gap-6">
+            <div className="mx-auto px-10 py-8">
+                <div className="grid grid-cols-4 grid-rows-1 gap-10 w-full">
                     <StaticChestnutDirCard />
                     <StaticFaulknerDirCard />
                     <StaticPatriotDirCard />
