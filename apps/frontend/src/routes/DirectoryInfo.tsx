@@ -38,70 +38,106 @@ const DirectoryInfo: () => JSX.Element = () => {
 
     return (
         <div className="flex flex-col min-h-screen w-full bg-background">
-            <div className="w-full">
-                <div className="flex">
-                    <div className="w-full flex flex-row">
-                        <div className="w-1/2 bg-secondary text-[#122140] flex flex-col justify-center px-12 py-10">
-                            <h1 className="text-4xl font-bold mb-6">Plan a Visit With Us</h1>
-                            <p className="text-lg">
-                                Learn more about our hospital locations, how to get here, and services available to support you
+                <div className="relative w-full py-10">
+                    <img
+                        src="/plan-a-visit-hero.png"
+                        alt="Nurse helping patient"
+                        className="w-full h-auto object-cover"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-end pr-30 text-[#122140]">
+                        <div className="max-w-md">
+                            <h1 className="text-4xl font-bold mb-4">Plan a Visit With Us</h1>
+                            <p className="text-xl">
+                                Learn more about our hospital locations and services available to support you
                                 and your loved ones.
                             </p>
                         </div>
-                        <div className="w-1/2">
+                    </div>
+                </div>
+
+            <div className="flex items-center justify-center">
+                <div className="bg-white p-10 shadow-md w-full mx-10 mb-10">
+                    <h2 className="text-3xl font-medium mb-8 text-center">Visitor Resources</h2>
+                    <div className="grid grid-cols-4 grid-rows-2 gap-10">
+                        <div>
                             <img
-                                src="/plan-a-visit-photo.png"
-                                alt="Friendly hospital staff assisting visitors"
-                                className="w-full h-full object-cover"
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
                             />
+                            <h2 className="font-bold text-center m-3">Parking</h2>
+                            <p>Mass General Hospital offers convenient parking garages and valet services for visitors and patients. Accessible parking spaces are available near main entrances. Be sure to check parking rates and validation options.</p>
+                    </div>
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Food & Dining</h2>
+                            <p>Enjoy a variety of on-site dining options, including cafeterias, coffee shops, and grab-and-go stations located throughout the hospital.</p>
+                        </div>
+
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Security</h2>
+                            <p>Your safety is our priority. Security officers are available 24/7 to assist visitors, monitor hospital grounds, and ensure a secure environment.</p>
+                        </div>
+
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Schedule an Appointment</h2>
+                            <p>Plan your visit by scheduling an appointment online or by phone.</p>
+                        </div>
+
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Retail Stores & Pharmacy</h2>
+                            <p>Visit our on-site pharmacy and gift shops for prescription pick-ups, wellness products, flowers, and gifts for loved ones.</p>
+                        </div>
+
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Accessibility Services</h2>
+                            <p>We are committed to providing accessible care. Wheelchairs are available at entrances, and elevators are equipped for accessibility. Please notify staff in advance if you need special assistance during your visit.</p>
+                        </div>
+
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Visitor Guidelines</h2>
+                            <p>Learn about our current visitor policies, including visiting hours, and patient room restrictions.</p>
+                        </div>
+
+                        <div>
+                            <img
+                                src="/plan-a-visit-hero.png"
+                                alt="Nurse helping patient"
+                                className="w-full h-auto object-cover"
+                            />
+                            <h2 className="font-bold text-center m-3">Transportation & Directions</h2>
+                            <p>Get detailed directions whether arriving by car, subway, bus, or rideshare. Shuttle services are available between some Mass General Brigham locations. Click below for maps and route planners.</p>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div className="flex flex-row flex-grow p-4 gap-4">
-                <div className="flex flex-col w-[20%]">
-                    <div className="p-2">
-                        <LocationDropdown
-                            onSelect={(value: string): void => {
-                                setSelectedLocation(value);
-                                setSelectedDepartment('');
-                            }}
-                        />
-                    </div>
-
-                    <h2 className="border-3 bg-primary border-accent text-xl text-center text-white p-3 mt-6 mb-3">
-                        Departments
-                    </h2>
-
-                    <ScrollArea className="bg-white border-3 border-primary p-2 rounded-lg overflow-auto max-h-[80vh]">
-                        <div className="flex flex-col gap-2 w-full">
-                            {departments.map((dept: string) => (
-                                <Button
-                                    key={dept}
-                                    variant="ghost"
-                                    className="hover:rounded-none text-sm w-full text-center whitespace-break-spaces py-2"
-                                    onClick={() => setSelectedDepartment(dept)}
-                                >
-                                    {dept}
-                                </Button>
-                            ))}
-                        </div>
-                    </ScrollArea>
-                </div>
-
-                <div className="flex flex-col w-full">
-                    {selectedLocation && selectedDepartment ? (
-                        <DefaultDirectoryPage
-                            location={selectedLocation}
-                            department={selectedDepartment}
-                        />
-                    ) : (
-                        <div
-                            className="w-full min-h-[400px] bg-background border flex items-center justify-center text-center text-gray-500">
-                            <p>Check out our different locations and their departments!</p>
-                        </div>
-                    )}
                 </div>
             </div>
         </div>
