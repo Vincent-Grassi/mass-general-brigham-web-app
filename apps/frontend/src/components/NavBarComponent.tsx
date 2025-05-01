@@ -34,6 +34,7 @@ const NavBar = () => {
     return (
         <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
             <div className="flex items-center justify-between w-full">
+                <div className="flex items-center justify-between">
                 {/* Logo */}
                 <div className="flex items-center justify-between">
                     <Link to="/">
@@ -184,7 +185,9 @@ const NavBar = () => {
                         </NavigationMenuList>
                     </NavigationMenu>
                 </div>
+                </div>
 
+                <div className="flex items-center justify-between">
                 <SearchBar />
 
                 {/* Auth Button */}
@@ -215,6 +218,7 @@ const NavBar = () => {
                         </Button>
                     )}
                 </div>
+            </div>
             </div>
         </nav>
     );
