@@ -46,7 +46,7 @@ const LoginPage = () => {
 
     return (
         <>
-            <div className="flex flex-col items-center bg-[#F2F2F2] pt-14 pb-5">
+            <div className="flex flex-col items-center bg-background">
                 <div
                     className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
                     style={{
