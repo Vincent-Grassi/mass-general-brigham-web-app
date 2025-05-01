@@ -3,7 +3,7 @@ import * as React from 'react';
 export function VisitorInfo() {
 
     return(
-        <div className="bg-white p-10 shadow-md w-ful mx-auto max-w-[1350px] mb-10 border-secondary border-5">
+        <div className="bg-white p-10 shadow-md w-ful mx-auto max-w-[1350px] mb-10 border-primary border-5">
             <h2 className="text-2xl font-semibold mb-10 text-center">Visitor Info</h2>
             <div className="grid grid-cols-4 grid-rows-2 gap-10">
                 <div>

@@ -11,7 +11,7 @@ export function LocationAccordion() {
     return(
         <>
         <h1 className="text-2xl font-semibold mb-6">Info on Our Hospital Locations</h1>
-        <div className="w-full mx-auto max-w-[1350px] bg-white border-5 border-secondary mb-10">
+        <div className="w-full mx-auto max-w-[1350px] bg-white border-5 border-primary mb-10">
             <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="Chestnut Hill">
                     <AccordionTrigger className="hover:bg-secondary rounded-none px-3">Chestnut Hill</AccordionTrigger>
