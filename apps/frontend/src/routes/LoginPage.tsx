@@ -44,9 +44,10 @@ const LoginPage = () => {
         navigate('/');
     }
 
+    // fix login page background
     return (
         <>
-            <div className="flex flex-col items-center bg-background">
+            <div className="flex flex-col items-center">
                 <div
                     className="w-full h-130 bg-cover bg-center relative shadow-lg flex justify-end items-center"
                     style={{
