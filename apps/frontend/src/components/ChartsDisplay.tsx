@@ -10,6 +10,7 @@ import {
     PatientTransport,
     AudioVisualRequest
 } from "@/components/formPackage/FormInterfaces.ts";
+import {Button} from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import StatusPieChart from "./StatusPieChart";
@@ -18,6 +19,7 @@ import RequestTypePieChart from "./RequestTypePieChart";
 import RequestTypeBarChart from "./RequestTypeBarChart";
 import PriorityPieChart from "./PriorityPieChart";
 import PriorityBarChart from "./PriorityBarChart";
+import {printElement} from "common/src/printElement"
 
 type Row = {
     status: string;
@@ -97,6 +99,10 @@ export default function ChartsDisplay() {
         }, {})
     ).map(([name, value]) => ({ name, value }));
 
+    const printStatistics = () => {
+        printElement('printable-statistics')
+    }
+
     return (
         <div className="p-8 bg-gray-100 min-h-screen flex-flex-col items-center">
             <h1 className="text-4xl font-bold text-center mb-6">Service Requests Statistics</h1>
@@ -107,7 +113,8 @@ export default function ChartsDisplay() {
                     <span className="font-medium">Bar</span>
                 </div>
 
-                <Tabs defaultValue="status">
+                <Button onClick={printStatistics}>Print</Button>
+                <Tabs id={'statistics-tab'} defaultValue="status">
                     <TabsList className="flex space-x-2 mb-4">
                         <TabsTrigger value="status" className="flex-1 py-2 text-center rounded-md hover:bg-gray-200 data-[state=active]:bg-primary data-[state=active]:text-white">
                             Status
@@ -119,7 +126,7 @@ export default function ChartsDisplay() {
                             Priority
                         </TabsTrigger>
                     </TabsList>
-
+                    <div id={'printable-statistics'}>
                     <TabsContent value="status">
                         <div className="w-full" style={{ aspectRatio: chartType === "pie" ? "1 / 1" : "2 / 1" }}>
                             {chartType === "pie" ? <StatusPieChart data={statusData} /> : <StatusBarChart data={statusData} />}
@@ -137,6 +144,7 @@ export default function ChartsDisplay() {
                             {chartType === "pie" ? <PriorityPieChart data={priorityData} /> : <PriorityBarChart data={priorityData} />}
                         </div>
                     </TabsContent>
+                    </div>
                 </Tabs>
             </div>
         </div>
