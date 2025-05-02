@@ -21,4 +21,5 @@ export const API_ROUTES = {
     AUTHENTICATOR: '/api/authenticator',
     CHECKJWT: '/api/checkJwt',
     ROOM: '/api/room',
+    CONVERSATIONS: '/api/conversations',
 };

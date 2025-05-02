@@ -9,6 +9,7 @@ import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs.ts';
 import patientTransportRouter from './routes/serviceReqTypes/patient-transport.ts';
 import audioVisualRouter from './routes/serviceReqTypes/audio-visual-reqs.ts';
+import conversationsRouter from './routes/conversations';
 import medicalEquipmentDelivery from './routes/serviceReqTypes/medical-equipment-delivery.ts';
 import maintenance from './routes/serviceReqTypes/maintenance.ts';
 import sanitation from './routes/serviceReqTypes/sanitation.ts';
@@ -114,6 +115,7 @@ app.use(API_ROUTES.GRAPH, graph);
 app.use(API_ROUTES.PATHFINDING, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
 //app.use(API_ROUTES.ROOM, room);
+app.use(API_ROUTES.CONVERSATIONS, conversationsRouter);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 

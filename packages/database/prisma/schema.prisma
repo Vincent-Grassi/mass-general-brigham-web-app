@@ -30,7 +30,7 @@ model Employee {
 }
 
 model ServiceReq {
-  id          Int       @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
   department  String
   roomNum     String
   requestTime DateTime
@@ -39,12 +39,11 @@ model ServiceReq {
   priority    String
   hospital    String
 
-  employeeID   String?
-  creator     Employee? @relation("Creator", fields: [employeeID], references: [id])
+  employeeID String?
+  creator    Employee? @relation("Creator", fields: [employeeID], references: [id])
 
-  assigneeID  String?
-  assignee    Employee? @relation("Assignee", fields: [assigneeID], references: [id])
-
+  assigneeID String?
+  assignee   Employee? @relation("Assignee", fields: [assigneeID], references: [id])
 
   audioVisualRequest AudioVisualRequest?
 
@@ -149,8 +148,18 @@ model Edges {
   @@id([originID, originBuilding, destinationID, destinationBuilding])
 }
 
-model Room{
-  id Int @id @default(autoincrement())
-  name String @unique
-  createdAt DateTime @default(now())
+model Messages {
+  body            String
+  sender          String
+  Conversations   Conversations @relation(fields: [conversationsId], references: [id])
+  conversationsId String
+  timeStamp       DateTime      @default(now())
+
+  @@id([timeStamp, sender])
+}
+
+model Conversations {
+  id      String     @id @default(cuid())
+  members String[]
+  message Messages[]
 }
