@@ -17,10 +17,7 @@ export function StatsCard({
     ...props
 }: React.ComponentProps<'div'> & StatsCardProps) {
     return (
-        <div
-            className={cn('bg-white rounded-lg shadow-md p-4 min-w-[350px]', className)}
-            {...props}
-        >
+        <div className={cn('bg-white shadow-md p-4 min-w-[350px]', className)} {...props}>
             <h2 className="text-xl font-semibold mt-2 mb-4 text-center">{statsTitle}</h2>
             <div
                 className="w-full flex-grow"
