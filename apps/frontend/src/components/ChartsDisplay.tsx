@@ -99,17 +99,17 @@ export default function ChartsDisplay() {
                 Service Requests Statistics
             </h1>
 
-            <div className="max-w-[1100px] mx-auto w-full">
-                <div className="flex justify-end mb-4 items-center space-x-3">
-                    <span className="font-medium">Pie</span>
+            <div className="mx-auto w-full">
+                <div className="flex justify-end mb-4 mr-15 items-center space-x-3">
+                    <span className="text-lg font-semibold">Pie</span>
                     <Switch
                         checked={chartType === 'bar'}
                         onCheckedChange={(v) => setChartType(v ? 'bar' : 'pie')}
                     />
-                    <span className="font-medium">Bar</span>
+                    <span className="text-lg font-semibold">Bar</span>
                 </div>
 
-                <div className="relative flex gap-8 justify-center">
+                <div className=" flex flex-wrap gap-8 justify-center">
                     <StatsCard
                         statsTitle="Status Breakdown"
                         statsType={chartType}
