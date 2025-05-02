@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button.tsx';
 import { useAlgoContext } from '@/components/contexts/context.ts';
 import AdminProtectedRoute from '@/components/AdminProtectedRoutes.tsx';
 import AlgoContextType from '@/components/contexts/context.ts';
+import AverageFeedbackCard from "@/components/AverageFeedbackCard.tsx";
 
 const DirectoryAdmin = () => {
     const [destination, setDestination] = useState<string>('');
@@ -79,8 +80,15 @@ const DirectoryAdmin = () => {
                     <div className="h-full">
                         <ImportExportCard />
                     </div>
-                    <div className="flex flex-col gap-4">
-                        <AlgoCard />
+                    <div className="flex flex-col gap-8">
+                        <div className="flex flex-row gap-4 w-full">
+                            <div className="w-2/3 h-full">
+                                <AlgoCard />
+                            </div>
+                            <div className="h-full">
+                                <AverageFeedbackCard/>
+                            </div>
+                        </div>
 
                         <div className="flex flex-row gap-4 w-full">
                             <AboutUsCard />

@@ -26,12 +26,23 @@ router.post('/', async function (req: Request, res: Response) {
     }
 });
 
-router.get('/', async (req: Request, res: Response) => {
+router.get('/', async function (req: Request, res: Response) {
     try {
-        const feedback = await PrismaClient.feedback.findMany();
-        res.status(200).json(feedback);
+        const ratings = await PrismaClient.feedback.findMany();
+
+        // average for page
+        const totalRatings = ratings.length;
+        const sumOfRatings = ratings.reduce((sum, rating) => sum + rating.rating, 0);
+        const averageRating = totalRatings > 0 ? sumOfRatings / totalRatings : 0;
+
+        console.log('Ratings fetched:', ratings);
+        res.json({
+            averageRating,
+            totalRatings,
+            ratings,
+        });
     } catch (err) {
-        console.error('Error getting feedback', err);
+        console.error('Error fetching ratings', err);
         res.sendStatus(400);
     }
 });
