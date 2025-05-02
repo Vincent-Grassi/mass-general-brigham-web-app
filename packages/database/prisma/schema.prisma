@@ -148,3 +148,9 @@ model Edges {
 
   @@id([originID, originBuilding, destinationID, destinationBuilding])
 }
+
+model Room{
+  id Int @id @default(autoincrement())
+  name String @unique
+  createdAt DateTime @default(now())
+}

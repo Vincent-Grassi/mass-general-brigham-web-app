@@ -74,6 +74,10 @@ app.get('/mapeditor', (req, res) => {
     res.send('Mapeditor Page');
 });
 
+app.get('/room', (req, res) => {
+    res.send('Room Page');
+});
+
 // Setup generic middlewear
 app.use(
     logger('dev', {
@@ -109,6 +113,7 @@ app.use(API_ROUTES.LANGUAGE_INTERPRETER, checkJwt, languageInterpreter);
 app.use(API_ROUTES.GRAPH, graph);
 app.use(API_ROUTES.PATHFINDING, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
+//app.use(API_ROUTES.ROOM, room);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
