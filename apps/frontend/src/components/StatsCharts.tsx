@@ -58,10 +58,12 @@ export function StatsPieChart({ chartData, chartTitle, chartCategory }: StatsCha
         requestType: REQUEST_TYPE_COLORS,
         priority: PRIORITY_COLORS,
     };
+
     const colors = COLOR_MAPS[chartCategory];
+
     return (
         <div>
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={350}>
                 <PieChart>
                     <Pie
                         data={chartData}
@@ -90,11 +92,12 @@ export function StatsBarChart({ chartData, chartTitle, chartCategory }: StatsCha
         requestType: REQUEST_TYPE_COLORS,
         priority: PRIORITY_COLORS,
     };
+
     const colors = COLOR_MAPS[chartCategory];
 
     return (
         <div>
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={350}>
                 <BarChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="name" />

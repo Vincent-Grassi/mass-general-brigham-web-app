@@ -95,7 +95,9 @@ export default function ChartsDisplay() {
 
     return (
         <div className="p-8 bg-gray-100 min-h-screen flex-flex-col items-center">
-            <h1 className="text-4xl font-bold text-center mb-6">Service Requests Statistics</h1>
+            <h1 className="text-4xl font-bold text-center mb-6 mt-3">
+                Service Requests Statistics
+            </h1>
 
             <div className="max-w-[1100px] mx-auto w-full">
                 <div className="flex justify-end mb-4 items-center space-x-3">
