@@ -61,7 +61,6 @@ export function StatsPieChart({ chartData, chartTitle, chartCategory }: StatsCha
     const colors = COLOR_MAPS[chartCategory];
     return (
         <div>
-            <h2>{chartTitle}</h2>
             <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
                     <Pie
@@ -95,7 +94,6 @@ export function StatsBarChart({ chartData, chartTitle, chartCategory }: StatsCha
 
     return (
         <div>
-            <h2>{chartTitle}</h2>
             <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" />
