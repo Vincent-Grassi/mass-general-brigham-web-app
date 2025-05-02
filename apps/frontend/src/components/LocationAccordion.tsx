@@ -17,21 +17,36 @@ export function LocationAccordion() {
                             Chestnut Hill
                         </AccordionTrigger>
                         <AccordionContent className="pl-3">
-                            <span className="font-bold">Address:</span>
-                            <br />
-                            850 Boylston St <br />
-                            Chestnut Hill, MA 02467 <br />
-                            <br />
-                            <span className="font-bold">Phone Number:</span> <br />
-                            (800) 294-9999 <br />
-                            <br />
-                            <span className="font-bold mb-5">Hours of Operation:</span> <br />
-                            Monday-Friday 8AM-5:30PM <br />
-                            Saturday-Sunday Closed <br />
-                            <br />
-                            <a href="/ChestnutHill" className="text-primary hover:underline">
-                                Learn More About Their Departments &gt;
-                            </a>
+                            <div className="flex flex-row items-center justify-between gap-4">
+                                <div className="flex-1">
+                                    <span className="font-bold">Address:</span>
+                                    <br />
+                                    850 Boylston St <br />
+                                    Chestnut Hill, MA 02467 <br />
+                                    <br />
+                                    <span className="font-bold">Phone Number:</span> <br />
+                                    (800) 294-9999 <br />
+                                    <br />
+                                    <span className="font-bold mb-5">Hours of Operation:</span>{' '}
+                                    <br />
+                                    Monday-Friday 8AM-5:30PM <br />
+                                    Saturday-Sunday Closed <br />
+                                    <br />
+                                    <a
+                                        href="/ChestnutHill"
+                                        className="text-primary hover:underline"
+                                    >
+                                        Learn More About Their Departments &gt;
+                                    </a>
+                                </div>
+                                <div className="w-48 h-32 flex-shrink-0">
+                                    <img
+                                        src="/chestnuthillPic.jpg"
+                                        alt="Chestnut Hill Hospital"
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="Patriot Place">
