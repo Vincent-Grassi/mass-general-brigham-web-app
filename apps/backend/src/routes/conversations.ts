@@ -27,4 +27,25 @@ router.get('/:userID', async (req, res) => {
     }
 });
 
+router.get('/messages/:conversationsID', async (req, res) => {
+    const conversationsID = req.params.conversationsID;
+
+    try {
+        const messages = await PrismaClient.messages.findMany({
+            where: {
+                conversationsId: conversationsID,
+            },
+            orderBy: { timeStamp: 'asc' },
+        });
+        res.json(messages);
+
+        if (!messages || messages.length === 0) {
+            res.status(404).json({ error: 'No messages found with this conversation ID' });
+        }
+    } catch (error) {
+        console.log(error);
+        res.status(404).json({ error: 'Could not find message info' });
+    }
+});
+
 export default router;
