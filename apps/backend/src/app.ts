@@ -23,6 +23,7 @@ import authenticator from './routes/authenticator.ts';
 import checkJwt from './routes/checkJwt.ts';
 import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
+import feedback from './routes/feedback.ts';
 const app: Express = express(); // Set up the backend
 const cors = require('cors');
 // Set up the backend
@@ -108,6 +109,7 @@ app.use(API_ROUTES.LANGUAGE_INTERPRETER, checkJwt, languageInterpreter);
 app.use(API_ROUTES.GRAPH, checkJwt, graph);
 app.use(API_ROUTES.PATHFINDING, checkJwt, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
+app.use(API_ROUTES.FEEDBACK, feedback);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
