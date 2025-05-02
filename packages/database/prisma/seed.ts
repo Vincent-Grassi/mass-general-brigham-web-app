@@ -2,17 +2,38 @@ import { PrismaClient } from 'database';
 const prismaClient = new PrismaClient();
 
 async function main() {
-
     await prismaClient.formConstructor.createMany({
         data: [
             {
-              formType: 'Test',
+                formType: 'Test',
                 formFields: [
-                    { type: 'input', name: 'description', label: 'Description' }
-                ]
-            }
+                    { type: 'input', name: 'description', label: 'Description' },
+                    { type: 'input', name: 'field', label: 'Field' },
+                    {
+                        type: 'radio',
+                        name: 'radio',
+                        label: 'Radio',
+                        options: [
+                            ['ham', 'Ham'],
+                            ['fm', 'fm'],
+                            ['am', 'AM'],
+                            ['high frequency', 'High Frequency'],
+                        ],
+                    },
+                    {
+                        type: 'checkbox',
+                        name: 'box for checking',
+                        label: 'Box For Checking',
+                    },
+                    {
+                        type: 'textarea',
+                        name: 'novel',
+                        label: 'Novel',
+                    },
+                ],
+            },
         ],
-            skipDuplicates: true,
+        skipDuplicates: true,
     });
 
     await prismaClient.employee.createMany({
