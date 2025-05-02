@@ -145,6 +145,12 @@ const NavBar = () => {
                                     >
                                         Audio/Visual
                                     </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/create-service-request')}
+                                    >
+                                        Create a Service Request!
+                                    </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 

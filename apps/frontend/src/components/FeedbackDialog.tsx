@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -7,7 +7,6 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-    DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,12 +17,17 @@ export function FeedbackDialog() {
     const [comments, setComments] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [isOpen, setIsOpen] = useState(true); // Dialog visibility state
+
+    useEffect(() => {
+        //auto open dialog
+        setIsOpen(true);
+    }, []);
 
     // visual to int
     const handleStarClick = (index: number) => {
         setRating(index + 1);
     };
-
 
     const handleCommentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setComments(e.target.value);
@@ -38,6 +42,7 @@ export function FeedbackDialog() {
             await axios.post('/api/feedback', { rating, comments });
             console.log('Rating and comments submitted:', rating, comments);
             setLoading(false);
+            setIsOpen(false);
         } catch (err) {
             console.error('Error submitting feedback', err);
             setLoading(false);
@@ -46,10 +51,7 @@ export function FeedbackDialog() {
     };
 
     return (
-        <Dialog>
-            <DialogTrigger asChild>
-                <Button variant="outline">Like our website?</Button>
-            </DialogTrigger>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                     <DialogTitle>Enjoying our application?</DialogTitle>
@@ -107,4 +109,5 @@ export function FeedbackDialog() {
         </Dialog>
     );
 }
+
 
