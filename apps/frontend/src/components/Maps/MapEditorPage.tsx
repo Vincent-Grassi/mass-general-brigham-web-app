@@ -141,7 +141,7 @@ export default function MapEditorPage({
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
-                    <div className="flex flex-row p-2 pb-2">
+                    <div className="flex flex-row justify-end p-2 pb-2">
                         <Label>Outside</Label>
                         <Switch
                             id="Outside"
@@ -160,9 +160,7 @@ export default function MapEditorPage({
                             value={type}
                             onChange={(e) => setType(e.target.value)}
                         />
-                        <div className="flex justify-end">
-                            <Button onClick={addNode}>Add/Update Node</Button>
-                        </div>
+                        <Button onClick={addNode}>Add/Update Node</Button>
                     </div>
                 </CardContent>
                 {/*<hr />*/}
@@ -175,15 +173,15 @@ export default function MapEditorPage({
                             value={deleteNodeID}
                             onChange={(e) => setDeleteNodeID(e.target.value)}
                         />
-                        <div className="flex justify-end">
-                            <Button onClick={deleteNode}>Delete Node</Button>
-                        </div>
+                        <Button onClick={deleteNode}>Delete Node</Button>
                     </div>
                 </CardContent>
                 {/*<hr />*/}
-                <Button className="m-3" onClick={save}>
-                    Save
-                </Button>
+                <div className="w-full flex justify-end">
+                    <Button className="text-base mb-4 w-20 h-10 mr-6" onClick={save}>
+                        Save
+                    </Button>
+                </div>
             </Card>
             <MapEditorContainer
                 overlayImage={overlayImage}
