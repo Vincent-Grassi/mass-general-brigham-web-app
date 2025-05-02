@@ -21,9 +21,10 @@ import MainCampus from './MainCampus';
 import Credits from './Credits';
 import { GoogleMapsProvider } from '@/components/GoogleMapsProvider';
 import StatisticsPage from '@/routes/StatisticsPage.tsx';
-import AudioVisualFormPage from "@/routes/AudioVisualFormPage.tsx";
-import TransportFormPage from "@/routes/TransportFormPage.tsx";
-import EquipmentFormPage from "@/routes/EquipmentFormPage.tsx";
+import AudioVisualFormPage from '@/routes/AudioVisualFormPage.tsx';
+import TransportFormPage from '@/routes/TransportFormPage.tsx';
+import EquipmentFormPage from '@/routes/EquipmentFormPage.tsx';
+import Chat from '@/routes/Chat.tsx';
 
 export interface PageRoute {
     path: string;
@@ -363,6 +364,20 @@ export const pageRoutes: PageRoute[] = [
         path: '/statistics',
         Page: StatisticsPage, //change
         Title: 'Statistics',
+        tags: [
+            'records',
+            'stats',
+            'statistics',
+            'graphs',
+            'pie charts',
+            'bar charts',
+            'data analysis',
+        ],
+    },
+    {
+        path: '/chat',
+        Page: Chat, //change
+        Title: 'Chat',
         tags: [
             'records',
             'stats',

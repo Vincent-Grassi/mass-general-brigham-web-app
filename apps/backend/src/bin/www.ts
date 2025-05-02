@@ -2,6 +2,7 @@ import app from '../app.ts';
 import http from 'http';
 import { AddressInfo } from 'net';
 import { createHttpTerminator } from 'http-terminator';
+import { Server as SocketIOServer } from 'socket.io';
 
 // Attempt a database connection
 console.info('Connecting to database...');
@@ -30,7 +31,29 @@ app.set('port', port);
 console.info('Starting server...');
 const server: http.Server = http.createServer(app);
 
-// Export the server, so that testing client can use it
+const io = new SocketIOServer(server, {
+    cors: {
+        origin: ['http://localhost:3000', 'https://d1c7tggz7ivl8h.cloudfront.net'],
+        methods: ['GET', 'POST'],
+        credentials: true,
+    },
+});
+
+io.on('connection', (socket) => {
+    console.log(`A user connected: ${socket.id}`);
+
+    socket.on('chat message', (msg: string) => {
+        console.log(`Received message: ${msg}`);
+        //Emit the message to all connected clients
+        io.emit('chat message', msg);
+    });
+
+    socket.on('disconnect', () => {
+        console.log(`User disconnected: ${socket.id}`);
+    });
+});
+
+//Export the server, so that testing client can use it
 export default server;
 
 // Setup graceful exit logic
