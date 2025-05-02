@@ -39,6 +39,9 @@ const io = new SocketIOServer(server, {
     },
 });
 
+const connectedUsers: Set<string> = new Set();
+var room = 1;
+
 io.on('connection', (socket) => {
     console.log(`A user connected: ${socket.id}`);
 
@@ -51,6 +54,22 @@ io.on('connection', (socket) => {
     socket.on('disconnect', () => {
         console.log(`User disconnected: ${socket.id}`);
     });
+
+    // Room Stuff
+    socket.on('join room', (roomName: string) => {
+        socket.join(roomName);
+        console.log(`${socket.id} joined room: ${roomName}`);
+    });
+
+    // Leave room
+    socket.on('leave room', (roomName: string) => {
+        socket.leave(roomName);
+        console.log(`${socket.id} left room: ${roomName}`);
+    });
+
+    // socket.on('chat message', (msg: { text: string; sender: string; room: string }) => {
+    //     io.to(msg.room).emit('chat message', msg);
+    // });
 });
 
 //Export the server, so that testing client can use it

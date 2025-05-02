@@ -25,6 +25,7 @@ import AudioVisualFormPage from '@/routes/AudioVisualFormPage.tsx';
 import TransportFormPage from '@/routes/TransportFormPage.tsx';
 import EquipmentFormPage from '@/routes/EquipmentFormPage.tsx';
 import Chat from '@/routes/Chat.tsx';
+import RoomManager from '@/routes/RoomManager.tsx';
 
 export interface PageRoute {
     path: string;
@@ -378,14 +379,12 @@ export const pageRoutes: PageRoute[] = [
         path: '/chat',
         Page: Chat, //change
         Title: 'Chat',
-        tags: [
-            'records',
-            'stats',
-            'statistics',
-            'graphs',
-            'pie charts',
-            'bar charts',
-            'data analysis',
-        ],
+        tags: [],
+    },
+    {
+        path: '/room-manager',
+        Page: RoomManager, //change
+        Title: 'Chat',
+        tags: [],
     },
 ];

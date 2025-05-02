@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { io, Socket } from 'socket.io-client';
+import socket from '../components/backend/socket.ts';
 import ProtectedRoute from '@/components/ProtectedRoutes.tsx';
-
-const socket: Socket = io('http://localhost:3001');
 
 const Chat: React.FC = () => {
     const [messages, setMessages] = useState<{ text: string; sender: string }[]>([]);
     const [input, setInput] = useState('');
-    const currentUser = socket.id; //Set your current user ID here
+    const [currentUser, setCurrentUser] = useState<string | undefined>('');
 
     useEffect(() => {
+        // Listen for incoming messages
         socket.on('chat message', (msg: { text: string; sender: string }) => {
-            setMessages((prev) => [
-                ...prev,
-                { text: msg.text, sender: msg.sender }, //Store sender as socket.id string
-            ]);
+            setMessages((prev) => [...prev, msg]);
         });
 
         return () => {
@@ -24,21 +20,36 @@ const Chat: React.FC = () => {
 
     const sendMessage = () => {
         if (input.trim()) {
-            socket.emit('chat message', { text: input, sender: currentUser }); //Send current user's socket.id with the message
+            socket.emit('chat message', {
+                text: input,
+                sender: currentUser,
+            });
             setInput('');
         }
     };
 
+    useEffect(() => {
+        // Set current user to socket id on connection
+        socket.on('connect', () => {
+            setCurrentUser(socket.id); // Set current user to the socket id
+        });
+
+        return () => {
+            socket.off('connect');
+        };
+    }, []);
+
     return (
         <ProtectedRoute>
             <div className="flex flex-col items-center max-w-xl mx-auto p-6 bg-gray-100 rounded-lg shadow-md">
-                <h2 className="text-2xl font-bold text-gray-700 mb-6">Chat</h2>
                 <div className="w-full h-64 overflow-y-scroll p-4 border border-gray-300 rounded-lg bg-gray-200 mb-6">
                     {messages.map((msg, idx) => (
                         <div
                             key={idx}
                             className={`p-2 mb-2 rounded-md text-gray-700 ${
-                                msg.sender === currentUser ? 'bg-blue-300' : 'bg-gray-300' // Compare sender's socket.id
+                                msg.sender === currentUser
+                                    ? 'bg-blue-300 self-end' // Current user message
+                                    : 'bg-gray-300 self-start' // Received message
                             }`}
                         >
                             {msg.text}
