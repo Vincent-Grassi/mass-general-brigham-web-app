@@ -1,5 +1,5 @@
-"use client";
-import React, { useState, useEffect } from "react";
+'use client';
+import React, { useState, useEffect } from 'react';
 import {
     fetchServiceReq,
     LanguageInterpreter,
@@ -8,16 +8,10 @@ import {
     Maintenance,
     MedicalEquipmentDelivery,
     PatientTransport,
-    AudioVisualRequest
-} from "@/components/formPackage/FormInterfaces.ts";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Switch } from "@/components/ui/switch";
-import StatusPieChart from "./StatusPieChart";
-import StatusBarChart from "./StatusBarChart";
-import RequestTypePieChart from "./RequestTypePieChart";
-import RequestTypeBarChart from "./RequestTypeBarChart";
-import PriorityPieChart from "./PriorityPieChart";
-import PriorityBarChart from "./PriorityBarChart";
+    AudioVisualRequest,
+} from '@/components/formPackage/FormInterfaces.ts';
+import { Switch } from '@/components/ui/switch';
+import { StatsCard } from '@/components/StatsCard.tsx';
 
 type Row = {
     status: string;
@@ -37,7 +31,7 @@ export default function ChartsDisplay() {
     const [rows, setRows] = useState<Row[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [chartType, setChartType] = useState<"pie" | "bar">("pie");
+    const [chartType, setChartType] = useState<'pie' | 'bar'>('pie');
 
     useEffect(() => {
         async function load() {
@@ -78,13 +72,15 @@ export default function ChartsDisplay() {
     // data for req type
     const typeData: ChartData[] = Object.entries(
         rows.reduce<Record<string, number>>((acc, r) => {
-            if (r.languageInterpreter) acc["Language Interpreter"] = (acc["Language Interpreter"] || 0) + 1;
-            if (r.security)           acc["Security"]               = (acc["Security"]               || 0) + 1;
-            if (r.sanitation)         acc["Sanitation"]             = (acc["Sanitation"]             || 0) + 1;
-            if (r.maintenance)        acc["Maintenance"]            = (acc["Maintenance"]            || 0) + 1;
-            if (r.medicalEquipmentDelivery)        acc["Medical Equipment Delivery"]            = (acc["Medical Equipment Delivery"]            || 0) + 1;
-            if (r.patientTransport)        acc["Patient Transport"]            = (acc["Patient Transport"]            || 0) + 1;
-            if (r.audioVisualRequest)        acc["Audio Visual"]            = (acc["Audio Visual"]            || 0) + 1;
+            if (r.languageInterpreter)
+                acc['Language Interpreter'] = (acc['Language Interpreter'] || 0) + 1;
+            if (r.security) acc['Security'] = (acc['Security'] || 0) + 1;
+            if (r.sanitation) acc['Sanitation'] = (acc['Sanitation'] || 0) + 1;
+            if (r.maintenance) acc['Maintenance'] = (acc['Maintenance'] || 0) + 1;
+            if (r.medicalEquipmentDelivery)
+                acc['Medical Equipment Delivery'] = (acc['Medical Equipment Delivery'] || 0) + 1;
+            if (r.patientTransport) acc['Patient Transport'] = (acc['Patient Transport'] || 0) + 1;
+            if (r.audioVisualRequest) acc['Audio Visual'] = (acc['Audio Visual'] || 0) + 1;
             return acc;
         }, {})
     ).map(([name, value]) => ({ name, value }));
@@ -100,49 +96,38 @@ export default function ChartsDisplay() {
     return (
         <div className="p-8 bg-gray-100 min-h-screen flex-flex-col items-center">
             <h1 className="text-4xl font-bold text-center mb-6">Service Requests Statistics</h1>
+
             <div className="max-w-3xl mx-auto w-full">
                 <div className="flex justify-end mb-4 items-center space-x-3">
                     <span className="font-medium">Pie</span>
-                    <Switch checked={chartType === "bar"} onCheckedChange={(v) => setChartType(v ? "bar" : "pie")} />
+                    <Switch
+                        checked={chartType === 'bar'}
+                        onCheckedChange={(v) => setChartType(v ? 'bar' : 'pie')}
+                    />
                     <span className="font-medium">Bar</span>
                 </div>
 
-                <Tabs defaultValue="status">
-                    <TabsList className="flex space-x-2 mb-4">
-                        <TabsTrigger value="status" className="flex-1 py-2 text-center rounded-md hover:bg-gray-200 data-[state=active]:bg-primary data-[state=active]:text-white">
-                            Status
-                        </TabsTrigger>
-                        <TabsTrigger value="requestType" className="flex-1 py-2 text-center rounded-md hover:bg-gray-200 data-[state=active]:bg-primary data-[state=active]:text-white">
-                            Request Type
-                        </TabsTrigger>
-                        <TabsTrigger value="priority" className="flex-1 py-2 text-center rounded-md hover:bg-gray-200 data-[state=active]:bg-primary data-[state=active]:text-white">
-                            Priority
-                        </TabsTrigger>
-                    </TabsList>
-
-                    <TabsContent value="status">
-                        <div className="w-full" style={{ aspectRatio: chartType === "pie" ? "1 / 1" : "2 / 1" }}>
-                            {chartType === "pie" ? <StatusPieChart data={statusData} /> : <StatusBarChart data={statusData} />}
-                        </div>
-                    </TabsContent>
-
-                    <TabsContent value="requestType">
-                        <div className="w-full" style={{ aspectRatio: chartType === "pie" ? "1 / 1" : "2 / 1" }}>
-                            {chartType === "pie" ? <RequestTypePieChart data={typeData} /> : <RequestTypeBarChart data={typeData} />}
-                        </div>
-                    </TabsContent>
-
-                    <TabsContent value="priority">
-                        <div className="w-full" style={{ aspectRatio: chartType === "pie" ? "1 / 1" : "2 / 1" }}>
-                            {chartType === "pie" ? <PriorityPieChart data={priorityData} /> : <PriorityBarChart data={priorityData} />}
-                        </div>
-                    </TabsContent>
-                </Tabs>
+                <div className="flex flex-wrap gap-6">
+                    <StatsCard
+                        statsTitle="Status Breakdown"
+                        statsType={chartType}
+                        statsData={statusData}
+                        statsCategory="status"
+                    />
+                    <StatsCard
+                        statsTitle="Request Type Breakdown"
+                        statsType={chartType}
+                        statsData={typeData}
+                        statsCategory="requestType"
+                    />
+                    <StatsCard
+                        statsTitle="Priority Breakdown"
+                        statsType={chartType}
+                        statsData={priorityData}
+                        statsCategory="priority"
+                    />
+                </div>
             </div>
         </div>
     );
 }
-
-
-
-
