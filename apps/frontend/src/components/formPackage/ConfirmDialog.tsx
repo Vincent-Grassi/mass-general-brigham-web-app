@@ -44,19 +44,6 @@ export function ConfirmDialog({
     selectedInterpreter,
 }: ConfirmDialogProps) {
     const navigate = useNavigate();
-    const [languageInterpreter, setLanguageInterpreter] = useState<LanguageInterpreter[]>([]);
-
-    useEffect(() => {
-        async function fetchLANG() {
-            try {
-                const res = await axios.get(API_ROUTES.LANGUAGE_INTERPRETER);
-                setLanguageInterpreter(res.data);
-            } catch (error) {
-                console.error('Error fetching PatientTransports:', error);
-            }
-        }
-        fetchLANG();
-    }, []);
 
     const renderDetails = () => {
         if (!selectedInterpreter) return <div>No data available</div>;

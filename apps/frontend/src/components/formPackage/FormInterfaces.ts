@@ -82,6 +82,36 @@ export interface LanguageInterpreter {
     language: string;
 }
 
+export interface FormConstructor {
+    formType: string;
+    extendedFormData: specificFieldType[];
+}
+
+export interface ServiceRequest {
+    id?: number;
+    department: string;
+    roomNum: string;
+    requestTime: Date;
+    comments?: string;
+    status: string;
+    priority: string;
+    hospital: string;
+    employeeID?: string;
+    assigneeID: string | null;
+    assignee?: Employee;
+    formType: string;
+    extendedFormData: JSON;
+}
+
+export interface specificFieldType {
+    type: string;
+    name: string;
+    label: string;
+    options?: [[string, string]];
+}
+
+
+
 /**
  * Function to fetch service requests from the backend
  * Sends a promise of interface ServiceReq

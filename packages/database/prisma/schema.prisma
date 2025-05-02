@@ -27,6 +27,8 @@ model Employee {
 
   createdServiceReqs  ServiceReq[] @relation("Creator")
   assignedServiceReqs ServiceReq[] @relation("Assignee")
+  createdServiceRequests  ServiceRequest[] @relation("Creator")
+  assignedServiceRequests ServiceRequest[] @relation("Assignee")
 }
 
 model ServiceReq {
@@ -147,4 +149,29 @@ model Edges {
   edgeLength          Float?
 
   @@id([originID, originBuilding, destinationID, destinationBuilding])
+}
+
+model ServiceRequest {
+  id          Int       @id @default(autoincrement())
+  department  String
+  roomNum     String
+  requestTime DateTime
+  comments    String?
+  status      String
+  priority    String
+  hospital    String
+  employeeID  String?
+  creator     Employee? @relation("Creator", fields: [employeeID], references: [id])
+
+  assigneeID String?
+  assignee   Employee? @relation("Assignee", fields: [assigneeID], references: [id])
+
+  formType String
+  extendedFormData Json
+}
+
+model FormConstructor {
+  id          Int       @id @default(autoincrement())
+  formType    String
+  formFields Json
 }

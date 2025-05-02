@@ -145,6 +145,12 @@ const NavBar = () => {
                                     >
                                         Audio/Visual
                                     </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/test-form')}
+                                    >
+                                        Test Form
+                                    </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 

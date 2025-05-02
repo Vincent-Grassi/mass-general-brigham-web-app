@@ -80,6 +80,7 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
 
     // Handles submitting the form
     const handleSubmit = (values: T) => {
+        console.log('🔔 FormBuilder.handleSubmit got values:', values);
         if (renderConfirmDialog) {
             setDialogue(values);
             setOpen(true);

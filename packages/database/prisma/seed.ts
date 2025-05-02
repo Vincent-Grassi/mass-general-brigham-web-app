@@ -2,6 +2,19 @@ import { PrismaClient } from 'database';
 const prismaClient = new PrismaClient();
 
 async function main() {
+
+    await prismaClient.formConstructor.createMany({
+        data: [
+            {
+              formType: 'Test',
+                formFields: [
+                    { type: 'input', name: 'description', label: 'Description' }
+                ]
+            }
+        ],
+            skipDuplicates: true,
+    });
+
     await prismaClient.employee.createMany({
         data: [
             {

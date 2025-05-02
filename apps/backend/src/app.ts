@@ -21,6 +21,8 @@ import pathfinding from './routes/pathfinding.ts';
 import mapeditor from './routes/mapeditor.ts';
 import authenticator from './routes/authenticator.ts';
 import checkJwt from './routes/checkJwt.ts';
+import formConstructor from './routes/form-constructor.ts';
+import serviceRequests from './routes/serviceReqTypes/service-requests.ts';
 import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
 const app: Express = express(); // Set up the backend
@@ -108,6 +110,8 @@ app.use(API_ROUTES.LANGUAGE_INTERPRETER, checkJwt, languageInterpreter);
 app.use(API_ROUTES.GRAPH, checkJwt, graph);
 app.use(API_ROUTES.PATHFINDING, checkJwt, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
+app.use(API_ROUTES.SERVICE_REQUEST, serviceRequests);
+app.use(API_ROUTES.FORM_CONSTRUCTOR, formConstructor);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
