@@ -31,8 +31,10 @@ const MapEditor: () => JSX.Element = () => {
                     </div>
                     {selectedLocation && config && (
                         <>
-                            <div className="absolute bottom-20 left-5 flex flex-col gap-2 p-2 z-10">
-                                <Button onClick={() => setInstructionsOpen(true)}>Instructions</Button>
+                            <div className="absolute bottom-28 left-5 flex flex-col gap-2 p-2 z-10">
+                                <Button onClick={() => setInstructionsOpen(true)}>
+                                    Instructions
+                                </Button>
                             </div>
                             <InstructionPopups
                                 open={instructionsOpen}

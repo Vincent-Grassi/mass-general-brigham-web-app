@@ -160,7 +160,9 @@ export default function MapEditorPage({
                             value={type}
                             onChange={(e) => setType(e.target.value)}
                         />
-                        <Button onClick={addNode}>Add/Update Node</Button>
+                        <div className="flex justify-end">
+                            <Button onClick={addNode}>Add/Update Node</Button>
+                        </div>
                     </div>
                 </CardContent>
                 {/*<hr />*/}
@@ -173,7 +175,9 @@ export default function MapEditorPage({
                             value={deleteNodeID}
                             onChange={(e) => setDeleteNodeID(e.target.value)}
                         />
-                        <Button onClick={deleteNode}>Delete Node</Button>
+                        <div className="flex justify-end">
+                            <Button onClick={deleteNode}>Delete Node</Button>
+                        </div>
                     </div>
                 </CardContent>
                 {/*<hr />*/}
