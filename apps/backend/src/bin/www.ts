@@ -40,16 +40,15 @@ const io = new SocketIOServer(server, {
 });
 
 const connectedUsers: Set<string> = new Set();
-var room = 1;
 
 io.on('connection', (socket) => {
     console.log(`A user connected: ${socket.id}`);
 
-    socket.on('chat message', (msg: string) => {
-        console.log(`Received message: ${msg}`);
-        //Emit the message to all connected clients
-        io.emit('chat message', msg);
-    });
+    // socket.on('chat message', (msg: string) => {
+    //     console.log(`Received message: ${msg}`);
+    //     //Emit the message to all connected clients
+    //     io.emit('chat message', msg);
+    // });
 
     socket.on('disconnect', () => {
         console.log(`User disconnected: ${socket.id}`);
@@ -67,9 +66,9 @@ io.on('connection', (socket) => {
         console.log(`${socket.id} left room: ${roomName}`);
     });
 
-    // socket.on('chat message', (msg: { text: string; sender: string; room: string }) => {
-    //     io.to(msg.room).emit('chat message', msg);
-    // });
+    socket.on('chat message', (msg: { text: string; sender: string; room: string }) => {
+        io.to(msg.room).emit('chat message', msg);
+    });
 });
 
 //Export the server, so that testing client can use it

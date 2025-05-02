@@ -1,24 +1,24 @@
-// RoomPage.tsx
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // For navigation
+import { useNavigate } from 'react-router-dom';
 import socket from '../components/backend/socket.ts';
 
 const RoomManager: React.FC = () => {
-    const [room, setRoom] = useState<string>(''); // Room state
-    const [newRoom, setNewRoom] = useState<string>(''); // New room creation state
-    const navigate = useNavigate(); // Use useNavigate for React Router v6+
+    const [room, setRoom] = useState<string>(''); //Room state
+    const [newRoom, setNewRoom] = useState<string>(''); //New room creation state
+    const navigate = useNavigate();
 
     const joinRoom = (roomName: string) => {
         if (roomName.trim()) {
-            socket.emit('join room', roomName); // Join the room
-            navigate('/chat'); // Navigate to chat page after joining
+            socket.emit('join room', roomName); //Join the room
+            navigate(`/chat?room=${roomName}`); //Navigate to chat page with room in URL
         }
     };
 
+    //This lowkey does the samething as joinRoom rn, will make it work later
     const createRoom = () => {
         if (newRoom.trim()) {
-            socket.emit('join room', newRoom); // Join the newly created room
-            navigate('/chat'); // Navigate to chat page after creating the room
+            socket.emit('join room', newRoom); //Join the newly created room
+            navigate(`/chat?room=${newRoom}`); //Navigate to chat page with room in URL
         }
     };
 

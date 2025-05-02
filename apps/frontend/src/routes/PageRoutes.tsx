@@ -384,7 +384,7 @@ export const pageRoutes: PageRoute[] = [
     {
         path: '/room-manager',
         Page: RoomManager, //change
-        Title: 'Chat',
+        Title: 'Chat Rooms',
         tags: [],
     },
 ];
