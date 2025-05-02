@@ -15,7 +15,6 @@ const MapEditor: () => JSX.Element = () => {
     // set config based on location and floor
     const config: MapConfigProps = mapConfigs[selectedLocation!]?.[floor];
 
-    // TODO: make instruction button relative to map editor card
     return (
         <AdminProtectedRoute>
             <>
