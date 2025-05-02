@@ -1,7 +1,7 @@
 import express, { Router, Request, Response } from 'express';
 import PrismaClient from '../bin/prisma-client';
 
-const router: Router = express.Router();
+const router = express.Router();
 
 router.get('/:userID', async (req, res) => {
     const senderID = req.params.userID;
@@ -16,8 +16,8 @@ router.get('/:userID', async (req, res) => {
 
         console.log(conversations);
 
-        if (conversations!) {
-            return res.status(404).json({ error: 'No conversations found with this user ID' });
+        if (!conversations || conversations.length === 0) {
+            res.status(404).json({ error: 'No conversations found with this user ID' });
         }
 
         res.json(conversations);

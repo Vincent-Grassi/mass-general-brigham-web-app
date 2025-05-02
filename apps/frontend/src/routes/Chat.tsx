@@ -45,7 +45,7 @@ const Chat: React.FC = () => {
         return () => {
             socket.off('connect');
         };
-    }, []);
+    }, [room]);
 
     const sendMessage = () => {
         if (input.trim() && room) {

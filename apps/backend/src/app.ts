@@ -75,8 +75,8 @@ app.get('/mapeditor', (req, res) => {
     res.send('Mapeditor Page');
 });
 
-app.get('/room', (req, res) => {
-    res.send('Room Page');
+app.get('/conversations', (req, res) => {
+    res.send('Conversations');
 });
 
 // Setup generic middlewear
