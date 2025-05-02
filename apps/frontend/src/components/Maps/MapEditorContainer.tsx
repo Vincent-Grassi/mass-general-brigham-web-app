@@ -133,6 +133,13 @@ export default function MapEditorContainer({
         if (!mapRef.current) return;
 
         const map = leaflet.map(mapRef.current).setView(center, 19);
+        map.zoomControl.setPosition('topright');
+
+        const zoomControlContainer = map.zoomControl.getContainer();
+        if (zoomControlContainer) {
+            zoomControlContainer.style.top = '35px';
+            zoomControlContainer.style.right = '180px';
+        }
 
         // leaflet
         //     .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
