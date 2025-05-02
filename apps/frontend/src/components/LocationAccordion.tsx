@@ -33,7 +33,7 @@ export function LocationAccordion() {
                                     Saturday-Sunday Closed <br />
                                     <br />
                                     <a
-                                        href="/ChestnutHill"
+                                        href="/chestnut-hill"
                                         className="text-primary hover:underline"
                                     >
                                         Learn More About Their Departments &gt;
@@ -59,7 +59,7 @@ export function LocationAccordion() {
                             Monday-Friday 8AM-5:00PM <br />
                             Saturday-Sunday Closed <br />
                             <br />
-                            <a href="/Patriot" className="text-primary text-base hover:underline">
+                            <a href="/patriot" className="text-primary text-base hover:underline">
                                 Learn More About Their Departments &gt;
                             </a>
                         </AccordionContent>
@@ -81,7 +81,7 @@ export function LocationAccordion() {
                             Monday-Friday 8AM-5:00PM <br />
                             Saturday-Sunday Closed <br />
                             <br />
-                            <a href="/Faulkner" className="text-primary hover:underline">
+                            <a href="/faulkner" className="text-primary hover:underline">
                                 Learn More About Their Departments &gt;
                             </a>
                         </AccordionContent>
@@ -103,7 +103,7 @@ export function LocationAccordion() {
                             Monday-Friday 8AM-5:30PM <br />
                             Saturday-Sunday Closed <br />
                             <br />
-                            <a href="/MainCampus" className="text-primary hover:underline">
+                            <a href="/main-campus" className="text-primary hover:underline">
                                 Learn More About Their Departments &gt;
                             </a>
                         </AccordionContent>

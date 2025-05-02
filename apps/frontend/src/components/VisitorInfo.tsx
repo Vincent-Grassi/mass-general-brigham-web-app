@@ -109,7 +109,7 @@ export function VisitorInfo() {
                         out our Navigation Page to help find your way to one of our locations.
                     </p>
                     <br />
-                    <a href="/ChestnutHill" className="text-primary hover:underline">
+                    <a href="/directory" className="text-primary hover:underline">
                         Go to Navigation Page &gt;
                     </a>
                 </div>
