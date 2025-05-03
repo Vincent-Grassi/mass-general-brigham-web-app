@@ -39,8 +39,6 @@ const io = new SocketIOServer(server, {
     },
 });
 
-const connectedUsers: Set<string> = new Set();
-
 io.on('connection', (socket) => {
     console.log(`A user connected: ${socket.id}`);
 
