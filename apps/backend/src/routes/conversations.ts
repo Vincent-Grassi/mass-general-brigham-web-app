@@ -40,10 +40,30 @@ router.get('/messages/:conversationsID', async (req, res) => {
         res.json(messages);
 
         if (!messages || messages.length === 0) {
-            res.status(404).json({ error: 'No messages found with this conversation ID' });
+            res.status(404);
+            //.json({ error: 'No messages found with this conversation ID' });
         }
     } catch (error) {
         console.log(error);
+        res.status(404);
+        //.json({ error: 'Could not find message info' });
+    }
+});
+
+router.post('/messages/create', async (req: Request, res: Response): Promise<void> => {
+    const message = req.body;
+    console.log(req.body);
+    try {
+        await PrismaClient.messages.create({
+            data: {
+                body: message.body,
+                sender: message.sender,
+                conversationsId: message.conversationsId,
+                timeStamp: message.timeStamp,
+            },
+        });
+        res.status(200);
+    } catch (error) {
         res.status(404).json({ error: 'Could not find message info' });
     }
 });
