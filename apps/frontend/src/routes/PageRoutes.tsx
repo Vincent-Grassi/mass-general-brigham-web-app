@@ -11,7 +11,7 @@ import SecurityFormPage from './SecurityFormPage';
 import SanitationFormPage from './SanitationFormPage';
 import LoginPage from './LoginPage';
 import MapEditor from './MapEditor';
-import ServiceRequestTable from '@/components/ServiceRequestTable';
+import ServiceRequestTable from '@/components/formPackage/ServiceRequestTableTest';
 import MaintenanceFormPage from '@/routes/MaintenanceFormPage';
 import AboutUs from './AboutUs';
 import ChestnutHill from './ChestnutHill';
