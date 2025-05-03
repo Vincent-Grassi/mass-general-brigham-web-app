@@ -52,7 +52,7 @@ router.get('/messages/:conversationsID', async (req, res) => {
 
 router.post('/messages/create', async (req: Request, res: Response): Promise<void> => {
     const message = req.body;
-    console.log(req.body);
+    //console.log(req.body);
     try {
         await PrismaClient.messages.create({
             data: {
@@ -62,8 +62,9 @@ router.post('/messages/create', async (req: Request, res: Response): Promise<voi
                 timeStamp: message.timeStamp,
             },
         });
-        res.status(200);
+        res.status(200).send({ message: 'Message created!' });
     } catch (error) {
+        console.log(error);
         res.status(404).json({ error: 'Could not find message info' });
     }
 });

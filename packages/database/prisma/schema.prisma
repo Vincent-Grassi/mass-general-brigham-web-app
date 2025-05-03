@@ -151,7 +151,7 @@ model Edges {
 model Messages {
   body            String
   sender          String
-  Conversations   Conversations @relation(fields: [conversationsId], references: [id])
+  conversations   Conversations @relation(fields: [conversationsId], references: [id])
   conversationsId String
   timeStamp       DateTime      @default(now())
 
