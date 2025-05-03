@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import socket from '../components/backend/socket.ts';
 import { useParams } from 'react-router-dom';
+import { CreateConversationButton } from '@/components/CreateConversationButton.tsx';
 
 const ChatRoom: React.FC = () => {
     const [messages, setMessages] = useState<string[]>([]);
@@ -35,6 +36,7 @@ const ChatRoom: React.FC = () => {
             </div>
             <input value={input} onChange={(e) => setInput(e.target.value)} />
             <button onClick={sendMessage}>Send</button>
+            <CreateConversationButton />
         </div>
     );
 };
