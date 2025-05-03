@@ -3,11 +3,14 @@ import React, { useEffect, useState } from 'react';
 import socket from '../components/backend/socket.ts';
 import { useParams } from 'react-router-dom';
 import { CreateConversationButton } from '@/components/CreateConversationButton.tsx';
+import { SendMessageButton } from '@/components/SendMessageButton.tsx';
+import { useAuth } from '@/components/AuthContext.tsx';
 
 const ChatRoom: React.FC = () => {
     const [messages, setMessages] = useState<string[]>([]);
     const [input, setInput] = useState('');
     const { conversationId } = useParams<{ conversationId: string }>();
+    const { email } = useAuth();
 
     useEffect(() => {
         socket.emit('join-conversation', conversationId);
@@ -34,8 +37,7 @@ const ChatRoom: React.FC = () => {
                     <p key={i}>{msg}</p>
                 ))}
             </div>
-            <input value={input} onChange={(e) => setInput(e.target.value)} />
-            <button onClick={sendMessage}>Send</button>
+            <SendMessageButton conversationId={conversationId!} senderId={email!} />
             <CreateConversationButton />
         </div>
     );

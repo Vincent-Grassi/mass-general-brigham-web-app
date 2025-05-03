@@ -1,0 +1,64 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import axios from 'axios';
+import { API_ROUTES } from 'common/src/constants.ts'; // Update if path differs
+
+interface SendMessageButtonProps {
+    conversationId: string;
+    senderId: string;
+}
+
+export function SendMessageButton({ conversationId, senderId }: SendMessageButtonProps) {
+    const [messageBody, setMessageBody] = useState('');
+    const [isSending, setIsSending] = useState(false);
+
+    const handleSendMessage = async () => {
+        if (!messageBody.trim()) return;
+
+        setIsSending(true);
+
+        const message = {
+            body: messageBody,
+            sender: senderId,
+            conversationsId: conversationId,
+            timeStamp: new Date().toISOString(),
+        };
+
+        try {
+            const response = await axios.post(
+                API_ROUTES.CONVERSATIONS + '/messages/create',
+                message
+            );
+            console.log(response.data.message);
+            setMessageBody(''); // Clear input after success
+        } catch (error) {
+            console.error('Failed to send message:', error);
+        } finally {
+            setIsSending(false);
+        }
+    };
+
+    return (
+        <form
+            onSubmit={(e) => {
+                e.preventDefault();
+                handleSendMessage();
+            }}
+            className="flex items-center space-x-2"
+        >
+            <Input
+                type="text"
+                placeholder="Type your message..."
+                value={messageBody}
+                onChange={(e) => setMessageBody(e.target.value)}
+                disabled={isSending}
+                className="flex-grow"
+                required
+            />
+            <Button type="submit" disabled={isSending || !messageBody.trim()}>
+                Send
+            </Button>
+        </form>
+    );
+}
