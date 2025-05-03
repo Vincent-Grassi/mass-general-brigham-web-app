@@ -151,6 +151,12 @@ const NavBar = () => {
                                     >
                                         Test Form
                                     </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/ui-created-form')}
+                                    >
+                                        Create Form Stuff through ui
+                                    </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 

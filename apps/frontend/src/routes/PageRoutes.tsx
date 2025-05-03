@@ -25,6 +25,7 @@ import AudioVisualFormPage from "@/routes/AudioVisualFormPage.tsx";
 import TransportFormPage from "@/routes/TransportFormPage.tsx";
 import EquipmentFormPage from "@/routes/EquipmentFormPage.tsx";
 import TestFormPage from "@/routes/TestForm.tsx";
+import CreateFormPage from "@/routes/CreateFormPage.tsx";
 
 export interface PageRoute {
     path: string;
@@ -358,6 +359,25 @@ export const pageRoutes: PageRoute[] = [
         path: '/test-form',
         Page: TestFormPage, //change
         Title: 'Test Form Page',
+        tags: [
+            'audio visual requests',
+            'interpreters',
+            'blind',
+            'deaf',
+            'asl',
+            'sign language',
+            'assistance',
+            'services',
+            'request form',
+            'employee request',
+            'submit',
+            'submission',
+        ],
+    },
+    {
+        path: '/ui-created-form',
+        Page: CreateFormPage,
+        Title: 'Create Form Page',
         tags: [
             'audio visual requests',
             'interpreters',
