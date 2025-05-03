@@ -81,12 +81,12 @@ const DirectoryAdmin = () => {
                         <ImportExportCard />
                     {/* </div> */}
                     <div className="flex flex-col gap-4">
-                        <div className="flex flex-row gap-4 ">
+                        <div className="flex flex-row gap-4 justify-center">
                                 <AlgoCard />
                                 <AverageFeedbackCard/>
                         </div>
 
-                        <div className="flex flex-row gap-4">
+                        <div className="flex flex-row gap-4 justify-center">
                             <AboutUsCard />
                             <CreditsCard />
                         </div>
