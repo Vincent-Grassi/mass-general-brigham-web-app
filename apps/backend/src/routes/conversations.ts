@@ -3,6 +3,7 @@ import PrismaClient from '../bin/prisma-client';
 
 const router = express.Router();
 
+//get conversations which contains the user as a member, given their userID
 router.get('/:userID', async (req, res) => {
     const senderID = req.params.userID;
     try {
@@ -27,6 +28,7 @@ router.get('/:userID', async (req, res) => {
     }
 });
 
+//create new conversation, just need to give a list of members
 router.post('/create', async (req, res) => {
     const conversation = req.body;
 
@@ -43,6 +45,7 @@ router.post('/create', async (req, res) => {
     }
 });
 
+//get all messages from a conversation given a certain conversationId
 router.get('/messages/:conversationsID', async (req, res) => {
     const conversationsID = req.params.conversationsID;
 
@@ -66,6 +69,7 @@ router.get('/messages/:conversationsID', async (req, res) => {
     }
 });
 
+//create a message
 router.post('/messages/create', async (req: Request, res: Response): Promise<void> => {
     const message = req.body;
     //console.log(req.body);
