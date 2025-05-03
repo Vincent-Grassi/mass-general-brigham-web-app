@@ -24,6 +24,7 @@ import StatisticsPage from '@/routes/StatisticsPage.tsx';
 import AudioVisualFormPage from "@/routes/AudioVisualFormPage.tsx";
 import TransportFormPage from "@/routes/TransportFormPage.tsx";
 import EquipmentFormPage from "@/routes/EquipmentFormPage.tsx";
+import CreateFormPage from "@/routes/CreateFormPage.tsx";
 
 export interface PageRoute {
     path: string;
@@ -371,6 +372,20 @@ export const pageRoutes: PageRoute[] = [
             'pie charts',
             'bar charts',
             'data analysis',
+        ],
+    },
+    {
+        path: '/create-service-request',
+        Page: CreateFormPage, //change
+        Title: 'Create Service Request',
+        tags: [
+            'admin',
+            'builder',
+            'forms',
+            'service request',
+            'add',
+            'create',
+            'requests',
         ],
     },
 ];
