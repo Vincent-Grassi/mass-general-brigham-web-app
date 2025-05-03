@@ -11,17 +11,19 @@ import {
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { EmployeeDropDown } from '@/components/formPackage/EmployeeDropDown';
+import { useAuth } from '@/components/AuthContext.tsx';
 
 export function CreateConversationButton() {
     const [isOpen, setIsOpen] = useState(false);
     const [member, setMember] = useState<string | null>(null);
+    const { email } = useAuth();
 
     const handleCreateConversation = async () => {
         console.log('Creating conversation with member:', member);
 
         try {
             const response = await axios.post(API_ROUTES.CONVERSATIONS + '/create', {
-                members: member ? [member] : [],
+                members: member ? [email, member] : [],
             });
 
             console.log('Conversation created:', response.data.message);

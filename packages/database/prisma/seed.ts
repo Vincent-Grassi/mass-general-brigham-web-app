@@ -4586,7 +4586,11 @@ async function main() {
             },
             {
                 id: 'conv2',
-                members: ['charlie', 'dave'],
+                members: ['charlie', 'dave', 'admind25a@gmail.com'],
+            },
+            {
+                id: 'conv3',
+                members: ['Joe', 'Bill', 'admind25a@gmail.com'],
             },
         ],
     });

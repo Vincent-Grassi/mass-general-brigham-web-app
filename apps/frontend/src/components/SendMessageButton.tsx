@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts'; // Update if path differs
+import socket from '../components/backend/socket.ts';
 
 interface SendMessageButtonProps {
     conversationId: string;
@@ -32,6 +33,10 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             );
             console.log(response.data.message);
             setMessageBody(''); // Clear input after success
+            socket.emit('send-message', {
+                conversationId,
+                message,
+            });
         } catch (error) {
             console.error('Failed to send message:', error);
         } finally {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
+import { useAuth } from '@/components/AuthContext.tsx';
 
 interface Message {
     sender: string;
@@ -16,6 +17,7 @@ export function MessageList({ conversationId }: MessageListProps) {
     const [messages, setMessages] = useState<Message[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const { email } = useAuth();
 
     useEffect(() => {
         const fetchMessages = async () => {
@@ -48,18 +50,44 @@ export function MessageList({ conversationId }: MessageListProps) {
     if (error) return <div>{error}</div>;
 
     return (
-        <div className="message-list">
+        <div className="message-list space-y-2 px-4 py-2">
             {messages.length === 0 ? (
                 <p>No messages in this conversation.</p>
             ) : (
-                messages.map((message, index) => (
-                    <div key={index} className="message">
-                        <p>
-                            <strong>{message.sender}</strong>: {message.body}
-                        </p>
-                        <span>{new Date(message.timeStamp).toLocaleString()}</span>
-                    </div>
-                ))
+                messages.map((message, index) => {
+                    const isOwnMessage = message.sender === email;
+                    return (
+                        <div
+                            key={index}
+                            className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}
+                        >
+                            <div
+                                className={`max-w-xs px-4 py-2 rounded-lg shadow ${
+                                    isOwnMessage
+                                        ? 'bg-primary text-white'
+                                        : 'bg-gray-200 text-black'
+                                }`}
+                            >
+                                <p className="text-sm">{message.body}</p>
+                                <span
+                                    className={`text-xs block mt-1 text-right ${
+                                        isOwnMessage ? 'text-blue-200' : 'text-gray-600'
+                                    }`}
+                                >
+                                    {isOwnMessage ? 'You • ' : `${message.sender} • `}
+                                    {new Date(message.timeStamp).toLocaleString(undefined, {
+                                        month: '2-digit',
+                                        day: '2-digit',
+                                        year: '2-digit',
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        hour12: true,
+                                    })}
+                                </span>
+                            </div>
+                        </div>
+                    );
+                })
             )}
         </div>
     );
