@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom';
 import { CreateConversationButton } from '@/components/CreateConversationButton.tsx';
 import { SendMessageButton } from '@/components/SendMessageButton.tsx';
 import { useAuth } from '@/components/AuthContext.tsx';
+import { MessageList } from '@/components/MessageList.tsx';
 
 const ChatRoom: React.FC = () => {
     const [messages, setMessages] = useState<string[]>([]);
@@ -32,11 +33,7 @@ const ChatRoom: React.FC = () => {
     return (
         <div>
             <h2>Conversation: {conversationId}</h2>
-            <div>
-                {messages.map((msg, i) => (
-                    <p key={i}>{msg}</p>
-                ))}
-            </div>
+            <MessageList conversationId={conversationId!} />
             <SendMessageButton conversationId={conversationId!} senderId={email!} />
             <CreateConversationButton />
         </div>
