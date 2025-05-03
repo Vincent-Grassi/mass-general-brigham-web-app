@@ -27,6 +27,22 @@ router.get('/:userID', async (req, res) => {
     }
 });
 
+router.post('/create', async (req, res) => {
+    const conversation = req.body;
+
+    try {
+        await PrismaClient.conversations.create({
+            data: {
+                members: conversation.members,
+            },
+        });
+        res.status(200).send({ message: 'Conversation created!' });
+    } catch (error) {
+        console.log(error);
+        res.status(400).json({ error: 'Could not create conversation info' });
+    }
+});
+
 router.get('/messages/:conversationsID', async (req, res) => {
     const conversationsID = req.params.conversationsID;
 
