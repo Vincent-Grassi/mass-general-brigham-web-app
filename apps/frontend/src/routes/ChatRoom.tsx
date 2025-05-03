@@ -7,6 +7,32 @@ import { SendMessageButton } from '@/components/SendMessageButton.tsx';
 import { useAuth } from '@/components/AuthContext.tsx';
 import { MessageList } from '@/components/MessageList.tsx';
 import { ConversationList } from '@/components/ConversationList.tsx';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupAction,
+    SidebarGroupContent,
+    SidebarGroupLabel,
+    SidebarHeader,
+    SidebarInput,
+    SidebarInset,
+    SidebarMenu,
+    SidebarMenuAction,
+    SidebarMenuBadge,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarMenuSkeleton,
+    SidebarMenuSub,
+    SidebarMenuSubButton,
+    SidebarMenuSubItem,
+    SidebarProvider,
+    SidebarRail,
+    SidebarSeparator,
+    SidebarTrigger,
+    useSidebar,
+} from '@/components/ui/sidebar.tsx';
 
 interface Message {
     body: string;
@@ -39,17 +65,71 @@ const ChatRoom: React.FC = () => {
     };
 
     return (
-        <div>
-            <h2>Conversation: {conversationId}</h2>
-            <MessageList conversationId={conversationId!} />
-            <div>
-                {messages.map((msg, idx) => (
-                    <div key={idx}>{typeof msg === 'string' ? msg : msg.body}</div>
-                ))}
+        <div className="flex">
+            <SidebarProvider>
+                <Sidebar className="w-64 h-screen bg-gray-800 text-white">
+                    <SidebarHeader>
+                        <h2 className="text-xl text-black">Chat Sidebar</h2>
+                    </SidebarHeader>
+                    <SidebarContent className="text-black">
+                        <SidebarMenu>
+                            <SidebarMenuItem className="text-black">Conversations</SidebarMenuItem>
+                        </SidebarMenu>
+                        <ConversationList />
+                    </SidebarContent>
+                    <SidebarFooter>
+                        <CreateConversationButton />
+                    </SidebarFooter>
+                </Sidebar>
+            </SidebarProvider>
+
+            <div className="item-center">
+                <h2 className="text-center font-bold">Conversation: {conversationId}</h2>
+                <MessageList conversationId={conversationId!} />
+
+                <div className="message-list space-y-2 px-4 py-2">
+                    {messages.length === 0 ? (
+                        <p></p>
+                    ) : (
+                        messages.map((msg, index) => {
+                            const isOwnMessage = msg.sender === email;
+                            return (
+                                <div
+                                    key={index}
+                                    className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}
+                                >
+                                    <div
+                                        className={`max-w-xs px-4 py-2 rounded-lg shadow ${
+                                            isOwnMessage
+                                                ? 'bg-primary text-white'
+                                                : 'bg-gray-200 text-black'
+                                        }`}
+                                    >
+                                        <p className="text-sm">{msg.body}</p>
+                                        <span
+                                            className={`text-xs block mt-1 text-right ${
+                                                isOwnMessage ? 'text-blue-200' : 'text-gray-600'
+                                            }`}
+                                        >
+                                            {isOwnMessage ? 'You • ' : `${msg.sender} • `}
+                                            {new Date(msg.timeStamp).toLocaleString(undefined, {
+                                                month: '2-digit',
+                                                day: '2-digit',
+                                                year: '2-digit',
+                                                hour: '2-digit',
+                                                minute: '2-digit',
+                                                hour12: true,
+                                            })}
+                                        </span>
+                                    </div>
+                                </div>
+                            );
+                        })
+                    )}
+                </div>
+
+                <SendMessageButton conversationId={conversationId!} senderId={email!} />
             </div>
-            <SendMessageButton conversationId={conversationId!} senderId={email!} />
-            <CreateConversationButton />
-            <ConversationList />
         </div>
     );
 };
