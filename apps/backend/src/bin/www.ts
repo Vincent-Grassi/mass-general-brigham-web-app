@@ -42,30 +42,21 @@ const io = new SocketIOServer(server, {
 io.on('connection', (socket) => {
     console.log(`A user connected: ${socket.id}`);
 
-    // socket.on('chat message', (msg: string) => {
-    //     console.log(`Received message: ${msg}`);
-    //     //Emit the message to all connected clients
-    //     io.emit('chat message', msg);
-    // });
+    socket.on('join-conversation', (conversationId) => {
+        socket.join(conversationId);
+        console.log(`User ${socket.id} joined conversation ${conversationId}`);
+    });
+
+    socket.on('send-message', async ({ conversationId, message }) => {
+        try {
+            io.to(conversationId).emit('receive-message', message);
+        } catch (err) {
+            console.error('Failed to emit message:', err);
+        }
+    });
 
     socket.on('disconnect', () => {
         console.log(`User disconnected: ${socket.id}`);
-    });
-
-    // Room Stuff
-    socket.on('join room', (roomName: string) => {
-        socket.join(roomName);
-        console.log(`${socket.id} joined room: ${roomName}`);
-    });
-
-    // Leave room
-    socket.on('leave room', (roomName: string) => {
-        socket.leave(roomName);
-        console.log(`${socket.id} left room: ${roomName}`);
-    });
-
-    socket.on('chat message', (msg: { text: string; sender: string; room: string }) => {
-        io.to(msg.room).emit('chat message', msg);
     });
 });
 
