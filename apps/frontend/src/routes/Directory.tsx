@@ -189,7 +189,7 @@ const Directory = () => {
                                 )}
 
                                 <Card className="border-3 border-accent mt-2 pb-3 pt-3">
-                                    <CardContent className="flex justify-between items-center w-full">
+                                    <CardContent className="flex justify-between items-center w-full space-x-2">
                                         <div
                                             className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                                             ${travelMode === 'WALKING' ? 'bg-[#033F73]' : ''}`}
@@ -230,14 +230,14 @@ const Directory = () => {
                                 </Card>
                                 <div className="pt-4">
                                     {showGoogleMap ? (
-                                        <Card className="border-3 border-accent bg-primary">
-                                            <CardContent className="flex flex-col w-[280px] t-0 p-0">
+                                        <Card className="border-3 pb-0 border-accent bg-primary">
+                                            <CardContent className="flex flex-col t-0 p-0">
                                                 <h2 className="text-lg text-card align-left px-6">
                                                     Directions
                                                 </h2>
                                                 <br />
                                                 <span className="block w-full h-[3px] bg-accent align-center"></span>
-                                                <ScrollArea className="h-[230px] w-full bg-card">
+                                                <ScrollArea className="min-h-[230px] w-full bg-card">
                                                     <div id="directionsPanel" className=""></div>
                                                 </ScrollArea>
                                             </CardContent>
