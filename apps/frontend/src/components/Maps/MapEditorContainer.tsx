@@ -137,8 +137,8 @@ export default function MapEditorContainer({
 
         const zoomControlContainer = map.zoomControl.getContainer();
         if (zoomControlContainer) {
-            zoomControlContainer.style.top = '35px';
-            zoomControlContainer.style.right = '1010px';
+            zoomControlContainer.style.top = '110px';
+            zoomControlContainer.style.right = '10px';
         }
 
         // leaflet
