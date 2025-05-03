@@ -50,6 +50,7 @@ const ChatRoom: React.FC = () => {
     useEffect(() => {
         socket.emit('join-conversation', conversationId);
 
+        //get Message and add it
         socket.on('receive-message', (message: Message) => {
             setMessages((prev) => [...prev, message]);
         });
@@ -58,11 +59,6 @@ const ChatRoom: React.FC = () => {
             socket.off('receive-message');
         };
     }, [conversationId]);
-
-    const sendMessage = () => {
-        socket.emit('send-message', { conversationId, message: input });
-        setInput('');
-    };
 
     return (
         <div className="flex">

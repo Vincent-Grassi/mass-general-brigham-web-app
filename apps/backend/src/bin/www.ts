@@ -42,11 +42,13 @@ const io = new SocketIOServer(server, {
 io.on('connection', (socket) => {
     console.log(`A user connected: ${socket.id}`);
 
+    //joining a room
     socket.on('join-conversation', (conversationId) => {
         socket.join(conversationId);
         console.log(`User ${socket.id} joined conversation ${conversationId}`);
     });
 
+    //send a message
     socket.on('send-message', async ({ conversationId, message }) => {
         try {
             io.to(conversationId).emit('receive-message', message);
