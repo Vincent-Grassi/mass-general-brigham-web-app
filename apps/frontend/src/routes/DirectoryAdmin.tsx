@@ -73,24 +73,20 @@ const DirectoryAdmin = () => {
     return (
         <AdminProtectedRoute>
             <div className="w-full min-h-screen bg-background pt-12 pb-12">
-                <h1 className="ml-12 mb-10 text-4xl font-bold text-[#122140]">
+                <h1 className="mb-10  mx-10 text-4xl font-bold text-[#122140]">
                     Directory Admin Settings
                 </h1>
-                <div className="flex items-start gap-6 px-10">
-                    <div className="h-full">
+                <div className="flex gap-6 px-10 justify-center">
+                    {/* <div className="h-full"> */}
                         <ImportExportCard />
-                    </div>
-                    <div className="flex flex-col gap-8">
-                        <div className="flex flex-row gap-4 w-full">
-                            <div className="w-2/3 h-full">
+                    {/* </div> */}
+                    <div className="flex flex-col gap-4">
+                        <div className="flex flex-row gap-4 ">
                                 <AlgoCard />
-                            </div>
-                            <div className="h-full">
                                 <AverageFeedbackCard/>
-                            </div>
                         </div>
 
-                        <div className="flex flex-row gap-4 w-full">
+                        <div className="flex flex-row gap-4">
                             <AboutUsCard />
                             <CreditsCard />
                         </div>

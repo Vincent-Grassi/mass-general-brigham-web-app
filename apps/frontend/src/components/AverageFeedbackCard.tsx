@@ -38,16 +38,16 @@ const AverageFeedbackCard: () => JSX.Element = () => {
     }, []);
 
     return (
-        <Card className="ml-5 h-full">
+        <Card className="max-w-[375px]">
             <CardHeader>
                 <CardTitle>User Feedback</CardTitle>
             </CardHeader>
             <CardContent>
-                <CardContent>
+                <CardContent className=" flex flex-col justify-center items-center">
                     <img
                         src="/feedbackstar.gif"
                         alt="star for feed back"
-                        className="w-auto h-40 object-cover"
+                        className="size-40 object-cover"
                     />
                 </CardContent>
 

@@ -22,7 +22,7 @@ const ImportExportCard: () => JSX.Element = () => {
 
     return (
         <div>
-            <Card className="w-[700px] h-166">
+            <Card className="w-[700px] h-full">
                 <CardHeader>
                     <CardTitle>Import/Export Directory</CardTitle>
                     <CardDescription>
@@ -31,17 +31,17 @@ const ImportExportCard: () => JSX.Element = () => {
                         system.
                     </CardDescription>
                 </CardHeader>
-                <CardContent>
-                    <div className="flex justify-center">
+                <CardContent className='flex flex-col justify-between h-full my-10'>
+                    {/* <div className="mt-10"> */}
                         <LocationDropdown
                             onSelect={(value: string): void => {
                                 setSelectedLocation(value);
                             }}
                         />
-                    </div>
-                    <div className="w-full flex justify-center mt-8 mb-10">
+                    {/* </div> */}
+                    {/* <div className="w-full flex justify-center mt-8 mb-10"> */}
                         <DirectoryComponent location={selectedLocation}/>
-                    </div>
+                    {/* </div> */}
                 </CardContent>
             </Card>
         </div>
