@@ -1,44 +1,46 @@
 import React, { useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { FormItem, FormLabel, FormControl } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Button } from '@/components/ui/button';
 import axios from 'axios';
 
-// this is how we structure the data
+// sub strcuture for sending to backend
 interface FieldData {
     type: string;
     name: string;
     label: string;
-    options?: [string, string][];  // radio buttons only
+    options?: [string, string][];  // only for radio button
 }
 
 interface FormData {
-    formType: string;  // for name of form which users will be able to enter eventually
+    formType: string;  // users will name form
     formFields: FieldData[];
 }
 
 const CreateForm: React.FC = () => {
+    const [formType, setFormType] = useState<string>('');
     const [fields, setFields] = useState<FieldData[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
     const [newField, setNewField] = useState<string>('input');
     const [fieldLabel, setFieldLabel] = useState<string>('');
     const [currentRadioOption, setCurrentRadioOption] = useState<string>('');
 
-    // handling field adds
     const addField = () => {
-        const fieldName = fieldLabel.toLowerCase().replace(/\s+/g, '_'); // Automatically generate a name based on label
+        const fieldName = fieldLabel.toLowerCase().replace(/\s+/g, '_');
 
         const field: FieldData = {
             type: newField,
             label: fieldLabel,
-            name: fieldName, // Assigning the 'name' field
+            name: fieldName,
         };
 
         if (newField === 'radio') {
-            // comma separated list
             const options = currentRadioOption.split(',').map((option) => option.trim()).filter(Boolean);
-            // will format comma separated list
             field.options = options.map((opt) => [opt.toLowerCase(), opt]);
         }
 
@@ -52,10 +54,9 @@ const CreateForm: React.FC = () => {
         setCurrentRadioOption('');
     };
 
-    // structuring to send to backend
     const handleSubmit = async () => {
         const formData: FormData = {
-            formType: 'will make this so users can enter form type name',  // will give users option to give name
+            formType,  // from user
             formFields: fields.map((field) => {
                 const fieldData: FieldData = {
                     type: field.type,
@@ -63,7 +64,7 @@ const CreateForm: React.FC = () => {
                     label: field.label,
                 };
                 if (field.options) {
-                    fieldData.options = field.options; // only if radio
+                    fieldData.options = field.options; // for radio only
                 }
                 return fieldData;
             }),
@@ -79,34 +80,45 @@ const CreateForm: React.FC = () => {
 
     return (
         <div className="form-builder">
+            {/* now user gives name for backend */}
+            <div className="mb-4">
+                <FormItem>
+                    <FormLabel>Form Type Name</FormLabel>
+                    <FormControl>
+                        <Input
+                            value={formType}
+                            onChange={(e) => setFormType(e.target.value)}
+                            placeholder="Enter the form type name"
+                        />
+                    </FormControl>
+                </FormItem>
+            </div>
+
+            {/* rendering ui added fields */}
             <div className="form-preview">
-                {fields.map((field, index) => (
-                    <div key={index} className="form-field">
+                {fields.map((field, idx) => (
+                    <div key={idx} className="form-field space-y-1">
+                        <label className="block font-medium">{field.label}</label>
                         {field.type === 'input' && <Input placeholder={field.label} />}
-                        {field.type === 'checkbox' && (
-                            <div>
-                                <label>
-                                    <input type="checkbox" />
-                                    {field.label}
-                                </label>
-                            </div>
+                        {field.type === 'textarea' && (
+                            <Textarea placeholder={field.label} className="resize-none" />
                         )}
-                        {field.type === 'textarea' && <textarea placeholder={field.label}></textarea>}
+                        {field.type === 'checkbox' && <Checkbox />}
                         {field.type === 'radio' && (
-                            <div>
-                                <p>{field.label}</p>
-                                {field.options?.map(([value, label], i) => (
-                                    <div key={i}>
-                                        <input type="radio" name={field.label} value={value} />
-                                        <label>{label}</label>
+                            <RadioGroup className="flex flex-col space-y-1">
+                                {field.options!.map(([val, label], i) => (
+                                    <div key={i} className="flex items-center space-x-2">
+                                        <RadioGroupItem value={val} />
+                                        <span>{label}</span>
                                     </div>
                                 ))}
-                            </div>
+                            </RadioGroup>
                         )}
                     </div>
                 ))}
             </div>
 
+            {/* for specific field types */}
             <Dialog open={showDropdown} onOpenChange={setShowDropdown}>
                 <DialogTrigger asChild>
                     <Button onClick={() => setShowDropdown(true)}>+</Button>
@@ -127,7 +139,6 @@ const CreateForm: React.FC = () => {
                         </SelectContent>
                     </Select>
 
-                    {/*  */}
                     {newField && (
                         <div>
                             <label>Field Label</label>
@@ -155,11 +166,12 @@ const CreateForm: React.FC = () => {
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
-
             <Button onClick={handleSubmit}>Save Form</Button>
         </div>
     );
 };
 
 export default CreateForm;
+
+
 
