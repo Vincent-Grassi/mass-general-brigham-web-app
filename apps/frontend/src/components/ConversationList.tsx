@@ -16,9 +16,11 @@ export function ConversationList() {
 
     useEffect(() => {
         const fetchConversations = async () => {
+            //api route
             try {
                 const response = await axios.get(API_ROUTES.CONVERSATIONS + `/${email}`);
                 const data = response.data;
+                //Add them
                 if (Array.isArray(data)) {
                     setConversations(data);
                 } else {
@@ -41,6 +43,7 @@ export function ConversationList() {
     if (loading) return <div>Loading conversations...</div>;
     if (error) return <div>{error}</div>;
 
+    //List of conversations, and members associated with them
     return (
         <div className="conversation-list">
             {conversations.length === 0 ? (

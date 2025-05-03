@@ -26,13 +26,16 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             timeStamp: new Date().toISOString(),
         };
 
+        //api route
         try {
             const response = await axios.post(
                 API_ROUTES.CONVERSATIONS + '/messages/create',
                 message
             );
             console.log(response.data.message);
-            setMessageBody(''); // Clear input after success
+            setMessageBody(''); //Clear input after success
+
+            //Send to server
             socket.emit('send-message', {
                 conversationId,
                 message,

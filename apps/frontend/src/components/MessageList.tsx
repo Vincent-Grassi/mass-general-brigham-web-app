@@ -21,6 +21,7 @@ export function MessageList({ conversationId }: MessageListProps) {
 
     useEffect(() => {
         const fetchMessages = async () => {
+            //api route
             try {
                 const response = await axios.get(
                     API_ROUTES.CONVERSATIONS + `/messages/${conversationId}`
@@ -28,7 +29,7 @@ export function MessageList({ conversationId }: MessageListProps) {
 
                 const data = response.data;
                 if (Array.isArray(data)) {
-                    setMessages(data);
+                    setMessages(data); //add messages
                 } else {
                     setError('Invalid response format.');
                     console.error('Expected an array, got:', data);
@@ -55,7 +56,10 @@ export function MessageList({ conversationId }: MessageListProps) {
                 <p>No messages in this conversation.</p>
             ) : (
                 messages.map((message, index) => {
+                    //Determine if sender or reciever
                     const isOwnMessage = message.sender === email;
+
+                    //Change color and side of screen of text depending on if sender or not
                     return (
                         <div
                             key={index}
@@ -64,7 +68,7 @@ export function MessageList({ conversationId }: MessageListProps) {
                             <div
                                 className={`max-w-xs px-4 py-2 rounded-lg shadow ${
                                     isOwnMessage
-                                        ? 'bg-primary text-white'
+                                        ? 'bg-primary text-white' //sender
                                         : 'bg-gray-200 text-black'
                                 }`}
                             >

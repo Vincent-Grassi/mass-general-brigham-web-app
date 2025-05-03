@@ -19,8 +19,9 @@ export function CreateConversationButton() {
     const { email } = useAuth();
 
     const handleCreateConversation = async () => {
-        console.log('Creating conversation with member:', member);
+        console.log('Creating conversation with members:', member);
 
+        //api route
         try {
             const response = await axios.post(API_ROUTES.CONVERSATIONS + '/create', {
                 members: member ? [email, member] : [],
