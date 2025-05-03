@@ -1,7 +1,7 @@
 import express, { Router, Request, Response } from 'express';
 import PrismaClient from '../bin/prisma-client';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 //get conversations which contains the user as a member, given their userID
 router.get('/:userID', async (req, res) => {
