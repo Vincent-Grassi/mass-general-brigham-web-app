@@ -237,7 +237,7 @@ const Directory = () => {
                                                 </h2>
                                                 <br />
                                                 <span className="block w-full h-[3px] bg-accent align-center"></span>
-                                                <ScrollArea className="min-h-[230px] w-full bg-card">
+                                                <ScrollArea className="h-[230px] w-full bg-card">
                                                     <div id="directionsPanel" className=""></div>
                                                 </ScrollArea>
                                             </CardContent>
