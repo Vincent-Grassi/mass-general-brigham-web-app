@@ -56,6 +56,7 @@ io.on('connection', (socket) => {
 
     //send a message
     socket.on('send-message', async ({ conversationId, message }) => {
+        console.log('Sender email:', message.sender);
         try {
             io.to(conversationId).emit('receive-message', message);
         } catch (err) {
