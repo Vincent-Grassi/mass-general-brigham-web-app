@@ -55,18 +55,24 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             }}
             className="flex items-center space-x-2"
         >
-            <Input
-                type="text"
-                placeholder="Type your message..."
-                value={messageBody}
-                onChange={(e) => setMessageBody(e.target.value)}
-                disabled={isSending}
-                className="flex-grow"
-                required
-            />
-            <Button type="submit" disabled={isSending || !messageBody.trim()}>
-                Send
-            </Button>
+            <div className="flex flex-col w-full">
+                <Input
+                    type="text"
+                    placeholder="Type your message..."
+                    value={messageBody}
+                    onChange={(e) => setMessageBody(e.target.value)}
+                    disabled={isSending}
+                    className="flex-grow"
+                    required
+                />
+                <Button
+                    className="mt-2 ml-auto"
+                    type="submit"
+                    disabled={isSending || !messageBody.trim()}
+                >
+                    Send
+                </Button>
+            </div>
         </form>
     );
 }

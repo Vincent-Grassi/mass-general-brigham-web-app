@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { useAuth } from '@/components/AuthContext.tsx';
@@ -13,6 +14,7 @@ export function ConversationList() {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const { email } = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchConversations = async () => {
@@ -45,20 +47,37 @@ export function ConversationList() {
 
     //List of conversations, and members associated with them
     return (
-        <div className="conversation-list">
-            {conversations.length === 0 ? (
-                <p>No conversations found.</p>
-            ) : (
-                <ul>
-                    {conversations.map((conversation) => (
-                        <li key={conversation.id}>
-                            Conversation ID: {conversation.id}
-                            <br />
-                            Members: {conversation.members.join(', ')}
-                        </li>
-                    ))}
-                </ul>
-            )}
+        // <div className="conversation-list">
+        //     {conversations.length === 0 ? (
+        //         <p>No conversations found.</p>
+        //     ) : (
+        //         <ul>
+        //             {conversations.map((conversation) => (
+        //                 <li key={conversation.id}>
+        //                     Conversation ID: {conversation.id}
+        //                     <br />
+        //                     Members: {conversation.members.join(', ')}
+        //                 </li>
+        //             ))}
+        //         </ul>
+        //     )}
+        // </div>
+        <div className="flex flex-col">
+            {conversations.map((conv) => {
+                // other members in the chat
+                const label = conv.members.filter((m) => m !== email).join(', ') || 'Unknown chat';
+                // const label = conv.id || 'Unknown chat';
+
+                return (
+                    <button
+                        key={conv.id}
+                        onClick={() => navigate(`/chat/${conv.id}`)}
+                        className="w-full text-left px-3 py-2 rounded hover:bg-gray-200"
+                    >
+                        {label}
+                    </button>
+                );
+            })}
         </div>
     );
 }

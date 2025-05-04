@@ -62,24 +62,40 @@ const ChatRoom: React.FC = () => {
 
     return (
         <div className="flex">
-            <SidebarProvider>
-                <Sidebar className="w-64 h-screen bg-gray-800 text-white">
-                    <SidebarHeader>
-                        <h2 className="text-xl text-black">Chat Sidebar</h2>
-                    </SidebarHeader>
-                    <SidebarContent className="text-black">
-                        <SidebarMenu>
-                            <SidebarMenuItem className="text-black">Conversations</SidebarMenuItem>
-                        </SidebarMenu>
-                        <ConversationList />
-                    </SidebarContent>
-                    <SidebarFooter>
-                        <CreateConversationButton />
-                    </SidebarFooter>
-                </Sidebar>
-            </SidebarProvider>
+            {/*<SidebarProvider>*/}
+            {/*    <Sidebar className="w-64 h-300 bg-gray-800 text-white">*/}
+            {/*        <SidebarHeader>*/}
+            {/*            <h2 className="text-xl text-black">Chat Sidebar</h2>*/}
+            {/*        </SidebarHeader>*/}
+            {/*        <SidebarContent className="text-black">*/}
+            {/*            <SidebarMenu>*/}
+            {/*                <SidebarMenuItem className="text-black">Conversations</SidebarMenuItem>*/}
+            {/*            </SidebarMenu>*/}
+            {/*            <ConversationList />*/}
+            {/*        </SidebarContent>*/}
+            {/*        <SidebarFooter>*/}
+            {/*            <CreateConversationButton />*/}
+            {/*        </SidebarFooter>*/}
+            {/*    </Sidebar>*/}
+            {/*</SidebarProvider>*/}
+            {/* Probably should be made into its own component */}
+            <div className="w-[20%] h-screen bg-accent/40 text-white flex flex-col p-5">
+                {/* Header*/}
+                <div className="p-4 font-bold border-b border-primary justify-center items-center">
+                    <h2 className="text-xl text-black">Chat Sidebar</h2>
+                </div>
+                {/* Content */}
+                <div className="flex-1 overflow-y-auto p-4 text-black">
+                    <div className="mb-2 font-medium">Conversations</div>
+                    <ConversationList />
+                </div>
+                {/* Footer */}
+                <div className="p-4 border-t border-primary flex justify-center items-center">
+                    <CreateConversationButton />
+                </div>
+            </div>
 
-            <div className="item-center">
+            <div className="w-[80%] h-full item-center p-5">
                 <h2 className="text-center font-bold">Conversation: {conversationId}</h2>
                 <MessageList conversationId={conversationId!} />
 
@@ -123,7 +139,6 @@ const ChatRoom: React.FC = () => {
                         })
                     )}
                 </div>
-
                 <SendMessageButton conversationId={conversationId!} senderId={email!} />
             </div>
         </div>

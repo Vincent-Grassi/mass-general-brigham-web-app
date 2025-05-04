@@ -61,7 +61,7 @@ export function CreateConversationButton() {
                     </div>
 
                     <div className="mt-4 flex justify-end">
-                        <Button type="submit" disabled={!member}>
+                        <Button type="submit" disabled={!member} className="w-full">
                             Create Conversation
                         </Button>
                     </div>
