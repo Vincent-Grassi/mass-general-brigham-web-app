@@ -8,6 +8,7 @@ import { commonSchema, commonDefaults } from '@/components/formPackage/CommonFor
 import { API_ROUTES } from 'common/src/constants.ts';
 import { z } from 'zod';
 import type { ZodSchema } from 'zod';
+import ConfirmDialog from "@/components/formPackage/ConfirmDialogTest.tsx";
 
 const serviceRequestSchema = commonSchema
     .extend({
@@ -95,6 +96,17 @@ export default function ServiceRequestFormPage({ formType }: ServiceRequestFormP
                 defaultValues={{ ...staticDefaults, formType }}
                 specificFields={specificFields}
                 onSubmit={onSubmit}
+                renderConfirmDialog={({ open, values, onConfirm, onCancel }) => {
+                    if (!values) return null;
+                    return (
+                        <ConfirmDialog
+                            open={open}
+                            selectedServiceRequest={values}
+                            onConfirm={onConfirm}
+                            onCancel={onCancel}
+                        />
+                    );
+                }}
             />
         </div>
     );

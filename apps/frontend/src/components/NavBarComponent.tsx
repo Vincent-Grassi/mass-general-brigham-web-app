@@ -26,10 +26,28 @@ import { useAuth0 } from '@auth0/auth0-react';
 import SearchBar from "@/components/SearchBar.tsx";
 import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
 import {useAuth} from "@/components/AuthContext.tsx";
+import {API_ROUTES} from "common/src/constants.ts";
+import {FieldConfig} from "@/components/formPackage/FormBuilder.tsx";
+import {ServiceRequest} from "@/components/formPackage/FormInterfaces.ts";
+import axios from "axios";
 
 const NavBar = () => {
     const navigate = useNavigate();
     const {isAuthenticated, logout} = useAuth();
+
+    // 1) Add state for dynamic form types
+    const [formTypes, setFormTypes] = useState<string[]>([]);
+
+    // 2) Fetch all formType keys once on mount
+    useEffect(() => {
+        axios
+            .get<{ formType: string }[]>(API_ROUTES.FORM_CONSTRUCTOR)
+            .then(({ data }) => {
+                const unique = Array.from(new Set(data.map(d => d.formType)));
+                setFormTypes(unique);
+            })
+            .catch(err => console.error('Failed to load form types:', err));
+    }, []);
 
     return (
         <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
@@ -157,6 +175,15 @@ const NavBar = () => {
                                     >
                                         Create Service Request Type
                                     </NavigationMenuLink>
+                                    {formTypes.map(ft => (
+                                        <NavigationMenuLink
+                                            key={ft}
+                                            className="cursor-pointer"
+                                            onClick={() => navigate(`/forms/${ft}`)}
+                                        >
+                                            {ft.charAt(0).toUpperCase() + ft.slice(1)} Form
+                                        </NavigationMenuLink>
+                                    ))}
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
 

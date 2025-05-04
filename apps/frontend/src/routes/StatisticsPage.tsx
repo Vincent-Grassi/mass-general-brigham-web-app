@@ -1,4 +1,4 @@
-import ChartsDisplay from "@/components/ChartsDisplay.tsx";
+import ChartsDisplay from "@/components/formPackage/ChartsDisplayTest.tsx";
 import { InterpreterRow } from "@/components/ServiceRequestTable.tsx";
 import {useState} from "react";
 

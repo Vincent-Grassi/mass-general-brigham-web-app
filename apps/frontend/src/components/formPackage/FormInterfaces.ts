@@ -120,3 +120,9 @@ export async function fetchServiceReq(): Promise<ServiceReq[]> {
     const res = await axios.get(API_ROUTES.SERVICEREQS);
     return res.data;
 }
+
+export async function fetchServiceRequest(): Promise<ServiceRequest[]> {
+    const res = await axios.get(API_ROUTES.SERVICE_REQUEST);
+    return res.data;
+}
+
