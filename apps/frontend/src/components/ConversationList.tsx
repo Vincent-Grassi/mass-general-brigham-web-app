@@ -14,6 +14,7 @@ export function ConversationList() {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const { email } = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchConversations = async () => {
@@ -68,12 +69,13 @@ export function ConversationList() {
                 // const label = conv.id || 'Unknown chat';
 
                 return (
-                    <a
-                        href={`/chat-room/${conv.id}`}
+                    <button
+                        key={conv.id}
+                        onClick={() => navigate(`/chat-room/${conv.id}`)}
                         className="w-full text-left px-3 py-2 rounded hover:bg-gray-200"
                     >
                         {label}
-                    </a>
+                    </button>
                 );
             })}
         </div>
