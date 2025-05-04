@@ -26,6 +26,7 @@ import TransportFormPage from "@/routes/TransportFormPage.tsx";
 import EquipmentFormPage from "@/routes/EquipmentFormPage.tsx";
 import TestFormPage from "@/routes/TestForm.tsx";
 import CreateFormPage from "@/routes/CreateFormPage.tsx";
+import FormRouteWrapper from "@/components/formPackage/FormWrapper.tsx";
 
 export interface PageRoute {
     path: string;
@@ -373,6 +374,12 @@ export const pageRoutes: PageRoute[] = [
             'submit',
             'submission',
         ],
+    },
+    {
+        path: '/forms/:formType',
+        Page: FormRouteWrapper,
+        Title: 'Dynamic Form',
+        tags: ['dynamic', 'form', 'service request'],
     },
     {
         path: '/ui-created-form',

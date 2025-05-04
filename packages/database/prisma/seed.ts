@@ -36,6 +36,40 @@ async function main() {
         skipDuplicates: true,
     });
 
+    await prismaClient.formConstructor.createMany({
+        data: [
+            {
+                formType: 'Test 2',
+                formFields: [
+                    { type: 'input', name: 'description', label: 'Description' },
+                    { type: 'input', name: 'field', label: 'Field' },
+                    {
+                        type: 'radio',
+                        name: 'radio',
+                        label: 'Radio',
+                        options: [
+                            ['ham', 'Ham'],
+                            ['fm', 'fm'],
+                            ['am', 'AM'],
+                            ['high frequency', 'High Frequency'],
+                        ],
+                    },
+                    {
+                        type: 'checkbox',
+                        name: 'box for checking',
+                        label: 'Box For Checking',
+                    },
+                    {
+                        type: 'textarea',
+                        name: 'novel',
+                        label: 'Novel',
+                    },
+                ],
+            },
+        ],
+        skipDuplicates: true,
+    });
+
     await prismaClient.employee.createMany({
         data: [
             {
