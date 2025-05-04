@@ -18,8 +18,8 @@ const MapEditor: () => JSX.Element = () => {
     return (
         <AdminProtectedRoute>
             <>
-                <div className="h-screen flex flex-col w-full">
-                    <div className="absolute top-35 right-5 z-50">
+                <div className="h-screen flex flex-col w-full relative">
+                    <div className="absolute top-10 right-5 z-50">
                         <LocationDropdown
                             className="w-[350px]"
                             onSelect={(value: string) => {
@@ -30,8 +30,10 @@ const MapEditor: () => JSX.Element = () => {
                     </div>
                     {selectedLocation && config && (
                         <>
-                            <div className="absolute bottom-10 left-5 flex flex-col gap-2 p-2 z-10">
-                                <Button onClick={() => setInstructionsOpen(true)}>Instructions</Button>
+                            <div className="absolute bottom-28 left-5 flex flex-col gap-2 p-2 z-10">
+                                <Button onClick={() => setInstructionsOpen(true)}>
+                                    Instructions
+                                </Button>
                             </div>
                             <InstructionPopups
                                 open={instructionsOpen}

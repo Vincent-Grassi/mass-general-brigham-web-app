@@ -21,6 +21,8 @@ import { RetroGrid } from '@/components/ui/retro-grid.tsx';
 import { Card, CardContent, CardHeader } from '@/components/ui/card.tsx';
 import { MorphingText } from '@/components/ui/morphing-text.tsx';
 import { IconCloud } from '@/components/ui/icon-cloud.tsx';
+import {FeedbackDialog} from "@/components/FeedbackDialog.tsx";
+// importing feedback dialog to show up on page
 
 const Credits = () => {
     const icons = [
@@ -305,6 +307,7 @@ const Credits = () => {
                     <MagicBentoCard key={idx} {...feature} />
                 ))}
             </MagicBentoGrid>
+            <FeedbackDialog />
         </div>
     );
 };
