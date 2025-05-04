@@ -67,13 +67,16 @@ router.put('/:id', async (req: Request, res: Response): Promise<void> => {
 });
 
 router.delete('/:id', async (req: Request, res: Response): Promise<void> => {
-    const id = parseInt(req.params.id, 10);
     try {
-        const deleted = await PrismaClient.serviceRequest.delete({ where: { id } });
-        res.status(200);
+        const requestID = parseInt(req.params.id, 10);
+        const deletedRecord = await PrismaClient.serviceRequest.delete({
+            where: { id: requestID },
+        });
+        res.status(200).json({ message: 'Record deleted successfully', data: deletedRecord });
     } catch (error: any) {
-        console.error(`Error deleting service request ${id}:`, error);
+        console.log('Error deleting record:', error);
         res.sendStatus(400);
+        return;
     }
 });
 

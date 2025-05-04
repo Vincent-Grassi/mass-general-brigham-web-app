@@ -266,6 +266,19 @@ export default function InterpreterDataTable() {
         }
         load();
     }, []);
+
+    const [formTypes, setFormTypes] = useState<string[]>([]);
+
+    // 2) Fetch all formType keys once on mount
+    useEffect(() => {
+        axios
+            .get<{ formType: string }[]>(API_ROUTES.FORM_CONSTRUCTOR)
+            .then(({ data }) => {
+                const unique = Array.from(new Set(data.map(d => d.formType)));
+                setFormTypes(unique);
+            })
+            .catch(err => console.error('Failed to load form types:', err));
+    }, []);
     // manages use state
     const table = useReactTable({
         data,
@@ -430,7 +443,7 @@ export default function InterpreterDataTable() {
         if (selectedDBIDs.length > 0) {
             try {
                 await Promise.all(
-                    selectedDBIDs.map((DBID) => axios.delete(`/api/servicereqs/${DBID}`))
+                    selectedDBIDs.map((DBID) => axios.delete(`${API_ROUTES.SERVICE_REQUEST}/${DBID}`))
                 );
                 const updatedData = data.filter((item) => !selectedDBIDs.includes(item.key));
                 setData(updatedData);
@@ -608,54 +621,17 @@ export default function InterpreterDataTable() {
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
-                                    <Link
-                                        to="/lang-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Language Interpreter</DropdownMenuItem>
-                                    </Link>
-                                    <br />
-                                    <Link
-                                        to="/maintenance-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Maintenance</DropdownMenuItem>
-                                    </Link>
-                                    <br />
-                                    <Link
-                                        to="/security-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Security</DropdownMenuItem>
-                                    </Link>
-                                    <br />
-                                    <Link
-                                        to="/sanitation-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Sanitation</DropdownMenuItem>
-                                    </Link>
-                                    <br />
-                                    <Link
-                                        to="/equipment-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Equipment</DropdownMenuItem>
-                                    </Link>
-                                    <br />
-                                    <Link
-                                        to="/transport-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Transport</DropdownMenuItem>
-                                    </Link>
-                                    <br />
-                                    <Link
-                                        to="/audio-visual-form"
-                                        className="inline-flex flex-col items-center"
-                                    >
-                                        <DropdownMenuItem>Audio/Visual</DropdownMenuItem>
-                                    </Link>
+                                    {formTypes.map((ft) => (
+                                        <Link
+                                            key={ft}
+                                            to={`/forms/${ft}`}
+                                            className="inline-flex w-full"
+                                        >
+                                            <DropdownMenuItem className="w-full">
+                                                {ft.charAt(0).toUpperCase() + ft.slice(1)} Request
+                                            </DropdownMenuItem>
+                                        </Link>
+                                    ))}
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         </div>
