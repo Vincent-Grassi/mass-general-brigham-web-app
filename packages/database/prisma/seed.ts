@@ -5,34 +5,6 @@ async function main() {
     await prismaClient.formConstructor.createMany({
         data: [
             {
-                formType: 'Test',
-                formFields: [
-                    { type: 'input', name: 'description', label: 'Description' },
-                    { type: 'input', name: 'field', label: 'Field' },
-                    {
-                        type: 'radio',
-                        name: 'radio',
-                        label: 'Radio',
-                        options: [
-                            ['ham', 'Ham'],
-                            ['fm', 'fm'],
-                            ['am', 'AM'],
-                            ['high frequency', 'High Frequency'],
-                        ],
-                    },
-                    {
-                        type: 'checkbox',
-                        name: 'box for checking',
-                        label: 'Box For Checking',
-                    },
-                    {
-                        type: 'textarea',
-                        name: 'novel',
-                        label: 'Novel',
-                    },
-                ],
-            },
-            {
                 formType: 'Language Interpreter',
                 formFields: [
                     { type: 'input', name: 'patient', label: 'Patient' },
@@ -135,7 +107,7 @@ async function main() {
     await prismaClient.formConstructor.createMany({
         data: [
             {
-                formType: 'Test 2',
+                formType: 'Mail',
                 formFields: [
                     { type: 'input', name: 'description', label: 'Description' },
                     { type: 'input', name: 'field', label: 'Field' },

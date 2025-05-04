@@ -12,6 +12,7 @@ import axios from 'axios';
 import { CommonFields } from "@/components/formPackage/CommonForm.tsx";
 import { FormProvider, useForm } from 'react-hook-form';
 import { ServiceRequest } from "@/components/formPackage/FormInterfaces.ts";
+import { useNavigate } from 'react-router-dom';
 
 // for structirigg added fields
 interface FieldData {
@@ -59,7 +60,7 @@ const CreateForm: React.FC = () => {
         setFieldLabel('');
         setCurrentRadioOption('');
     };
-
+    const navigate = useNavigate();
     const handleSubmit = async () => {
         const formData: FormData = {
             formType,  // from user
@@ -79,6 +80,7 @@ const CreateForm: React.FC = () => {
         try {
             await axios.post('/api/form-constructors', formData);
             console.log('Form data submitted:', formData);
+            navigate('/service-request');
         } catch (error) {
             console.error('Error submitting form:', error);
         }

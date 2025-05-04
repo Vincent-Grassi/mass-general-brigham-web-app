@@ -52,7 +52,6 @@ app.get('/servicerequest', (req, res) => {
     res.send('Service Reqs Page');
 });
 
-
 app.get('/pathfinding', (req, res) => {
     res.send('Pathfind Page');
 });
@@ -101,7 +100,6 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 app.use('/healthcheck', function (req, res): void {
     res.sendStatus(200);
 });
-
 
 /**
  * Generic error handler

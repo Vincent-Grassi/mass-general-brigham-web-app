@@ -620,17 +620,18 @@ export default function InterpreterDataTable() {
                                         Create Request
                                     </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
+                                <DropdownMenuContent align="end" className="w-48">
                                     {formTypes.map((ft) => (
                                         <Link
                                             key={ft}
                                             to={`/forms/${ft}`}
-                                            className="inline-flex w-full"
+                                            className="inline-flex flex-col items-center"
                                         >
-                                            <DropdownMenuItem className="w-full">
+                                            <DropdownMenuItem>
                                                 {ft.charAt(0).toUpperCase() + ft.slice(1)} Request
                                             </DropdownMenuItem>
                                         </Link>
+
                                     ))}
                                 </DropdownMenuContent>
                             </DropdownMenu>
