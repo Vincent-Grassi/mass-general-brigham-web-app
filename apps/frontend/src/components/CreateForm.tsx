@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import axios from 'axios';
 import { CommonFields } from "@/components/formPackage/CommonForm.tsx";
 import { FormProvider, useForm } from 'react-hook-form';
-import { ServiceReq } from "@/components/formPackage/FormInterfaces.ts";
+import { ServiceRequest } from "@/components/formPackage/FormInterfaces.ts";
 
 // for structirigg added fields
 interface FieldData {
@@ -27,7 +27,7 @@ interface FormData {
 }
 
 const CreateForm: React.FC = () => {
-    const methods = useForm<ServiceReq>();
+    const methods = useForm<ServiceRequest>();
     const [formType, setFormType] = useState<string>(''); // Store form type
     const [fields, setFields] = useState<FieldData[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
@@ -93,7 +93,6 @@ const CreateForm: React.FC = () => {
 
     return (
         <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto">
-            {/* Modal to input formType */}
             {isModalOpen && (
                 <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
                     <DialogContent>
@@ -119,7 +118,7 @@ const CreateForm: React.FC = () => {
                 </Dialog>
             )}
 
-            {/* Header with dynamic formType */}
+
             {!isModalOpen && (
                 <>
                     <h1 className="text-2xl font-bold pt-3 text-primary text-center mb-2">{formType} Request</h1>
@@ -130,10 +129,9 @@ const CreateForm: React.FC = () => {
             )}
 
             <FormProvider {...methods}>
-                {/* Render common fields dynamically */}
                 {CommonFields.filter(field => field.name !== 'comments').map((field, idx) => (
                     <React.Fragment key={idx}>
-                        {field.type === 'custom' && field.render(methods)} {/* Custom Field Rendering */}
+                        {field.type === 'custom' && field.render(methods)}
                         {field.type === 'textarea' && (
                             <div className="mb-6">
                                 <FormField control={methods.control} name={field.name} render={({ field: fieldProps }) => (
@@ -155,7 +153,7 @@ const CreateForm: React.FC = () => {
                 ))}
 
 
-                {/* Rendering dynamic fields added by the user */}
+                {/* rendering fields based  */}
                 <div className="form-preview space-y-6">
                     {fields.map((field, idx) => (
                         <div key={idx} className="form-field">
@@ -228,7 +226,7 @@ const CreateForm: React.FC = () => {
                     </DialogContent>
                 </Dialog>
 
-                {/* Explicit Comments field after the Add button */}
+                {/* had to hardcode after fields */}
                 <div className="mt-6">
                     <FormField control={methods.control} name="comments" render={({ field }) => (
                         <FormItem>
@@ -243,7 +241,6 @@ const CreateForm: React.FC = () => {
                     )} />
                 </div>
 
-                {/* Submit Button */}
                 <div className="mt-6">
                     <Button onClick={handleSubmit}>Save Form</Button>
                 </div>

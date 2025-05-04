@@ -121,60 +121,6 @@ const NavBar = () => {
                                     Service Requests
                                 </NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/lang-form')}
-                                    >
-                                        Language Interpreter
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/maintenance-form')}
-                                    >
-                                        Maintenance
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/security-form')}
-                                    >
-                                        Security
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/sanitation-form')}
-                                    >
-                                        Sanitation
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/equipment-form')}
-                                    >
-                                        Equipment
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/transport-form')}
-                                    >
-                                        Transport
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/audio-visual-form')}
-                                    >
-                                        Audio/Visual
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/test-form')}
-                                    >
-                                        Test Form
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/ui-created-form')}
-                                    >
-                                        Create Service Request Type
-                                    </NavigationMenuLink>
                                     {formTypes.map(ft => (
                                         <NavigationMenuLink
                                             key={ft}
@@ -200,6 +146,12 @@ const NavBar = () => {
                                     </NavigationMenuLink>
                                     <NavigationMenuLink onClick={() => navigate('/statistics')}>
                                         Statistics
+                                    </NavigationMenuLink>
+                                    <NavigationMenuLink
+                                        className="cursor-pointer"
+                                        onClick={() => navigate('/ui-created-form')}
+                                    >
+                                        Create Service Request Type
                                     </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
