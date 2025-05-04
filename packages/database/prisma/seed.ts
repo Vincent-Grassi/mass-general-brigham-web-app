@@ -32,6 +32,102 @@ async function main() {
                     },
                 ],
             },
+            {
+                formType: 'Language Interpreter',
+                formFields: [
+                    { type: 'input', name: 'patient', label: 'Patient' },
+                    { type: 'input', name: 'language', label: 'Language' },
+                ],
+            },
+            {
+                formType: 'Maintenance',
+                formFields: [
+                    { type: 'input', name: 'reason', label: 'Reason' },
+                    {
+                        type: 'radio',
+                        name: 'category',
+                        label: 'Maintenance Category',
+                        options: [
+                            ['Custodial', 'Custodial'],
+                            ['Electrical', 'Electrical'],
+                            ['Furniture', 'Furniture'],
+                            ['HVAC', 'HVAC'],
+                            ['Painting', 'Painting'],
+                            ['Pest Control', 'Pest Control'],
+                            ['Plumbing', 'Plumbing'],
+                            ['Safety', 'Safety'],
+                        ],
+                    },
+                ],
+            },
+            {
+                formType: 'Security',
+                formFields: [
+                    {
+                        type: 'radio',
+                        name: 'asstNeeded',
+                        label: 'Assistance Needed',
+                        options: [
+                            ['Minimal', 'minimal'],
+                            ['Moderate', 'moderate'],
+                            ['Extensive', 'extensive'],
+                        ],
+                    },
+                    { type: 'checkbox', name: 'needMHP', label: 'Need MHP?' },
+                ],
+            },
+            {
+                formType: 'Sanitation',
+                formFields: [
+                    {
+                        type: 'radio',
+                        name: 'sanitationType',
+                        label: 'Sanitation Type',
+                        options: [
+                            ['Routine Room Clean', 'Room-Clean'],
+                            ['Surface Disinfection', 'Disinfection'],
+                            ['Biohazard Removal', 'Human-Waste'],
+                            ['Trash Removal', 'Trash-Removal'],
+                            ['General Cleanup', 'General-Cleanup'],
+                        ],
+                    },
+                    { type: 'input', name: 'description', label: 'Description' },
+                ],
+            },
+            {
+                formType: 'Medical Equipment',
+                formFields: [
+                    {
+                        type: 'radio',
+                        name: 'equipment',
+                        label: 'Medical Equipment',
+                        options: [
+                            ['Defibrilator', 'Defibrilator'],
+                            ['AED', 'AED'],
+                            ['Crash Cart', 'Crash Cart'],
+                            ['Mobile Cat Scanner', 'Mobile Cat Scanner'],
+                            ['Respirator', 'Respirator'],
+                            ['Patient Monitor', 'Patient Monitor'],
+                            ['IV Line', 'IV Line'],
+                            ['Other', 'Other'],
+                        ],
+                    },
+                    { type: 'input', name: 'quantity', label: 'Quantity' },
+                ],
+            },
+            {
+                formType: 'Patient Transport',
+                formFields: [
+                    { type: 'input', name: 'vehicle', label: 'Vehicle Type' },
+                    { type: 'input', name: 'patient', label: 'Patient Name' },
+                ],
+            },
+            {
+                formType: 'Audio Visual',
+                formFields: [
+                    { type: 'input', name: 'type', label: 'Request Type' },
+                ],
+            },
         ],
         skipDuplicates: true,
     });
