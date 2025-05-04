@@ -404,7 +404,7 @@ export default function InterpreterDataTable() {
         try {
             await Promise.all(
                 selectedDBIDs.map((DBID) =>
-                    axios.put(`${API_ROUTES.SERVICE_REQUEST}${DBID}`, {
+                    axios.put(`${API_ROUTES.SERVICE_REQUEST}/${DBID}`, {
                         roomNum: roomNum,
                         status: status,
                         priority: priority,
