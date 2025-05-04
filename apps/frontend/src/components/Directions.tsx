@@ -191,10 +191,23 @@ export function Directions() {
                             return (
                                 <li
                                     key={index}
-                                    ref={(el) =>
-                                        index === step &&
-                                        el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-                                    }
+                                    ref={(el) => {
+                                        if (index === step && el) {
+                                            const container =
+                                                el.closest('.scroll-area-viewport') ||
+                                                el.parentElement?.parentElement;
+                                            if (container) {
+                                                const offsetTop =
+                                                    el.offsetTop -
+                                                    container.clientHeight / 2 +
+                                                    el.clientHeight / 2;
+                                                container.scrollTo({
+                                                    top: offsetTop,
+                                                    behavior: 'smooth',
+                                                });
+                                            }
+                                        }
+                                    }}
                                     onClick={() => setStep(index)}
                                     className={`flex items-center space-x-2 p-2 cursor-pointer rounded-lg ${
                                         index === step
