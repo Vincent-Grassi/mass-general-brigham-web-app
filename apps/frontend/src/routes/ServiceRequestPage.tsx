@@ -1,6 +1,5 @@
 import React from 'react';
 import { ServiceRequestGrid } from '@/components/ServiceRequestKanban.tsx';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import ProtectedRoute from '@/components/ProtectedRoutes.tsx';
 
 const ServiceRequestPage: () => JSX.Element = () => {

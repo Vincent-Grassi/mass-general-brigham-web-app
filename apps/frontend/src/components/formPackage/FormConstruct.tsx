@@ -8,7 +8,7 @@ import { commonSchema, commonDefaults } from '@/components/formPackage/CommonFor
 import { API_ROUTES } from 'common/src/constants.ts';
 import { z } from 'zod';
 import type { ZodSchema } from 'zod';
-import ConfirmDialog from "@/components/formPackage/ConfirmDialogTest.tsx";
+import ConfirmDialog from "@/components/formPackage/ConfirmDialog.tsx";
 
 const serviceRequestSchema = commonSchema
     .extend({

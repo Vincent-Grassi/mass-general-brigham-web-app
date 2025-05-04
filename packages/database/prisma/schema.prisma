@@ -25,89 +25,8 @@ model Employee {
   department String
   language   String
 
-  createdServiceReqs  ServiceReq[] @relation("Creator")
-  assignedServiceReqs ServiceReq[] @relation("Assignee")
   createdServiceRequests  ServiceRequest[] @relation("Creator")
   assignedServiceRequests ServiceRequest[] @relation("Assignee")
-}
-
-model ServiceReq {
-  id          Int      @id @default(autoincrement())
-  department  String
-  roomNum     String
-  requestTime DateTime
-  comments    String?
-  status      String
-  priority    String
-  hospital    String
-
-  employeeID String?
-  creator    Employee? @relation("Creator", fields: [employeeID], references: [id])
-
-  assigneeID String?
-  assignee   Employee? @relation("Assignee", fields: [assigneeID], references: [id])
-
-  audioVisualRequest AudioVisualRequest?
-
-  patientTransport PatientTransport?
-
-  medicalEquipmentDelivery MedicalEquipmentDelivery?
-
-  maintenance Maintenance?
-
-  sanitation Sanitation?
-
-  security Security?
-
-  languageInterpreter LanguageInterpreter?
-}
-
-model AudioVisualRequest {
-  id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  type       String
-}
-
-model PatientTransport {
-  id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  patient    String
-  vehicle    String
-}
-
-model MedicalEquipmentDelivery {
-  id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  equipment  String
-  quantity   String
-}
-
-model Maintenance {
-  id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  category   String
-  reason     String
-}
-
-model Sanitation {
-  id             Int        @id
-  serviceReq     ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  sanitationType String
-  description    String
-}
-
-model Security {
-  id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  needMHP    Boolean
-  asstNeeded String
-}
-
-model LanguageInterpreter {
-  id         Int        @id
-  serviceReq ServiceReq @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  patient    String
-  language   String
 }
 
 model Directory {
