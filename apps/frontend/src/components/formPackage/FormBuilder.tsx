@@ -194,7 +194,6 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
                             />
                         );
                     })}
-                    <CreateForm/>
                     <Button type="submit">Submit</Button>
                 </form>
 

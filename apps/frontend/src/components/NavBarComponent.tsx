@@ -155,7 +155,7 @@ const NavBar = () => {
                                         className="cursor-pointer"
                                         onClick={() => navigate('/ui-created-form')}
                                     >
-                                        Create Form Stuff through ui
+                                        Create Service Request Type
                                     </NavigationMenuLink>
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
