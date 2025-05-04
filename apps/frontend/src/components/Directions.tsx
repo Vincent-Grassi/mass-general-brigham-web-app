@@ -12,6 +12,7 @@ import {
     IconVolume,
 } from '@tabler/icons-react';
 import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import {
     Menubar,
     MenubarContent,
@@ -158,16 +159,62 @@ export function Directions() {
                     </div>
                 </span>
                 <span className="block w-full h-[3px] bg-[#F2C063] align-middle m "></span>
-                <div className=" flex flex-row items-center">
-                    {directionIcon}
-                    {instruction == 'Usethe' ? (
-                        <span>{direction[step][0]}</span>
-                    ) : (
-                        <span>
-                            {direction[step][0]} {convert(direction[step][1])} {unit}
-                        </span>
-                    )}
-                </div>
+
+                <ScrollArea className="h-[230px] w-full bg-card rounded-md mt-2">
+                    <ul className="space-y-2 p-2">
+                        {direction.map(([instructionText, distance, extra], index) => {
+                            const stepInstruction = instructionText.split(' ')[0];
+                            let icon;
+                            switch (stepInstruction) {
+                                case 'Moveforward':
+                                    icon = <IconArrowUp className="h-6 w-6" />;
+                                    break;
+                                case 'Turnright':
+                                    icon = <IconCornerUpRight className="h-6 w-6" />;
+                                    break;
+                                case 'Turnleft':
+                                    icon = <IconCornerUpLeft className="h-6 w-6" />;
+                                    break;
+                                case 'Turnbehind':
+                                    icon = <IconArrowDown className="h-6 w-6" />;
+                                    break;
+                                case 'Usethe':
+                                    icon = <IconElevator className="h-6 w-6" />;
+                                    break;
+                                case 'Destination':
+                                    icon = <IconMapPin className="h-6 w-6" />;
+                                    break;
+                                default:
+                                    icon = <IconQuestionMark className="h-6 w-6" />;
+                            }
+
+                            return (
+                                <li
+                                    key={index}
+                                    ref={(el) =>
+                                        index === step &&
+                                        el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+                                    }
+                                    onClick={() => setStep(index)}
+                                    className={`flex items-center space-x-2 p-2 cursor-pointer rounded-lg ${
+                                        index === step
+                                            ? 'bg-accent text-black font-bold'
+                                            : 'text-black hover:bg-accent'
+                                    }`}
+                                >
+                                    {icon}
+                                    <span>
+                                        {instructionText}{' '}
+                                        {instructionText === 'Usethe'
+                                            ? ''
+                                            : `${convert(distance)} ${unit}`}
+                                    </span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </ScrollArea>
+
                 <div className="flex flex-row items-center justify-between pt-3">
                     <Button
                         disabled={step - 1 < 0}
@@ -189,9 +236,10 @@ export function Directions() {
                         Next
                     </Button>
                 </div>
+
                 <div className="flex flex-row items-center justify-end pt-2">
                     <div
-                        className={`rounded-full p-3  border-[#F2C063] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                        className={`rounded-full p-3  border-[#F2C063] border-2 hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
                       `}
                         onClick={() => {
                             textToSpeech(direction[step][0] + direction[step][1] + unit);
