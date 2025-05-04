@@ -91,6 +91,7 @@ import { DateTimePicker } from '@/components/formPackage/DateTimePicker.tsx';
 import { format } from 'date-fns';
 import { API_ROUTES } from 'common/src/constants';
 
+type ExtraFields = Record<string, string | number | boolean>;
 // fields to access for table
 export type InterpreterRow = {
     key: string;
@@ -106,7 +107,7 @@ export type InterpreterRow = {
     assigneeID: string | null;
     assignee?: Employee;
     formType: string;
-    extendedFormData: JSON;
+    extendedFormData: ExtraFields;
 };
 
 // status button filtering functionality
@@ -115,6 +116,23 @@ const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: st
     const status = row.getValue(columnId) as string;
     return filterValue.includes(status);
 };
+
+function toExtraFields(val: unknown): ExtraFields {
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+        const src = val as Record<string, unknown>;
+        const out: ExtraFields = {};
+        for (const [key, val] of Object.entries(src)) {
+            out[key] =
+                typeof val === "string" ||
+                typeof val === "number" ||
+                typeof val === "boolean"
+                    ? val
+                    : JSON.stringify(val);
+        }
+        return out;
+    }
+    return {};
+}
 
 // for organizing all the columns
 export const columns: ColumnDef<InterpreterRow>[] = [
@@ -257,7 +275,7 @@ export default function InterpreterDataTable() {
                     assigneeID:      item.assigneeID ?? null,
                     assignee:        item.assignee,
                     formType:        item.formType ?? '',
-                    extendedFormData: item.extendedFormData,
+                    extendedFormData: toExtraFields(item.extendedFormData),
                 }));
                 setData(formatted);
             } catch (err) {
@@ -397,6 +415,7 @@ export default function InterpreterDataTable() {
             priority,
             comments,
             requestTime,
+            extendedFormData
         } = editingRow;
         const selectedRows = table.getSelectedRowModel().flatRows;
         const selectedDBIDs = selectedRows.map((r) => r.original.key);
@@ -410,6 +429,7 @@ export default function InterpreterDataTable() {
                         priority: priority,
                         comments: comments,
                         requestTime: requestTime,
+                        extendedFormData: extendedFormData,
                     })
                 )
             );
@@ -422,6 +442,7 @@ export default function InterpreterDataTable() {
                             status,
                             priority,
                             requestTime,
+                            extendedFormData,
                         }
                         : item
                 )
@@ -432,6 +453,12 @@ export default function InterpreterDataTable() {
             console.error('Error updating record(s):', error);
         }
     };
+
+    const updateExtra = (key: string, val: string | number | boolean) =>
+        setEditingRow(prev => ({
+            ...prev!,
+            extendedFormData: { ...(prev?.extendedFormData ?? {}), [key]: val },
+        }));
 
     /**
      * Function that handles deleting row(s) from frontend to database
@@ -948,6 +975,18 @@ export default function InterpreterDataTable() {
                                                     }))
                                                 }
                                             />
+                                        </div>
+                                        <div>
+                                            {Object.entries(editingRow.extendedFormData ?? {}).map(([key, value]) => (
+                                                <div key={key}>
+                                                    <Label>{key}</Label>
+                                                    <Input
+                                                        value={String(value)}
+                                                        onChange={e => updateExtra(key, e.target.value)}
+                                                    />
+                                                    <br/>
+                                                </div>
+                                            ))}
                                         </div>
                                     </>
                                 )}
