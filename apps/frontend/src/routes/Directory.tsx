@@ -233,7 +233,7 @@ const Directory = () => {
                                         <Card className="border-3 pb-0 border-accent bg-primary">
                                             <CardContent className="flex flex-col t-0 p-0">
                                                 <h2 className="text-lg text-card align-left px-6">
-                                                    Directions
+                                                    Directions HI
                                                 </h2>
                                                 <br />
                                                 <span className="block w-full h-[3px] bg-accent align-center"></span>

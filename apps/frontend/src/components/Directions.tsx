@@ -124,13 +124,13 @@ export function Directions() {
             <CardContent className="w-full ">
                 <span className="text-lg">
                     Directions
-                    <div className="flex space-x-2  pb-2">
+                    <div className="flex space-x-2 pt-2 pb-2">
                         <Button
                             variant="ghost"
                             className={`px-4 py-1 rounded-lg text-white ${
                                 unit === 'meters'
                                     ? 'bg-accent'
-                                    : 'hover:bg-primary hover:text-black'
+                                    : 'hover:bg-accent hover:text-primary'
                             }`}
                             onClick={() => setUnit('meters')}
                         >
@@ -139,7 +139,7 @@ export function Directions() {
                         <Button
                             variant="ghost"
                             className={`px-4 py-1 rounded-lg text-white ${
-                                unit === 'feet' ? 'bg-accent' : 'hover:bg-primary hover:text-black'
+                                unit === 'feet' ? 'bg-accent' : 'hover:bg-accent hover:text-primary'
                             }`}
                             onClick={() => setUnit('feet')}
                         >
@@ -150,7 +150,7 @@ export function Directions() {
                             className={`px-4 py-1 rounded-lg text-white ${
                                 unit === 'smoots'
                                     ? 'bg-accent'
-                                    : 'hover:bg-primary hover:text-black'
+                                    : 'hover:bg-accent hover:text-primary'
                             }`}
                             onClick={() => setUnit('smoots')}
                         >
@@ -237,15 +237,15 @@ export function Directions() {
                     </Button>
                 </div>
 
-                <div className="flex flex-row items-center justify-end pt-2">
+                <div className="flex flex-row items-center justify-end pt-4">
                     <div
-                        className={`rounded-full p-3  border-[#F2C063] border-2 hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
+                        className={`rounded-full p-3 border-[#F2C063] border-2 hover:bg-primary cursor-pointer hover:brightness-95 transition
                       `}
                         onClick={() => {
                             textToSpeech(direction[step][0] + direction[step][1] + unit);
                         }}
                     >
-                        <IconVolume className="h-5 w-5 text-[#F2C063]"></IconVolume>
+                        <IconVolume className="h-5 w-5 text-accent"></IconVolume>
                     </div>
                 </div>
             </CardContent>
