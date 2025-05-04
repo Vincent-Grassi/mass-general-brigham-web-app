@@ -22,16 +22,17 @@ const AboutUs: () => JSX.Element = () => {
                 />
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 justify-items-center">
+                <JacobCard />
                 <ClaireCard />
+                <DominicCard />
+                <VincentCard />
+                <ZahraCard />
                 <AngelaCard />
+                <NathanielCard />
+                <CraigCard />
                 <KaitoCard />
                 <AditriCard />
-                <DominicCard />
-                <CraigCard />
-                <NathanielCard />
-                <ZahraCard />
-                <VincentCard />
-                <JacobCard />
+
             </div>
             <br />
             <div className="flex w-full h-64 rounded-lg overflow-hidden shadow-md transition-transform duration-300 ease-in-out hover:scale-102 hover:shadow-lg">

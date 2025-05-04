@@ -1,26 +1,32 @@
 import * as React from "react"
 
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card"
-
 export function AngelaCard() {
+    const [flipped, setFlipped] = React.useState(false)
+
     return (
-        <Card className="w-[270px] transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
-            <CardHeader className="flex items-center">
-                <img src="/angelaPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
-                <div className="ml-4">
-                <CardTitle>Angela Long</CardTitle>
-                <CardDescription>Front-end Engineer</CardDescription>
+        <div
+            className="w-[270px] h-[340px] perspective cursor-pointer"
+            onClick={() => setFlipped(!flipped)}
+        >
+            <div className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${flipped ? "rotate-y-180" : ""}`}>
+
+                <div className="absolute w-full h-full backface-hidden bg-white rounded-xl shadow-md overflow-hidden">
+                    <img
+                        src="/angelaPic.png"
+                        alt="Profile Picture"
+                        className="w-full h-3/4 object-cover"
+                    />
+                        <div className="text-center mt-2">
+                            <h3 className="text-lg font-semibold">Angela Long</h3>
+                            <p className="text-sm text-gray-500">Front-end Engineer</p>
+                        </div>
                 </div>
-            </CardHeader>
-            <CardContent>
-                <p>I told my computer I needed a break, and now it won’t stop sending me Kit-Kats.</p>
-            </CardContent>
-        </Card>
+
+                        <div className="absolute w-full h-full backface-hidden rotate-y-180 bg-[var(--primary)] text-white flex flex-col items-center justify-center text-center rounded-xl p-4">
+                            <p className="text-center">"Any sufficiently advanced technology is indistinguishable from magic."</p>
+                            <p/>- Arthur C. Clarke
+                        </div>
+            </div>
+        </div>
     )
 }
