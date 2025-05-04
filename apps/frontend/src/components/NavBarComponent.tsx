@@ -16,18 +16,6 @@ import SearchBar from "@/components/SearchBar.tsx";
 import {useAuth} from "@/components/AuthContext.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useAuth0 } from '@auth0/auth0-react';
-import SearchBar from '@/components/SearchBar.tsx';
-import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
-import { useAuth } from '@/components/AuthContext.tsx';
 
 const NavBar = () => {
     const navigate = useNavigate();
