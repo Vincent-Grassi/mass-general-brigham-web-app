@@ -17,10 +17,6 @@ router.get('/:userID', async (req, res) => {
 
         console.log(conversations);
 
-        if (!conversations || conversations.length === 0) {
-            res.status(404).json({ error: 'No conversations found with this user ID' });
-        }
-
         res.json(conversations);
     } catch (error) {
         console.log(error);

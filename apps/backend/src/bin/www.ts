@@ -44,7 +44,13 @@ io.on('connection', (socket) => {
 
     //joining a room
     socket.on('join-conversation', (conversationId) => {
+        if (socket.data.currentRoom) {
+            socket.leave(socket.data.currentRoom);
+            console.log(`User ${socket.id} left conversation ${socket.data.currentRoom}`);
+        }
+
         socket.join(conversationId);
+        socket.data.currentRoom = conversationId;
         console.log(`User ${socket.id} joined conversation ${conversationId}`);
     });
 
