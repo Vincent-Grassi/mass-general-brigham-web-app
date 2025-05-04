@@ -35,7 +35,8 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             console.log(response.data.message);
             setMessageBody(''); //Clear input after success
 
-            //Send to server
+            console.log('Send Message Button');
+
             socket.emit('send-message', {
                 conversationId,
                 message,

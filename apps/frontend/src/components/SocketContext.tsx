@@ -24,20 +24,24 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const { email } = useAuth();
 
     useEffect(() => {
-        socket.on('receive-message', (message: Message) => {
+        console.log('Email in useEffect:', email);
+        if (!email) return;
+        const handleReceive = (message: Message) => {
             console.log('Global socket message received:', message);
+            console.log(message.sender);
+
             if (message.sender !== email) {
                 setLastMessage(message);
-
-                // Optional: Auto-clear alert after 5 seconds
-                setTimeout(() => setLastMessage(null), 5000);
+                setTimeout(() => setLastMessage(null), 10000);
             }
-        });
+        };
+
+        socket.on('receive-message', handleReceive);
 
         return () => {
             socket.off('receive-message');
         };
-    }, []);
+    }, [email]);
 
     return (
         <SocketContext.Provider value={{ lastMessage }}>

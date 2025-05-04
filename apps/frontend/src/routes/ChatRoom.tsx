@@ -48,6 +48,7 @@ const ChatRoom: React.FC = () => {
     const { email } = useAuth();
 
     useEffect(() => {
+        console.log('Current user email:', email);
         setMessages([]);
 
         socket.emit('join-conversation', conversationId);
@@ -57,6 +58,7 @@ const ChatRoom: React.FC = () => {
         //get Message and add it
         socket.on('receive-message', (message: Message) => {
             setMessages((prev) => [...prev, message]);
+            console.log('Received in ChatRoom');
         });
 
         return () => {
