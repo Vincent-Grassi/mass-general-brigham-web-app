@@ -16,10 +16,22 @@ import SearchBar from "@/components/SearchBar.tsx";
 import {useAuth} from "@/components/AuthContext.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from "axios";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useAuth0 } from '@auth0/auth0-react';
+import SearchBar from '@/components/SearchBar.tsx';
+import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
+import { useAuth } from '@/components/AuthContext.tsx';
 
 const NavBar = () => {
     const navigate = useNavigate();
-    const {isAuthenticated, logout} = useAuth();
+    const { isAuthenticated, logout } = useAuth();
 
     // 1) Add state for dynamic form types
     const [formTypes, setFormTypes] = useState<string[]>([]);
@@ -36,68 +48,73 @@ const NavBar = () => {
     }, []);
 
     return (
-        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-50">
+        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-1000">
             <div className="flex items-center justify-between w-full">
-                {/* Logo */}
                 <div className="flex items-center justify-between">
-                    <Link to="/">
-                        <img
-                            src="/logo-symbol.png"
-                            alt="Hosital Logo"
-                            className="h-20 w-auto cursor-pointer"
-                        />
-                    </Link>
-                </div>
+                    {/* Logo */}
+                    <div className="flex items-center justify-between">
+                        <Link to="/">
+                            <img
+                                src="/logo-symbol.png"
+                                alt="Hosital Logo"
+                                className="h-20 w-auto cursor-pointer"
+                            />
+                        </Link>
+                    </div>
 
-                {/* Navigation Menu */}
-                <div>
-                    <NavigationMenu className="ml-5">
-                        <NavigationMenuList>
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer text-base text-white"
-                                    onClick={() => navigate('/directory-info')}
-                                >
-                                    Plan a Visit
-                                </NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <NavigationMenuLink onClick={() => navigate('/chestnut-hill')}>
-                                        Chestnut Hill
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/patriot')}>
-                                        Patriot Place
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/faulkner')}>
-                                        Faulkner
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/main-campus')}>
-                                        Main Campus
-                                    </NavigationMenuLink>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
+                    {/* Navigation Menu */}
+                    <div>
+                        <NavigationMenu className="ml-5">
+                            <NavigationMenuList>
+                                <NavigationMenuItem>
+                                    <NavigationMenuTrigger
+                                        className="cursor-pointer text-base text-white"
+                                        onClick={() => navigate('/directory-info')}
+                                    >
+                                        Plan a Visit
+                                    </NavigationMenuTrigger>
+                                    <NavigationMenuContent>
+                                        <NavigationMenuLink
+                                            onClick={() => navigate('/chestnut-hill')}
+                                        >
+                                            Chestnut Hill
+                                        </NavigationMenuLink>
+                                        <NavigationMenuLink onClick={() => navigate('/patriot')}>
+                                            Patriot Place
+                                        </NavigationMenuLink>
+                                        <NavigationMenuLink onClick={() => navigate('/faulkner')}>
+                                            Faulkner
+                                        </NavigationMenuLink>
+                                        <NavigationMenuLink
+                                            onClick={() => navigate('/main-campus')}
+                                        >
+                                            Main Campus
+                                        </NavigationMenuLink>
+                                    </NavigationMenuContent>
+                                </NavigationMenuItem>
 
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer text-base"
-                                    onClick={() => navigate('/directory')}
-                                >
-                                    Navigation
-                                </NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/map-editor')}
+                                <NavigationMenuItem>
+                                    <NavigationMenuTrigger
+                                        className="cursor-pointer text-base"
+                                        onClick={() => navigate('/directory')}
                                     >
-                                        Map Editor
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/directory-admin')}
-                                    >
-                                        Directory Admin
-                                    </NavigationMenuLink>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
+                                        Navigation
+                                    </NavigationMenuTrigger>
+                                    <NavigationMenuContent>
+                                        <NavigationMenuLink
+                                            className="cursor-pointer"
+                                            onClick={() => navigate('/map-editor')}
+                                        >
+                                            Map Editor
+                                        </NavigationMenuLink>
+                                        <NavigationMenuLink
+                                            className="cursor-pointer"
+                                            onClick={() => navigate('/directory-admin')}
+                                        >
+                                            Directory Admin
+                                        </NavigationMenuLink>
+                                    </NavigationMenuContent>
+                                </NavigationMenuItem>
 
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger
@@ -161,36 +178,41 @@ const NavBar = () => {
                         </NavigationMenuList>
                     </NavigationMenu>
                 </div>
+                </div>
 
-                <SearchBar />
+                <div className="flex items-center justify-between">
+                    <SearchBar />
 
-                {/* Auth Button */}
-                <div className="ml-6">
-                    {isAuthenticated ? (
-                        <Button
-                            className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
-                            onClick={() =>
-                                // logout({ logoutParams: { returnTo: window.location.origin } })
-                                logout() // Uses JWT authentication now from AuthContext, resets token to null
-                            }
-                        >
-                            Log Out
-                        </Button>
-                    ) : (
-                        <Button
-                            className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
-                            onClick={() =>
-                            //     loginWithRedirect({
-                            //         appState: {
-                            //             returnTo: location.pathname,
-                            //         },
-                            //     })
-                            // }
-                                navigate("./login")} // Goes to login page
-                        >
-                            Log In
-                        </Button>
-                    )}
+                    {/* Auth Button */}
+                    <div className="ml-6">
+                        {isAuthenticated ? (
+                            <Button
+                                className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                                onClick={
+                                    () =>
+                                        // logout({ logoutParams: { returnTo: window.location.origin } })
+                                        logout() // Uses JWT authentication now from AuthContext, resets token to null
+                                }
+                            >
+                                Log Out
+                            </Button>
+                        ) : (
+                            <Button
+                                className="bg-[#B8C6D9] text-[#FFFFFF] border-[#FFFFFF] rounded-full px-5 py-5"
+                                onClick={() =>
+                                    //     loginWithRedirect({
+                                    //         appState: {
+                                    //             returnTo: location.pathname,
+                                    //         },
+                                    //     })
+                                    // }
+                                    navigate('./login')
+                                } // Goes to login page
+                            >
+                                Log In
+                            </Button>
+                        )}
+                    </div>
                 </div>
             </div>
         </nav>

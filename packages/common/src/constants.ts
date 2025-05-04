@@ -22,5 +22,6 @@ export const API_ROUTES = {
     CHECKJWT: '/api/checkJwt',
     SERVICE_REQUEST: '/api/servicerequest',
     FORM_CONSTRUCTOR: '/api/form-constructors',
+    FEEDBACK: '/api/feedback'
 
 };

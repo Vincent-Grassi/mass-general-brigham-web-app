@@ -25,6 +25,7 @@ import formConstructor from './routes/form-constructor.ts';
 import serviceRequests from './routes/serviceReqTypes/service-requests.ts';
 import * as process from 'node:process';
 import { auth } from 'express-oauth2-jwt-bearer';
+import feedback from './routes/feedback.ts';
 const app: Express = express(); // Set up the backend
 const cors = require('cors');
 // Set up the backend
@@ -112,6 +113,7 @@ app.use(API_ROUTES.PATHFINDING, checkJwt, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
 app.use(API_ROUTES.SERVICE_REQUEST, serviceRequests);
 app.use(API_ROUTES.FORM_CONSTRUCTOR, formConstructor);
+app.use(API_ROUTES.FEEDBACK, feedback);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 

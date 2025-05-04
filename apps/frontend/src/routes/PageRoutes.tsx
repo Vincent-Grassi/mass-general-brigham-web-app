@@ -420,4 +420,18 @@ export const pageRoutes: PageRoute[] = [
             'data analysis',
         ],
     },
+    {
+        path: '/create-service-request',
+        Page: CreateFormPage, //change
+        Title: 'Create Service Request',
+        tags: [
+            'admin',
+            'builder',
+            'forms',
+            'service request',
+            'add',
+            'create',
+            'requests',
+        ],
+    },
 ];

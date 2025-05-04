@@ -32,7 +32,7 @@ model Employee {
 }
 
 model ServiceReq {
-  id          Int       @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
   department  String
   roomNum     String
   requestTime DateTime
@@ -41,12 +41,11 @@ model ServiceReq {
   priority    String
   hospital    String
 
-  employeeID   String?
-  creator     Employee? @relation("Creator", fields: [employeeID], references: [id])
+  employeeID String?
+  creator    Employee? @relation("Creator", fields: [employeeID], references: [id])
 
-  assigneeID  String?
-  assignee    Employee? @relation("Assignee", fields: [assigneeID], references: [id])
-
+  assigneeID String?
+  assignee   Employee? @relation("Assignee", fields: [assigneeID], references: [id])
 
   audioVisualRequest AudioVisualRequest?
 
@@ -174,4 +173,10 @@ model FormConstructor {
   id          Int       @id @default(autoincrement())
   formType    String
   formFields Json
+}
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  rating    Int // converted stars visual into number
+  comments  String?
+  createdAt DateTime @default(now())
 }
