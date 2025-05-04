@@ -65,8 +65,8 @@ export function ConversationList() {
         <div className="flex flex-col">
             {conversations.map((conv) => {
                 // other members in the chat
-                const label = conv.members.filter((m) => m !== email).join(', ') || 'Unknown chat';
-                // const label = conv.id || 'Unknown chat';
+                // const label = conv.members.filter((m) => m !== email).join(', ') || 'Unknown chat';
+                const label = conv.id || 'Unknown chat';
 
                 return (
                     <button

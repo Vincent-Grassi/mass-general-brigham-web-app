@@ -31,6 +31,7 @@ router.post('/create', async (req, res) => {
     try {
         await PrismaClient.conversations.create({
             data: {
+                id: conversation.id || undefined,
                 members: conversation.members,
             },
         });

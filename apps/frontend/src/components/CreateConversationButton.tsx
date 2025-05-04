@@ -8,12 +8,15 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { EmployeeDropDown } from '@/components/formPackage/EmployeeDropDown';
 import { useAuth } from '@/components/AuthContext.tsx';
+import { Label } from '@/components/ui/label.tsx';
 
 export function CreateConversationButton() {
+    const [newId, setId] = useState<string>('');
     const [isOpen, setIsOpen] = useState(false);
     const [member, setMember] = useState<string | null>(null);
     const { email } = useAuth();
@@ -24,6 +27,7 @@ export function CreateConversationButton() {
         //api route
         try {
             const response = await axios.post(API_ROUTES.CONVERSATIONS + '/create', {
+                id: newId !== null && newId !== undefined ? newId : undefined,
                 members: member ? [email, member] : [],
             });
 
@@ -33,6 +37,7 @@ export function CreateConversationButton() {
         }
 
         setIsOpen(false);
+        window.location.reload(); // force refresh after creating new convo, so it appears
     };
 
     return (
@@ -59,9 +64,22 @@ export function CreateConversationButton() {
                     <div className="mt-4">
                         <EmployeeDropDown value={member} onChange={setMember} />
                     </div>
-
+                    <div className="mt-4">
+                        <Label className="p-2 pb-2">Enter Conversation Name</Label>
+                        <Input
+                            id="newID"
+                            value={newId}
+                            placeholder="Conversation Name"
+                            onChange={(e) => setId(e.target.value)}
+                            required
+                        />
+                    </div>
                     <div className="mt-4 flex justify-end">
-                        <Button type="submit" disabled={!member} className="w-full">
+                        <Button
+                            type="submit"
+                            disabled={!member || newId.trim() === ''}
+                            className="w-full"
+                        >
                             Create Conversation
                         </Button>
                     </div>
