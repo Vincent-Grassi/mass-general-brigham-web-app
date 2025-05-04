@@ -121,7 +121,7 @@ export function Directions() {
 
     return (
         <Card className="border-3 border-accent bg-primary text-white">
-            <CardContent className="w-full min-w-[330px]">
+            <CardContent className="w-full">
                 <span className="text-lg">
                     Directions
                     <div className="flex space-x-2 pt-2 pb-2">
