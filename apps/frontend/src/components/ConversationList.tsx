@@ -71,7 +71,7 @@ export function ConversationList() {
                 return (
                     <button
                         key={conv.id}
-                        onClick={() => navigate(`/chat/${conv.id}`)}
+                        onClick={() => navigate(`/chat-room/${conv.id}`)}
                         className="w-full text-left px-3 py-2 rounded hover:bg-gray-200"
                     >
                         {label}
