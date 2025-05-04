@@ -18,10 +18,6 @@ import {
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuRadioGroup,
-    DropdownMenuRadioItem,
-    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
@@ -38,7 +34,6 @@ import {
 } from '@/components/ui/table';
 import {
     ColumnDef,
-    ColumnFiltersState,
     FilterFn,
     PaginationState,
     SortingState,
@@ -67,18 +62,13 @@ import {
 } from 'lucide-react';
 import { useEffect, useId, useMemo, useState } from 'react';
 import {
-    fetchServiceReq,
-    LanguageInterpreter,
-    Security,
-    Sanitation,
-    Maintenance,
-    MedicalEquipmentDelivery,
     Employee,
-    PatientTransport,
-    AudioVisualRequest, fetchServiceRequest,
+    fetchServiceRequest,
+    convertExtendedData,
+    ExtendedData
 } from '@/components/formPackage/FormInterfaces.ts';
 import axios from 'axios';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent } from '../ui/card';
 import ProtectedRoute from "@/components/ProtectedRoutes.tsx";
 import {
     Select,
@@ -91,7 +81,6 @@ import { DateTimePicker } from '@/components/formPackage/DateTimePicker.tsx';
 import { format } from 'date-fns';
 import { API_ROUTES } from 'common/src/constants';
 
-type ExtraFields = Record<string, string | number | boolean>;
 // fields to access for table
 export type InterpreterRow = {
     key: string;
@@ -107,7 +96,7 @@ export type InterpreterRow = {
     assigneeID: string | null;
     assignee?: Employee;
     formType: string;
-    extendedFormData: ExtraFields;
+    extendedFormData: ExtendedData;
 };
 
 // status button filtering functionality
@@ -117,22 +106,6 @@ const statusFilterFn: FilterFn<InterpreterRow> = (row, columnId, filterValue: st
     return filterValue.includes(status);
 };
 
-function toExtraFields(val: unknown): ExtraFields {
-    if (val && typeof val === "object" && !Array.isArray(val)) {
-        const src = val as Record<string, unknown>;
-        const out: ExtraFields = {};
-        for (const [key, val] of Object.entries(src)) {
-            out[key] =
-                typeof val === "string" ||
-                typeof val === "number" ||
-                typeof val === "boolean"
-                    ? val
-                    : JSON.stringify(val);
-        }
-        return out;
-    }
-    return {};
-}
 
 // for organizing all the columns
 export const columns: ColumnDef<InterpreterRow>[] = [
@@ -275,7 +248,7 @@ export default function InterpreterDataTable() {
                     assigneeID:      item.assigneeID ?? null,
                     assignee:        item.assignee,
                     formType:        item.formType ?? '',
-                    extendedFormData: toExtraFields(item.extendedFormData),
+                    extendedFormData: convertExtendedData(item.extendedFormData),
                 }));
                 setData(formatted);
             } catch (err) {

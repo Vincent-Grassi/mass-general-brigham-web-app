@@ -87,6 +87,8 @@ export interface FormConstructor {
     extendedFormData: specificFieldType[];
 }
 
+export type ExtendedData = Record<string, string | number | boolean>;
+
 export interface ServiceRequest {
     id?: number;
     department: string;
@@ -111,6 +113,17 @@ export interface specificFieldType {
 }
 
 
+export function convertExtendedData(val: unknown): ExtendedData {
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+        const src = val as Record<string, unknown>;
+        const out: ExtendedData = {};
+        for (const [key, val] of Object.entries(src)) {
+            out[key] = typeof val === "string" || typeof val === "number" || typeof val === "boolean" ? val : JSON.stringify(val);
+        }
+        return out;
+    }
+    return {};
+}
 
 /**
  * Function to fetch service requests from the backend
