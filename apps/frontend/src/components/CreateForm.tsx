@@ -1,32 +1,61 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { FormItem, FormLabel, FormControl, FormField } from '@/components/ui/form';
+import {
+    FormItem,
+    FormLabel,
+    FormControl,
+    FormField,
+    FormDescription,
+    FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogTrigger, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+    Dialog,
+    DialogTrigger,
+    DialogContent,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import axios from 'axios';
-import { CommonFields } from "@/components/formPackage/CommonForm.tsx";
-import { FormProvider, useForm } from 'react-hook-form';
-import { ServiceRequest } from "@/components/formPackage/FormInterfaces.ts";
+import { CommonFields } from '@/components/formPackage/CommonForm.tsx';
+import { Form, FormProvider, useForm } from 'react-hook-form';
+import { ServiceRequest } from '@/components/formPackage/FormInterfaces.ts';
 import { useNavigate } from 'react-router-dom';
-import {API_ROUTES} from "common/src/constants.ts";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 
 // for structirigg added fields
 interface FieldData {
     type: string;
     name: string;
     label: string;
-    options?: [string, string][];  // Only for radio buttons
+    options?: [string, string][]; // Only for radio buttons
 }
 
 interface FormData {
-    formType: string;  // users name it when pop up
+    formType: string; // users name it when pop up
     formFields: FieldData[];
 }
+
+const fieldFormSchema = z.object({
+    input: z.string().min(1).optional(),
+    textarea: z.string().min(1).optional(),
+    checkbox: z.string().min(1).optional(),
+    radio: z.string().min(1).optional(),
+});
+export type createFormValues = z.infer<typeof fieldFormSchema>;
 
 const CreateForm: React.FC = () => {
     const methods = useForm<ServiceRequest>();
@@ -48,7 +77,10 @@ const CreateForm: React.FC = () => {
         };
 
         if (newField === 'radio') {
-            const options = currentRadioOption.split(',').map((option) => option.trim()).filter(Boolean);
+            const options = currentRadioOption
+                .split(',')
+                .map((option) => option.trim())
+                .filter(Boolean);
             field.options = options.map((opt) => [opt.toLowerCase(), opt]);
         }
 
@@ -64,7 +96,7 @@ const CreateForm: React.FC = () => {
     const navigate = useNavigate();
     const handleSubmit = async () => {
         const formData: FormData = {
-            formType,  // from user
+            formType, // from user
             formFields: fields.map((field) => {
                 const fieldData: FieldData = {
                     type: field.type,
@@ -79,7 +111,7 @@ const CreateForm: React.FC = () => {
         };
 
         try {
-            await axios.post(API_ROUTES.FORM_CONSTRUCTOR, formData);
+            await axios.post('/api/form-constructors', formData);
             console.log('Form data submitted:', formData);
             navigate('/service-request');
         } catch (error) {
@@ -104,7 +136,9 @@ const CreateForm: React.FC = () => {
                         </DialogHeader>
                         <FormProvider {...methods}>
                             <FormItem>
-                                <FormLabel>What would you like this request to be called?</FormLabel>
+                                <FormLabel>
+                                    What would you like this request to be called?
+                                </FormLabel>
                                 <FormControl>
                                     <Input
                                         placeholder="Enter request name"
@@ -121,10 +155,11 @@ const CreateForm: React.FC = () => {
                 </Dialog>
             )}
 
-
             {!isModalOpen && (
                 <>
-                    <h1 className="text-2xl font-bold pt-3 text-primary text-center mb-2">{formType} Request</h1>
+                    <h1 className="text-2xl font-bold pt-3 text-primary text-center mb-2">
+                        {formType} Request
+                    </h1>
                     <p className="text-red-500 text-sm text-center mb-6">
                         This is just a preview. Please save the form to activate its use.
                     </p>
@@ -132,38 +167,46 @@ const CreateForm: React.FC = () => {
             )}
 
             <FormProvider {...methods}>
-                {CommonFields.filter(field => field.name !== 'comments').map((field, idx) => (
+                {CommonFields.filter((field) => field.name !== 'comments').map((field, idx) => (
                     <React.Fragment key={idx}>
                         {field.type === 'custom' && field.render(methods)}
                         {field.type === 'textarea' && (
                             <div className="mb-6">
-                                <FormField control={methods.control} name={field.name} render={({ field: fieldProps }) => (
-                                    <FormItem>
-                                        <FormLabel className="pb-1">{field.label}</FormLabel>
-                                        <FormControl>
-                                            <textarea
-                                                {...fieldProps}
-                                                placeholder={field.label}
-                                                className="w-full border rounded p-2"
-                                                value={String(fieldProps.value)}
-                                            />
-                                        </FormControl>
-                                    </FormItem>
-                                )} />
+                                <FormField
+                                    control={methods.control}
+                                    name={field.name}
+                                    render={({ field: fieldProps }) => (
+                                        <FormItem>
+                                            <FormLabel className="pb-1">{field.label}</FormLabel>
+                                            <FormControl>
+                                                <textarea
+                                                    {...fieldProps}
+                                                    placeholder={field.label}
+                                                    className="w-full border rounded p-2"
+                                                    value={String(fieldProps.value)}
+                                                />
+                                            </FormControl>
+                                        </FormItem>
+                                    )}
+                                />
                             </div>
                         )}
                     </React.Fragment>
                 ))}
-
 
                 {/* rendering fields based  */}
                 <div className="form-preview space-y-6">
                     {fields.map((field, idx) => (
                         <div key={idx} className="form-field">
                             <label className="block font-medium mb-2">{field.label}</label>
-                            {field.type === 'input' && <Input placeholder={field.label} className="w-full" />}
+                            {field.type === 'input' && (
+                                <Input placeholder={field.label} className="w-full" />
+                            )}
                             {field.type === 'textarea' && (
-                                <Textarea placeholder={field.label} className="resize-none w-full" />
+                                <Textarea
+                                    placeholder={field.label}
+                                    className="resize-none w-full"
+                                />
                             )}
                             {field.type === 'checkbox' && <Checkbox />}
                             {field.type === 'radio' && (
@@ -231,17 +274,18 @@ const CreateForm: React.FC = () => {
 
                 {/* had to hardcode after fields */}
                 <div className="mt-6">
-                    <FormField control={methods.control} name="comments" render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Comments</FormLabel>
-                            <FormControl>
-                                <Textarea
-                                    {...field}
-                                    className="w-full resize-none"
-                                />
-                            </FormControl>
-                        </FormItem>
-                    )} />
+                    <FormField
+                        control={methods.control}
+                        name="comments"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Comments</FormLabel>
+                                <FormControl>
+                                    <Textarea {...field} className="w-full resize-none" />
+                                </FormControl>
+                            </FormItem>
+                        )}
+                    />
                 </div>
 
                 <div className="mt-6">
