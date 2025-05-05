@@ -4,7 +4,6 @@ import { StaticChestnutDirCard } from '@/components/StaticChestnutDirCard.tsx';
 import { StaticFaulknerDirCard } from '@/components/StaticFaulknerDirCard.tsx';
 import { StaticPatriotDirCard } from '@/components/StaticPatriotDirCard.tsx';
 import { StaticMainCampusDirCard } from '@/components/StaticMainCampusDirCard.tsx';
-import SpeechToText from '@/components/SpeechToText.tsx';
 
 const ExamplePage: () => JSX.Element = () => {
     return (
@@ -22,6 +21,7 @@ const ExamplePage: () => JSX.Element = () => {
                     <StaticFaulknerDirCard />
                     <StaticPatriotDirCard />
                     <StaticMainCampusDirCard />
+                    {/*<ASLReader />*/}
                 </div>
             </div>
         </div>
