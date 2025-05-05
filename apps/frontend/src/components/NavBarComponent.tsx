@@ -26,6 +26,7 @@ import { useAuth0 } from '@auth0/auth0-react';
 import SearchBar from '@/components/SearchBar.tsx';
 import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
 import { useAuth } from '@/components/AuthContext.tsx';
+import { DialogDemo } from './ASLButton';
 
 const NavBar = () => {
     const navigate = useNavigate();
@@ -194,6 +195,7 @@ const NavBar = () => {
 
                 <div className="flex items-center justify-between">
                     <SearchBar />
+                    <DialogDemo/>
 
                     {/* Auth Button */}
                     <div className="ml-6">

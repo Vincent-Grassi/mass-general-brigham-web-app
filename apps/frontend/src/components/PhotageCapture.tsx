@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { useSpeechText } from '@/components/contexts/context.ts';
 export default function ASLReader() {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -53,11 +54,12 @@ export default function ASLReader() {
             console.error(err);
         }
     };
-
     return (
         <div>
-            <video ref={videoRef} autoPlay width={300} />
-            <canvas ref={canvasRef} width={800} height={800} style={{ display: 'none' }} />
+            <div className="border-5 border-accent rounded-lg">
+                <video ref={videoRef} autoPlay width={300} />
+                <canvas ref={canvasRef} width={800} height={800} style={{ display: 'none' }} />
+            </div>
             <p>Detected: {sign}</p>
         </div>
     );
