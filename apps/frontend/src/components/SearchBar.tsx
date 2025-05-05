@@ -39,12 +39,17 @@ export default function SearchBar() {
             setSearchResults([]);
             return;
         }
-        setSearchResults(
-            routes.filter(r =>
+        const results = routes.filter(
+            (r) =>
                 r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
                 r.content.toLowerCase().includes(textContext.text.toLowerCase())
-            )
         );
+        setSearchResults(results);
+
+        if (results.length === 1) {
+            navigate(results[0].path);
+            textContext.setText("");
+        }
     }, [textContext.text]);
 
     return (
