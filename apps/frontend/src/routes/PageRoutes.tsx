@@ -16,8 +16,8 @@ import MainCampus from './MainCampus';
 import Credits from './Credits';
 import { GoogleMapsProvider } from '@/components/GoogleMapsProvider';
 import StatisticsPage from '@/routes/StatisticsPage.tsx';
-import CreateFormPage from "@/routes/CreateFormPage.tsx";
-import FormRouteWrapper from "@/components/formPackage/FormWrapper.tsx";
+import CreateFormPage from '@/routes/CreateFormPage.tsx';
+import FormRouteWrapper from '@/components/formPackage/FormWrapper.tsx';
 
 export interface PageRoute {
     path: string;
@@ -231,8 +231,8 @@ export const pageRoutes: PageRoute[] = [
     {
         path: '/forms/:formType',
         Page: FormRouteWrapper,
-        Title: 'Dynamic Form',
-        tags: ['dynamic', 'form', 'service request'],
+        Title: 'Forms',
+        tags: ['form', 'service requests', 'requests', 'create', 'new', 'new forms'],
     },
     {
         path: '/ui-created-form',
@@ -277,14 +277,6 @@ export const pageRoutes: PageRoute[] = [
         path: '/create-service-request',
         Page: CreateFormPage, //change
         Title: 'Create Service Request',
-        tags: [
-            'admin',
-            'builder',
-            'forms',
-            'service request',
-            'add',
-            'create',
-            'requests',
-        ],
+        tags: ['admin', 'builder', 'forms', 'service request', 'add', 'create', 'requests'],
     },
 ];

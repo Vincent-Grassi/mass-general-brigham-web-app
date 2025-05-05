@@ -1,4 +1,4 @@
-import ChartsDisplay from "@/components/formPackage/ChartsDisplayTest.tsx";
+import ChartsDisplay from '@/components/formPackage/ChartsDisplayTest.tsx';
 
 const StatisticsPage = () => {
     return (
