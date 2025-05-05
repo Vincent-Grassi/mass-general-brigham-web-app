@@ -81,6 +81,13 @@ async function main() {
                 department: 'Department',
                 language: 'Language',
             },
+            {
+                id: 'softengd25a@gmail.com',
+                firstName: 'Softeng',
+                lastName: 'Softeng',
+                department: 'Department',
+                language: 'Language',
+            },
         ],
         skipDuplicates: true,
     });
