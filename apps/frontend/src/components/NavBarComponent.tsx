@@ -19,7 +19,7 @@ import axios from "axios";
 
 const NavBar = () => {
     const navigate = useNavigate();
-    const { isAuthenticated, logout } = useAuth();
+    const { isAuthenticated, logout, isAdmin } = useAuth();
 
     // 1) Add state for dynamic form types
     const [formTypes, setFormTypes] = useState<string[]>([]);
@@ -36,7 +36,7 @@ const NavBar = () => {
     }, []);
 
     return (
-        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-49">
+        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-1000">
             <div className="flex items-center justify-between w-full">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
@@ -88,6 +88,7 @@ const NavBar = () => {
                                     >
                                         Navigation
                                     </NavigationMenuTrigger>
+                                    {isAdmin && (
                                     <NavigationMenuContent>
                                         <NavigationMenuLink
                                             className="cursor-pointer"
@@ -102,50 +103,56 @@ const NavBar = () => {
                                             Directory Admin
                                         </NavigationMenuLink>
                                     </NavigationMenuContent>
+                                        )}
                                 </NavigationMenuItem>
+                                {isAuthenticated && (
+                                    <>
+                                        <NavigationMenuItem>
+                                            <NavigationMenuTrigger
+                                                className="cursor-pointer text-base"
+                                                onClick={() => navigate('/service-request')}
+                                            >
+                                                Service Requests
+                                            </NavigationMenuTrigger>
+                                            <NavigationMenuContent>
+                                                {formTypes.map(ft => (
+                                                    <NavigationMenuLink
+                                                        key={ft}
+                                                        className="cursor-pointer"
+                                                        onClick={() => navigate(`/forms/${ft}`)}
+                                                    >
+                                                        {ft.charAt(0).toUpperCase() + ft.slice(1)} Form
+                                                    </NavigationMenuLink>
+                                                ))}
+                                            </NavigationMenuContent>
+                                        </NavigationMenuItem>
+                                        <NavigationMenuItem>
+                                            <NavigationMenuTrigger
+                                                className="cursor-pointer text-base"
+                                                onClick={() => navigate('/service-request-table')}
+                                            >
+                                                Service Request Log
+                                            </NavigationMenuTrigger>
+                                            <NavigationMenuContent>
+                                                <NavigationMenuLink onClick={() => navigate('/service-request-table')}>
+                                                    Table
+                                                </NavigationMenuLink>
+                                                <NavigationMenuLink onClick={() => navigate('/statistics')}>
+                                                    Statistics
+                                                </NavigationMenuLink>
+                                                {isAdmin && (
+                                                    <NavigationMenuLink
+                                                        className="cursor-pointer"
+                                                        onClick={() => navigate('/ui-created-form')}
+                                                    >
+                                                        Create Service Request Type
+                                                    </NavigationMenuLink>
+                                                )}
+                                            </NavigationMenuContent>
+                                        </NavigationMenuItem>
+                                    </>
+                                )}
 
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer text-base"
-                                    onClick={() => navigate('/service-request')}
-                                >
-                                    Service Requests
-                                </NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    {formTypes.map(ft => (
-                                        <NavigationMenuLink
-                                            key={ft}
-                                            className="cursor-pointer"
-                                            onClick={() => navigate(`/forms/${ft}`)}
-                                        >
-                                            {ft.charAt(0).toUpperCase() + ft.slice(1)} Form
-                                        </NavigationMenuLink>
-                                    ))}
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
-
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger
-                                    className="cursor-pointer text-base"
-                                    onClick={() => navigate('/service-request-table')}
-                                >
-                                    Service Request Log
-                                </NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <NavigationMenuLink onClick={() => navigate('/service-request-table')}>
-                                        Table
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink onClick={() => navigate('/statistics')}>
-                                        Statistics
-                                    </NavigationMenuLink>
-                                    <NavigationMenuLink
-                                        className="cursor-pointer"
-                                        onClick={() => navigate('/ui-created-form')}
-                                    >
-                                        Create Service Request Type
-                                    </NavigationMenuLink>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger
                                     className="cursor-pointer text-base"
