@@ -24,9 +24,9 @@ import StatisticsPage from '@/routes/StatisticsPage.tsx';
 import AudioVisualFormPage from '@/routes/AudioVisualFormPage.tsx';
 import TransportFormPage from '@/routes/TransportFormPage.tsx';
 import EquipmentFormPage from '@/routes/EquipmentFormPage.tsx';
-import Chat from '@/routes/Chat.tsx';
 import RoomManager from '@/routes/RoomManager.tsx';
 import ChatRoom from '@/routes/ChatRoom.tsx';
+import ChatRoomHome from '@/routes/ChatRoomHome.tsx';
 
 export interface PageRoute {
     path: string;
@@ -377,12 +377,6 @@ export const pageRoutes: PageRoute[] = [
         ],
     },
     {
-        path: '/chat',
-        Page: Chat, //change
-        Title: 'Chat',
-        tags: [],
-    },
-    {
         path: '/room-manager',
         Page: RoomManager, //change
         Title: 'Chat Rooms',
@@ -392,6 +386,12 @@ export const pageRoutes: PageRoute[] = [
         path: '/chat-room/:conversationId',
         Page: ChatRoom,
         Title: 'Chat Room',
+        tags: [],
+    },
+    {
+        path: '/chat-room',
+        Page: ChatRoomHome,
+        Title: 'Chat Room Home',
         tags: [],
     },
 ];
