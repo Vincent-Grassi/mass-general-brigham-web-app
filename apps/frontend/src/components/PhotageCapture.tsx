@@ -34,7 +34,9 @@ export default function ASLReader() {
             //     body: JSON.stringify({ image: base }),
             // });
             // console.log('sending capture');
-            const response = await fetch(`http://localhost:5000/predict`, {
+            // http://localhost:5000/predict
+
+            const response = await fetch(`https://asl-cv.onrender.com/predict`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ image: base }),
@@ -55,7 +57,7 @@ export default function ASLReader() {
     return (
         <div>
             <video ref={videoRef} autoPlay width={300} />
-            <canvas ref={canvasRef} width={300} height={200} style={{ display: 'none' }} />
+            <canvas ref={canvasRef} width={800} height={800} style={{ display: 'none' }} />
             <p>Detected: {sign}</p>
         </div>
     );
