@@ -94,7 +94,7 @@ const CreateForm: React.FC = () => {
     };
 
     return (
-        <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto space-y-4">
+        <div className="p-8 bg-white rounded-lg border border-gray-300 shadow-md max-w-xl mx-auto space-y-8">
             {isModalOpen && (
                 <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
                     <DialogContent>
