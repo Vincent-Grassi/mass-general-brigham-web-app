@@ -45,9 +45,12 @@ export function ConfirmDialog({
                 {/*<div>{`Hospital: ${selectedServiceRequest.hospital}`}</div>*/}
                 {/*<div>{`Request Time: ${selectedServiceRequest.requestTime.toString() ?? ''}`}</div>*/}
                 {/*<div>{`Assignee: ${selectedServiceRequest.assigneeID ?? ''}`}</div>*/}
-                {Object.entries(extendedData).map(([k, val]) => (
-                    <div key={k}>{`${k}: ${val}`}</div>
-                ))}
+                {Object.entries(extendedData)
+                    .filter(([, val]) => val !== "{}" && val !== "" && val != null)
+                    .map(([k, val]) => (
+                        <div key={k}>{`${k}: ${val}`}</div>
+                    ))
+                }
             </div>
         );
     };

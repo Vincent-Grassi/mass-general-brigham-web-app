@@ -36,7 +36,7 @@ const NavBar = () => {
     }, []);
 
     return (
-        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-1000">
+        <nav className="bg-primary p-4 border-b-10 border-accent sticky z-49">
             <div className="flex items-center justify-between w-full">
                 <div className="flex items-center justify-between">
                     {/* Logo */}

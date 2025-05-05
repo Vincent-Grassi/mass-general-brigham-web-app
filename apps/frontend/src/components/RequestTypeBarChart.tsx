@@ -65,4 +65,3 @@ export default function RequestTypeBarChart({ data }: { data: ChartData[] }) {
         </div>
     );
 }
-

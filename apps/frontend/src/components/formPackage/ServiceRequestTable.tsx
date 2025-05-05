@@ -896,7 +896,7 @@ export default function InterpreterDataTable() {
                                                         status: newPri,
                                                     }))
                                                 }
-                                            >
+                                                >
                                                 <SelectTrigger className="border border-gray-300 rounded p-2">
                                                     <SelectValue placeholder="Select priority" />
                                                 </SelectTrigger>
