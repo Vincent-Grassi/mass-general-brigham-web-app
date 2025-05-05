@@ -1,11 +1,18 @@
 import { useEffect, useState, useRef } from 'react';
 import { useSpeechText } from '@/components/contexts/context.ts';
-export default function ASLReader() {
+
+export default function ASLReader({
+    text,
+    setText,
+}: {
+    text: string;
+    setText: (text: string) => void;
+}) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [sign, setSign] = useState<string>('');
     const lastSign = useRef<string>('');
-
+    const textContext = useSpeechText();
     useEffect(() => {
         navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
             if (videoRef.current) {
@@ -29,12 +36,6 @@ export default function ASLReader() {
         const base = canvas.toDataURL('image/jpeg').split(',')[1];
 
         try {
-            // const response = await fetch(`https://asl-cv.onrender.com/predict`, {
-            //     method: 'POST',
-            //     headers: { 'content-type': 'application/json' },
-            //     body: JSON.stringify({ image: base }),
-            // });
-            // console.log('sending capture');
             // http://localhost:5000/predict
 
             const response = await fetch(`https://asl-cv.onrender.com/predict`, {
@@ -44,8 +45,6 @@ export default function ASLReader() {
             });
             const sign = await response.json();
 
-            // console.log('Got sign', sign, sign.sign);
-
             if (sign !== lastSign.current) {
                 lastSign.current = sign;
                 setSign(sign.sign);
@@ -54,6 +53,22 @@ export default function ASLReader() {
             console.error(err);
         }
     };
+
+    useEffect(() => {
+        const handleKey = (e: KeyboardEvent) => {
+            console.log(e);
+            if (e.key === ' ') {
+                setText(text + sign);
+                console.log('spaced pressed');
+            }
+            if (e.key === 'Backspace') {
+                console.log('Deleting');
+                setText(text.slice(0, -1));
+            }
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+    }, [text, sign, textContext]);
     return (
         <div>
             <div className="border-5 border-accent rounded-lg">
@@ -61,6 +76,7 @@ export default function ASLReader() {
                 <canvas ref={canvasRef} width={800} height={800} style={{ display: 'none' }} />
             </div>
             <p>Detected: {sign}</p>
+            <p>Text: {text}</p>
         </div>
     );
 }

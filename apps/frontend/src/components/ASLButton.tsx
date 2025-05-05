@@ -1,12 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger, DialogClose } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import PhotageCapture from './PhotageCapture';
+import FootageCapture from './FootageCapture.tsx';
 import { useSpeechText } from '@/components/contexts/context.ts';
+import { useState } from 'react';
 
 export function DialogDemo() {
     const textContext = useSpeechText();
+    const [text, setText] = useState<string>('');
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -14,6 +14,7 @@ export function DialogDemo() {
                     variant="outline"
                     onClick={() => {
                         textContext.setText('');
+                        setText('');
                     }}
                 >
                     Edit Profile
@@ -21,10 +22,16 @@ export function DialogDemo() {
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px] border-5 border-primary">
                 <div className="flex justify-center">
-                    <PhotageCapture />
+                    <FootageCapture text={text} setText={setText} />
                 </div>
                 <DialogClose>
-                    <Button>Confirm Text</Button>
+                    <Button
+                        onClick={() => {
+                            textContext.setText(text);
+                        }}
+                    >
+                        Confirm Text
+                    </Button>
                 </DialogClose>
             </DialogContent>
         </Dialog>
