@@ -35,6 +35,7 @@ import { ServiceRequest } from '@/components/formPackage/FormInterfaces.ts';
 import { useNavigate } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import {API_ROUTES} from "common/src/constants.ts";
 
 // for structirigg added fields
 interface FieldData {
@@ -111,7 +112,7 @@ const CreateForm: React.FC = () => {
         };
 
         try {
-            await axios.post('/api/form-constructors', formData);
+            await axios.post(API_ROUTES.FORM_CONSTRUCTOR, formData);
             console.log('Form data submitted:', formData);
             navigate('/service-request');
         } catch (error) {
