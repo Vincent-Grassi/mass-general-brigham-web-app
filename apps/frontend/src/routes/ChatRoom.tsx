@@ -8,6 +8,7 @@ import { useAuth } from '@/components/AuthContext.tsx';
 import { MessageList } from '@/components/MessageList.tsx';
 import { ConversationList } from '@/components/ConversationList.tsx';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { ScrollArea } from '@radix-ui/react-scroll-area';
 
 interface Message {
     body: string;
@@ -72,46 +73,8 @@ const ChatRoom: React.FC = () => {
             <div className="w-[80%] flex flex-col h-full item-center p-5">
                 <h2 className="text-center text-lg font-bold">{conversationId}</h2>
                 <MessageList conversationId={conversationId!} />
-
                 <div className="message-list space-y-2 px-4 py-2">
-                    {messages.length === 0 ? (
-                        <p></p>
-                    ) : (
-                        messages.map((msg, index) => {
-                            const isOwnMessage = msg.sender === email;
-                            return (
-                                <div
-                                    key={index}
-                                    className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}
-                                >
-                                    <div
-                                        className={`max-w-xs px-4 py-2 rounded-lg shadow ${
-                                            isOwnMessage
-                                                ? 'bg-primary text-white'
-                                                : 'bg-gray-200 text-black'
-                                        }`}
-                                    >
-                                        <p className="text-sm">{msg.body}</p>
-                                        <span
-                                            className={`text-xs block mt-1 text-right ${
-                                                isOwnMessage ? 'text-blue-200' : 'text-gray-600'
-                                            }`}
-                                        >
-                                            {isOwnMessage ? 'You • ' : `${msg.sender} • `}
-                                            {new Date(msg.timeStamp).toLocaleString(undefined, {
-                                                month: '2-digit',
-                                                day: '2-digit',
-                                                year: '2-digit',
-                                                hour: '2-digit',
-                                                minute: '2-digit',
-                                                hour12: true,
-                                            })}
-                                        </span>
-                                    </div>
-                                </div>
-                            );
-                        })
-                    )}
+                    {messages.length === 0 ? <p></p> : <div>{MessageMap(messages, email)}</div>}
                 </div>
                 <div className="mt-auto py-10">
                     <SendMessageButton conversationId={conversationId!} senderId={email!} />
@@ -119,6 +82,38 @@ const ChatRoom: React.FC = () => {
             </div>
         </div>
     );
+};
+
+const MessageMap = (messages: Message[], email: string) => {
+    return messages.map((msg, index) => {
+        const isOwnMessage = msg.sender === email;
+        return (
+            <div key={index} className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}>
+                <div
+                    className={`max-w-xs px-4 py-2 rounded-lg shadow ${
+                        isOwnMessage ? 'bg-primary text-white' : 'bg-gray-200 text-black'
+                    }`}
+                >
+                    <p className="text-sm">{msg.body}</p>
+                    <span
+                        className={`text-xs block mt-1 text-right ${
+                            isOwnMessage ? 'text-blue-200' : 'text-gray-600'
+                        }`}
+                    >
+                        {isOwnMessage ? 'You • ' : `${msg.sender} • `}
+                        {new Date(msg.timeStamp).toLocaleString(undefined, {
+                            month: '2-digit',
+                            day: '2-digit',
+                            year: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true,
+                        })}
+                    </span>
+                </div>
+            </div>
+        );
+    });
 };
 
 export default ChatRoom;
