@@ -154,28 +154,34 @@ export function Directions() {
                 <ScrollArea className="h-[230px] w-full bg-card rounded-md mt-2">
                     <ul className="space-y-2 p-2">
                         {direction.map(([instructionText, distance, extra], index) => {
-                            const stepInstruction = instructionText.split(' ')[0];
+                            const instructionWords = instructionText.split(' ');
+                            let stepInstruction = instructionWords[0];
+                            if (instructionWords.length > 1) {
+                                stepInstruction = instructionWords[0] + instructionWords[1];
+                            }
+                            console.log(instructionText);
                             let icon;
                             switch (stepInstruction) {
-                                case 'Move forward':
+                                case 'Moveforward':
                                     icon = <IconArrowUp className="h-6 w-6" />;
                                     break;
-                                case 'Turn right':
+                                case 'Turnright':
                                     icon = <IconCornerUpRight className="h-6 w-6" />;
                                     break;
-                                case 'Turn left':
+                                case 'Turnleft':
                                     icon = <IconCornerUpLeft className="h-6 w-6" />;
                                     break;
-                                case 'Turn behind':
+                                case 'Turnbehind':
                                     icon = <IconArrowDown className="h-6 w-6" />;
                                     break;
-                                case 'Use the':
+                                case 'Usethe':
                                     icon = <IconElevator className="h-6 w-6" />;
                                     break;
                                 case 'Destination':
                                     icon = <IconMapPin className="h-6 w-6" />;
                                     break;
                                 default:
+                                    console.log(stepInstruction);
                                     icon = <IconQuestionMark className="h-6 w-6" />;
                             }
 
