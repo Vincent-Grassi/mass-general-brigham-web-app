@@ -1,22 +1,23 @@
-"use client";
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import SpeechToText from "@/components/SpeechToText.tsx";
-import { useSpeechText } from "@/components/contexts/context.ts";
-import {pageRoutes} from "@/routes/PageRoutes.tsx";
-import {Camera} from "lucide-react";
+'use client';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import SpeechToText from '@/components/SpeechToText.tsx';
+import { useSpeechText } from '@/components/contexts/context.ts';
+import { pageRoutes } from '@/routes/PageRoutes.tsx';
+import { Camera } from 'lucide-react';
 import {
     Dialog,
     DialogContent,
     DialogFooter,
     DialogHeader,
     DialogTitle,
-    DialogTrigger
-} from "@/components/ui/dialog.tsx";
+    DialogTrigger,
+} from '@/components/ui/dialog.tsx';
+import { ASLButton } from '@/components/ASLButton.tsx';
 
 interface Route {
-    path:    string;
-    title:   string;
+    path: string;
+    title: string;
     content: string;
 }
 
@@ -26,10 +27,10 @@ export default function SearchBar() {
     const [searchResults, setSearchResults] = useState<Route[]>([]);
     const [isDialogOpen, setDialogOpen] = useState(false);
 
-    const routes: Route[] = pageRoutes.map(r => ({
-        path:    r.path,
-        title:   r.Title,
-        content: r.tags.join(" "),
+    const routes: Route[] = pageRoutes.map((r) => ({
+        path: r.path,
+        title: r.Title,
+        content: r.tags.join(' '),
     }));
 
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,9 +38,10 @@ export default function SearchBar() {
         textContext.setText(term);
 
         setSearchResults(
-            routes.filter(r =>
-                r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
-                r.content.toLowerCase().includes(textContext.text.toLowerCase())
+            routes.filter(
+                (r) =>
+                    r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
+                    r.content.toLowerCase().includes(textContext.text.toLowerCase())
             )
         );
     };
@@ -50,9 +52,10 @@ export default function SearchBar() {
             return;
         }
         setSearchResults(
-            routes.filter(r =>
-                r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
-                r.content.toLowerCase().includes(textContext.text.toLowerCase())
+            routes.filter(
+                (r) =>
+                    r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
+                    r.content.toLowerCase().includes(textContext.text.toLowerCase())
             )
         );
     }, [textContext.text]);
@@ -70,11 +73,7 @@ export default function SearchBar() {
                 />
                 <SpeechToText />
                 {/*stub for now*/}
-                <Camera
-                    size={30}
-                    className="ml-3 cursor-pointer text-black"
-                    onClick={() => setDialogOpen(true)}
-                />
+                <ASLButton />
             </div>
 
             {/* geneating searhc results */}
@@ -123,4 +122,3 @@ export default function SearchBar() {
         </div>
     );
 }
-

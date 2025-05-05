@@ -43,8 +43,7 @@ export default function ASLReader({
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ image: base }),
             });
-            const sign = await response.json();
-
+            let sign = await response.json();
             if (sign !== lastSign.current) {
                 lastSign.current = sign;
                 setSign(sign.sign);
@@ -58,7 +57,7 @@ export default function ASLReader({
         const handleKey = (e: KeyboardEvent) => {
             console.log(e);
             if (e.key === ' ') {
-                setText(text + sign);
+                setText(text + sign.toLowerCase());
                 console.log('spaced pressed');
             }
             if (e.key === 'Backspace') {
@@ -71,12 +70,24 @@ export default function ASLReader({
     }, [text, sign, textContext]);
     return (
         <div>
-            <div className="border-5 border-accent rounded-lg">
-                <video ref={videoRef} autoPlay width={300} />
-                <canvas ref={canvasRef} width={800} height={800} style={{ display: 'none' }} />
+            <div className="border-5 border-accent rounded-lg shadow-lg mx-auto">
+                <video ref={videoRef} autoPlay width={800} />
+                <canvas ref={canvasRef} width={800} height={640} style={{ display: 'none' }} />
             </div>
-            <p>Detected: {sign}</p>
-            <p>Text: {text}</p>
+            <div className="flex justify-evenly text-center text-sm">
+                <div className="flex gap-1 min-w-[160px]">
+                    <span>Detected:</span>{' '}
+                    <span className="font-semibold break-all">{sign.toLowerCase()}</span>
+                </div>
+                <div className="flex gap-1 min-w-[160px]">
+                    <span>Text: </span> <span className="font-semibold break-all">{text}</span>
+                </div>
+            </div>
+            <p className="justify-start">
+                <kbd className="px-1 bg-accent rounded p-1 mr-1"> Space </kbd> to Confirm Letter
+                <br />
+                <kbd className="px-1 bg-accent rounded p-1 mr-1"> Backspace </kbd> to Delete
+            </p>
         </div>
     );
 }
