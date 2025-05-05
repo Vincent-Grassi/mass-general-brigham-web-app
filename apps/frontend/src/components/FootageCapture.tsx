@@ -4,9 +4,11 @@ import { useSpeechText } from '@/components/contexts/context.ts';
 export default function ASLReader({
     text,
     setText,
+    cameraOpen,
 }: {
     text: string;
     setText: React.Dispatch<React.SetStateAction<string>>;
+    cameraOpen: boolean;
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -15,15 +17,38 @@ export default function ASLReader({
     const textContext = useSpeechText();
     const waiting = useRef<boolean>(false);
     useEffect(() => {
-        navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
-            if (videoRef.current) {
-                videoRef.current.srcObject = stream;
-            }
-        });
+        let stream: MediaStream | null = null;
+        let interval: NodeJS.Timeout;
 
-        const interval = setInterval(captureSend, 500);
-        return () => clearInterval(interval);
-    }, []);
+        const startCamera = async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                if (videoRef.current) {
+                    videoRef.current.srcObject = stream;
+                }
+                interval = setInterval(captureSend, 500);
+            } catch (error) {
+                console.error('Error accessing webcam:', error);
+                alert('Camera not accesable');
+            }
+        };
+
+        if (cameraOpen) {
+            startCamera();
+        }
+
+        return () => {
+            if (stream) {
+                stream.getTracks().forEach((track) => track.stop());
+            }
+            if (interval) {
+                clearInterval(interval);
+            }
+            if (videoRef.current) {
+                videoRef.current.srcObject = null;
+            }
+        };
+    }, [cameraOpen]);
 
     const captureSend = async () => {
         const canvas = canvasRef.current;

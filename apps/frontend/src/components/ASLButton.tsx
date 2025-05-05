@@ -8,8 +8,9 @@ import { Camera } from 'lucide-react';
 export function ASLButton() {
     const textContext = useSpeechText();
     const [text, setText] = useState<string>('');
+    const [cameraOpen, setCameraOpen] = useState<boolean>(false);
     return (
-        <Dialog>
+        <Dialog open={cameraOpen} onOpenChange={setCameraOpen}>
             <DialogTrigger asChild>
                 <Camera
                     size={30}
@@ -18,13 +19,11 @@ export function ASLButton() {
                         textContext.setText('');
                         setText('');
                     }}
-                >
-                    Edit Profile
-                </Camera>
+                ></Camera>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px] border-5 border-primary text-primary">
                 <div className="flex justify-center">
-                    <FootageCapture text={text} setText={setText} />
+                    <FootageCapture text={text} setText={setText} cameraOpen={cameraOpen} />
                 </div>
                 <DialogClose>
                     <Button
