@@ -6,13 +6,14 @@ export default function ASLReader({
     setText,
 }: {
     text: string;
-    setText: (text: string) => void;
+    setText: React.Dispatch<React.SetStateAction<string>>;
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [sign, setSign] = useState<string>('');
     const lastSign = useRef<string>('');
     const textContext = useSpeechText();
+    const waiting = useRef<boolean>(false);
     useEffect(() => {
         navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
             if (videoRef.current) {
@@ -36,9 +37,9 @@ export default function ASLReader({
         const base = canvas.toDataURL('image/jpeg').split(',')[1];
 
         try {
-            // http://localhost:5000/predict
+            // https://asl-cv.onrender.com/predict
 
-            const response = await fetch(`https://asl-cv.onrender.com/predict`, {
+            const response = await fetch(`http://localhost:5000/predict`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ image: base }),
@@ -47,6 +48,14 @@ export default function ASLReader({
             if (sign !== lastSign.current) {
                 lastSign.current = sign;
                 setSign(sign.sign);
+            }
+            // const now = Date.now();
+            if (!waiting.current && sign.open) {
+                setText((prev) => prev + sign.sign);
+                waiting.current = true;
+                setTimeout(() => {
+                    waiting.current = false;
+                }, 1000);
             }
         } catch (err) {
             console.error(err);
@@ -84,7 +93,8 @@ export default function ASLReader({
                 </div>
             </div>
             <p className="justify-start">
-                <kbd className="px-1 bg-accent rounded p-1 mr-1"> Space </kbd> to Confirm Letter
+                <kbd className="px-1 bg-accent rounded p-1 mr-1"> Space </kbd> or open hand to
+                Confirm Letter
                 <br />
                 <kbd className="px-1 bg-accent rounded p-1 mr-1"> Backspace </kbd> to Delete
             </p>
