@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useMemo } from "react";
 import {
     PieChart,
     Pie,
@@ -9,22 +9,41 @@ import {
     ResponsiveContainer,
 } from "recharts";
 
-//prop
+// hsl method
+function generateColorFromString(str: string): string {
+    // something unique everytime
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    // segmenting colors so theyre pretty distinct every time a new one is generate, adjusted hsl values
+    const hueRangeStart = (hash % 6) * 60;
+    const hue = hueRangeStart + (hash % 60);
+    const saturation = 70;
+    const lightness = 60;
+
+
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+// prop
 export type ChartData = { name: string; value: number };
 
-// color scheme for now will change once other forms are added in
-const REQUEST_TYPE_COLORS: Record<string, string> = {
-    "Language Interpreter": "#f7a5b2",  // Darker Pink
-    Security: "#f29c7f",               // Darker Peach
-    Sanitation: "#e0db6d",             // Darker Yellow
-    Maintenance: "#92d1b4",            // Darker Mint
-    "Medical Equipment Delivery": "#7ab7e6", // Darker Light Blue
-    "Patient Transport": "#b48cf3",    // Darker Lavender
-    "Audio Visual": "#e68ab9"          // Darker Orchid
-};
-
-
 export default function RequestTypePieChart({ data }: { data: ChartData[] }) {
+
+    // map to make sure every type gets it own color
+    const colorMap = useMemo(() => {
+        const map = new Map<string, string>();
+        return (name: string) => {
+            if (!map.has(name)) {
+                map.set(name, generateColorFromString(name));
+            }
+            // assigns color to type
+            return map.get(name)!;
+        };
+    }, []);
+
     return (
         <div>
             <h2>Request Type Breakdown</h2>
@@ -42,7 +61,8 @@ export default function RequestTypePieChart({ data }: { data: ChartData[] }) {
                         {data.map((entry) => (
                             <Cell
                                 key={entry.name}
-                                fill={REQUEST_TYPE_COLORS[entry.name] ?? "#ccc"}
+                                // pulls dynamic color
+                                fill={colorMap(entry.name)}
                             />
                         ))}
                     </Pie>
@@ -53,4 +73,3 @@ export default function RequestTypePieChart({ data }: { data: ChartData[] }) {
         </div>
     );
 }
-
