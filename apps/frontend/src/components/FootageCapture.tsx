@@ -37,9 +37,9 @@ export default function ASLReader({
         const base = canvas.toDataURL('image/jpeg').split(',')[1];
 
         try {
-            // https://asl-cv.onrender.com/predict
+            // http://localhost:5000/predict
 
-            const response = await fetch(`http://localhost:5000/predict`, {
+            const response = await fetch(`https://asl-cv.onrender.com/predict`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ image: base }),
@@ -51,7 +51,7 @@ export default function ASLReader({
             }
             // const now = Date.now();
             if (!waiting.current && sign.open) {
-                setText((prev) => prev + sign.sign);
+                setText((prev) => prev + sign.sign.toLowerCase());
                 waiting.current = true;
                 setTimeout(() => {
                     waiting.current = false;
