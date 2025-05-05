@@ -13,15 +13,6 @@ import {
 } from '@tabler/icons-react';
 import { usePathContext, usePointContext } from '@/components/contexts/context.ts';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import {
-    Menubar,
-    MenubarContent,
-    MenubarItem,
-    MenubarMenu,
-    MenubarSeparator,
-    MenubarShortcut,
-    MenubarTrigger,
-} from '@/components/ui/menubar';
 
 //This makes sure voices are all loaded in, dont comment out
 speechSynthesis.getVoices();
@@ -96,19 +87,19 @@ export function Directions() {
     let directionIcon;
     console.log('instruction', instruction);
     switch (instruction) {
-        case 'Moveforward':
+        case 'Move forward':
             directionIcon = <IconArrowUp className="h-10 w-10" />;
             break;
-        case 'Turnright':
+        case 'Turn right':
             directionIcon = <IconCornerUpRight className="h-10 w-10" />;
             break;
-        case 'Turnleft':
+        case 'Turn left':
             directionIcon = <IconCornerUpLeft className="h-10 w-10" />;
             break;
-        case 'Turnbehind':
+        case 'Turn behind':
             directionIcon = <IconArrowDown className="h-10 w-10" />;
             break;
-        case 'Usethe':
+        case 'Use the':
             directionIcon = <IconElevator className="h-10 w-10" />;
             break;
         case 'Destination':
@@ -166,19 +157,19 @@ export function Directions() {
                             const stepInstruction = instructionText.split(' ')[0];
                             let icon;
                             switch (stepInstruction) {
-                                case 'Moveforward':
+                                case 'Move forward':
                                     icon = <IconArrowUp className="h-6 w-6" />;
                                     break;
-                                case 'Turnright':
+                                case 'Turn right':
                                     icon = <IconCornerUpRight className="h-6 w-6" />;
                                     break;
-                                case 'Turnleft':
+                                case 'Turn left':
                                     icon = <IconCornerUpLeft className="h-6 w-6" />;
                                     break;
-                                case 'Turnbehind':
+                                case 'Turn behind':
                                     icon = <IconArrowDown className="h-6 w-6" />;
                                     break;
-                                case 'Usethe':
+                                case 'Use the':
                                     icon = <IconElevator className="h-6 w-6" />;
                                     break;
                                 case 'Destination':
