@@ -41,6 +41,14 @@ interface Message {
     timeStamp: string;
 }
 
+interface NotificationPayload {
+    conversationId: string;
+    notification: {
+        title: string;
+        body: string;
+    };
+}
+
 const ChatRoom: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
@@ -51,20 +59,27 @@ const ChatRoom: React.FC = () => {
         console.log('Current user email:', email);
         setMessages([]);
 
+        //socket.emit('set-employee', email);
         socket.emit('join-conversation', conversationId);
 
-        //socket.emit('leave-conversation', conversationId);
-
-        //get Message and add it
-        socket.on('receive-message', (message: Message) => {
+        const handleMessage = (message: Message) => {
             setMessages((prev) => [...prev, message]);
             console.log('Received in ChatRoom');
-        });
+        };
+
+        const handleNotification = ({ conversationId, notification }: NotificationPayload) => {
+            console.log('Received notification for conversation:', conversationId);
+            console.log('Notification content:', notification);
+        };
+
+        socket.on('receive-message', handleMessage);
+        socket.on('receive-notification', handleNotification);
 
         return () => {
-            socket.off('receive-message');
+            socket.off('receive-message', handleMessage);
+            socket.off('receive-notification', handleNotification);
         };
-    }, [conversationId]);
+    }, [conversationId, email]);
 
     return (
         <div className="flex">

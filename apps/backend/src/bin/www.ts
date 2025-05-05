@@ -3,6 +3,8 @@ import http from 'http';
 import { AddressInfo } from 'net';
 import { createHttpTerminator } from 'http-terminator';
 import { Server as SocketIOServer } from 'socket.io';
+import PrismaClient from '../bin/prisma-client';
+import axios from 'axios';
 
 // Attempt a database connection
 console.info('Connecting to database...');
@@ -39,8 +41,16 @@ const io = new SocketIOServer(server, {
     },
 });
 
+const socketIdMap: { [email: string]: string } = {};
+
 io.on('connection', (socket) => {
     console.log(`A user connected: ${socket.id}`);
+
+    socket.on('set-employee', (email) => {
+        socketIdMap[email] = socket.id;
+        console.log(`Employee ${email} connected with socket ID: ${socket.id}`);
+        console.log('Updated socketIdMap:', socketIdMap);
+    });
 
     //joining a room
     socket.on('join-conversation', (conversationId) => {
@@ -64,8 +74,48 @@ io.on('connection', (socket) => {
         }
     });
 
+    socket.on('send-notification', async ({ conversationId, notification }) => {
+        try {
+            const conversation = await PrismaClient.conversations.findUnique({
+                where: { id: conversationId },
+            });
+
+            if (!conversation) {
+                console.log(`Conversation with ID ${conversationId} not found`);
+                return;
+            }
+
+            const members = conversation.members;
+            console.log(`Sending notification to members of conversation ${conversationId}`);
+
+            console.log('Current socketIdMap:', socketIdMap);
+
+            for (const memberEmail of members) {
+                const socketId = socketIdMap[memberEmail];
+                if (socketId) {
+                    io.to(socketId).emit('receive-notification', {
+                        conversationId,
+                        notification,
+                    });
+                    console.log(`Notification sent to ${memberEmail}`);
+                }
+            }
+
+            console.log(`Notification sent to members of conversation ${conversationId}`);
+        } catch (error) {
+            console.error('Failed to send notification:', error);
+        }
+    });
+
     socket.on('disconnect', () => {
-        console.log(`User disconnected: ${socket.id}`);
+        console.log('Before disconnecting:', socketIdMap);
+        for (const [email, socketId] of Object.entries(socketIdMap)) {
+            if (socketId === socket.id) {
+                delete socketIdMap[email];
+                console.log(`User ${socket.id} disconnected: ${socket.id}`);
+            }
+        }
+        console.log('After disconnecting:', socketIdMap);
     });
 });
 

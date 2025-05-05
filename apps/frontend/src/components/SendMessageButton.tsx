@@ -26,6 +26,11 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             timeStamp: new Date().toISOString(),
         };
 
+        const notification = {
+            title: 'New message',
+            body: 'You have a message',
+        };
+
         //api route
         try {
             const response = await axios.post(
@@ -40,6 +45,14 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             socket.emit('send-message', {
                 conversationId,
                 message,
+            });
+
+            socket.emit('send-notification', {
+                conversationId,
+                notification: {
+                    title: 'New message',
+                    body: notification.body,
+                },
             });
         } catch (error) {
             console.error('Failed to send message:', error);

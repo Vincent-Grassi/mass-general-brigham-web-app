@@ -53,7 +53,7 @@ export function MessageList({ conversationId }: MessageListProps) {
     return (
         <div className="message-list space-y-2 px-4 py-2">
             {messages.length === 0 ? (
-                <p>No messages in this conversation.</p>
+                <p></p>
             ) : (
                 messages.map((message, index) => {
                     //Determine if sender or reciever

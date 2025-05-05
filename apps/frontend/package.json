@@ -9,7 +9,8 @@
         "preview": "vite preview",
         "lint": "yarn shared:prettier && yarn shared:eslint && yarn shared:tslint",
         "lint:fix": "yarn shared:prettier:fix && yarn shared:eslint:fix && yarn shared:tslint",
-        "docker:run": "yarn build && serve ./build -s -p $PORT"
+        "docker:run": "yarn build && serve ./build -s -p $PORT",
+        "send-message": "ts-node tests/sendTestMessage.ts"
     },
     "dependencies": {
         "@auth0/auth0-react": "^2.3.0",
