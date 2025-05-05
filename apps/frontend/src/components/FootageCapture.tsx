@@ -43,7 +43,7 @@ export default function ASLReader({
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ image: base }),
             });
-            let sign = await response.json();
+            const sign = await response.json();
             if (sign !== lastSign.current) {
                 lastSign.current = sign;
                 setSign(sign.sign);
