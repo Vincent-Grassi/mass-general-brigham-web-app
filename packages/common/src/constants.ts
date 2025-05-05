@@ -20,5 +20,6 @@ export const API_ROUTES = {
     MAPEDITOR: '/api/mapeditor',
     AUTHENTICATOR: '/api/authenticator',
     CHECKJWT: '/api/checkJwt',
+    FEEDBACK: '/api/feedback'
 
 };

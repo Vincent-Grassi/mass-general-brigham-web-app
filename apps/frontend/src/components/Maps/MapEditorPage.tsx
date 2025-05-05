@@ -123,7 +123,7 @@ export default function MapEditorPage({
 
     return isReady ? (
         <>
-            <Card className="absolute top-35 left-5 z-50 p-1 shadow-lg w-[350px]">
+            <Card className="absolute top-10 left-5 z-50 p-1 shadow-lg w-[350px]">
                 <CardContent>
                     <Label className="block w-full text-center p-4">Node Editor</Label>
                     <hr />
@@ -141,36 +141,47 @@ export default function MapEditorPage({
                         value={newEdgeIDs}
                         onChange={(e) => setNewEdgeIDs(e.target.value)}
                     />
-                    <div className="flex flex-row p-2 pb-2">
+                    <div className="flex flex-row justify-end p-2 pb-2">
                         <Label>Outside</Label>
                         <Switch
                             id="Outside"
                             checked={outside}
                             onCheckedChange={(checked) => setOutside(checked)}
+                            className="ml-1"
                         />
                     </div>
-                    <Label className="p-2 pb-2">Enter the type of this node</Label>
-                    <Input
-                        id="Type"
-                        placeholder="Type of Node"
-                        value={type}
-                        onChange={(e) => setType(e.target.value)}
-                    />
-                    <Button onClick={addNode}>Add/Update Node</Button>
+                    <div className="flex flex-col gap-2">
+                        <Label htmlFor="Type" className="p-2 pb-2">
+                            Enter the type of this node
+                        </Label>
+                        <Input
+                            id="Type"
+                            placeholder="Type of Node"
+                            value={type}
+                            onChange={(e) => setType(e.target.value)}
+                        />
+                        <Button onClick={addNode}>Add/Update Node</Button>
+                    </div>
                 </CardContent>
                 {/*<hr />*/}
                 <CardContent>
-                    <Label className="p-2 pb-2">Enter Node ID to Delete</Label>
-                    <Input
-                        id="DeleteID"
-                        placeholder="ID to Delete"
-                        value={deleteNodeID}
-                        onChange={(e) => setDeleteNodeID(e.target.value)}
-                    />
-                    <Button onClick={deleteNode}>Delete Node</Button>
+                    <div className="flex flex-col gap-2">
+                        <Label className="p-2 pb-2">Enter Node ID to Delete</Label>
+                        <Input
+                            id="DeleteID"
+                            placeholder="ID to Delete"
+                            value={deleteNodeID}
+                            onChange={(e) => setDeleteNodeID(e.target.value)}
+                        />
+                        <Button onClick={deleteNode}>Delete Node</Button>
+                    </div>
                 </CardContent>
                 {/*<hr />*/}
-                <Button onClick={save}>Save</Button>
+                <div className="w-full flex justify-end">
+                    <Button className="text-base mb-4 w-20 h-10 mr-6" onClick={save}>
+                        Save
+                    </Button>
+                </div>
             </Card>
             <MapEditorContainer
                 overlayImage={overlayImage}
