@@ -4,6 +4,15 @@ import { useNavigate } from "react-router-dom";
 import SpeechToText from "@/components/SpeechToText.tsx";
 import { useSpeechText } from "@/components/contexts/context.ts";
 import {pageRoutes} from "@/routes/PageRoutes.tsx";
+import {Camera} from "lucide-react";
+import {
+    Dialog,
+    DialogContent,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger
+} from "@/components/ui/dialog.tsx";
 
 interface Route {
     path:    string;
@@ -15,6 +24,7 @@ export default function SearchBar() {
     const navigate = useNavigate();
     const textContext = useSpeechText();
     const [searchResults, setSearchResults] = useState<Route[]>([]);
+    const [isDialogOpen, setDialogOpen] = useState(false);
 
     const routes: Route[] = pageRoutes.map(r => ({
         path:    r.path,
@@ -59,6 +69,12 @@ export default function SearchBar() {
                     onChange={handleSearchChange}
                 />
                 <SpeechToText />
+                {/*stub for now*/}
+                <Camera
+                    size={30}
+                    className="ml-3 cursor-pointer text-black"
+                    onClick={() => setDialogOpen(true)}
+                />
             </div>
 
             {/* geneating searhc results */}
@@ -90,6 +106,20 @@ export default function SearchBar() {
             ) : (
                 textContext.text && <div className="mt-4 text-gray-500">No results found.</div>
             )}
+
+            <Dialog open={isDialogOpen} onOpenChange={setDialogOpen}>
+                <DialogTrigger />
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Stub for Kaito ASL Stuff</DialogTitle>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <button onClick={() => setDialogOpen(false)} className="btn">
+                            Close
+                        </button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </div>
     );
 }
