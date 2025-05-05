@@ -1,10 +1,7 @@
 import React from 'react';
-import { useState } from 'react';
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button.tsx';
 import { useNavigate } from 'react-router-dom';
-import { NavigateFunction } from 'react-router-dom';
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -12,19 +9,8 @@ import {
     NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
-    navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useAuth0 } from '@auth0/auth0-react';
 import SearchBar from '@/components/SearchBar.tsx';
-import { ShineBorder } from '@/components/ui/ShineBorder.tsx';
 import { useAuth } from '@/components/AuthContext.tsx';
 
 const NavBar = () => {

@@ -4,7 +4,7 @@ import { Marquee } from '@/components/magicui/marquee';
 const reviews = [
     {
         name: 'Kaito',
-        username: '@jack',
+        username: '@Kaito',
         body: 'The navigating system of the map let me get to the right place!',
         img: 'https://avatar.vercel.sh/jack',
     },
