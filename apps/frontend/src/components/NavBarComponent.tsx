@@ -1,6 +1,5 @@
 import React from 'react';
-import { useState } from 'react';
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button.tsx';
 import { useNavigate } from 'react-router-dom';
@@ -149,6 +148,14 @@ const NavBar = () => {
                                                     </NavigationMenuLink>
                                                 )}
                                             </NavigationMenuContent>
+                                        </NavigationMenuItem>
+                                        <NavigationMenuItem>
+                                            <NavigationMenuTrigger
+                                                className="cursor-pointer text-base"
+                                                onClick={() => navigate('/chat-room')}
+                                            >
+                                                Chat
+                                            </NavigationMenuTrigger>
                                         </NavigationMenuItem>
                                     </>
                                 )}

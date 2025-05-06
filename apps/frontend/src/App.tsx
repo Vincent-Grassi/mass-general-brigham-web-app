@@ -9,6 +9,7 @@ import WebsiteInstructions from '@/components/WebsiteInstructions';
 import { Button } from '@/components/ui/button.tsx';
 import { Lightbulb } from 'lucide-react';
 import { useAuth, AuthProvider } from '@/components/AuthContext.tsx';
+import { SocketProvider } from '@/components/SocketContext.tsx';
 
 function App() {
     const navigate = useNavigate();
@@ -34,22 +35,27 @@ function App() {
                     }}
                 >
                     <AuthProvider>
-                        <div className="flex flex-col min-h-screen">
-                            <WebsiteInstructions open={dialogOpen} onOpenChange={setDialogOpen} />
-                            <NotificationComponent />
-                            <NavBar />
-                            <main className="flex-grow">
-                                <Outlet />
-                            </main>
-                            <Button
-                                onClick={() => setDialogOpen(true)}
-                                className="fixed bottom-4 right-4"
-                            >
-                                <Lightbulb />
-                                Show Tips
-                            </Button>
-                        </div>
-                        <PageFooter />
+                        <SocketProvider>
+                            <div className="flex flex-col min-h-screen">
+                                <WebsiteInstructions
+                                    open={dialogOpen}
+                                    onOpenChange={setDialogOpen}
+                                />
+                                <NotificationComponent />
+                                <NavBar />
+                                <main className="flex-grow">
+                                    <Outlet />
+                                </main>
+                                <Button
+                                    onClick={() => setDialogOpen(true)}
+                                    className="fixed bottom-4 right-4"
+                                >
+                                    <Lightbulb />
+                                    Show Tips
+                                </Button>
+                            </div>
+                            <PageFooter />
+                        </SocketProvider>
                     </AuthProvider>
                 </Auth0Provider>
             </SpeechTextContext.Provider>

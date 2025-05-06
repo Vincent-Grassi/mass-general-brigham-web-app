@@ -4,6 +4,16 @@ import cookieParser from 'cookie-parser';
 import logger from 'morgan';
 import healthcheckRouter from './routes/healthcheck';
 import employeeRouter from './routes/employee';
+import assignedRouter from './routes/assigned';
+import servicereqsRouter from './routes/servicereqs.ts';
+import patientTransportRouter from './routes/serviceReqTypes/patient-transport.ts';
+import audioVisualRouter from './routes/serviceReqTypes/audio-visual-reqs.ts';
+import conversationsRouter from './routes/conversations.ts';
+import medicalEquipmentDelivery from './routes/serviceReqTypes/medical-equipment-delivery.ts';
+import maintenance from './routes/serviceReqTypes/maintenance.ts';
+import sanitation from './routes/serviceReqTypes/sanitation.ts';
+import security from './routes/serviceReqTypes/security.ts';
+import languageInterpreter from './routes/serviceReqTypes/language-interpreter.ts';
 import directoryRouter from './routes/directory';
 import { API_ROUTES } from 'common/src/constants';
 import graph from './routes/graph.ts';
@@ -60,6 +70,10 @@ app.get('/mapeditor', (req, res) => {
     res.send('Mapeditor Page');
 });
 
+app.get('/conversations', (req, res) => {
+    res.send('Conversations');
+});
+
 // Setup generic middlewear
 app.use(
     logger('dev', {
@@ -88,6 +102,10 @@ app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
 app.use(API_ROUTES.SERVICE_REQUEST, serviceRequests);
 app.use(API_ROUTES.FORM_CONSTRUCTOR, formConstructor);
 app.use(API_ROUTES.FEEDBACK, feedback);
+//app.use(API_ROUTES.ROOM, room);
+app.use(API_ROUTES.CONVERSATIONS, conversationsRouter);
+
+//app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
 /**
  * Catch all 404 errors, and forward them to the error handler

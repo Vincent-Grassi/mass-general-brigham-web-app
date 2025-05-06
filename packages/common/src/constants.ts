@@ -13,6 +13,8 @@ export const API_ROUTES = {
     CHECKJWT: '/api/checkJwt',
     SERVICE_REQUEST: '/api/servicerequest',
     FORM_CONSTRUCTOR: '/api/form-constructors',
+    ROOM: '/api/room',
+    CONVERSATIONS: '/api/conversations',
     FEEDBACK: '/api/feedback'
 
 };
