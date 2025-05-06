@@ -12,6 +12,8 @@ import {
 } from '@/components/formPackage/FormInterfaces.ts';
 import { Switch } from '@/components/ui/switch';
 import { StatsCard } from '@/components/StatsCard.tsx';
+import {Button} from '@/components/ui/button';
+import {printElement} from "common/src/printElement.ts";
 
 type Row = {
     status: string;
@@ -93,6 +95,10 @@ export default function ChartsDisplay() {
         }, {})
     ).map(([name, value]) => ({ name, value }));
 
+    const printStatistics = () => {
+        printElement('printable-statistics');
+    }
+
     return (
         <div className="p-8 bg-gray-100 min-h-screen flex-flex-col items-center">
             <h1 className="text-4xl font-bold text-center mb-6 mt-3">
@@ -100,6 +106,7 @@ export default function ChartsDisplay() {
             </h1>
 
             <div className="mx-auto w-full">
+                <Button onClick={printStatistics}>Print</Button>
                 <div className="flex justify-end mb-4 mr-15 items-center space-x-3">
                     <span className="text-lg font-semibold">Pie</span>
                     <Switch
@@ -109,7 +116,7 @@ export default function ChartsDisplay() {
                     <span className="text-lg font-semibold">Bar</span>
                 </div>
 
-                <div className=" flex flex-wrap gap-8 justify-center">
+                <div id={'printable-statistics'} className=" flex flex-wrap gap-8 justify-center">
                     <StatsCard
                         statsTitle="Status Breakdown"
                         statsType={chartType}
