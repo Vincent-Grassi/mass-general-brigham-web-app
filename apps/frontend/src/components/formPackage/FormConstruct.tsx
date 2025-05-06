@@ -10,6 +10,7 @@ import { z } from 'zod';
 import type { ZodSchema } from 'zod';
 import ConfirmDialog from "@/components/formPackage/ConfirmDialog.tsx";
 
+// Extends the form Schema with the specific fields from extendedFormData
 const serviceRequestSchema = commonSchema
     .extend({
         formType: z.string(),
@@ -17,18 +18,25 @@ const serviceRequestSchema = commonSchema
     })
     .passthrough();
 
+// Uses fields from the common form to in the newly consturcted form
 const staticDefaults = {
     ...commonDefaults,
     formType: '',
     extendedFormData: {},
 } as const;
 
+// Prop just holding the formType data
 interface ServiceRequestFormPageProps {
     formType: string;
 }
 
+/**
+ * Constructs the Service Request form based on the formType and pulls in data about extra fields to add to the form
+ * @param formType a string from ServiceRequestFormPageProps
+ * @constructor creates a from based on the common form and extended data found in formTyep
+ */
 export default function ServiceRequestFormPage({ formType }: ServiceRequestFormPageProps) {
-    const [specificFields, setSpecificFields] = useState<FieldConfig<ServiceRequest>[]>([]);
+    const [specificFields, setSpecificFields] = useState<FieldConfig<ServiceRequest>[]>([]); // Sets fields from database FormConstructor table
     const [loading, setLoading] = useState(true);
     useEffect(() => {
         axios
@@ -57,7 +65,7 @@ export default function ServiceRequestFormPage({ formType }: ServiceRequestFormP
                 extendedFormData: _unused2,
                 ...dynamicAnswers
             } = values;
-
+            // Puts the form data into a payload suitable for backend
             const payload: ServiceRequest = {
                 department,
                 roomNum,
@@ -71,7 +79,7 @@ export default function ServiceRequestFormPage({ formType }: ServiceRequestFormP
                 formType,
                 extendedFormData: dynamicAnswers as JSON, // takes from ui as json
             };
-
+            // Sends post to backend to update service request table
             try {
                 await axios.post(API_ROUTES.SERVICE_REQUEST, payload);
                 console.log('Form successfully submitted!');

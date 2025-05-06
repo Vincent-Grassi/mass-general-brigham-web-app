@@ -11,13 +11,15 @@ export interface Employee {
     department: string;
 }
 
+// Service Request Form Interface for constructing database table
 export interface FormConstructor {
     formType: string;
     extendedFormData: specificFieldType[];
 }
-
+// Types of Records the ExtendedData, use to convert Json
 export type ExtendedData = Record<string, string | number | boolean>;
 
+// Service Request Form Data, extended data changes based on formType
 export interface ServiceRequest {
     id?: number;
     department: string;
@@ -34,6 +36,7 @@ export interface ServiceRequest {
     extendedFormData: JSON;
 }
 
+// Used in form construction and mimics datatypes in FieldConfig prop in FormBuilder.tsx
 export interface specificFieldType {
     type: string;
     name: string;
@@ -41,7 +44,7 @@ export interface specificFieldType {
     options?: [[string, string]];
 }
 
-
+// Converts Json Key, Value pairs into datatypes string, number, boolean.
 export function convertExtendedData(val: unknown): ExtendedData {
     if (val && typeof val === "object" && !Array.isArray(val)) {
         const src = val as Record<string, unknown>;

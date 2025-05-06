@@ -20,10 +20,10 @@ const NavBar = () => {
     const navigate = useNavigate();
     const { isAuthenticated, logout, isAdmin } = useAuth();
 
-    // 1) Add state for dynamic form types
+    // Stores and sets the data pulled from the backend about the formType
     const [formTypes, setFormTypes] = useState<string[]>([]);
 
-    // 2) Fetch all formType keys once on mount
+    // Pulls from backend to set the navbar dropdown for service request types
     useEffect(() => {
         axios
             .get<{ formType: string }[]>(API_ROUTES.FORM_CONSTRUCTOR)
