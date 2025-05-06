@@ -268,9 +268,9 @@ const Directory = () => {
                                                                                     directions
                                                                                         .routes[0]
                                                                                         .legs[0]
-                                                                                        .steps[step]
-                                                                                        .distance
-                                                                                        .text
+                                                                                        .steps[
+                                                                                        step - 1
+                                                                                    ].distance.text
                                                                             );
                                                                             setStep(step - 1);
                                                                         }}
@@ -300,9 +300,9 @@ const Directory = () => {
                                                                                     directions
                                                                                         .routes[0]
                                                                                         .legs[0]
-                                                                                        .steps[step]
-                                                                                        .distance
-                                                                                        .text
+                                                                                        .steps[
+                                                                                        step + 1
+                                                                                    ].distance.text
                                                                             );
                                                                             setStep(step + 1);
                                                                         }}
