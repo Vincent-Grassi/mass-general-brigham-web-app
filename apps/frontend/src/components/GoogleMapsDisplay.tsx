@@ -1,17 +1,11 @@
 import { DirectionsRenderer, GoogleMap, MarkerF } from '@react-google-maps/api';
 import { getCoordinate } from '@/components/backend/addressToCordinate.ts';
 import { useEffect, useState } from 'react';
+import { useGoogleDirections } from './contexts/context';
 
 const cords2 = {
     lat: 42.2742930539835,
     lng: -71.80799855932509,
-};
-
-const origin = '100 Institute Rd, Worcester, MA 01609';
-
-const origincords = {
-    latitude: 42.326027684419316,
-    longitude: -71.14954331684208,
 };
 
 export const MapDisplay = ({ origin, address, useUser, mode, setSteps, panel }) => {
@@ -30,7 +24,8 @@ export const MapDisplay = ({ origin, address, useUser, mode, setSteps, panel }) 
         });
     }, [address]);
 
-    const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
+    // const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
+    const directionsContext = useGoogleDirections();
 
     const [loaded, setLoaded] = useState(false);
 
@@ -43,7 +38,7 @@ export const MapDisplay = ({ origin, address, useUser, mode, setSteps, panel }) 
                 travelMode: mode,
             },
             (result, status): void => {
-                setDirections(result);
+                directionsContext.setDirections(result);
                 setSteps(result.routes[0].legs[0].steps);
                 console.log('results', result);
                 console.log('direction legs', result.routes[0].legs[0].steps);
@@ -60,7 +55,9 @@ export const MapDisplay = ({ origin, address, useUser, mode, setSteps, panel }) 
             >
                 {/*<MarkerF position={cords}></MarkerF>*/}
                 {/*<MarkerF position={currentLocation} />*/}
-                {directions && <DirectionsRenderer panel={panel} directions={directions} />}
+                {directionsContext.directions && (
+                    <DirectionsRenderer panel={panel} directions={directionsContext.directions} />
+                )}
             </GoogleMap>
         );
     }
@@ -77,11 +74,13 @@ export const MapDisplay = ({ origin, address, useUser, mode, setSteps, panel }) 
             {/*<MarkerF position={cords}></MarkerF>*/}
             <MarkerF position={origin} />
             <MarkerF position={destination} />
-            {directions && (
-                <DirectionsRenderer
-                    panel={document.getElementById('directionsPanel')}
-                    directions={directions}
-                />
+            {directionsContext.directions && (
+                <>
+                    <DirectionsRenderer
+                        panel={document.getElementById('directionsPanel')}
+                        directions={directionsContext.directions}
+                    />
+                </>
             )}
         </GoogleMap>
     );

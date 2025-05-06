@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card.tsx';
 import { Button } from '@/components/ui/button.tsx';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import {
     IconArrowDown,
     IconArrowUp,
@@ -171,7 +171,6 @@ export function Directions() {
                                 case 'Turnleft':
                                     icon = <IconCornerUpLeft className="h-6 w-6" />;
                                     break;
-                                case 'Turnbehind':
                                 case 'Turnbehind':
                                     icon = <IconArrowDown className="h-6 w-6" />;
                                     break;
