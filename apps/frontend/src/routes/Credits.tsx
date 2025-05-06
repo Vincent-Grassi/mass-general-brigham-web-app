@@ -294,7 +294,7 @@ const Credits = () => {
     ];
 
     return (
-        <div className="p-10">
+        <div className="pb-10 px-2">
             <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-12">
                 <img
                     src="/Credits%20hero.png"

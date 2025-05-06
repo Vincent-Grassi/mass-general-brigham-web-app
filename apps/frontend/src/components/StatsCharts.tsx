@@ -14,19 +14,22 @@ import {
     CartesianGrid,
 } from 'recharts';
 
-// prop being passed in charts display
-export type ChartData = {
-    name: string;
-    value: number;
-};
+// color generator with certain hsl
+function generateColorFromString(str: string): string {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
 
-type StatsChartsProps = {
-    chartTitle: string;
-    chartData: ChartData[];
-    chartCategory: 'status' | 'requestType' | 'priority';
-};
+    const hueRangeStart = (hash % 6) * 60;
+    const hue = hueRangeStart + (hash % 60);
+    const saturation = 70;
+    const lightness = 60;
 
-//matching these to shadcn tailwind colors because those are not accessible here
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+// matches badge
 const STATUS_COLORS: Record<string, string> = {
     Unassigned: '#93c5fd',
     Assigned: '#60a5fa',
@@ -34,17 +37,18 @@ const STATUS_COLORS: Record<string, string> = {
     Done: '#1e3a8a',
 };
 
-// color scheme for now will change once other forms are added in
+// placeholder from older iteration
 const REQUEST_TYPE_COLORS: Record<string, string> = {
-    'Language Interpreter': '#f7a5b2', // Darker Pink
-    Security: '#f29c7f', // Darker Peach
-    Sanitation: '#e0db6d', // Darker Yellow
-    Maintenance: '#92d1b4', // Darker Mint
-    'Medical Equipment Delivery': '#7ab7e6', // Darker Light Blue
-    'Patient Transport': '#b48cf3', // Darker Lavender
-    'Audio Visual': '#e68ab9', // Darker Orchid
+    'Language Interpreter': '#f7a5b2',
+    Security: '#f29c7f',
+    Sanitation: '#e0db6d',
+    Maintenance: '#92d1b4',
+    'Medical Equipment Delivery': '#7ab7e6',
+    'Patient Transport': '#b48cf3',
+    'Audio Visual': '#e68ab9',
 };
 
+//matches badge
 const PRIORITY_COLORS: Record<string, string> = {
     Low: '#22c55e',
     Medium: '#fbbf24',
@@ -52,14 +56,37 @@ const PRIORITY_COLORS: Record<string, string> = {
     Emergency: '#ef4444',
 };
 
-export function StatsPieChart({ chartData, chartTitle, chartCategory }: StatsChartsProps) {
-    const COLOR_MAPS = {
+type ColorMaps = {
+    status: Record<string, string>;
+    requestType: Record<string, string>;
+    priority: Record<string, string>;
+};
+
+type ChartData = { name: string; value: number };
+
+type StatsChartsProps = {
+    chartTitle: string;
+    chartData: ChartData[];
+    chartCategory: 'status' | 'requestType' | 'priority';
+};
+
+export function StatsPieChart({ chartData, chartCategory }: StatsChartsProps) {
+    const COLOR_MAPS: ColorMaps = {
         status: STATUS_COLORS,
         requestType: REQUEST_TYPE_COLORS,
         priority: PRIORITY_COLORS,
     };
 
+    // for stat and priority
     const colors = COLOR_MAPS[chartCategory];
+
+    // dynamic color creating for req types
+    const getFillColor = (name: string) => {
+        if (chartCategory === 'requestType') {
+            return generateColorFromString(name);
+        }
+        return colors[name] ?? '#ccc';
+    };
 
     return (
         <div>
@@ -75,7 +102,7 @@ export function StatsPieChart({ chartData, chartTitle, chartCategory }: StatsCha
                         label
                     >
                         {chartData.map((entry) => (
-                            <Cell key={entry.name} fill={colors[entry.name] ?? '#ccc'} />
+                            <Cell key={entry.name} fill={getFillColor(entry.name)} />
                         ))}
                     </Pie>
                     <Tooltip />
@@ -86,14 +113,22 @@ export function StatsPieChart({ chartData, chartTitle, chartCategory }: StatsCha
     );
 }
 
-export function StatsBarChart({ chartData, chartTitle, chartCategory }: StatsChartsProps) {
-    const COLOR_MAPS = {
+export function StatsBarChart({ chartData, chartCategory }: StatsChartsProps) {
+    const COLOR_MAPS: ColorMaps = {
         status: STATUS_COLORS,
         requestType: REQUEST_TYPE_COLORS,
         priority: PRIORITY_COLORS,
     };
 
     const colors = COLOR_MAPS[chartCategory];
+
+    // since there cant be no set amount of reqtypes, have to dynamically make colors it as we go
+    const getFillColor = (name: string) => {
+        if (chartCategory === 'requestType') {
+            return generateColorFromString(name);
+        }
+        return colors[name] ?? '#ccc';
+    };
 
     return (
         <div>
@@ -105,7 +140,7 @@ export function StatsBarChart({ chartData, chartTitle, chartCategory }: StatsCha
                     <Tooltip />
                     <Bar dataKey="value">
                         {chartData.map((entry) => (
-                            <Cell key={entry.name} fill={colors[entry.name] ?? '#ccc'} />
+                            <Cell key={entry.name} fill={getFillColor(entry.name)} />
                         ))}
                     </Bar>
                 </BarChart>

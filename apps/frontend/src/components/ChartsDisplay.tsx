@@ -101,12 +101,14 @@ export default function ChartsDisplay() {
 
     return (
         <div className="p-8 bg-gray-100 min-h-screen flex-flex-col items-center">
+            <div className={"flex flex-col items-center justify-center"}>
             <h1 className="text-4xl font-bold text-center mb-6 mt-3">
                 Service Requests Statistics
             </h1>
-
+            <Button onClick={printStatistics} className={"w-[150px]"}>Print</Button>
+            </div>
             <div className="mx-auto w-full">
-                <Button onClick={printStatistics}>Print</Button>
+
                 <div className="flex justify-end mb-4 mr-15 items-center space-x-3">
                     <span className="text-lg font-semibold">Pie</span>
                     <Switch
