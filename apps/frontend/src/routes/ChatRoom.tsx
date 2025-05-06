@@ -17,7 +17,7 @@ interface Message {
     timeStamp: string;
 }
 
-interface NotificationPayload {
+export interface NotificationPayload {
     conversationId: string;
     notification: {
         title: string;
