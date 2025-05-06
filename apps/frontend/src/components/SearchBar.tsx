@@ -51,14 +51,18 @@ export default function SearchBar() {
             setSearchResults([]);
             return;
         }
-        setSearchResults(
-            routes.filter(
-                (r) =>
-                    r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
-                    r.content.toLowerCase().includes(textContext.text.toLowerCase())
-            )
+        const results = routes.filter(
+            (r) =>
+                r.title.toLowerCase().includes(textContext.text.toLowerCase()) ||
+                r.content.toLowerCase().includes(textContext.text.toLowerCase())
         );
-    }, [textContext.text]);
+        setSearchResults(results);
+
+        if (results.length === 1) {
+            navigate(results[0].path);
+            textContext.setText("");
+        }
+    }, [textContext.text, navigate]);
 
     return (
         <div className="relative">
