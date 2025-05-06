@@ -21,7 +21,6 @@ import FormRouteWrapper from '@/components/formPackage/FormWrapper.tsx';
 import RoomManager from '@/routes/RoomManager.tsx';
 import ChatRoom from '@/routes/ChatRoom.tsx';
 import ChatRoomHome from '@/routes/ChatRoomHome.tsx';
-import CreateFormPage from "@/routes/CreateFormPage.tsx";
 
 export interface PageRoute {
     path: string;
@@ -233,28 +232,13 @@ export const pageRoutes: PageRoute[] = [
         tags: ['main', 'campus', 'location', 'site', 'building', 'plan a visit'],
     },
     {
-        path: '/forms/:formType',
-        Page: FormRouteWrapper,
-        Title: 'Forms',
-        tags: ['form', 'service requests', 'requests', 'create', 'new', 'new forms'],
-    },
-    {
         path: '/ui-created-form',
         Page: CreateFormPage,
         Title: 'Create Form Page',
         tags: [
-            'audio visual requests',
-            'interpreters',
-            'blind',
-            'deaf',
-            'asl',
-            'sign language',
-            'assistance',
-            'services',
-            'request form',
-            'employee request',
-            'submit',
-            'submission',
+            'create',
+            'create requests',
+            'new employee request',
         ],
     },
     {
@@ -294,11 +278,5 @@ export const pageRoutes: PageRoute[] = [
         Page: ChatRoomHome,
         Title: 'Chat Room Home',
         tags: [],
-    },
-    {
-        path: '/create-service-request',
-        Page: CreateFormPage, //change
-        Title: 'Create Service Request',
-        tags: ['admin', 'builder', 'forms', 'service request', 'add', 'create', 'requests'],
     },
 ];
