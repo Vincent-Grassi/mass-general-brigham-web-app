@@ -252,7 +252,7 @@ export function Directions() {
                         className={`rounded-full p-3 border-[#F2C063] border-2 hover:bg-primary cursor-pointer hover:brightness-95 transition
                       `}
                         onClick={() => {
-                            textToSpeech(direction[step][0] + direction[step][1] + unit);
+                            textToSpeech(direction[step][0] + convert(direction[step][1]) + unit);
                         }}
                     >
                         <IconVolume className="h-5 w-5 text-accent"></IconVolume>
