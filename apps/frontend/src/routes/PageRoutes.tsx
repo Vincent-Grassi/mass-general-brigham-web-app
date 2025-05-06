@@ -1,18 +1,13 @@
 import React from 'react';
 import ExamplePage from './ExamplePage';
-import AssignedPage from './AssignedPage';
 import EmployeePage from './EmployeePage';
 import Directory from './Directory';
 import DirectoryInfo from './DirectoryInfo';
 import DirectoryAdmin from './DirectoryAdmin';
 import ServiceRequestPage from './ServiceRequestPage';
-import LangFormPage from './LangFormPage';
-import SecurityFormPage from './SecurityFormPage';
-import SanitationFormPage from './SanitationFormPage';
 import LoginPage from './LoginPage';
 import MapEditor from './MapEditor';
-import ServiceRequestTable from '@/components/ServiceRequestTable';
-import MaintenanceFormPage from '@/routes/MaintenanceFormPage';
+import ServiceRequestTable from '@/components/formPackage/ServiceRequestTable.tsx';
 import AboutUs from './AboutUs';
 import ChestnutHill from './ChestnutHill';
 import Patriot from './Patriot';
@@ -21,13 +16,11 @@ import MainCampus from './MainCampus';
 import Credits from './Credits';
 import { GoogleMapsProvider } from '@/components/GoogleMapsProvider';
 import StatisticsPage from '@/routes/StatisticsPage.tsx';
-import AudioVisualFormPage from '@/routes/AudioVisualFormPage.tsx';
-import TransportFormPage from '@/routes/TransportFormPage.tsx';
-import EquipmentFormPage from '@/routes/EquipmentFormPage.tsx';
+import CreateFormPage from '@/routes/CreateFormPage.tsx';
+import FormRouteWrapper from '@/components/formPackage/FormWrapper.tsx';
 import RoomManager from '@/routes/RoomManager.tsx';
 import ChatRoom from '@/routes/ChatRoom.tsx';
 import ChatRoomHome from '@/routes/ChatRoomHome.tsx';
-import CreateFormPage from "@/routes/CreateFormPage.tsx";
 
 export interface PageRoute {
     path: string;
@@ -53,12 +46,6 @@ export const pageRoutes: PageRoute[] = [
             "find your way to brigham and women's hospital",
             'learn more about our locations',
         ],
-    },
-    {
-        path: '/assigned',
-        Page: AssignedPage,
-        Title: 'Assigned',
-        tags: ['assigned', 'tasks', 'queue', 'work', 'requests'],
     },
     {
         path: '/employee',
@@ -155,48 +142,6 @@ export const pageRoutes: PageRoute[] = [
         ],
     },
     {
-        path: '/lang-form',
-        Page: LangFormPage,
-        Title: 'Language Interpreter Request',
-        tags: [
-            'language',
-            'services',
-            'interpreter',
-            'translation',
-            'form',
-            'requests',
-            'language interpreter request form',
-            'request form',
-            'employee request',
-            'submit',
-            'submission',
-        ],
-    },
-    {
-        path: '/security-form',
-        Page: SecurityFormPage,
-        Title: 'Security Request',
-        tags: [
-            'security',
-            'services',
-            'guard',
-            'patrol',
-            'safety',
-            'form',
-            'request',
-            'mhp',
-            'assistance needed?',
-            'submit',
-            'submission',
-        ],
-    },
-    {
-        path: '/sanitation-form',
-        Page: SanitationFormPage,
-        Title: 'Sanitation Request',
-        tags: ['sanitation', 'cleaning', 'hygiene', 'facility', 'form', 'services'],
-    },
-    {
         path: '/service-request',
         Page: ServiceRequestPage,
         Title: 'Service Requests',
@@ -237,21 +182,6 @@ export const pageRoutes: PageRoute[] = [
             'status',
             'results',
             'create request',
-        ],
-    },
-    {
-        path: '/maintenance-form',
-        Page: MaintenanceFormPage,
-        Title: 'Maintenance Request Form',
-        tags: [
-            'maintenance',
-            'repair',
-            'fix',
-            'form',
-            'request',
-            'clean up',
-            'cleaning',
-            'custodial services',
         ],
     },
     {
@@ -302,59 +232,19 @@ export const pageRoutes: PageRoute[] = [
         tags: ['main', 'campus', 'location', 'site', 'building', 'plan a visit'],
     },
     {
-        path: '/equipment-form',
-        Page: EquipmentFormPage, //change it to equipment
-        Title: 'Medical Equipment Request',
-        tags: [
-            'medical equipment requests',
-            'devices',
-            'requests',
-            'submit',
-            'submission',
-            'requests',
-            'services',
-            'request form',
-            'employee request',
-            'submit',
-            'submission',
-        ],
+        path: '/forms/:formType',
+        Page: FormRouteWrapper,
+        Title: 'Forms',
+        tags: [],
     },
     {
-        path: '/transport-form',
-        Page: TransportFormPage, //change
-        Title: 'Patient Transport Request',
+        path: '/ui-created-form',
+        Page: CreateFormPage,
+        Title: 'Create Form Page',
         tags: [
-            'patient transportation requests',
-            'location',
-            'vehicle type',
-            'vehicles',
-            'car',
-            'ambulances',
-            'assistance',
-            'services',
-            'request form',
-            'employee request',
-            'submit',
-            'submission',
-        ],
-    },
-    {
-        path: '/audio-visual-form',
-        Page: AudioVisualFormPage, //change
-        Title: 'Audio Visual Request',
-        tags: [
-            'audio visual requests',
-            'interpreters',
-            'blind',
-            'deaf',
-            'asl',
-            'sign language',
-            'assistance',
-            'services',
-            'request form',
-            'employee request',
-            'submit',
-            'submission',
+            'create',
+            'create requests',
+            'new employee request',
         ],
     },
     {
@@ -394,19 +284,5 @@ export const pageRoutes: PageRoute[] = [
         Page: ChatRoomHome,
         Title: 'Chat Room Home',
         tags: [],
-    },
-    {
-        path: '/create-service-request',
-        Page: CreateFormPage, //change
-        Title: 'Create Service Request',
-        tags: [
-            'admin',
-            'builder',
-            'forms',
-            'service request',
-            'add',
-            'create',
-            'requests',
-        ],
     },
 ];
