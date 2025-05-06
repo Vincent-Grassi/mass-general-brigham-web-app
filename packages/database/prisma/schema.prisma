@@ -148,6 +148,22 @@ model Edges {
   @@id([originID, originBuilding, destinationID, destinationBuilding])
 }
 
+model Messages {
+  body            String
+  sender          String
+  conversations   Conversations @relation(fields: [conversationsId], references: [id])
+  conversationsId String
+  timeStamp       DateTime      @default(now())
+
+  @@id([timeStamp, sender])
+}
+
+model Conversations {
+  id      String     @id @default(cuid())
+  members String[]
+  message Messages[]
+}
+
 model Feedback {
   id        Int      @id @default(autoincrement())
   rating    Int // converted stars visual into number

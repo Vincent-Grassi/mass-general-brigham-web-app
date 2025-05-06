@@ -9,6 +9,7 @@ import assignedRouter from './routes/assigned';
 import servicereqsRouter from './routes/servicereqs.ts';
 import patientTransportRouter from './routes/serviceReqTypes/patient-transport.ts';
 import audioVisualRouter from './routes/serviceReqTypes/audio-visual-reqs.ts';
+import conversationsRouter from './routes/conversations.ts';
 import medicalEquipmentDelivery from './routes/serviceReqTypes/medical-equipment-delivery.ts';
 import maintenance from './routes/serviceReqTypes/maintenance.ts';
 import sanitation from './routes/serviceReqTypes/sanitation.ts';
@@ -74,6 +75,10 @@ app.get('/mapeditor', (req, res) => {
     res.send('Mapeditor Page');
 });
 
+app.get('/conversations', (req, res) => {
+    res.send('Conversations');
+});
+
 // Setup generic middlewear
 app.use(
     logger('dev', {
@@ -110,6 +115,8 @@ app.use(API_ROUTES.GRAPH, checkJwt, graph);
 app.use(API_ROUTES.PATHFINDING, checkJwt, pathfinding);
 app.use(API_ROUTES.MAPEDITOR, checkJwt, mapeditor);
 app.use(API_ROUTES.FEEDBACK, feedback);
+//app.use(API_ROUTES.ROOM, room);
+app.use(API_ROUTES.CONVERSATIONS, conversationsRouter);
 
 //app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
