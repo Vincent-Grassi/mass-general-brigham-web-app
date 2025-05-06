@@ -13,7 +13,7 @@ import { MarqueeDemo } from '@/components/Marquees.tsx';
 
 const AboutUs: () => JSX.Element = () => {
     return (
-        <div className="p-10">
+        <div className="pb-10">
             <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-12">
                 <img
                     src="/aboutUsHeader.png"
