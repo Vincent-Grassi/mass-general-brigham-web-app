@@ -127,7 +127,7 @@ const Directory = () => {
         <PathContext.Provider value={{ currentPath, setPath }}>
             <PointContext.Provider value={{ point, setPoint }}>
                 <div className="flex flex-row">
-                    <Card className="rounded-none">
+                    <Card className="rounded-none  w-[400px]">
                         <CardContent className="flex flex-col w-full">
                             <AutocompleteLocationSearch setStartLocation={setStartLocation} />
 
@@ -219,19 +219,7 @@ const Directory = () => {
                                     </CardContent>
                                 </Card>
 
-                                <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
-                                    <Switch
-                                        className="scale-150 border-[1px] border-secondary"
-                                        onCheckedChange={() => {
-                                            toggleMap();
-                                            setUselocation(uselocation + 1);
-                                        }}
-                                        id="toggle-map"
-                                    />
-                                    <Label className="text-lg text-white" htmlFor="toggle-map">
-                                        Switch to Hospital View
-                                    </Label>
-                                </div>
+
 
                                 <div className="pt-4">
                                     {showGoogleMap ? (
@@ -245,9 +233,11 @@ const Directory = () => {
                                                 <ScrollArea className="h-[230px] w-full bg-card">
                                                     <div id="directionsPanel" className=""></div>
                                                 </ScrollArea>
+
                                                 <Button onClick={printDirections}>Print</Button>
                                             </CardContent>
                                         </Card>
+
                                     ) : selectedLocation === 'patriot' ? (
                                         floor === 1 ? (
                                             <Directions />
@@ -259,6 +249,19 @@ const Directory = () => {
                                     ) : (
                                         <Directions />
                                     )}
+                                </div>
+                                <div className="px-6 mt-2 rounded-xl border-accent border-3 bg-primary flex items-center space-x-5 py-5">
+                                    <Switch
+                                        className="scale-150 border-[1px] border-secondary"
+                                        onCheckedChange={() => {
+                                            toggleMap();
+                                            setUselocation(uselocation + 1);
+                                        }}
+                                        id="toggle-map"
+                                    />
+                                    <Label className="text-lg text-white" htmlFor="toggle-map">
+                                        Switch to Hospital View
+                                    </Label>
                                 </div>
                             </div>
                         </CardContent>

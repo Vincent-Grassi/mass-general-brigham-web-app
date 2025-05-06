@@ -65,7 +65,7 @@ export default function SearchBar() {
     }, [textContext.text, navigate]);
 
     return (
-        <div className="relative">
+        <div className="relative flex">
             {/* search and mic*/}
             <div className="bg-[#F2F2F2] flex items-center px-5 py-3 rounded-md border-2 border-white overflow-hidden">
                 <input
