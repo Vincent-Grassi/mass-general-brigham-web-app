@@ -15,6 +15,7 @@ import {
     ServiceRequest,
 } from './FormInterfaces';
 
+// Data from the form based into Confirm Dialog to be used to submit a request
 interface ConfirmDialogProps {
     open: boolean;
     onConfirm: () => void;
@@ -32,7 +33,7 @@ export function ConfirmDialog({
 
     const extendedData = convertExtendedData(selectedServiceRequest);
 
-
+    // Renders the confirmation dialog box with all the data that is filled out and submitted in the service request form
     const renderDetails = () => {
         if (!selectedServiceRequest) return <div>No data available</div>;
 
@@ -67,7 +68,7 @@ export function ConfirmDialog({
                     <AlertDialogAction
                         onClick={() => {
                             onConfirm();
-                            navigate('/service-request-table');
+                            navigate('/service-request-table'); // Navigates to table after submitting
                         }}
                     >
                         Submit

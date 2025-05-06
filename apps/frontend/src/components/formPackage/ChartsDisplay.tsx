@@ -14,6 +14,7 @@ export default function ChartsDisplay() {
     const [rows, setRows] = useState<ServiceRequest[]>([]);
     const [chartType, setChartType] = useState<'pie' | 'bar'>('pie');
 
+    // Fetches service request info from the database to be used to calculate statistics
     useEffect(() => {
         async function load() {
             try {
@@ -50,6 +51,7 @@ export default function ChartsDisplay() {
         }, {})
     ).map(([name, value]) => ({ name, value }));
 
+    // Uses div id to print elements inside the div including the different charts
     const printStatistics = () => {
         printElement('printable-statistics');
     }

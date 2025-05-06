@@ -7,10 +7,12 @@ import {Button} from "@/components/ui/button.tsx";
 const FormRouteWrapper: React.FC = () => {
     const { formType } = useParams<{ formType: string }>();
 
+    // If formType does not exist
     if (!formType) {
         return <div className="p-8 text-center">No form type specified in the URL.</div>;
     }
 
+    // Returns the service request form based on the formType which is passed into the PageRoutes to create a different route for each page
     return (
         <ProtectedRoute>
             <div
