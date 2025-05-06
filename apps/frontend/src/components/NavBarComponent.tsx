@@ -173,6 +173,14 @@ const NavBar = () => {
                                         </NavigationMenuLink>
                                     </NavigationMenuContent>
                                 </NavigationMenuItem>
+                                <NavigationMenuItem>
+                                    <NavigationMenuTrigger
+                                        className="cursor-pointer text-base"
+                                        onClick={() => navigate('/chat-room')}
+                                    >
+                                        Chat
+                                    </NavigationMenuTrigger>
+                                </NavigationMenuItem>
                             </NavigationMenuList>
                         </NavigationMenu>
                     </div>

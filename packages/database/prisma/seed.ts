@@ -4609,6 +4609,47 @@ async function main() {
         ],
         skipDuplicates: true,
     });
+
+    await prismaClient.conversations.createMany({
+        data: [
+            {
+                id: 'conv1',
+                members: ['alice', 'bob'],
+            },
+            {
+                id: 'conv2',
+                members: ['charlie', 'dave', 'admind25a@gmail.com'],
+            },
+            {
+                id: 'conv3',
+                members: ['Joe', 'Bill', 'admind25a@gmail.com'],
+            },
+        ],
+    });
+
+    await prismaClient.messages.createMany({
+        data: [
+            {
+                body: 'Hey Bob!',
+                sender: 'alice',
+                conversationsId: 'conv1',
+                timeStamp: new Date('2023-01-01T10:00:00Z'),
+            },
+            {
+                body: 'Hey Alice! How are you?',
+                sender: 'bob',
+                conversationsId: 'conv1',
+                timeStamp: new Date('2023-01-01T10:05:00Z'),
+            },
+            {
+                body: 'Yo Dave',
+                sender: 'charlie',
+                conversationsId: 'conv2',
+                timeStamp: new Date('2023-01-02T12:00:00Z'),
+            },
+        ],
+    });
+
     console.log('seed done');
 }
 

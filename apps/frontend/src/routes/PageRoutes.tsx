@@ -21,9 +21,12 @@ import MainCampus from './MainCampus';
 import Credits from './Credits';
 import { GoogleMapsProvider } from '@/components/GoogleMapsProvider';
 import StatisticsPage from '@/routes/StatisticsPage.tsx';
-import AudioVisualFormPage from "@/routes/AudioVisualFormPage.tsx";
-import TransportFormPage from "@/routes/TransportFormPage.tsx";
-import EquipmentFormPage from "@/routes/EquipmentFormPage.tsx";
+import AudioVisualFormPage from '@/routes/AudioVisualFormPage.tsx';
+import TransportFormPage from '@/routes/TransportFormPage.tsx';
+import EquipmentFormPage from '@/routes/EquipmentFormPage.tsx';
+import RoomManager from '@/routes/RoomManager.tsx';
+import ChatRoom from '@/routes/ChatRoom.tsx';
+import ChatRoomHome from '@/routes/ChatRoomHome.tsx';
 import CreateFormPage from "@/routes/CreateFormPage.tsx";
 
 export interface PageRoute {
@@ -373,6 +376,24 @@ export const pageRoutes: PageRoute[] = [
             'bar charts',
             'data analysis',
         ],
+    },
+    {
+        path: '/room-manager',
+        Page: RoomManager, //change
+        Title: 'Chat Rooms',
+        tags: [],
+    },
+    {
+        path: '/chat-room/:conversationId',
+        Page: ChatRoom,
+        Title: 'Chat Room',
+        tags: [],
+    },
+    {
+        path: '/chat-room',
+        Page: ChatRoomHome,
+        Title: 'Chat Room Home',
+        tags: [],
     },
     {
         path: '/create-service-request',
