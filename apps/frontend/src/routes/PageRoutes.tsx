@@ -241,11 +241,7 @@ export const pageRoutes: PageRoute[] = [
         path: '/ui-created-form',
         Page: CreateFormPage,
         Title: 'Create Form Page',
-        tags: [
-            'create',
-            'create requests',
-            'new employee request',
-        ],
+        tags: ['create', 'create requests', 'new employee request'],
     },
     {
         path: '/credits',
@@ -268,21 +264,15 @@ export const pageRoutes: PageRoute[] = [
         ],
     },
     {
-        path: '/room-manager',
-        Page: RoomManager, //change
-        Title: 'Chat Rooms',
+        path: '/chat-room',
+        Page: ChatRoomHome,
+        Title: 'Chat Room Home',
         tags: [],
     },
     {
         path: '/chat-room/:conversationId',
         Page: ChatRoom,
         Title: 'Chat Room',
-        tags: [],
-    },
-    {
-        path: '/chat-room',
-        Page: ChatRoomHome,
-        Title: 'Chat Room Home',
         tags: [],
     },
 ];
