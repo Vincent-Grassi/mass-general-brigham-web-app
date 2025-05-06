@@ -1,4 +1,4 @@
-export const printElement = (ElementID:string) => {
+export const printElement = (ElementID: string) => {
     const printContents = document.getElementById(ElementID)?.innerHTML;
     if (printContents) {
         const new_window = window.open();
@@ -7,11 +7,9 @@ export const printElement = (ElementID:string) => {
             const new_document = new_window.document;
             new_document.write(printContents);
             new_window.print();
-            new_window.close();
+            // new_window.close();
         }
-    }
-    else {
+    } else {
         console.log(`Couldn't find ${ElementID}`);
     }
-
-}
+};

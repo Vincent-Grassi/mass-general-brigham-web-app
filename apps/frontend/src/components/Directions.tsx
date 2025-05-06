@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card.tsx';
 import { Button } from '@/components/ui/button.tsx';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import {
     IconArrowDown,
     IconArrowUp,
@@ -172,7 +172,6 @@ export function Directions() {
                                     icon = <IconCornerUpLeft className="h-6 w-6" />;
                                     break;
                                 case 'Turnbehind':
-                                case 'Turnbehind':
                                     icon = <IconArrowDown className="h-6 w-6" />;
                                     break;
                                 case 'Usethe':
@@ -253,7 +252,7 @@ export function Directions() {
                         className={`rounded-full p-3 border-[#F2C063] border-2 hover:bg-primary cursor-pointer hover:brightness-95 transition
                       `}
                         onClick={() => {
-                            textToSpeech(direction[step][0] + direction[step][1] + unit);
+                            textToSpeech(direction[step][0] + convert(direction[step][1]) + unit);
                         }}
                     >
                         <IconVolume className="h-5 w-5 text-accent"></IconVolume>

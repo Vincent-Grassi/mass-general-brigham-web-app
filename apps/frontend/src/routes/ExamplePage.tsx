@@ -16,7 +16,7 @@ const ExamplePage: () => JSX.Element = () => {
                 </h1>
             </div>
             <div className="mx-auto px-10 py-8">
-                <div className="flex flex-wrap gap-10 justify-center w-full">
+                <div className="flex flex-nowrap gap-10 justify-center w-full">
                     <StaticChestnutDirCard />
                     <StaticFaulknerDirCard />
                     <StaticPatriotDirCard />

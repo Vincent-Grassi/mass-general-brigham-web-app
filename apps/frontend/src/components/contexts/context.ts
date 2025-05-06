@@ -83,3 +83,19 @@ export function useSpeechText() {
     }
     return context;
 }
+
+type googleDirectionsType = {
+    directions: google.maps.DirectionsResult | null;
+    setDirections: (directions: google.maps.DirectionsResult) => void;
+};
+
+export const GoogleDirectionContext = createContext<googleDirectionsType | null>(null);
+
+export function useGoogleDirections() {
+    const context = useContext(GoogleDirectionContext);
+    if (!context) {
+        console.log('googleDirections is undefined');
+        throw new Error('googleDirections is undefined');
+    }
+    return context;
+}
