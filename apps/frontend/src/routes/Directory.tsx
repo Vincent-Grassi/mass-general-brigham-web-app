@@ -23,6 +23,7 @@ import Directions from '@/components/Directions';
 import { PathContext, PointContext } from '@/components/contexts/context';
 import { path } from '@/components/contexts/context.type';
 import { getDepartmentOfBuilding } from '@/components/backend/graph.ts';
+import {printElement} from 'common/src/printElement.ts'
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -114,6 +115,10 @@ const Directory = () => {
         handlePath(location);
         console.log('Hi, Im trying to go somewhere');
     };
+
+    const printDirections = () => {
+        printElement('directionsPanel');
+    }
 
     const [currentPath, setPath] = useState<path | null>(null);
     const [point, setPoint] = useState<[number, number] | null>(null);
@@ -240,6 +245,7 @@ const Directory = () => {
                                                 <ScrollArea className="h-[230px] w-full bg-card">
                                                     <div id="directionsPanel" className=""></div>
                                                 </ScrollArea>
+                                                <Button onClick={printDirections}>Print</Button>
                                             </CardContent>
                                         </Card>
                                     ) : selectedLocation === 'patriot' ? (
