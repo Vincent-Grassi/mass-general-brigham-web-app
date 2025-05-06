@@ -5,7 +5,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useAuth } from '@/components/AuthContext.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 
 interface Message {
     body: string;
@@ -31,6 +32,7 @@ export const useSocketContext = () => useContext(SocketContext);
 
 export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [lastMessage, setLastMessage] = useState<Message | null>(null);
+    const navigate = useNavigate();
     const { conversationId } = useParams<{ conversationId: string }>();
     const { email } = useAuth();
     const handleNotification = ({ conversationId, notification }: NotificationPayload) => {
@@ -107,9 +109,18 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             {children}
             {lastMessage && lastMessage.sender !== email ? (
                 <div className="fixed bottom-4 right-4 z-50">
-                    <Alert>
-                        <AlertTitle>New Message from {lastMessage.sender}</AlertTitle>
-                        <AlertDescription>{lastMessage.body}</AlertDescription>
+                    <Alert className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                            <AlertTitle>New Message from {lastMessage.conversationsId}</AlertTitle>
+                            <AlertDescription>
+                                {lastMessage.sender}: {lastMessage.body}
+                            </AlertDescription>
+                        </div>
+                        <Button
+                            onClick={() => navigate(`/chat-room/${lastMessage.conversationsId}`)}
+                        >
+                            Reply
+                        </Button>
                     </Alert>
                 </div>
             ) : (

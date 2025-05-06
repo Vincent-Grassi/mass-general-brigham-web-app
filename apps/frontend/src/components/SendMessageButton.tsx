@@ -50,8 +50,8 @@ export function SendMessageButton({ conversationId, senderId }: SendMessageButto
             socket.emit('send-notification', {
                 conversationId,
                 notification: {
-                    title: 'New message',
-                    body: notification.body,
+                    title: senderId,
+                    body: messageBody,
                 },
             });
         } catch (error) {

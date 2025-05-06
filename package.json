@@ -56,7 +56,8 @@
     "prisma": "^6.7.0",
     "react-date-picker": "^11.0.0",
     "react-router-dom": "^7.5.0",
-    "react-toastify": "^11.0.5"
+    "react-toastify": "^11.0.5",
+    "toast": "^0.5.4"
   },
   "resolutions": {
     "dotenv": "^16.4.7",
