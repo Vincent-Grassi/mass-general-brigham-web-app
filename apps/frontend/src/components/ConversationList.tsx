@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { useAuth } from '@/components/AuthContext.tsx';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 interface Conversation {
     id: string;
@@ -66,7 +67,9 @@ export function ConversationList() {
             {conversations.map((conv) => {
                 // other members in the chat
                 // const label = conv.members.filter((m) => m !== email).join(', ') || 'Unknown chat';
+                const others = conv.members.filter((m) => m !== email);
                 const label = conv.id || 'Unknown chat';
+                const initial = label.charAt(0).toUpperCase();
 
                 return (
                     <button
@@ -74,7 +77,12 @@ export function ConversationList() {
                         onClick={() => navigate(`/chat-room/${conv.id}`)}
                         className="w-full text-left px-3 py-2 rounded hover:bg-gray-200"
                     >
-                        {label}
+                        <div className="flex flex-row align-items-center p-3">
+                            <Avatar className="w-8 h-8">
+                                <AvatarFallback>{initial}</AvatarFallback>
+                            </Avatar>
+                            <span className="ml-3">{label}</span>
+                        </div>
                     </button>
                 );
             })}

@@ -43,7 +43,7 @@ export function CreateConversationButton() {
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                <Button>Create Conversation</Button>
+                <Button className="w-full h-full">Create Conversation</Button>
             </DialogTrigger>
 
             <DialogContent>
@@ -78,7 +78,7 @@ export function CreateConversationButton() {
                         <Button
                             type="submit"
                             disabled={!member || newId.trim() === ''}
-                            className="w-full"
+                            className="w-auto"
                         >
                             Create Conversation
                         </Button>

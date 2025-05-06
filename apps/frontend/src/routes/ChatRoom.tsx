@@ -7,32 +7,7 @@ import { SendMessageButton } from '@/components/SendMessageButton.tsx';
 import { useAuth } from '@/components/AuthContext.tsx';
 import { MessageList } from '@/components/MessageList.tsx';
 import { ConversationList } from '@/components/ConversationList.tsx';
-import {
-    Sidebar,
-    SidebarContent,
-    SidebarFooter,
-    SidebarGroup,
-    SidebarGroupAction,
-    SidebarGroupContent,
-    SidebarGroupLabel,
-    SidebarHeader,
-    SidebarInput,
-    SidebarInset,
-    SidebarMenu,
-    SidebarMenuAction,
-    SidebarMenuBadge,
-    SidebarMenuButton,
-    SidebarMenuItem,
-    SidebarMenuSkeleton,
-    SidebarMenuSub,
-    SidebarMenuSubButton,
-    SidebarMenuSubItem,
-    SidebarProvider,
-    SidebarRail,
-    SidebarSeparator,
-    SidebarTrigger,
-    useSidebar,
-} from '@/components/ui/sidebar.tsx';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 
 interface Message {
     body: string;
@@ -51,7 +26,6 @@ interface NotificationPayload {
 
 const ChatRoom: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([]);
-    const [input, setInput] = useState('');
     const { conversationId } = useParams<{ conversationId: string }>();
     const { email } = useAuth();
 
@@ -82,42 +56,21 @@ const ChatRoom: React.FC = () => {
     }, [conversationId, email]);
 
     return (
-        <div className="flex">
-            {/*<SidebarProvider>*/}
-            {/*    <Sidebar className="w-64 h-300 bg-gray-800 text-white">*/}
-            {/*        <SidebarHeader>*/}
-            {/*            <h2 className="text-xl text-black">Chat Sidebar</h2>*/}
-            {/*        </SidebarHeader>*/}
-            {/*        <SidebarContent className="text-black">*/}
-            {/*            <SidebarMenu>*/}
-            {/*                <SidebarMenuItem className="text-black">Conversations</SidebarMenuItem>*/}
-            {/*            </SidebarMenu>*/}
-            {/*            <ConversationList />*/}
-            {/*        </SidebarContent>*/}
-            {/*        <SidebarFooter>*/}
-            {/*            <CreateConversationButton />*/}
-            {/*        </SidebarFooter>*/}
-            {/*    </Sidebar>*/}
-            {/*</SidebarProvider>*/}
-            {/* Probably should be made into its own component */}
-            <div className="w-[20%] h-screen bg-accent/40 text-white flex flex-col p-5">
-                {/* Header*/}
-                <div className="p-4 font-bold border-b border-primary justify-center items-center">
-                    <h2 className="text-xl text-black">Chat Sidebar</h2>
-                </div>
-                {/* Content */}
-                <div className="flex-1 overflow-y-auto p-4 text-black">
-                    <div className="mb-2 font-medium">Conversations</div>
+        <div className="flex h-screen">
+            <Card className="flex flex-col w-[20%] h-screen shadow-lg p-0 gap-0">
+                <CardHeader className="items-center justify-center py-6 border-b">
+                    <CardTitle className="text-center text-lg font-bold">Messages</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-1 overflow-y-auto divide-y p-0">
                     <ConversationList />
-                </div>
-                {/* Footer */}
-                <div className="p-4 border-t border-primary flex justify-center items-center">
+                </CardContent>
+                <CardFooter className="h-[7%] border-t justify-center !p-0">
                     <CreateConversationButton />
-                </div>
-            </div>
+                </CardFooter>
+            </Card>
 
-            <div className="w-[80%] h-full item-center p-5">
-                <h2 className="text-center font-bold">Conversation: {conversationId}</h2>
+            <div className="w-[80%] flex flex-col h-full item-center p-5">
+                <h2 className="text-center text-lg font-bold">{conversationId}</h2>
                 <MessageList conversationId={conversationId!} />
 
                 <div className="message-list space-y-2 px-4 py-2">
@@ -160,7 +113,9 @@ const ChatRoom: React.FC = () => {
                         })
                     )}
                 </div>
-                <SendMessageButton conversationId={conversationId!} senderId={email!} />
+                <div className="mt-auto py-10">
+                    <SendMessageButton conversationId={conversationId!} senderId={email!} />
+                </div>
             </div>
         </div>
     );
