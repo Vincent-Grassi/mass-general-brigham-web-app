@@ -232,6 +232,12 @@ export const pageRoutes: PageRoute[] = [
         tags: ['main', 'campus', 'location', 'site', 'building', 'plan a visit'],
     },
     {
+        path: '/forms/:formType',
+        Page: FormRouteWrapper,
+        Title: 'Forms',
+        tags: ['form', 'service requests', 'requests', 'create', 'new', 'new forms'],
+    },
+    {
         path: '/ui-created-form',
         Page: CreateFormPage,
         Title: 'Create Form Page',
