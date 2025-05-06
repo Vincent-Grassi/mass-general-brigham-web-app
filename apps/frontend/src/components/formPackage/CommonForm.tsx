@@ -2,7 +2,7 @@
 import { FormField, FormItem, FormLabel, FormControl } from '@/components/ui/form';
 import { LocationDepartmentSelector } from '@/components/LocationDepartmentSelector';
 import { FieldConfig } from '@/components/formPackage/FormBuilder.tsx';
-import { ServiceReq } from './FormInterfaces';
+import { ServiceRequest } from './FormInterfaces';
 import { z } from 'zod';
 import { DateTimePicker } from '@/components/formPackage/DateTimePicker.tsx';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -15,7 +15,7 @@ import { UseFormReturn } from 'react-hook-form';
 export const commonSchema = z.object({
     employeeID: z.string().min(1).optional(),
     priority: z.string().min(1),
-    department: z.string(),
+    department: z.string().min(1),
     roomNum: z.string(),
     requestTime: z.date(),
     status: z.string().min(1),
@@ -38,7 +38,7 @@ export const commonDefaults: Partial<CommonFormValues> = {
     hospital: '',
 };
 
-function AssigneeField({ form }: { form: UseFormReturn<ServiceReq> }) {
+function AssigneeField({ form }: { form: UseFormReturn<ServiceRequest> }) {
     const status = form.watch('status');
 
     React.useEffect(() => {
@@ -69,7 +69,7 @@ function AssigneeField({ form }: { form: UseFormReturn<ServiceReq> }) {
 }
 
 // Creates the different FieldConfigs based on the type of form field, name, and label
-export const CommonFields: FieldConfig<ServiceReq>[] = [
+export const CommonFields: FieldConfig<ServiceRequest>[] = [
     // Employee ID's Field
     { type: 'custom', name: 'employeeID', render: () => <EmployeeIDField /> },
 

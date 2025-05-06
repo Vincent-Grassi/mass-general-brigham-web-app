@@ -24,6 +24,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import {CommonFields} from "@/components/formPackage/CommonForm.tsx";
+import CreateForm from "@/components/CreateForm.tsx";
 
 // FieldConfig holds the different type of form data: field type, name, html element
 export type FieldConfig<T extends FieldValues> =
@@ -80,6 +81,7 @@ export function FormBuilder<T extends FieldValues>({schema, defaultValues, speci
 
     // Handles submitting the form
     const handleSubmit = (values: T) => {
+        console.log('🔔 FormBuilder.handleSubmit got values:', values);
         if (renderConfirmDialog) {
             setDialogue(values);
             setOpen(true);
