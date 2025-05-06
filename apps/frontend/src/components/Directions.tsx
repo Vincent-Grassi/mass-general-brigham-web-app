@@ -20,7 +20,7 @@ speechSynthesis.getVoices();
 function textToSpeech(text: string) {
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = 'en-US';
-    speech.voice = speechSynthesis.getVoices()[2];
+    // speech.voice = speechSynthesis.getVoices()[2];
     console.log(speechSynthesis.getVoices()[2]);
     window.speechSynthesis.speak(speech);
     console.log(speechSynthesis.getVoices());
