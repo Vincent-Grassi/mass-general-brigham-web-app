@@ -105,6 +105,7 @@ async function main() {
     });
 
 
+
     await prismaClient.employee.createMany({
         data: [
             {
@@ -193,6 +194,137 @@ async function main() {
             },
         ],
         skipDuplicates: true,
+    });
+
+    await prismaClient.serviceRequest.createMany({
+        data: [
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Family cannot translate.',
+                status: 'Unassigned',
+                priority: 'High',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Language Interpreter',
+                extendedFormData: {
+                    patient: 'Maria Smith',
+                    language: 'Spanish'
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Need a Audio Visual Request.',
+                status: 'Assigned',
+                priority: 'Low',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Patient Transport',
+                extendedFormData: {
+                    patient: 'Emily Low',
+                    vehicle: 'Car',
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Family cannot translate.',
+                status: 'Unassigned',
+                priority: 'Medium',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Sanitation',
+                extendedFormData: {
+                    sanitationType: 'Room-Clean',
+                    description: 'Someone spilled their drink'
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Need a Audio Visual Request.',
+                status: 'Working',
+                priority: 'Emergency',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Audio Visual',
+                extendedFormData: {
+                    type: 'ENT',
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Family cannot translate.',
+                status: 'Done',
+                priority: 'High',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Language Interpreter',
+                extendedFormData: {
+                    patient: 'Maria Smith',
+                    language: 'Spanish'
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Need a Audio Visual Request.',
+                status: 'Unassigned',
+                priority: 'Low',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Audio Visual',
+                extendedFormData: {
+                    type: 'ENT',
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Family cannot translate.',
+                status: 'Assigned',
+                priority: 'High',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Language Interpreter',
+                extendedFormData: {
+                    patient: 'Maria Smith',
+                    language: 'Spanish'
+                }
+            },
+            {
+                department: 'Backup childcare for employees',
+                roomNum: '210',
+                requestTime: new Date('2025-05-06T14:15:00Z'),
+                comments: 'Need a Audio Visual Request.',
+                status: 'Unassigned',
+                priority: 'High',
+                hospital: 'Chestnut Hill',
+                employeeID: 'vgrassix@gmail.com',
+                assigneeID: null,
+                formType: 'Audio Visual',
+                extendedFormData: {
+                    type: 'ENT',
+                }
+            },
+        ],
+        skipDuplicates: false,
     });
 
     await prismaClient.directory.createMany({
