@@ -23,7 +23,7 @@ import Directions from '@/components/Directions';
 import { PathContext, PointContext } from '@/components/contexts/context';
 import { path } from '@/components/contexts/context.type';
 import { getDepartmentOfBuilding } from '@/components/backend/graph.ts';
-import {printElement} from 'common/src/printElement.ts'
+import { printElement } from 'common/src/printElement.ts';
 const Directory = () => {
     const [destination, setDestination] = useState<string>('');
     const [uselocation, setUselocation] = useState<number>(0);
@@ -118,7 +118,7 @@ const Directory = () => {
 
     const printDirections = () => {
         printElement('directionsPanel');
-    }
+    };
 
     const [currentPath, setPath] = useState<path | null>(null);
     const [point, setPoint] = useState<[number, number] | null>(null);
@@ -129,21 +129,6 @@ const Directory = () => {
                 <div className="flex flex-row">
                     <Card className="rounded-none">
                         <CardContent className="flex flex-col w-full">
-                            <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
-                                <Switch
-                                    className="scale-150 border-[1px] border-secondary"
-                                    onCheckedChange={() => {
-                                        toggleMap();
-                                        setUselocation(uselocation + 1);
-                                    }}
-                                    id="toggle-map"
-                                />
-                                <Label className="text-lg text-white" htmlFor="toggle-map">
-                                    Switch to Hospital View
-                                </Label>
-                            </div>
-                            <div className="py-2" />
-
                             <AutocompleteLocationSearch setStartLocation={setStartLocation} />
 
                             <div className="p-4 flex justify-center flex-col">
@@ -193,7 +178,7 @@ const Directory = () => {
                                     <></>
                                 )}
 
-                                <Card className="border-3 border-accent mt-2 pb-3 pt-3">
+                                <Card className="border-3 border-accent mt-2 mb-5 pb-3 pt-3">
                                     <CardContent className="flex justify-between items-center w-full space-x-2">
                                         <div
                                             className={`rounded-full p-3  border-[#033F73] border-2  hover:bg-[#033F73] cursor-pointer hover:brightness-95 transition
@@ -233,6 +218,21 @@ const Directory = () => {
                                         </div>
                                     </CardContent>
                                 </Card>
+
+                                <div className="px-6 bg-primary border-[3px] border-accent rounded-lg flex items-center space-x-5 py-5">
+                                    <Switch
+                                        className="scale-150 border-[1px] border-secondary"
+                                        onCheckedChange={() => {
+                                            toggleMap();
+                                            setUselocation(uselocation + 1);
+                                        }}
+                                        id="toggle-map"
+                                    />
+                                    <Label className="text-lg text-white" htmlFor="toggle-map">
+                                        Switch to Hospital View
+                                    </Label>
+                                </div>
+
                                 <div className="pt-4">
                                     {showGoogleMap ? (
                                         <Card className="border-3 pb-0 border-accent bg-primary">
