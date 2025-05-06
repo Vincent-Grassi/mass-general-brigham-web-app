@@ -163,3 +163,10 @@ model Conversations {
   members String[]
   message Messages[]
 }
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  rating    Int // converted stars visual into number
+  comments  String?
+  createdAt DateTime @default(now())
+}

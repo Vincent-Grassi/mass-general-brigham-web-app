@@ -22,4 +22,6 @@ export const API_ROUTES = {
     CHECKJWT: '/api/checkJwt',
     ROOM: '/api/room',
     CONVERSATIONS: '/api/conversations',
+    FEEDBACK: '/api/feedback'
+
 };

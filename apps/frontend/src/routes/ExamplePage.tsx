@@ -4,7 +4,6 @@ import { StaticChestnutDirCard } from '@/components/StaticChestnutDirCard.tsx';
 import { StaticFaulknerDirCard } from '@/components/StaticFaulknerDirCard.tsx';
 import { StaticPatriotDirCard } from '@/components/StaticPatriotDirCard.tsx';
 import { StaticMainCampusDirCard } from '@/components/StaticMainCampusDirCard.tsx';
-import SpeechToText from '@/components/SpeechToText.tsx';
 
 const ExamplePage: () => JSX.Element = () => {
     return (
@@ -16,12 +15,13 @@ const ExamplePage: () => JSX.Element = () => {
                     Learn More About Our Locations
                 </h1>
             </div>
-            <div className="container mx-auto px-4 py-8">
-                <div className="flex flex-wrap justify-center gap-6">
+            <div className="mx-auto px-10 py-8">
+                <div className="flex flex-wrap gap-10 justify-center w-full">
                     <StaticChestnutDirCard />
                     <StaticFaulknerDirCard />
                     <StaticPatriotDirCard />
                     <StaticMainCampusDirCard />
+                    {/*<ASLReader />*/}
                 </div>
             </div>
         </div>

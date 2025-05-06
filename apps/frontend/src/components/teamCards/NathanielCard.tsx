@@ -1,26 +1,30 @@
 import * as React from "react"
 
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card"
-
 export function NathanielCard() {
+    const [flipped, setFlipped] = React.useState(false)
+
     return (
-        <Card className="w-[270px] transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.01]">
-            <CardHeader className="flex items-center">
-                <img src="/nathanielPic.png" alt="Profile Picture" className="w-16 h-16 rounded-full" />
-                <div className="ml-4">
-                <CardTitle>Nathaniel Powers</CardTitle>
-                <CardDescription>Algorithms Engineer</CardDescription>
+        <div
+            className="w-[270px] h-[340px] perspective cursor-pointer"
+            onClick={() => setFlipped(!flipped)}
+        >
+            <div className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${flipped ? "rotate-y-180" : ""}`}>
+
+                <div className="absolute w-full h-full backface-hidden bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="/nathanielPic.png"
+                         alt="Profile Picture"
+                         className="w-full h-3/4 object-cover" />
+                    <div className="text-center mt-2">
+                        <h3 className="text-lg font-semibold">Nathaniel Powers</h3>
+                        <p className="text-sm text-gray-500">Algorithms Engineer</p>
+                    </div>
                 </div>
-            </CardHeader>
-            <CardContent>
-                <p>I wrote a book on recursion… but you can’t put it down!</p>
-            </CardContent>
-        </Card>
+
+                <div className="absolute w-full h-full backface-hidden rotate-y-180 bg-[var(--primary)] text-white flex flex-col items-center justify-center text-center rounded-xl p-4">
+                    <p className="text-center">"The biggest risk is not taking any risk."</p>
+                <p/> - Mark Zuckerberg
+                </div>
+            </div>
+        </div>
     )
 }

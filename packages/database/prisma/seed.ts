@@ -81,6 +81,13 @@ async function main() {
                 department: 'Department',
                 language: 'Language',
             },
+            {
+                id: 'softengd25a@gmail.com',
+                firstName: 'Softeng',
+                lastName: 'Softeng',
+                department: 'Department',
+                language: 'Language',
+            },
         ],
         skipDuplicates: true,
     });
@@ -2850,6 +2857,31 @@ async function main() {
             },
         ],
         skipDuplicates: true,
+    });
+
+    await prismaClient.feedback.createMany({
+        data: [
+            {
+                rating: 1,
+                comments: 'needs a lot of work!',
+                createdAt: new Date(),
+            },
+            {
+                rating: 3,
+                comments: 'pretty mid!',
+                createdAt: new Date(),
+            },
+            {
+                rating: 5,
+                comments: 'amazing!',
+                createdAt: new Date(),
+            },
+            {
+                rating: 5,
+                comments: 'over the top!',
+                createdAt: new Date(),
+            },
+        ],
     });
 
     //patriot 4th floor nodes

@@ -27,6 +27,7 @@ import EquipmentFormPage from '@/routes/EquipmentFormPage.tsx';
 import RoomManager from '@/routes/RoomManager.tsx';
 import ChatRoom from '@/routes/ChatRoom.tsx';
 import ChatRoomHome from '@/routes/ChatRoomHome.tsx';
+import CreateFormPage from "@/routes/CreateFormPage.tsx";
 
 export interface PageRoute {
     path: string;
@@ -393,5 +394,19 @@ export const pageRoutes: PageRoute[] = [
         Page: ChatRoomHome,
         Title: 'Chat Room Home',
         tags: [],
+    },
+    {
+        path: '/create-service-request',
+        Page: CreateFormPage, //change
+        Title: 'Create Service Request',
+        tags: [
+            'admin',
+            'builder',
+            'forms',
+            'service request',
+            'add',
+            'create',
+            'requests',
+        ],
     },
 ];
