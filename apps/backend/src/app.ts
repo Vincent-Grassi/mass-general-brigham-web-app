@@ -13,7 +13,7 @@ import mapeditor from './routes/mapeditor.ts';
 import authenticator from './routes/authenticator.ts';
 import checkJwt from './routes/checkJwt.ts';
 import formConstructor from './routes/form-constructor.ts';
-import serviceRequests from './routes/serviceReqTypes/service-requests.ts';
+import serviceRequests from './routes/service-requests.ts';
 import feedback from './routes/feedback.ts';
 const app: Express = express(); // Set up the backend
 const cors = require('cors');

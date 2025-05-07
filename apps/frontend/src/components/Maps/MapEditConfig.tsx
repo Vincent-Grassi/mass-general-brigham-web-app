@@ -1,9 +1,9 @@
-import Chestnut from '../../../public/Chestnut.svg';
-import Faulkner from '../../../public/faulknermapfromwong.svg';
-import Patriot1 from '../../../public/patriotfloor1andparkinglot.svg';
-import Patriot3 from '../../../public/patriotfloor3.svg';
-import Patriot4 from '../../../public/patriotfloor1andparkinglot.svg';
-import MainCampus from '../../../public/RotatedMainCampus.svg';
+import Chestnut from '@/Chestnut.svg';
+import Faulkner from '@/faulknermapfromwong.svg';
+import Patriot1 from '@/patriotfloor1andparkinglot.svg';
+import Patriot3 from '@/patriotfloor3.svg';
+import Patriot4 from '@/patriotfloor1andparkinglot.svg';
+import MainCampus from '@/RotatedMainCampus.svg';
 
 interface MapConfigProps {
     overlayImage: string;

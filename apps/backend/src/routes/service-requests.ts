@@ -1,6 +1,6 @@
 import express, { Router, Request, Response } from 'express';
 import { Prisma } from 'database';
-import PrismaClient from '../../bin/prisma-client.ts';
+import PrismaClient from '../bin/prisma-client.ts';
 
 const router: Router = express.Router();
 
