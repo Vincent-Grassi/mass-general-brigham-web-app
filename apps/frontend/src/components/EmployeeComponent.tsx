@@ -1,0 +1,36 @@
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import { API_ROUTES } from 'common/src/constants.ts';
+
+// Component definition
+const EmployeeComponent = () => {
+    const [data, setData] = useState(null);
+
+    useEffect((): void => {
+        employee();
+    }, []);
+
+    // Fetches the current score from the backend and updates the corresponding useStates
+    async function employee(): Promise<void> {
+        try {
+            // Send a GET request to the backend at API_ROUTES.SCORE
+            const res = await axios.get(API_ROUTES.EMPLOYEE);
+            console.log(res.data);
+            setData(res.data);
+            // HTTP 200 = OK (the request was successful)
+        } catch (e) {
+            console.error('Error', e);
+        }
+    }
+
+    return (
+        <div>
+            <h2>Hello world employee</h2>
+            {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
+        </div>
+    );
+};
+
+// Sends a post request to update the score
+
+export default EmployeeComponent;

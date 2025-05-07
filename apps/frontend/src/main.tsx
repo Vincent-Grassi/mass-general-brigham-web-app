@@ -1,11 +1,27 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+
 import App from './App.tsx';
 import './styles.css';
+import { Toaster } from 'sonner';
+import {pageRoutes} from "@/routes/PageRoutes.tsx";
 
-// Entry point where root component is rendered into the DOM
+
+const router = createBrowserRouter([
+    {
+        path: '/',
+        element: <App />,
+        children: pageRoutes.map(r => ({
+            path: r.path.replace(/^\//, ''),
+            element: <r.Page/>
+        }))
+    },
+]);
+
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
-        <App />
+        <Toaster richColors position="top-right" visibleToasts={20} />
+        <RouterProvider router={router} />
     </React.StrictMode>
 );

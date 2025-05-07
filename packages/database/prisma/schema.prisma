@@ -17,3 +17,101 @@ model Score {
   time  DateTime
   score Int
 }
+
+model Employee {
+  id         String @id @default(uuid())
+  firstName  String
+  lastName   String
+  department String
+  language   String
+
+  createdServiceRequests  ServiceRequest[] @relation("Creator")
+  assignedServiceRequests ServiceRequest[] @relation("Assignee")
+}
+
+model Directory {
+  id             Int    @id @default(autoincrement())
+  physicianGroup String
+  services       String
+  floor          String
+  roomNumber     String
+  telephone      String
+  address        String
+  hospital       String
+
+  @@unique([physicianGroup, hospital, floor])
+}
+
+model Nodes {
+  id        String
+  building  String
+  latitude  Float
+  longitude Float
+  floor     Int
+  outside   Boolean  @default(false)
+  type      String   @default("untyped")
+  aliases   String[] @default([])
+  EdgesTo   Edges[]  @relation("originEdges")
+  EdgesFrom Edges[]  @relation("destinationEdges")
+
+  @@id([id, building])
+}
+
+model Edges {
+  originID            String
+  originBuilding      String
+  originNode          Nodes  @relation("originEdges", fields: [originID, originBuilding], references: [id, building], onDelete: Cascade)
+  destinationID       String
+  destinationBuilding String
+  destinationNode     Nodes  @relation("destinationEdges", fields: [destinationID, destinationBuilding], references: [id, building], onDelete: Cascade)
+  edgeLength          Float?
+
+  @@id([originID, originBuilding, destinationID, destinationBuilding])
+}
+
+model ServiceRequest {
+  id          Int       @id @default(autoincrement())
+  department  String
+  roomNum     String
+  requestTime DateTime
+  comments    String?
+  status      String
+  priority    String
+  hospital    String
+  employeeID  String?
+  creator     Employee? @relation("Creator", fields: [employeeID], references: [id])
+
+  assigneeID String?
+  assignee   Employee? @relation("Assignee", fields: [assigneeID], references: [id])
+
+  formType String
+  extendedFormData Json
+}
+
+model FormConstructor {
+  id          Int       @id @default(autoincrement())
+  formType    String
+  formFields Json
+}
+model Messages {
+  body            String
+  sender          String
+  conversations   Conversations @relation(fields: [conversationsId], references: [id])
+  conversationsId String
+  timeStamp       DateTime      @default(now())
+
+  @@id([timeStamp, sender])
+}
+
+model Conversations {
+  id      String     @id @default(cuid())
+  members String[]
+  message Messages[]
+}
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  rating    Int // converted stars visual into number
+  comments  String?
+  createdAt DateTime @default(now())
+}

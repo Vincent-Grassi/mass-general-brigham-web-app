@@ -6,7 +6,7 @@
     "dev": "dotenv -e .env -- turbo run dev",
     "dev:wpi": "dotenv -e .env.wpi -- turbo run dev",
     "dev:prod": "dotenv -e .env.prod -- turbo run dev",
-    "docker": "docker-compose -f ./docker/docker-compose.yml up --build",
+    "docker": "dotenv -e .env -- docker-compose -f ./docker/docker-compose.yml up --build",
     "fix": "yarn cache clean && yarn install",
     "test": "yarn run vitest --ui --open=false",
     "lint": "turbo run lint",
@@ -18,23 +18,46 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@types/jwt-decode": "^3.1.0",
+    "@types/leaflet": "^1.9.17",
+    "@types/leaflet-imageoverlay-rotated": "^0",
+    "@types/leaflet-routing-machine": "^3.2.8",
+    "@types/multer": "^1.4.12",
     "@types/node": "^22.13.13",
     "@vitest/ui": "^3.0.9",
     "@yarnpkg/pnpify": "^4.1.4",
     "eslint": "^9.23.0",
     "eslint-config-custom": "workspace:*",
     "husky": "^9.1.7",
+    "multer": "^1.4.5-lts.2",
     "prettier": "^3.5.3",
     "prettier-config-custom": "workspace:*",
     "ts-config-custom": "workspace:*",
+    "ts-node": "^10.9.2",
     "turbo": "*",
     "typescript": "^5.8.2",
     "vitest": "^3.0.9"
   },
   "dependencies": {
+    "@prisma/client": "^6.7.0",
+    "@radix-ui/react-icons": "^1.3.2",
+    "@radix-ui/react-popover": "^1.1.7",
+    "@react-google-maps/api": "^2.20.6",
+    "@shadcn/ui": "^0.0.4",
+    "@tabler/icons-react": "^3.31.0",
+    "@vis.gl/react-google-maps": "^1.5.2",
     "common": "workspace:*",
     "dotenv": "^16.4.7",
-    "dotenv-cli": "^7.4.4"
+    "dotenv-cli": "^7.4.4",
+    "embla-carousel-autoplay": "^8.6.0",
+    "jwt-decode": "^4.0.0",
+    "leaflet": "^1.9.4",
+    "leaflet-imageoverlay-rotated": "^0.2.1",
+    "prisma": "^6.7.0",
+    "react-date-picker": "^11.0.0",
+    "react-router-dom": "^7.5.0",
+    "react-toastify": "^11.0.5",
+    "toast": "^0.5.4"
   },
   "resolutions": {
     "dotenv": "^16.4.7",
@@ -44,7 +67,8 @@
     "prettier": "^3.5.3",
     "typescript": "^5.8.2",
     "eslint": "^9.23.0",
-    "vitest": "^3.0.9"
+    "vitest": "^3.0.9",
+    "embla-carousel": "^8.5.2"
   },
   "workspaces": [
     "apps/*",
